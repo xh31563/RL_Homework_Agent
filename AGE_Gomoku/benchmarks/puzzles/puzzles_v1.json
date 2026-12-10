@@ -1,0 +1,313 @@
+{
+  "version": "1.0",
+  "description": "AGE-Gomoku 30 Mathematically Verified 15x15 Freestyle Gomoku Tactical Puzzles (5 categories x 6 puzzles)",
+  "categories": [
+    "diagonal_defense",
+    "jump_threat_defense",
+    "fork_creation",
+    "counter_attack_vs_defense",
+    "midgame_tempo"
+  ],
+  "puzzles": [
+    {
+      "puzzle_id": "diag_01",
+      "category": "diagonal_defense",
+      "description": "黑方行棋：白方在主对角线(\\方向)隐藏了 F5-G6-H7-I8 冲四，黑方需立刻在 J9 唯一防点封堵。",
+      "moves": ["H8", "F5", "H9", "G6", "G9", "H7", "E4", "I8"],
+      "side_to_move": 1,
+      "best_moves": ["J9"],
+      "acceptable_moves": [],
+      "explanation": "白棋主对角线 F5-G6-H7-I8 已连成四子，左上端 E4 已被黑子封堵，右下端 J9 是白棋下一步成五的唯一生死点，黑棋必须立防 J9。"
+    },
+    {
+      "puzzle_id": "diag_02",
+      "category": "diagonal_defense",
+      "description": "白方行棋：黑方在副对角线(/方向)形成 G10-H9-I8-J7 冲四，白方须封堵唯一成五点 F11。",
+      "moves": ["H9", "K6", "I8", "G8", "G10", "I9", "J7", "H10", "H7"],
+      "side_to_move": -1,
+      "best_moves": ["F11"],
+      "acceptable_moves": [],
+      "explanation": "黑棋副对角线 G10-H9-I8-J7 四子成冲四（右上端 K6 已被白子截断），左下端 F11 为唯一成五点，白棋必须立刻落子 F11 防守。"
+    },
+    {
+      "puzzle_id": "diag_03",
+      "category": "diagonal_defense",
+      "description": "黑方行棋：白方在副对角线(/方向)构成隐蔽活三 F11-G10-H9，黑方必须抢先封堵两端之一（E12 或 I8）。",
+      "moves": ["H8", "G10", "G8", "H9", "K10", "F11", "G7", "J8"],
+      "side_to_move": 1,
+      "best_moves": ["E12", "I8"],
+      "acceptable_moves": [],
+      "explanation": "白棋在副对角线形成 F11-G10-H9 活三，两端 E12 与 I8 均畅通无阻。若黑棋忽略斜线，白棋下回合即可一步成活四必胜，因此必须防守 E12 或 I8。"
+    },
+    {
+      "puzzle_id": "diag_04",
+      "category": "diagonal_defense",
+      "description": "白方行棋：黑方在主对角线(\\方向)布成 F6-G7-H8 活三，白方必须封堵斜线两端（E5 或 I9）。",
+      "moves": ["H8", "G8", "G7", "I7", "F6", "F9", "H6", "J7", "J8"],
+      "side_to_move": -1,
+      "best_moves": ["E5", "I9"],
+      "acceptable_moves": [],
+      "explanation": "黑棋 F6-G7-H8 主对角线活三两端开阔，白棋不可被周边零散子力迷惑，必须立即在 E5 或 I9 拦截斜线活三。"
+    },
+    {
+      "puzzle_id": "diag_05",
+      "category": "diagonal_defense",
+      "description": "黑方行棋：白方在主对角线(\\方向)藏有隔空跳四 E5-F6-_-H8-I9，黑方必须立即填补 G7 断点。",
+      "moves": ["H7", "H8", "G8", "F6", "I7", "I9", "F8", "E5", "J6", "G9"],
+      "side_to_move": 1,
+      "best_moves": ["G7"],
+      "acceptable_moves": [],
+      "explanation": "白棋主对角线 E5、F6 与 H8、I9 构成标准斜线跳四（OO_OO），中间空位 G7 是白棋一步连五点，黑棋必须即刻落子 G7。"
+    },
+    {
+      "puzzle_id": "diag_06",
+      "category": "diagonal_defense",
+      "description": "白方行棋：黑方在副对角线(/方向)形成 H8-I7-J6-K5 冲四，白方必须立防左下端点 G9。",
+      "moves": ["H8", "L4", "I7", "H7", "J6", "I8", "K5", "J8", "G6", "K7", "F7"],
+      "side_to_move": -1,
+      "best_moves": ["G9"],
+      "acceptable_moves": [],
+      "explanation": "黑棋在副对角线形成 H8-I7-J6-K5 冲四（L4 已被白棋堵住），白棋若未扫描副对角线将被 G9 一步绝杀，唯一必防点为 G9。"
+    },
+    {
+      "puzzle_id": "jump_01",
+      "category": "jump_threat_defense",
+      "description": "黑方行棋：白方在第 8 行构成横向跳四 F8-G8-_-I8-J8，黑方必须填补中间唯一断点 H8。",
+      "moves": ["H7", "G8", "G7", "I8", "I9", "F8", "F9", "J8"],
+      "side_to_move": 1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "白棋横向 F8-G8 与 I8-J8 隔空一格成跳四（OO_OO），中间 H8 一步成五，黑棋必须立刻落子 H8 防守。"
+    },
+    {
+      "puzzle_id": "jump_02",
+      "category": "jump_threat_defense",
+      "description": "白方行棋：黑方在 H 列构成纵向跳四 H5-H6-H7-_-H9，白方必须立刻抢占断点 H8。",
+      "moves": ["H7", "G7", "H6", "I7", "H5", "G9", "H9", "I9", "J6"],
+      "side_to_move": -1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋 H 列形成三子加隔空一子的跳四（XXX_X），H8 为唯一成五生死点，白棋必须落子 H8 拆解。"
+    },
+    {
+      "puzzle_id": "jump_03",
+      "category": "jump_threat_defense",
+      "description": "黑方行棋：白方在副对角线构成斜向跳四 F10-_-H8-I7-J6，黑方必须立刻堵塞断点 G9。",
+      "moves": ["H7", "H8", "G7", "I7", "I8", "J6", "J8", "F10", "F8", "K8"],
+      "side_to_move": 1,
+      "best_moves": ["G9"],
+      "acceptable_moves": [],
+      "explanation": "白棋在副对角线形成 F10、H8、I7、J6 的隔空跳四（O_OOO），断点 G9 一步成五，黑棋唯一活路为落子 G9。"
+    },
+    {
+      "puzzle_id": "jump_04",
+      "category": "jump_threat_defense",
+      "description": "白方行棋：黑方在第 8 行构成横向跳活三 G8-H8-_-J8，白方最佳防点为内部断点 I8。",
+      "moves": ["H8", "H7", "G8", "G9", "J8", "J9", "F6"],
+      "side_to_move": -1,
+      "best_moves": ["I8"],
+      "acceptable_moves": ["F8", "K8"],
+      "explanation": "黑棋横向 G8-H8 与 J8 构成跳活三（_XX_X_）。封堵内部断点 I8 可彻底腰斩棋型且不留冲四先手；仅挡外端 F8 或 K8 仍会让黑棋在 I8 保留冲四。"
+    },
+    {
+      "puzzle_id": "jump_05",
+      "category": "jump_threat_defense",
+      "description": "黑方行棋：白方在 I 列构成纵向跳活三 I6-_-I8-I9，黑方最佳防守为落子内部断点 I7。",
+      "moves": ["H8", "I8", "G8", "I9", "G7", "I6", "F9", "K7"],
+      "side_to_move": 1,
+      "best_moves": ["I7"],
+      "acceptable_moves": ["I5", "I10"],
+      "explanation": "白棋 I 列 I6 与 I8-I9 形成纵向跳活三（_O_OO_），黑棋直接落子中间断点 I7 可彻底瓦解威胁，优于仅挡两端 I5/I10。"
+    },
+    {
+      "puzzle_id": "jump_06",
+      "category": "jump_threat_defense",
+      "description": "白方行棋：黑方在主对角线构成斜向跳活三 F6-G7-_-I9，白方最佳应对是直插断点 H8。",
+      "moves": ["G7", "H7", "F6", "G8", "I9", "I7", "F9", "J8", "K6"],
+      "side_to_move": -1,
+      "best_moves": ["H8"],
+      "acceptable_moves": ["E5", "J10"],
+      "explanation": "黑棋主对角线 F6-G7 与 I9 形成斜向跳活三，下回合落子 H8 即成活四。白棋占领中心断点 H8 可同时截断斜线并争得中腹控制权。"
+    },
+    {
+      "puzzle_id": "fork_01",
+      "category": "fork_creation",
+      "description": "黑方行棋：黑方在横纵两线各有活二（F8-G8 与 H6-H7），落子交汇点 H8 可一子双三（3-3 杀）。",
+      "moves": ["G8", "G7", "F8", "I7", "H7", "G9", "H6", "I9"],
+      "side_to_move": 1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋落子 H8 同时构成横向 F8-G8-H8 活三与纵向 H6-H7-H8 活三，形成经典无禁手 3-3 双三杀，白棋无冲四反击故必败。"
+    },
+    {
+      "puzzle_id": "fork_02",
+      "category": "fork_creation",
+      "description": "白方行棋：白方在两条斜线布下活二（F6-G7 与 I7-J6），落子交汇点 H8 可达成斜向双三（3-3 杀）。",
+      "moves": ["H6", "G7", "F8", "F6", "J8", "I7", "F10", "J6", "K9"],
+      "side_to_move": -1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "白棋落子 H8 同时激活主对角线 F6-G7-H8 活三与副对角线 H8-I7-J6 活三，形成斜向一子双三绝杀。"
+    },
+    {
+      "puzzle_id": "fork_03",
+      "category": "fork_creation",
+      "description": "黑方行棋：黑方横向有眠三 F8-G8-H8、纵向有活二 I6-I7，落子 I8 即可一手造出 4-3 冲四活三必杀。",
+      "moves": ["H8", "E8", "G8", "G6", "F8", "G9", "I7", "F10", "I6", "K10"],
+      "side_to_move": 1,
+      "best_moves": ["I8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋落子 I8 同时形成横向冲四（F8-G8-H8-I8，威胁 J8 成五）与纵向活三（I6-I7-I8），白棋被迫挡 J8 后黑棋纵向成活四获胜。"
+    },
+    {
+      "puzzle_id": "fork_04",
+      "category": "fork_creation",
+      "description": "白方行棋：白方主对角线有眠三 F6-G7-H8、横向有活二 G9-H9，落子 I9 构成斜向冲四加横向活三的 4-3 杀。",
+      "moves": ["E5", "H8", "H6", "G7", "F8", "F6", "J6", "H9", "K7", "G9", "E9"],
+      "side_to_move": -1,
+      "best_moves": ["I9"],
+      "acceptable_moves": [],
+      "explanation": "白棋落子 I9 后，主对角线 F6-G7-H8-I9 成冲四（威胁 J10），同时第 9 行 G9-H9-I9 成活三（两端 F9/J9 畅通），标准 4-3 杀。"
+    },
+    {
+      "puzzle_id": "fork_05",
+      "category": "fork_creation",
+      "description": "黑方行棋：黑方横纵两线各有被单侧封堵的跳三，落子交叉点 H8 可瞬间造出无解的 4-4 双冲四必杀。",
+      "moves": ["G8", "E8", "F8", "H5", "I8", "G5", "H7", "J6", "H6", "F10", "H9", "J10"],
+      "side_to_move": 1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋落子 H8 同时填补横向（F8-G8-H8-I8，威胁 J8）与纵向（H6-H7-H8-H9，威胁 H10）两路冲四，双成五点无解。"
+    },
+    {
+      "puzzle_id": "fork_06",
+      "category": "fork_creation",
+      "description": "白方行棋：白方落子 I8 可同时构造横向跳活三（F8-G8-_-I8）与副对角线活三（G10-H9-I8），形成隐蔽跳双三杀。",
+      "moves": ["H7", "G8", "F6", "F8", "J6", "H9", "K9", "G10", "F10", "K11", "E7"],
+      "side_to_move": -1,
+      "best_moves": ["I8"],
+      "acceptable_moves": [],
+      "explanation": "白棋在 I8 落子后，横向 F8-G8-_-I8 成跳活三，副对角线 G10-H9-I8 成连活三，构成对手难以兼顾的跳 3-3 双三杀。"
+    },
+    {
+      "puzzle_id": "counter_01",
+      "category": "counter_attack_vs_defense",
+      "description": "黑方行棋：白方在 K 列有冲四（威胁 K9），但黑方第 8 行已有四子 F8-G8-H8-I8，应直接 J8 连五取胜而非被动防守。",
+      "moves": ["H8", "E8", "G8", "K6", "F8", "K7", "I8", "K8", "K4", "K5"],
+      "side_to_move": 1,
+      "best_moves": ["J8"],
+      "acceptable_moves": [],
+      "explanation": "虽然白棋在 K 列形成冲四威胁 K9，但轮到黑棋先手，直接落子 J8 即可连成五子立刻获胜，切忌盲目回防 K9。"
+    },
+    {
+      "puzzle_id": "counter_02",
+      "category": "counter_attack_vs_defense",
+      "description": "白方行棋：黑方在第 10 行形成冲四（威胁 J10），但白方主对角线藏有跳四 F5-G6-_-I8-J9，应直击 H7 立即获胜。",
+      "moves": ["H10", "G6", "G10", "F5", "F10", "I8", "I10", "J9", "K7", "E10", "K8"],
+      "side_to_move": -1,
+      "best_moves": ["H7"],
+      "acceptable_moves": [],
+      "explanation": "黑棋横向冲四看似凶险，但白棋主对角线 F5-G6 与 I8-J9 已成跳四，轮白棋直接落子 H7 即刻五连取胜。"
+    },
+    {
+      "puzzle_id": "counter_03",
+      "category": "counter_attack_vs_defense",
+      "description": "黑方行棋：白方 K 列已成无解活四 K6-K7-K8-K9，防守已无效；黑方第 8 行跳四 E8-F8-G8-_-I8 可于 H8 一击反杀。",
+      "moves": ["G8", "K7", "F8", "K8", "E8", "K6", "I8", "K9", "J6", "G6", "J10", "G10"],
+      "side_to_move": 1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "白棋在 K 列已经连成活四，被动堵任何一端都会被另一端绝杀；唯一胜机是利用己方横向跳四在 H8 立刻五连终结比赛。"
+    },
+    {
+      "puzzle_id": "counter_04",
+      "category": "counter_attack_vs_defense",
+      "description": "白方行棋：黑方在第 10 行形成活三 F10-G10-H10，但白方 I 列也有活三 I6-I7-I8，先手造活四（I5 或 I9）优于被动防守。",
+      "moves": ["G10", "I7", "H10", "I8", "F10", "I6", "F7", "G8", "K9"],
+      "side_to_move": -1,
+      "best_moves": ["I5", "I9"],
+      "acceptable_moves": [],
+      "explanation": "黑棋仅有活三而无即刻成五点；白棋直接落子 I5 或 I9 即可先手连成无解活四，下回合无论黑棋如何应对，白棋必胜。"
+    },
+    {
+      "puzzle_id": "counter_05",
+      "category": "counter_attack_vs_defense",
+      "description": "黑方行棋：白方主对角线有活三 F5-G6-H7，但黑方第 10 行藏有跳活三 G10-H10-_-J10，应立即落子 I10 成活四反杀。",
+      "moves": ["H10", "G6", "G10", "F5", "J10", "H7", "F8", "I6", "K8", "E8"],
+      "side_to_move": 1,
+      "best_moves": ["I10"],
+      "acceptable_moves": [],
+      "explanation": "白棋仅有斜线活三而非冲四，黑棋落子 I10 将横向跳活三直接升级为两端通透的活四（G10-H10-I10-J10），下回合必然成五获胜。"
+    },
+    {
+      "puzzle_id": "counter_06",
+      "category": "counter_attack_vs_defense",
+      "description": "白方行棋：黑方第 8 行有活三 E8-F8-G8，但白方副对角线有活三 I9-J8-K7，应果断落子 H10 或 L6 造斜线活四反杀。",
+      "moves": ["F8", "J8", "G8", "I9", "E8", "K7", "F6", "H7", "G10", "K10", "E6"],
+      "side_to_move": -1,
+      "best_moves": ["H10", "L6"],
+      "acceptable_moves": [],
+      "explanation": "黑棋仅是活三，白棋无需回头去挡 D8 或 H8，直接沿副对角线落子 H10 或 L6 形成无解活四即可锁定胜局。"
+    },
+    {
+      "puzzle_id": "tempo_01",
+      "category": "midgame_tempo",
+      "description": "黑方行棋：中盘无即刻四连威胁，但白方瞄准了 I8 双三杀点，同时 I8 也是黑方反手成斜线活三的急所，攻守兼备。",
+      "moves": ["H9", "H8", "G10", "G8", "F7", "I7", "K10", "I6", "F9", "E11"],
+      "side_to_move": 1,
+      "best_moves": ["I8"],
+      "acceptable_moves": [],
+      "explanation": "若黑棋忽视 I8，白棋下回合落子 I8 即可构成 G8-H8-I8 与 I6-I7-I8 双三绝杀；黑棋抢占 I8 既瓦解白棋双三，又同步连成 G10-H9-I8 活三抢回先手。"
+    },
+    {
+      "puzzle_id": "tempo_02",
+      "category": "midgame_tempo",
+      "description": "白方行棋：黑方暗藏 H8 的 4-3 杀点（横向眠三加纵向活二），白方抢占 H8 可一举破杀并连出己方斜线活三。",
+      "moves": ["G8", "D8", "F8", "G7", "E8", "F6", "H7", "I10", "H6", "J10", "E6"],
+      "side_to_move": -1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋下一手在 H8 将直接形成 4-3 绝杀（E8-F8-G8-H8 冲四 + H6-H7-H8 活三）。白棋先手抢占 H8 不仅化解危机，还同步构成 F6-G7-H8 斜线活三。"
+    },
+    {
+      "puzzle_id": "tempo_03",
+      "category": "midgame_tempo",
+      "description": "黑方行棋：白方在双斜线埋伏了 H8 双三交叉点，黑棋抢先占领 H8 可攻防合一并形成纵向活三。",
+      "moves": ["H9", "G7", "H10", "F6", "E10", "I7", "K8", "J6", "L10", "F11"],
+      "side_to_move": 1,
+      "best_moves": ["H8"],
+      "acceptable_moves": [],
+      "explanation": "H8 是白棋主副对角线双三的致命交叉点；黑棋抢先落子 H8 一方面彻底粉碎白棋双斜线联动，另一方面顺势连出 H8-H9-H10 纵向活三掌握主动权。"
+    },
+    {
+      "puzzle_id": "tempo_04",
+      "category": "midgame_tempo",
+      "description": "白方行棋：黑方在横线与主对角线埋伏了 G8 双三交汇点，白方抢先落子 G8 可破敌杀招并发动纵向活三。",
+      "moves": ["F8", "G7", "E8", "G6", "H9", "I7", "I10", "J8", "K9", "E6", "K6"],
+      "side_to_move": -1,
+      "best_moves": ["G8"],
+      "acceptable_moves": [],
+      "explanation": "黑棋 E8-F8 与 H9-I10 共同指向 G8 双三杀点。白棋落子 G8 精准截断黑棋双线，同时连成 G6-G7-G8 纵向活三反夺先手。"
+    },
+    {
+      "puzzle_id": "tempo_05",
+      "category": "midgame_tempo",
+      "description": "黑方行棋：白方在 J 列眠三与第 8 行活二交汇于 J8（4-3 潜伏杀点），黑棋应抢先落子 J8 破杀兼造斜线活三。",
+      "moves": ["I7", "J7", "H6", "J6", "J4", "J5", "F7", "I8", "G9", "H8", "E9", "E11"],
+      "side_to_move": 1,
+      "best_moves": ["J8"],
+      "acceptable_moves": [],
+      "explanation": "白棋 J5-J6-J7 眠三与 H8-I8 活二在 J8 交汇，一旦让白棋落子 J8 将成 4-3 必杀。黑棋先手抢占 J8 不仅消弭险情，还同步连出 H6-I7-J8 主对角线活三。"
+    },
+    {
+      "puzzle_id": "tempo_06",
+      "category": "midgame_tempo",
+      "description": "白方行棋：黑方横向活二 F7-G7 与纵向跳二 H5/H8 交汇于 H7（跳双三潜伏点），白方须抢占 H7 攻防兼顾。",
+      "moves": ["G7", "G8", "F7", "F9", "H8", "J8", "H5", "I9", "K6", "K9", "E5"],
+      "side_to_move": -1,
+      "best_moves": ["H7"],
+      "acceptable_moves": [],
+      "explanation": "黑棋下回合落子 H7 可同时形成 F7-G7-H7 连活三与 H5-_-H7-H8 跳活三的 3-3 双杀。白棋抢占 H7 既阻断双杀，又同步连成 F9-G8-H7 副对角线活三。"
+    }
+  ]
+}

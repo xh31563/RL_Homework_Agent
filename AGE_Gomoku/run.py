@@ -1,0 +1,496 @@
+"""Unified CLI entrypoint for AGE-Gomoku Agent Harness.
+
+支持全功能模式：
+- `--mode demo-offline` : 全离线零 API 成本演示（Mock LLM 对弈 + 课程文本日志 + 交互式 HTML 复盘 + 复盘反思入库 + 1 代门控 RSI 演化）
+- `--mode live`         : 在线大模型 API 实战对弈（支持对手 random / greedy / mcts / baseline，支持执黑/执白）
+- `--mode human`        : 人类终端交互对战 AGE-Gomoku Harness
+- `--mode puzzle`       : 运行 30 道高难战术题库评测（支持 --skill-mode dynamic|all|none）
+- `--mode skill-compare`: 运行无 Skill、全量 Skill 和动态 Skill 对照实验
+- `--mode ablation`     : 运行 M0..M5 分层消融实验矩阵
+- `--mode rsi`          : 运行多代门控 RSI Skill 自演化闭环
+- `--compat-option2`    : 直接调用课程 `Option2/game.py:play_game`，验证 100% 接口兼容
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import shutil
+import sys
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.arena.evaluator import run_ablation_matrix, run_match
+from src.arena.opponents import (
+    BaselineOption3HarnessOpponent,
+    HumanCLIOpponent,
+    PurePythonMCTSOpponent,
+    RandomAdjacentOpponent,
+    RuleGreedyOpponent,
+)
+from src.evolution.evolver import SkillEvolver
+from src.evolution.rsi_loop import RSIEvolutionLoop
+from src.viz.html_replay import export_game_html
+
+__author__ = "Member D (Arena, RSI Evolution & Visualization)"
+
+
+def _build_opponent(kind: str, seed: int, mcts_searches: int, llm_client: Any) -> Any:
+    k = kind.strip().lower()
+    if k == "random":
+        return RandomAdjacentOpponent(seed=seed)
+    if k == "greedy":
+        return RuleGreedyOpponent(seed=seed)
+    if k == "mcts":
+        return PurePythonMCTSOpponent(max_searches=mcts_searches, seed=seed)
+    if k == "baseline":
+        return BaselineOption3HarnessOpponent(llm_client=llm_client)
+    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|baseline.")
+
+
+def _build_engine(
+    mock_mode: bool,
+    skill_library: Optional[Any] = None,
+    skill_mode: str = "dynamic",
+    memory_store: Optional[Any] = None,
+    candidate_radius: int = 2,
+    enable_memory: bool = True,
+) -> Any:
+    from src.core.engine import GomokuHarnessEngine
+    from src.core.llm_client import LLMClient
+    from src.skills.loader import SkillLibrary
+    from src.skills.router import SkillRouter
+
+    client = LLMClient(mock_mode=mock_mode)
+    lib = skill_library if skill_library is not None else SkillLibrary()
+    router = SkillRouter(library=lib, mode=skill_mode)
+    engine = GomokuHarnessEngine(
+        llm_client=client,
+        skill_router=router,
+        memory_store=memory_store,
+        enable_fast_path=True,
+        enable_tools=True,
+        enable_safety_gate=True,
+        enable_skills=(skill_mode != "none"),
+        enable_memory=(enable_memory and memory_store is not None),
+        candidate_radius=candidate_radius,
+    )
+    setattr(engine, "name", f"AGE-Gomoku({'mock' if mock_mode else 'live'},skills={skill_mode})")
+    return engine, client, lib
+
+
+def _run_compat_option2(args: argparse.Namespace) -> int:
+    """Prove 100% compatibility with RL26Fall_final_project/Option2/game.py:play_game."""
+    opt2_dir = ROOT.parent / "RL26Fall_final_project" / "Option2"
+    if not opt2_dir.exists():
+        raise FileNotFoundError(f"Option2 directory not found at {opt2_dir}")
+    if str(opt2_dir) not in sys.path:
+        sys.path.insert(0, str(opt2_dir))
+
+    from game import play_game  # type: ignore
+
+    from src.memory.store import EpisodicMemoryStore
+
+    mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
+    mem_store = EpisodicMemoryStore(store_path=str(mem_path)) if mem_path.exists() else None
+    engine, _client, _lib = _build_engine(
+        mock_mode=args.mock,
+        skill_mode=args.skill_mode,
+        memory_store=mem_store,
+        candidate_radius=1,
+    )
+    print(
+        f"[Option2 Compat] Running RL26Fall_final_project/Option2/game.py:play_game "
+        f"(mock={args.mock}, seed={args.seed})...",
+        flush=True,
+    )
+    board = play_game(engine.make_play_game_callback(), seed=args.seed)
+    print(
+        f"[Option2 Compat] Finished! winner={board.winner}, total_moves={len(board.moves)}",
+        flush=True,
+    )
+    return 0
+
+
+def _run_demo_offline(args: argparse.Namespace) -> int:
+    """Full end-to-end offline demonstration with zero external API calls."""
+    from benchmarks.puzzles.puzzle_runner import load_puzzles
+    from src.core.llm_client import LLMClient
+    from src.memory.blunder_critic import BlunderCritic
+    from src.memory.store import EpisodicMemoryStore
+    from src.skills.loader import SkillLibrary
+
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "demo_offline")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    print("=" * 68)
+    print("AGE-Gomoku Full Offline Demo (Zero External Network Calls)")
+    print("=" * 68)
+
+    # 1. Isolated demo memory store & mock Harness
+    demo_mem_path = out_dir / "demo_memory.json"
+    mem_store = EpisodicMemoryStore(store_path=str(demo_mem_path))
+    engine, client, lib = _build_engine(
+        mock_mode=True,
+        skill_mode=args.skill_mode,
+        memory_store=mem_store,
+        candidate_radius=args.candidate_radius,
+    )
+    opp_kind = args.opponent if args.opponent else "greedy"
+    opponent = _build_opponent(opp_kind, seed=args.seed, mcts_searches=args.mcts_searches, llm_client=client)
+
+    # 2. Run a full 15x15 game and export .txt board log + .html interactive replay
+    log_txt = out_dir / "demo_match_log.txt"
+    replay_html = out_dir / "demo_replay.html"
+    record_json = out_dir / "demo_record.json"
+
+    print(f"\n[1/4] Playing offline match: {engine.name} (Black) vs {opponent.name} (White)...")
+    record = run_match(
+        black_agent=engine,
+        white_agent=opponent,
+        game_id="demo_offline_001",
+        candidate_radius=args.candidate_radius,
+        log_path=str(log_txt),
+        verbose=args.verbose,
+    )
+    record_json.write_text(json.dumps(record.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    html_written = export_game_html(record, str(replay_html))
+    winner_str = {1: "Black (X)", -1: "White (O)", 0: "Draw"}.get(record.winner, "Draw")
+    print(f"      Result: {winner_str} in {record.total_moves} moves.")
+    print(f"      Course Board Log : {log_txt}")
+    print(f"      Interactive HTML : {html_written}")
+
+    # 3. Run BlunderCritic & persist extracted D4 memory cases
+    print("\n[2/4] Running BlunderCritic reflection & D4 EpisodicMemoryStore persistence...")
+    critic = BlunderCritic(llm_client=None)
+    losing_side = -record.winner if record.winner != 0 else -1
+    cases = critic.reflect_and_extract(record, losing_side=losing_side)
+    added = mem_store.add_cases(cases)
+    mem_store.save()
+    summary = mem_store.summarize_frequent_failures(limit=5)
+    print(f"      Extracted {len(cases)} case(s), stored {added} new case(s) at {demo_mem_path}")
+    print(f"      Failure summary: total_cases={summary.get('total_cases', 0)}")
+
+    # 4. Run 1 mock Gated RSI cycle in an isolated copy of the skill library
+    print("\n[3/4] Running 1-generation Gated RSI Evolution cycle (isolated skill sandbox)...")
+    sandbox_skills_dir = out_dir / "sandbox_skills"
+    if sandbox_skills_dir.exists():
+        shutil.rmtree(sandbox_skills_dir)
+    src_skills_dir = ROOT / "src" / "skills" / "library"
+    shutil.copytree(src_skills_dir, sandbox_skills_dir)
+
+    sandbox_lib = SkillLibrary(library_dir=str(sandbox_skills_dir))
+    puzzles = load_puzzles()[:6]  # Fast subset for brisk offline demo
+    evolver = SkillEvolver(llm_client=LLMClient(mock_mode=True), skill_library=sandbox_lib)
+    rsi_out = out_dir / "rsi_sandbox"
+
+    def make_sandbox_engine() -> Any:
+        eng, _, _ = _build_engine(
+            mock_mode=True,
+            skill_library=sandbox_lib,
+            skill_mode="dynamic",
+            memory_store=mem_store,
+            candidate_radius=args.candidate_radius,
+        )
+        return eng
+
+    rsi_loop = RSIEvolutionLoop(
+        engine_factory=make_sandbox_engine,
+        skill_library=sandbox_lib,
+        memory_store=mem_store,
+        puzzles=puzzles,
+        evolver=evolver,
+        output_dir=str(rsi_out),
+        validation_games=0,
+    )
+    rsi_report = rsi_loop.run(num_generations=1)
+    gen1 = rsi_report["generations"][0]
+    print(
+        f"      Gen 1 Target={gen1['skill_id']} | Status={gen1['status'].upper()} | "
+        f"Score {gen1['score_before']:.4f} -> {gen1['score_after']:.4f} (delta={gen1['delta']:+.4f})"
+    )
+    print(f"      RSI History JSON : {rsi_report['history_path']}")
+
+    print("\n[4/4] Offline demo completed successfully with zero network calls!")
+    return 0
+
+
+def _run_live_match(args: argparse.Namespace) -> int:
+    """Run a live (or --mock) match against a selected Arena opponent."""
+    from src.memory.blunder_critic import BlunderCritic
+    from src.memory.store import EpisodicMemoryStore
+
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "live")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
+    mem_store = EpisodicMemoryStore(store_path=str(mem_path))
+    engine, client, _lib = _build_engine(
+        mock_mode=args.mock,
+        skill_mode=args.skill_mode,
+        memory_store=mem_store,
+        candidate_radius=args.candidate_radius,
+    )
+    engine.enable_forcing_proof = args.forcing_proof
+    opponent = _build_opponent(args.opponent, seed=args.seed, mcts_searches=args.mcts_searches, llm_client=client)
+
+    is_black = args.side.lower() == "black"
+    black_agent = engine if is_black else opponent
+    white_agent = opponent if is_black else engine
+
+    gid = f"live_{args.side}_{args.opponent}_s{args.seed}"
+    log_txt = out_dir / f"{gid}.txt"
+    replay_html = out_dir / f"{gid}.html"
+    record_json = out_dir / f"{gid}.json"
+
+    record = run_match(
+        black_agent=black_agent,
+        white_agent=white_agent,
+        game_id=gid,
+        candidate_radius=args.candidate_radius,
+        log_path=str(log_txt),
+        verbose=True,
+    )
+    record_json.write_text(json.dumps(record.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    export_game_html(record, str(replay_html))
+    print(f"\nSaved board log: {log_txt}")
+    print(f"Saved HTML replay: {replay_html}")
+
+    our_side = 1 if is_black else -1
+    if record.winner == -our_side:
+        critic = BlunderCritic(llm_client=None if args.mock else client)
+        cases = critic.reflect_and_extract(record, losing_side=our_side)
+        added = mem_store.add_cases(cases)
+        mem_store.save()
+        print(f"[BlunderCritic] Learned {added} new D4 memory case(s) into {mem_path}.")
+    return 0
+
+
+def _run_human_match(args: argparse.Namespace) -> int:
+    """Interactive human CLI vs AGE-Gomoku Harness."""
+    from src.memory.store import EpisodicMemoryStore
+
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "human")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
+    mem_store = EpisodicMemoryStore(store_path=str(mem_path)) if mem_path.exists() else None
+    engine, _client, _lib = _build_engine(
+        mock_mode=args.mock,
+        skill_mode=args.skill_mode,
+        memory_store=mem_store,
+        candidate_radius=args.candidate_radius,
+    )
+    engine.enable_forcing_proof = args.forcing_proof
+    human = HumanCLIOpponent(name="Human")
+
+    harness_is_black = args.side.lower() == "black"
+    black_agent = engine if harness_is_black else human
+    white_agent = human if harness_is_black else engine
+
+    gid = f"human_vs_harness_{args.side}"
+    log_txt = out_dir / f"{gid}.txt"
+    replay_html = out_dir / f"{gid}.html"
+    try:
+        record = run_match(
+            black_agent=black_agent,
+            white_agent=white_agent,
+            game_id=gid,
+            candidate_radius=args.candidate_radius,
+            log_path=str(log_txt),
+            verbose=False,
+        )
+        export_game_html(record, str(replay_html))
+        print(f"\nMatch over! Winner={record.winner}, Moves={record.total_moves}")
+        print(f"Saved log: {log_txt}\nSaved HTML replay: {replay_html}")
+    except KeyboardInterrupt:
+        print("\nMatch exited by human player.")
+    return 0
+
+
+def _run_puzzle_benchmark(args: argparse.Namespace) -> int:
+    from benchmarks.puzzles.skill_experiment import ExperimentConfigError, run_skill_experiment
+
+    try:
+        return run_skill_experiment(args, ROOT, _build_engine)
+    except ExperimentConfigError as exc:
+        print(f"Experiment configuration error: {exc}", file=sys.stderr)
+        return 2
+
+
+def _run_ablation(args: argparse.Namespace) -> int:
+    """Run layered M0..M5 ablation matrix."""
+    from benchmarks.puzzles.puzzle_runner import load_puzzles
+    from src.core.llm_client import LLMClient
+    from src.memory.store import EpisodicMemoryStore
+    from src.skills.loader import SkillLibrary
+
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "ablation")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    configs = [c.strip() for c in args.configs.split(",") if c.strip()]
+    puzzles = load_puzzles()
+    if args.max_puzzles and args.max_puzzles > 0:
+        puzzles = puzzles[: args.max_puzzles]
+
+    mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
+    mem_store = EpisodicMemoryStore(store_path=str(mem_path))
+    lib = SkillLibrary()
+
+    def opp_factory(idx: int) -> Any:
+        return _build_opponent(args.opponent, seed=args.seed + idx, mcts_searches=args.mcts_searches, llm_client=LLMClient(mock_mode=args.mock))
+
+    out_json = out_dir / "ablation_report.json"
+    report = run_ablation_matrix(
+        llm_client_factory=lambda: LLMClient(mock_mode=args.mock),
+        skill_library=lib,
+        memory_store=mem_store,
+        puzzles=puzzles,
+        opponent_factory=opp_factory,
+        num_games=args.num_games,
+        configs=configs,
+        candidate_radius=args.candidate_radius,
+        output_json_path=str(out_json),
+    )
+    print("\n" + report["markdown_table"])
+    print(f"\nSaved ablation JSON: {out_json}")
+    return 0
+
+
+def _run_rsi(args: argparse.Namespace) -> int:
+    """Run multi-generation Gated RSI Evolution Loop."""
+    from benchmarks.puzzles.puzzle_runner import load_puzzles
+    from src.core.llm_client import LLMClient
+    from src.memory.store import EpisodicMemoryStore
+    from src.skills.loader import SkillLibrary
+
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "rsi")).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    lib = SkillLibrary(library_dir=args.skill_dir) if args.skill_dir else SkillLibrary()
+    mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
+    mem_store = EpisodicMemoryStore(store_path=str(mem_path))
+    puzzles = load_puzzles()
+    if args.max_puzzles and args.max_puzzles > 0:
+        puzzles = puzzles[: args.max_puzzles]
+
+    evolver = SkillEvolver(llm_client=LLMClient(mock_mode=args.mock), skill_library=lib)
+
+    def engine_factory() -> Any:
+        eng, _, _ = _build_engine(
+            mock_mode=args.mock,
+            skill_library=lib,
+            skill_mode="dynamic",
+            memory_store=mem_store,
+            candidate_radius=args.candidate_radius,
+        )
+        return eng
+
+    def opp_factory(idx: int) -> Any:
+        return _build_opponent(args.opponent, seed=args.seed + idx, mcts_searches=args.mcts_searches, llm_client=LLMClient(mock_mode=args.mock))
+
+    loop = RSIEvolutionLoop(
+        engine_factory=engine_factory,
+        skill_library=lib,
+        memory_store=mem_store,
+        puzzles=puzzles,
+        evolver=evolver,
+        output_dir=str(out_dir),
+        opponent_factory=opp_factory,
+        validation_games=args.validation_games,
+    )
+    report = loop.run(num_generations=args.generations)
+    print(
+        f"RSI Evolution Complete ({report['num_generations']} generations):\n"
+        f"  Baseline Score : {report['baseline_score']:.4f}\n"
+        f"  Final Score    : {report['final_score']:.4f}\n"
+        f"  Accepted       : {report['accepted_count']} | Rejected/Rolled Back: {report['rejected_count']}\n"
+        f"  History JSON   : {report['history_path']}"
+    )
+    return 0
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="AGE-Gomoku: Adaptive Gated-Evolution 15x15 Gomoku Agent Harness CLI"
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["demo-offline", "live", "human", "puzzle", "skill-compare", "ablation", "rsi"],
+        default="demo-offline",
+        help="Execution mode (default: demo-offline)",
+    )
+    parser.add_argument(
+        "--compat-option2",
+        action="store_true",
+        help="Run directly via RL26Fall_final_project/Option2/game.py:play_game to verify 100% compatibility",
+    )
+    parser.add_argument(
+        "--opponent",
+        choices=["random", "greedy", "mcts", "baseline"],
+        default="greedy",
+        help="Arena opponent type (default: greedy)",
+    )
+    parser.add_argument(
+        "--side",
+        choices=["black", "white"],
+        default="black",
+        help="Side played by AGE-Gomoku Harness in live/human modes (default: black)",
+    )
+    parser.add_argument(
+        "--skill-mode",
+        choices=["dynamic", "all", "none"],
+        default="dynamic",
+        help="Skill routing strategy (default: dynamic)",
+    )
+    parser.add_argument("--mock", action="store_true", help="Use offline mock LLMClient (zero API calls)")
+    parser.add_argument("--seed", type=int, default=26, help="Random seed for opponents (default: 26)")
+    parser.add_argument("--mcts-searches", type=int, default=200, help="MCTS search budget (default: 200)")
+    parser.add_argument("--candidate-radius", type=int, default=2, help="Legal candidate radius (default: 2)")
+    parser.add_argument("--num-games", type=int, default=2, help="Games per config in ablation mode (default: 2)")
+    parser.add_argument("--configs", type=str, default="M0,M1,M2,M3,M4,M5", help="Ablation configs comma-separated")
+    parser.add_argument("--max-puzzles", type=int, default=0, help="Limit the number of selected puzzles (0 = no limit)")
+    parser.add_argument(
+        "--puzzle-split", choices=["all", "smoke", "dev", "holdout", "regression"], default="all",
+        help="Puzzle selection for puzzle and skill-compare modes",
+    )
+    parser.add_argument("--puzzle-id", action="append", default=[], help="Select a puzzle ID (repeatable)")
+    parser.add_argument("--benchmark", choices=["v1", "v2", "v3", "v4"], default="v1", help="Puzzle suite for puzzle and skill-compare modes")
+    parser.add_argument("--forcing-proof", action="store_true", help="Enable the bounded forced-win guard in live, human, or puzzle modes (automatic in v3)")
+    parser.add_argument("--no-memory", action="store_true", help="Disable memory in puzzle mode")
+    parser.add_argument("--generations", type=int, default=3, help="RSI evolution generations (default: 3)")
+    parser.add_argument("--validation-games", type=int, default=0, help="Arena games per RSI validation gate")
+    parser.add_argument("--skill-dir", type=str, default=None, help="Optional custom skill library directory")
+    parser.add_argument("--memory-path", type=str, default=None, help="Path to episodic memory JSON store")
+    parser.add_argument("--output-dir", type=str, default=None, help="Output directory for logs/HTML/JSON")
+    parser.add_argument("--verbose", action="store_true", help="Print step-by-step board states")
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
+
+    if args.compat_option2:
+        return _run_compat_option2(args)
+    if args.mode == "demo-offline":
+        return _run_demo_offline(args)
+    if args.mode == "live":
+        return _run_live_match(args)
+    if args.mode == "human":
+        return _run_human_match(args)
+    if args.mode in ("puzzle", "skill-compare"):
+        return _run_puzzle_benchmark(args)
+    if args.mode == "ablation":
+        return _run_ablation(args)
+    if args.mode == "rsi":
+        return _run_rsi(args)
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
