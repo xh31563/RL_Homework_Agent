@@ -132,6 +132,7 @@ class GomokuHarnessEngine:
         enable_forcing_proof: bool = False,
         enable_context_replay: Optional[bool] = None,
         enable_evidence_bound: Optional[bool] = None,
+        enable_adaptive_budget: Optional[bool] = None,
     ) -> None:
         self.llm_client: LLMClient = llm_client
         self.skill_router: Optional[Any] = skill_router
@@ -154,6 +155,12 @@ class GomokuHarnessEngine:
             os.getenv("GOMOKU_A_EVIDENCE_BOUND", "0").strip().lower()
             in {"1", "true", "yes", "on"}
             if enable_evidence_bound is None else bool(enable_evidence_bound)
+        )
+
+        self.enable_adaptive_budget = (
+            os.getenv("GOMOKU_A_ADAPTIVE", "0").strip().lower()
+            in {"1", "true", "yes", "on"}
+            if enable_adaptive_budget is None else bool(enable_adaptive_budget)
         )
 
         self.last_trace: Optional[TurnTrace] = None
@@ -298,6 +305,7 @@ class GomokuHarnessEngine:
         objective: str = "",
         skill_hint: str = "",
         review_only: bool = False,
+        effective_depth: Optional[int] = None,
     ) -> str:
         """Assemble Call 2 user prompt with objective counterfactual simulation evidence."""
         side_str = "X (Black)" if ctx.side == 1 else "O (White)"
@@ -329,7 +337,7 @@ class GomokuHarnessEngine:
             f"{proof_text}"
             f"{objective_text}"
             f"{skill_text}"
-            f"Objective Counterfactual Simulation Evidence (depth={self.sim_depth}):\n{sim_json}\n\n"
+            f"Objective Counterfactual Simulation Evidence (depth={effective_depth if effective_depth is not None else self.sim_depth}):\n{sim_json}\n\n"
             f"{candidate_text}"
             "Task (Step 2 - Final Decision): Weigh the objective simulation evidence above "
             "(paying close attention to opp_immediate_wins, opp_reply_wins, opp_reply_creates_unstoppable, "
@@ -454,6 +462,19 @@ class GomokuHarnessEngine:
             trace.forcing_proofs = prove_forcing_moves(
                 [label(position) for position in fb.moves], ordered_legal,
             )
+        if (self.enable_adaptive_budget and self.enable_fast_path
+                and not objective and trace.forcing_proofs):
+            verified = [m for m in trace.forcing_proofs if m in cand_set
+                        and trace.forcing_proofs[m]]
+            if verified:
+                move = min(verified, key=lambda m: (len(trace.forcing_proofs[m]), m))
+                trace.fast_path = "adaptive_verified_forcing"
+                trace.final_move = move
+                trace.rationale = "Adaptive 0-call: reuse verified forcing proof: " + " ".join(trace.forcing_proofs[move])
+                trace.latency_ms = int((time.perf_counter() - t0) * 1000)
+                self.last_trace = trace
+                self.trace_history.append(trace)
+                return move, trace
         call1_prompt = self._build_call1_prompt(
             ctx=ctx,
             turn_num=turn_num,
@@ -524,11 +545,30 @@ class GomokuHarnessEngine:
             step1_analysis = str(call1_resp.get("analysis", "")).strip()
 
             # 4. Local Counterfactual Simulation (Anti-Puppet objective evidence)
-            sim_table = simulate_candidates(fb, proposed, depth=self.sim_depth)
+            adaptive = (self.enable_adaptive_budget and not objective
+                        and self.enable_safety_gate)
+            quiet = self._adaptive_quiet(ctx)
+            effective_depth = 3 if adaptive else self.sim_depth
+            sim_table = (simulate_candidates(fb, proposed, depth=effective_depth, enhanced_lookahead=True)
+                         if adaptive else simulate_candidates(fb, proposed, depth=effective_depth))
             for move in proposed:
                 if move in skill_facts:
                     sim_table[move]["skill_checks"] = skill_facts[move]
             trace.simulation_table = sim_table
+
+            # A: stop after one model call only when bounded evidence agrees
+            # with its first proposal. This is a heuristic, not a win proof.
+            if (adaptive and quiet and not trace.forcing_proofs
+                    and not trace.memory_warnings and not trace.skill_candidate_checks):
+                accepted = self._adaptive_accept(fb, trace.model_proposed_moves, proposed, sim_table)
+                if accepted is not None:
+                    trace.model_selected_move = accepted
+                    trace.final_move = accepted
+                    trace.rationale = "Adaptive 1-call: first proposal agrees with safe depth-2/3 sampled ranking."
+                    trace.latency_ms = int((time.perf_counter() - t0) * 1000)
+                    self.last_trace = trace
+                    self.trace_history.append(trace)
+                    return accepted, trace
 
             # 5. Call 2: Final Move Selection from Simulation Evidence
             call2_prompt = self._build_call2_prompt(
@@ -541,8 +581,9 @@ class GomokuHarnessEngine:
                 objective=objective,
                 skill_hint=skill_hint,
                 review_only=self.enable_evidence_bound,
+                effective_depth=effective_depth,
             )
-            if self.enable_context_replay:
+            if self.enable_context_replay and (not adaptive or not quiet or skill_inj is not None or memory_hint is not None):
                 # Replay state and plugin knowledge, not the old proposal task.
                 shared_context = self._build_call1_prompt(
                     ctx=ctx, turn_num=turn_num,
@@ -676,6 +717,43 @@ class GomokuHarnessEngine:
 
     def choose_move_for_objective(self, board, options, objective):
         return self.choose_move(board, options, objective=objective)
+
+    @staticmethod
+    def _adaptive_quiet(ctx: BoardContext) -> bool:
+        t = ctx.threats
+        return not any((t.my_win_moves, t.opp_win_moves, t.my_open_fours,
+                        t.opp_open_fours, t.my_fork_points, t.opp_fork_points,
+                        t.my_rush_fours, t.opp_rush_fours,
+                        t.my_open_threes, t.opp_open_threes))
+
+    def _adaptive_accept(self, fb, original, proposed, deep):
+        """Conservative early exit; a sampled score is not a calibrated confidence."""
+        if len(original) < 2 or len(proposed) < 2:
+            return None
+        first = original[0]
+        def safe_row(row):
+            return (row.get("legal") and not row.get("opp_immediate_wins")
+                    and not row.get("opp_open_four_threats")
+                    and not row.get("opp_reply_wins")
+                    and not row.get("opp_reply_creates_unstoppable")
+                    and not row.get("opp_reply_creates_fork")
+                    and not row.get("a_lookahead", {}).get("dangerous_replies"))
+        shallow = simulate_candidates(fb, proposed, depth=2, enhanced_lookahead=True)
+        for table in (shallow, deep):
+            if not all(table.get(m, {}).get("legal") for m in proposed):
+                return None
+            if any(table[m].get("immediate_win") or table[m].get("creates_unstoppable_open_four")
+                   for m in proposed if m != first):
+                return None
+            if not safe_row(table[first]):
+                return None
+            # Depth-three evidence must expose all *sampled* branches.
+            if table is deep and not table[first].get("a_lookahead", {}).get("reply_nodes"):
+                return None
+            others = [table[m]["score_delta"] for m in proposed if m != first]
+            if table[first]["score_delta"] - max(others) < 500:
+                return None
+        return first if safety_gate_check(fb, first)[0] else None
 
     def _find_safe_fallback(
         self,
