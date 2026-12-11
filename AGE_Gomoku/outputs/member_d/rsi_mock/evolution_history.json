@@ -1,0 +1,443 @@
+{
+  "started_at_utc": "2026-12-11T12:13:16.746667+00:00",
+  "status": "completed",
+  "run_dir": ".",
+  "baseline_dir": "baseline",
+  "puzzle_ids": {
+    "development": [
+      "gp4_urgent_defense_01",
+      "gp4_urgent_defense_02",
+      "gp4_urgent_defense_03",
+      "gp4_urgent_defense_04",
+      "gp4_diagonal_pressure_01",
+      "gp4_diagonal_pressure_02",
+      "gp4_diagonal_pressure_03",
+      "gp4_diagonal_pressure_04",
+      "gp4_double_three_01",
+      "gp4_double_three_02",
+      "gp4_double_three_03",
+      "gp4_double_three_04",
+      "gp4_tempo_counterplay_01",
+      "gp4_tempo_counterplay_02",
+      "gp4_tempo_counterplay_03",
+      "gp4_tempo_counterplay_04"
+    ],
+    "holdout": [
+      "gp4_urgent_defense_05",
+      "gp4_urgent_defense_06",
+      "gp4_urgent_defense_07",
+      "gp4_urgent_defense_08",
+      "gp4_diagonal_pressure_05",
+      "gp4_diagonal_pressure_06",
+      "gp4_diagonal_pressure_07",
+      "gp4_diagonal_pressure_08",
+      "gp4_diagonal_pressure_09",
+      "gp4_diagonal_pressure_10",
+      "gp4_diagonal_pressure_11",
+      "gp4_diagonal_pressure_12",
+      "gp4_double_three_05",
+      "gp4_double_three_06",
+      "gp4_double_three_07",
+      "gp4_double_three_08",
+      "gp4_double_three_09",
+      "gp4_double_three_10",
+      "gp4_double_three_11",
+      "gp4_double_three_12",
+      "gp4_tempo_counterplay_05",
+      "gp4_tempo_counterplay_06",
+      "gp4_tempo_counterplay_07",
+      "gp4_tempo_counterplay_08",
+      "gp4_tempo_counterplay_09",
+      "gp4_tempo_counterplay_10",
+      "gp4_tempo_counterplay_11",
+      "gp4_tempo_counterplay_12"
+    ],
+    "regression": [
+      "gp4_reg_atk_hard_01",
+      "gp4_reg_atk_hard_02",
+      "gp4_reg_atk_hard_03",
+      "gp4_reg_atk_hard_04",
+      "gp4_reg_atk_hard_05",
+      "gp4_reg_atk_hard_06"
+    ]
+  },
+  "memory": {
+    "enabled": false,
+    "cases": 0,
+    "sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0"
+  },
+  "evaluation": {
+    "benchmark": "v4",
+    "mock": true,
+    "model": "",
+    "reflect_model": "",
+    "forcing_proof": true,
+    "puzzle_candidates": "board_candidates",
+    "opponent": "greedy",
+    "mcts_searches": 200,
+    "pair_seeds": [
+      26
+    ],
+    "validation_games": 2,
+    "arena_candidate_radius": 1,
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3
+  },
+  "num_generations": 2,
+  "min_improvement": 1e-06,
+  "baseline_score": 0.54998,
+  "baseline_metrics": {
+    "composite_score": 0.54998,
+    "puzzle_accuracy": 0.5714,
+    "puzzle_acceptable_accuracy": 0.5714,
+    "puzzle_exact_hits": 16,
+    "puzzle_total": 28,
+    "failed_count": 12,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": 0.5,
+    "game_summary": {
+      "total_games": 2,
+      "wins": 0,
+      "losses": 0,
+      "draws": 2,
+      "win_rate": 0.0,
+      "score_rate": 0.5,
+      "as_black": {
+        "games": 1,
+        "wins": 0,
+        "losses": 0,
+        "draws": 1,
+        "win_rate": 0.0
+      },
+      "as_white": {
+        "games": 1,
+        "wins": 0,
+        "losses": 0,
+        "draws": 1,
+        "win_rate": 0.0
+      },
+      "avg_moves": 225.0,
+      "avg_latency_ms": 15.04,
+      "total_api_calls": 398,
+      "total_prompt_tokens": 422965,
+      "total_completion_tokens": 8334,
+      "total_tokens": 431299,
+      "safety_retries": 0,
+      "memory_hits_turns": 0,
+      "game_summaries": [
+        {
+          "game_id": "series_g01_B",
+          "our_side": "X",
+          "black_agent": "AGE-Gomoku(mock,skills=dynamic)",
+          "white_agent": "RuleGreedy(seed=26)",
+          "winner": 0,
+          "outcome": "draw",
+          "total_moves": 225
+        },
+        {
+          "game_id": "series_g02_W",
+          "our_side": "O",
+          "black_agent": "RuleGreedy(seed=26)",
+          "white_agent": "AGE-Gomoku(mock,skills=dynamic)",
+          "winner": 0,
+          "outcome": "draw",
+          "total_moves": 225
+        }
+      ]
+    }
+  },
+  "final_score": 0.54998,
+  "accepted_count": 0,
+  "rejected_count": 2,
+  "incomplete_count": 0,
+  "generations": [
+    {
+      "generation": 1,
+      "timestamp_utc": "2026-12-11T12:13:24.416992+00:00",
+      "evidence_dir": "gen_01",
+      "baseline_evidence_dir": "baseline",
+      "score_before": 0.54998,
+      "metrics_before": {
+        "composite_score": 0.54998,
+        "puzzle_accuracy": 0.5714,
+        "puzzle_acceptable_accuracy": 0.5714,
+        "puzzle_exact_hits": 16,
+        "puzzle_total": 28,
+        "failed_count": 12,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": 0.5,
+        "game_summary": {
+          "total_games": 2,
+          "wins": 0,
+          "losses": 0,
+          "draws": 2,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "as_black": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "as_white": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "avg_moves": 225.0,
+          "avg_latency_ms": 15.04,
+          "total_api_calls": 398,
+          "total_prompt_tokens": 422965,
+          "total_completion_tokens": 8334,
+          "total_tokens": 431299,
+          "safety_retries": 0,
+          "memory_hits_turns": 0,
+          "game_summaries": [
+            {
+              "game_id": "series_g01_B",
+              "our_side": "X",
+              "black_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "white_agent": "RuleGreedy(seed=26)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            },
+            {
+              "game_id": "series_g02_W",
+              "our_side": "O",
+              "black_agent": "RuleGreedy(seed=26)",
+              "white_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            }
+          ]
+        }
+      },
+      "score_after": 0.54998,
+      "delta": 0.0,
+      "skill_id": "urgent_defense",
+      "old_version": "2.0",
+      "new_version": "2.1",
+      "hypothesis": "Targeting `urgent_defense` to address 7 missed puzzle(s) (primary category: tempo_counterplay) and 0 episodic blunder case(s) by adding an explicit 4-axis verification & historical blunder guard checklist.",
+      "diff_summary": "--- a/urgent_defense.md\n+++ b/urgent_defense.md\n@@ -7,3 +7,6 @@\n 3. **己方造活四/双四（反杀）**：对方仅有活三而无即刻成五点时，己方一步成活四优先于被动防守。\n 4. **封堵对方活三与跳活三**：对方连活三 `_OOO_` 或跳活三 `_O_OO_` 必须立即拦截；跳活三优先落子于**内部断点**彻底拆散棋型，连活三优先挡在对方外势更广或靠近己方子力的一端。\n 5. **复核双三和四三杀点**：先找出对手下一手能形成双三或冲四活三的交叉点。若有一手既能封住这个点，又能形成己方活三或更强威胁，把它保留为候选。对仍留下杀点的候选，单独推演对手落在该点的后果，初选分析要记下杀点和双方应手，供最后复核。只有确认己方有更快的强制胜法，或能化解该杀点，才考虑放弃攻守兼备的落点；短期评分较高不能替代这项检查。\n+\n+### RSI Refinement (Gen 1 — tempo_counterplay)\n+- Before finalizing any candidate move, verify all 4 ray axes (horizontal, vertical, both diagonals) for hidden jump-three (`X.XX`) and fork intersections flagged in cases gp4_diagonal_pressure_01, gp4_diagonal_pressure_02, gp4_diagonal_pressure_04.",
+      "mode": "offline_deterministic",
+      "metrics_after": {
+        "composite_score": 0.54998,
+        "puzzle_accuracy": 0.5714,
+        "puzzle_acceptable_accuracy": 0.5714,
+        "puzzle_exact_hits": 16,
+        "puzzle_total": 28,
+        "failed_count": 12,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": 0.5,
+        "game_summary": {
+          "total_games": 2,
+          "wins": 0,
+          "losses": 0,
+          "draws": 2,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "as_black": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "as_white": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "avg_moves": 225.0,
+          "avg_latency_ms": 15.01,
+          "total_api_calls": 398,
+          "total_prompt_tokens": 430193,
+          "total_completion_tokens": 8334,
+          "total_tokens": 438527,
+          "safety_retries": 0,
+          "memory_hits_turns": 0,
+          "game_summaries": [
+            {
+              "game_id": "series_g01_B",
+              "our_side": "X",
+              "black_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "white_agent": "RuleGreedy(seed=26)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            },
+            {
+              "game_id": "series_g02_W",
+              "our_side": "O",
+              "black_agent": "RuleGreedy(seed=26)",
+              "white_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            }
+          ]
+        }
+      },
+      "status": "rejected",
+      "failure_analysis": "No measurable gain (delta=+0.0000).",
+      "archive_path": "gen_01/rejected.json"
+    },
+    {
+      "generation": 2,
+      "timestamp_utc": "2026-12-11T12:13:32.368057+00:00",
+      "evidence_dir": "gen_02",
+      "baseline_evidence_dir": "baseline",
+      "score_before": 0.54998,
+      "metrics_before": {
+        "composite_score": 0.54998,
+        "puzzle_accuracy": 0.5714,
+        "puzzle_acceptable_accuracy": 0.5714,
+        "puzzle_exact_hits": 16,
+        "puzzle_total": 28,
+        "failed_count": 12,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": 0.5,
+        "game_summary": {
+          "total_games": 2,
+          "wins": 0,
+          "losses": 0,
+          "draws": 2,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "as_black": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "as_white": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "avg_moves": 225.0,
+          "avg_latency_ms": 15.04,
+          "total_api_calls": 398,
+          "total_prompt_tokens": 422965,
+          "total_completion_tokens": 8334,
+          "total_tokens": 431299,
+          "safety_retries": 0,
+          "memory_hits_turns": 0,
+          "game_summaries": [
+            {
+              "game_id": "series_g01_B",
+              "our_side": "X",
+              "black_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "white_agent": "RuleGreedy(seed=26)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            },
+            {
+              "game_id": "series_g02_W",
+              "our_side": "O",
+              "black_agent": "RuleGreedy(seed=26)",
+              "white_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            }
+          ]
+        }
+      },
+      "score_after": 0.54998,
+      "delta": 0.0,
+      "skill_id": "urgent_defense",
+      "old_version": "2.0",
+      "new_version": "2.1",
+      "hypothesis": "Targeting `urgent_defense` to address 7 missed puzzle(s) (primary category: tempo_counterplay) and 0 episodic blunder case(s) by adding an explicit 4-axis verification & historical blunder guard checklist.",
+      "diff_summary": "--- a/urgent_defense.md\n+++ b/urgent_defense.md\n@@ -7,3 +7,6 @@\n 3. **己方造活四/双四（反杀）**：对方仅有活三而无即刻成五点时，己方一步成活四优先于被动防守。\n 4. **封堵对方活三与跳活三**：对方连活三 `_OOO_` 或跳活三 `_O_OO_` 必须立即拦截；跳活三优先落子于**内部断点**彻底拆散棋型，连活三优先挡在对方外势更广或靠近己方子力的一端。\n 5. **复核双三和四三杀点**：先找出对手下一手能形成双三或冲四活三的交叉点。若有一手既能封住这个点，又能形成己方活三或更强威胁，把它保留为候选。对仍留下杀点的候选，单独推演对手落在该点的后果，初选分析要记下杀点和双方应手，供最后复核。只有确认己方有更快的强制胜法，或能化解该杀点，才考虑放弃攻守兼备的落点；短期评分较高不能替代这项检查。\n+\n+### RSI Refinement (Gen 2 — tempo_counterplay)\n+- Before finalizing any candidate move, verify all 4 ray axes (horizontal, vertical, both diagonals) for hidden jump-three (`X.XX`) and fork intersections flagged in cases gp4_diagonal_pressure_01, gp4_diagonal_pressure_02, gp4_diagonal_pressure_04.",
+      "mode": "offline_deterministic",
+      "metrics_after": {
+        "composite_score": 0.54998,
+        "puzzle_accuracy": 0.5714,
+        "puzzle_acceptable_accuracy": 0.5714,
+        "puzzle_exact_hits": 16,
+        "puzzle_total": 28,
+        "failed_count": 12,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": 0.5,
+        "game_summary": {
+          "total_games": 2,
+          "wins": 0,
+          "losses": 0,
+          "draws": 2,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "as_black": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "as_white": {
+            "games": 1,
+            "wins": 0,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.0
+          },
+          "avg_moves": 225.0,
+          "avg_latency_ms": 15.13,
+          "total_api_calls": 398,
+          "total_prompt_tokens": 430193,
+          "total_completion_tokens": 8334,
+          "total_tokens": 438527,
+          "safety_retries": 0,
+          "memory_hits_turns": 0,
+          "game_summaries": [
+            {
+              "game_id": "series_g01_B",
+              "our_side": "X",
+              "black_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "white_agent": "RuleGreedy(seed=26)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            },
+            {
+              "game_id": "series_g02_W",
+              "our_side": "O",
+              "black_agent": "RuleGreedy(seed=26)",
+              "white_agent": "AGE-Gomoku(mock,skills=dynamic)",
+              "winner": 0,
+              "outcome": "draw",
+              "total_moves": 225
+            }
+          ]
+        }
+      },
+      "status": "rejected",
+      "failure_analysis": "No measurable gain (delta=+0.0000).",
+      "archive_path": "gen_02/rejected.json"
+    }
+  ],
+  "history_path": "evolution_history.json",
+  "updated_at_utc": "2026-12-11T12:13:40.357051+00:00"
+}

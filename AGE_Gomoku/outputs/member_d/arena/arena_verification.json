@@ -1,0 +1,191 @@
+{
+  "games": [
+    {
+      "game_id": "series_g01_B",
+      "model_color": "X",
+      "result": "loss",
+      "moves": 66,
+      "winning_line": [
+        "I14",
+        "J14",
+        "K14",
+        "L14",
+        "M14"
+      ],
+      "m4_turns": 33,
+      "fast_path_turns": 9,
+      "model_turns": 24,
+      "safety_retries": 0,
+      "forcing_guard_interventions": 0,
+      "skill_activations": {
+        "opening_center": 2,
+        "urgent_defense": 18,
+        "diagonal_awareness": 23,
+        "vcf_probe": 5
+      },
+      "api_calls": 48,
+      "prompt_tokens": 105055,
+      "completion_tokens": 5692,
+      "avg_model_turn_ms": 2334.5,
+      "files": {
+        "txt": "M4/games/series_g01_B.txt",
+        "json": "M4/games/series_g01_B.json",
+        "html": "M4/games/series_g01_B.html"
+      }
+    },
+    {
+      "game_id": "series_g02_W",
+      "model_color": "O",
+      "result": "win",
+      "moves": 48,
+      "winning_line": [
+        "D7",
+        "E6",
+        "F5",
+        "G4",
+        "H3"
+      ],
+      "m4_turns": 24,
+      "fast_path_turns": 6,
+      "model_turns": 18,
+      "safety_retries": 0,
+      "forcing_guard_interventions": 1,
+      "skill_activations": {
+        "opening_center": 1,
+        "urgent_defense": 17,
+        "diagonal_awareness": 17,
+        "vcf_probe": 1
+      },
+      "api_calls": 36,
+      "prompt_tokens": 76688,
+      "completion_tokens": 4330,
+      "avg_model_turn_ms": 2281.9,
+      "files": {
+        "txt": "M4/games/series_g02_W.txt",
+        "json": "M4/games/series_g02_W.json",
+        "html": "M4/games/series_g02_W.html"
+      }
+    }
+  ],
+  "totals": {
+    "api_calls": 84,
+    "prompt_tokens": 181743,
+    "completion_tokens": 10022,
+    "moves": 114,
+    "m4_turns": 57,
+    "fast_path_turns": 15,
+    "model_turns": 42,
+    "forcing_guard_interventions": 1,
+    "safety_retries": 0
+  },
+  "preflight_tokens": 52,
+  "key_turn_candidates": [
+    {
+      "game_id": "series_g02_W",
+      "ply": 42,
+      "our_side": "O",
+      "board_before": "   A B C D E F G H I J K L M N O\n 1 . . . . . . O . . . . . . . .\n 2 . . . . . . . X . . . . . . .\n 3 . . . . . X X . X . . . . . .\n 4 . . . . X O O O O X O . . . .\n 5 . . . . . O O X O X X X X O .\n 6 . . . . . O X X X O . O X . .\n 7 . . . . . . O X X X X O O . .\n 8 . . . . . . O X O . O . . . .\n 9 . . . . . . . O . . . . . . .\n10 . . . . . . . . X . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "moves_before": [
+        "H8",
+        "I8",
+        "H7",
+        "H9",
+        "J7",
+        "G7",
+        "I7",
+        "J6",
+        "K7",
+        "L7",
+        "H6",
+        "G5",
+        "H5",
+        "H4",
+        "I6",
+        "G4",
+        "G6",
+        "F6",
+        "I3",
+        "I4",
+        "J4",
+        "K8",
+        "J5",
+        "G8",
+        "I10",
+        "K4",
+        "K5",
+        "L6",
+        "L5",
+        "I5",
+        "M5",
+        "N5",
+        "M6",
+        "M7",
+        "H2",
+        "G1",
+        "G3",
+        "F4",
+        "E4",
+        "F5",
+        "F3"
+      ],
+      "model_proposed_moves": [
+        "H3",
+        "D8",
+        "E7"
+      ],
+      "model_selected_move": "H3",
+      "final_move": "F7",
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "verified_principal_line": [
+        "F7",
+        "F8",
+        "E6",
+        "D5",
+        "H3",
+        "I2",
+        "D7"
+      ],
+      "forced_line_threats": [
+        {
+          "after": "F7",
+          "immediate_win_points": [
+            "F8"
+          ]
+        },
+        {
+          "after": "E6",
+          "immediate_win_points": [
+            "D5"
+          ]
+        },
+        {
+          "after": "H3",
+          "immediate_win_points": [
+            "I2",
+            "D7"
+          ]
+        }
+      ],
+      "model_choice_in_bounded_proofs": false,
+      "actual_moves_follow_line": true,
+      "all_first_moves_with_bounded_proofs": [
+        "F7"
+      ],
+      "independent_terminal_and_threat_check": true
+    }
+  ],
+  "black_game_final_threat": {
+    "before_ply_65_white_win_points": [
+      "H14",
+      "M14"
+    ],
+    "black_ply_65": "H14",
+    "after_ply_65_white_win_points": [
+      "M14"
+    ],
+    "white_ply_66": "M14"
+  }
+}
