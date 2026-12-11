@@ -13,6 +13,8 @@ import re
 import socket
 import threading
 import time
+import sys
+from http.client import IncompleteRead, RemoteDisconnected
 from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -412,16 +414,31 @@ class LLMClient:
                     continue
                 self._record_error()
                 raise LLMRequestError(f"LLM API returned HTTP {exc.code}") from exc
-            except (URLError, TimeoutError, socket.timeout, OSError) as exc:
+            except (
+                URLError, TimeoutError, socket.timeout, OSError,
+                IncompleteRead, RemoteDisconnected,
+            ) as exc:
+                # A-01: HTTP response truncation is a retryable transport error.
+                # Never parse a partial response or log request credentials.
                 last_error = exc
                 if attempt + 1 < self.max_retries:
                     retries_used += 1
                     delay = self.retry_backoff_base * (2 ** attempt)
+                    print(
+                        f"[LLM Retry] {type(exc).__name__}: "
+                        f"attempt {attempt + 1}/{self.max_retries}, "
+                        f"retrying in {delay:.1f}s",
+                        file=sys.stderr,
+                        flush=True,
+                    )
                     if delay > 0:
                         time.sleep(delay)
                     continue
                 self._record_error()
-                raise LLMRequestError("LLM API network or timeout failure") from exc
+                raise LLMRequestError(
+                    f"LLM API network or timeout failure after "
+                    f"{attempt + 1} attempts ({type(exc).__name__})"
+                ) from exc
             except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 self._record_error()
                 raise LLMResponseError("Invalid chat-completions response envelope") from exc
