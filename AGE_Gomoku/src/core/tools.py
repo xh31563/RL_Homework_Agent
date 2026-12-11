@@ -11,6 +11,8 @@ using O(1) `play_stone`/`undo_move` without slow 225-way deepcopies.
 """
 from __future__ import annotations
 
+import os
+
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from src.common.board_utils import FastBoard, label, xy
@@ -477,10 +479,28 @@ def _top_tactical_moves(
     return ordered[:limit]
 
 
+
+def _a_reply_pool(fb: FastBoard, threats: ThreatSummary, base: int) -> List[str]:
+    """A: preserve every immediate win/block; otherwise expand tactical branches.
+    Width is bounded at 12 for nonterminal tactical/positional replies.
+    """
+    urgent = threats.my_win_moves or threats.opp_win_moves
+    if urgent:
+        return list(dict.fromkeys(urgent))
+    critical = set()
+    for group in (threats.my_open_fours, threats.opp_open_fours,
+                  threats.my_fork_points, threats.opp_fork_points,
+                  threats.my_rush_fours, threats.opp_rush_fours):
+        critical.update(group)
+    width = min(12, max(base, len(critical)))
+    return _top_tactical_moves(fb, threats, limit=width)
+
+
 def simulate_candidates(
     board: object,
     candidate_moves: List[str],
     depth: int = 2,
+    enhanced_lookahead: Optional[bool] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Counterfactually simulate each candidate move using fast play_stone/undo_move.
 
@@ -488,6 +508,9 @@ def simulate_candidates(
     使用 O(1) play_stone/undo_move 推演每个候选落子 + 对手最强战术应手（及 depth>=3 时的
     己方后续应对），仅返回客观事实证据与威胁变化，绝不替模型指定唯一“最佳走法”。
     """
+    enhanced = (os.getenv("GOMOKU_A_LOOKAHEAD", "0").strip().lower()
+                in {"1", "true", "yes", "on"}
+                if enhanced_lookahead is None else bool(enhanced_lookahead))
     sim = _ensure_fast_board(board).clone()
     my_side = sim.now_playing
     opp_side = -my_side
@@ -548,6 +571,12 @@ def simulate_candidates(
                 creates_open_four and not opp_wins_now
             )
 
+            if enhanced:
+                # A double winning point is a sufficient short-horizon certificate
+                # in freestyle, provided the opponent cannot win immediately.
+                unstoppable_o4 = len(set(after_my.my_win_moves)) >= 2 and not opp_wins_now
+            reply_evidence = []
+            followup_nodes = 0
             opp_best_reply: Optional[str] = None
             opp_reply_wins = False
             opp_reply_unstoppable = False
@@ -558,7 +587,8 @@ def simulate_candidates(
 
             if depth >= 2 and not sim.is_ended():
                 opp_perspective_threats = scan_threats(sim, side=opp_side)
-                opp_replies = _top_tactical_moves(sim, opp_perspective_threats, limit=4)
+                opp_replies = (_a_reply_pool(sim, opp_perspective_threats, base=4)
+                               if enhanced else _top_tactical_moves(sim, opp_perspective_threats, limit=4))
 
                 worst_score_for_me = float("inf")
                 for reply_str in opp_replies:
@@ -568,6 +598,8 @@ def simulate_candidates(
                     r_is_fork = reply_str in opp_perspective_threats.my_fork_points
                     sim.play_stone(r_pt)
                     try:
+                        own_next_wins = []
+                        opp_next_wins = []
                         if sim.winner == opp_side:
                             eval_score = -100000.0
                             r_wins = True
@@ -577,6 +609,8 @@ def simulate_candidates(
                         else:
                             after_opp = scan_threats(sim, side=my_side)
                             eval_score = after_opp.heuristic_score
+                            own_next_wins = list(after_opp.my_win_moves)
+                            opp_next_wins = list(after_opp.opp_win_moves)
                             r_wins = False
                             r_unstoppable = (
                                 len(after_opp.opp_win_moves) >= 2 and not after_opp.my_win_moves
@@ -586,13 +620,15 @@ def simulate_candidates(
 
                             # Optional depth-3 ply: check my strongest follow-up
                             if depth >= 3 and not sim.is_ended():
-                                my_followups = _top_tactical_moves(sim, after_opp, limit=3)
+                                my_followups = (_a_reply_pool(sim, after_opp, base=3)
+                                                if enhanced else _top_tactical_moves(sim, after_opp, limit=3))
                                 best_f_val = float("-inf")
                                 for fu_str in my_followups:
                                     fu_pt = xy(fu_str)
                                     if not sim.is_legal(fu_pt):
                                         continue
                                     sim.play_stone(fu_pt)
+                                    followup_nodes += 1
                                     try:
                                         val = (
                                             100000.0
@@ -610,6 +646,15 @@ def simulate_candidates(
                     finally:
                         sim.undo_move()
 
+                    if enhanced:
+                        reply_evidence.append({
+                            "reply": reply_str, "wins_now": r_wins,
+                            "creates_double_win": r_unstoppable and not r_wins,
+                            "my_next_win_points": own_next_wins,
+                            "opp_next_win_points": opp_next_wins,
+                            "sampled_value": round(eval_score, 2),
+                            "sampled_followup": f_move,
+                        })
                     if eval_score < worst_score_for_me:
                         worst_score_for_me = round(eval_score, 2)
                         opp_best_reply = reply_str
@@ -643,6 +688,12 @@ def simulate_candidates(
                     facts.append(f"opponent reply {opp_best_reply} forms unstoppable open-4")
                 else:
                     facts.append(f"strongest opponent reply: {opp_best_reply}")
+            if enhanced and reply_evidence:
+                dangerous = [e["reply"] for e in reply_evidence
+                             if e["wins_now"] or e["creates_double_win"]]
+                if dangerous:
+                    facts.append(f"sampled replies with immediate or double-win risk: {dangerous}")
+                facts.append(f"checked {len(reply_evidence)} opponent replies (bounded search, not exhaustive)")
             if not facts:
                 facts.append("quiet positional continuation")
 
@@ -667,6 +718,17 @@ def simulate_candidates(
                 "score_after_followup": score_after_followup,
                 "notes": "; ".join(facts) + ".",
             }
+            if enhanced:
+                results[move_str]["a_lookahead"] = {
+                    "depth": depth,
+                    "reply_nodes": len(reply_evidence),
+                    "followup_nodes": followup_nodes,
+                    "reply_evidence": reply_evidence,
+                    "dangerous_replies": [e["reply"] for e in reply_evidence
+                                          if e["wins_now"] or e["creates_double_win"]],
+                    "forced_win_in_3": unstoppable_o4,
+                    "search_scope": "bounded tactical sample; not exhaustive",
+                }
         finally:
             sim.undo_move()
 
