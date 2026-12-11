@@ -1,33 +1,61 @@
-"""Gated Recursive Self-Improvement (RSI) Evolution Loop for AGE-Gomoku.
-
-实现完整带评测闸门的自演化闭环：
-Play/Eval -> Diagnose -> Snapshot Skills -> Mutate Skill -> Gate Validate -> Promote or Rollback + Archive!
-每次演化生成 `evolution_history.json`，同时将所有被拒绝（Rollback）的尝试归档保存，
-包含修改前/后指标、Unified Diff 与失败原因分析，直接支撑课程报告的失败案例分析。
-"""
+"""Evaluate candidate Skill edits in isolation and publish verified improvements."""
 from __future__ import annotations
 
+from copy import copy, deepcopy
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile, mkdtemp
+from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Optional
 
+from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
 from src.arena.evaluator import run_series
 from src.arena.opponents import RuleGreedyOpponent
 from src.common.schemas import PuzzleCase
 from src.evolution.evolver import SkillEvolver
+from src.memory.store import EpisodicMemoryStore
+from src.skills.loader import SkillLibrary
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
 
 
+class IncompleteEvaluation(RuntimeError):
+    """The available results are insufficient for a promotion decision."""
+
+
+def _write_json(path: Path, data: Dict[str, Any]) -> None:
+    """Replace a report only after its full JSON has been written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+        except Exception:
+            stream.close()
+            pending.unlink()
+            raise
+    try:
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def _copy_library(library: SkillLibrary, target: Path) -> SkillLibrary:
+    copied = SkillLibrary(library_dir=str(target))
+    copied.restore(library.snapshot())
+    return copied
+
+
 class RSIEvolutionLoop:
-    """Gated RSI controller that only promotes Skill mutations verified to improve benchmark scores."""
+    """Propose edits from development data and gate them on separate validation data."""
 
     def __init__(
         self,
-        engine_factory: Callable[[], Any],
-        skill_library: Any,
-        memory_store: Any,
+        engine_factory: Callable[[SkillLibrary, Any], Any],
+        skill_library: SkillLibrary,
+        memory_store: Optional[EpisodicMemoryStore],
         puzzles: List[PuzzleCase],
         evolver: SkillEvolver,
         output_dir: str,
@@ -37,228 +65,244 @@ class RSIEvolutionLoop:
         puzzle_weight: float = 0.7,
         game_weight: float = 0.3,
         puzzle_evaluator: Optional[Callable[..., Dict[str, Any]]] = None,
+        *,
+        development_puzzles: Optional[List[PuzzleCase]] = None,
+        regression_puzzles: Optional[List[PuzzleCase]] = None,
+        candidate_radius: int = 2,
+        evaluation_config: Optional[Dict[str, Any]] = None,
     ) -> None:
         self.engine_factory = engine_factory
         self.skill_library = skill_library
         self.memory_store = memory_store
         self.puzzles = list(puzzles)
+        self.development_puzzles = list(development_puzzles or [])
+        self.regression_puzzles = list(regression_puzzles or [])
         self.evolver = evolver
         self.output_dir = Path(output_dir).resolve()
-        self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.opponent_factory = opponent_factory or (lambda idx: RuleGreedyOpponent(seed=26 + idx))
-        self.validation_games = max(0, int(validation_games))
+        self.opponent_factory = opponent_factory or (lambda idx: RuleGreedyOpponent(seed=26 + idx // 2))
+        if validation_games < 0 or validation_games % 2:
+            raise ValueError("RSI validation games must be zero or a positive even number.")
+        self.validation_games = validation_games
+        self.candidate_radius = candidate_radius
+        if not self.puzzles and not self.validation_games:
+            raise ValueError("RSI requires validation puzzles or paired validation games.")
         self.min_improvement = float(min_improvement)
         self.puzzle_weight = float(puzzle_weight)
         self.game_weight = float(game_weight)
-        self._puzzle_evaluator = puzzle_evaluator
-
-    def _eval_puzzles(self, engine: Any) -> Dict[str, Any]:
-        if self._puzzle_evaluator is not None:
-            return self._puzzle_evaluator(engine, puzzles=self.puzzles)
-        from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
-
-        return evaluate_puzzles(engine, puzzles=self.puzzles)
-
-    def evaluate_current(self) -> Dict[str, Any]:
-        """Evaluate current SkillLibrary state on puzzles + optional validation games."""
-        engine = self.engine_factory()
-        puzzle_res: Dict[str, Any] = {
-            "total": 0,
-            "exact_hits": 0,
-            "acceptable_hits": 0,
-            "accuracy": 0.0,
-            "acceptable_accuracy": 0.0,
-            "failed_puzzles": [],
+        self._puzzle_evaluator = puzzle_evaluator or evaluate_puzzles
+        self.evaluation_config = dict(evaluation_config or {})
+        self.puzzle_ids = {
+            "development": [p.puzzle_id for p in self.development_puzzles],
+            "holdout": [p.puzzle_id for p in self.puzzles],
+            "regression": [p.puzzle_id for p in self.regression_puzzles],
         }
+        all_ids = self.puzzle_ids["development"] + self.puzzle_ids["holdout"] + self.puzzle_ids["regression"]
+        if len(set(all_ids)) != len(all_ids):
+            raise ValueError("RSI development, holdout, and regression puzzle IDs must be distinct.")
+
+    def _eval_puzzles(
+        self, engine: Any, puzzles: List[PuzzleCase], report_path: Path
+    ) -> Dict[str, Any]:
+        result = self._puzzle_evaluator(engine, puzzles=puzzles)
+        _write_json(report_path, result)
+        rows = result.get("results", [])
+        expected_ids = sorted(puzzle.puzzle_id for puzzle in puzzles)
+        if result.get("total") != len(puzzles) or sorted(row["puzzle_id"] for row in rows) != expected_ids:
+            raise IncompleteEvaluation(f"{report_path.stem}: missing or duplicate puzzle results")
+        errors = [row["puzzle_id"] for row in rows if row.get("error") or row.get("outcome") == "error"]
+        if errors:
+            raise IncompleteEvaluation(f"{report_path.stem}: evaluation error on {', '.join(errors)}")
+        return result
+
+    def _evaluate(self, library: SkillLibrary, memory: Any, directory: Path) -> Dict[str, Any]:
+        def make_engine() -> Any:
+            return self.engine_factory(library, memory)
+
+        puzzle_report = {}
+        regression_report = {}
+        game_summary = None
         if self.puzzles:
-            puzzle_res = self._eval_puzzles(engine)
-
-        puzzle_exact = float(puzzle_res.get("accuracy", 0.0))
-        puzzle_acc = float(puzzle_res.get("acceptable_accuracy", puzzle_exact))
-        # Composite puzzle quality rewards exact hits primarily and acceptable hits secondarily
-        puzzle_quality = 0.75 * puzzle_exact + 0.25 * puzzle_acc
-
-        game_summary: Optional[Dict[str, Any]] = None
-        game_score_rate = 0.0
-        if self.validation_games > 0:
+            puzzle_report = self._eval_puzzles(make_engine(), self.puzzles, directory / "holdout.json")
+        if self.regression_puzzles:
+            regression_report = self._eval_puzzles(
+                make_engine(), self.regression_puzzles, directory / "regression.json"
+            )
+        if self.validation_games:
             series = run_series(
-                agent_factory=lambda _idx: self.engine_factory(),
+                agent_factory=lambda _idx: make_engine(),
                 opponent_factory=self.opponent_factory,
                 num_games=self.validation_games,
                 swap_sides=True,
+                candidate_radius=self.candidate_radius,
             )
-            game_score_rate = float(series["score_rate"])
-            game_summary = {k: v for k, v in series.items() if k != "records"}
+            game_summary = {key: value for key, value in series.items() if key != "records"}
+            _write_json(
+                directory / "games.json",
+                {"summary": game_summary, "records": [record.to_dict() for record in series["records"]]},
+            )
+            if len(series["records"]) != self.validation_games:
+                raise IncompleteEvaluation("games: missing validation game records")
 
-            # Feed any lost validation games through BlunderCritic if available
-            try:
-                from src.memory.blunder_critic import BlunderCritic
-
-                critic = BlunderCritic(llm_client=None)
-                for idx, rec in enumerate(series["records"]):
-                    our_side = 1 if idx % 2 == 0 else -1
-                    if rec.winner == -our_side:
-                        cases = critic.reflect_and_extract(rec, losing_side=our_side)
-                        if cases and hasattr(self.memory_store, "add_cases"):
-                            self.memory_store.add_cases(cases)
-            except Exception:
-                pass
-
-        if self.puzzles and self.validation_games > 0:
-            w_sum = self.puzzle_weight + self.game_weight
-            composite = (self.puzzle_weight * puzzle_quality + self.game_weight * game_score_rate) / max(w_sum, 1e-9)
-        elif self.puzzles:
-            composite = puzzle_quality
+        exact = puzzle_report.get("accuracy", 0.0)
+        acceptable = puzzle_report.get("acceptable_accuracy", exact)
+        quality = 0.75 * exact + 0.25 * acceptable
+        game_score = game_summary["score_rate"] if game_summary is not None else None
+        if self.puzzles and game_score is not None:
+            weights = self.puzzle_weight + self.game_weight
+            score = (self.puzzle_weight * quality + self.game_weight * game_score) / max(weights, 1e-9)
         else:
-            composite = game_score_rate
+            score = quality if self.puzzles else game_score
 
         return {
-            "composite_score": round(composite, 6),
-            "puzzle_accuracy": round(puzzle_exact, 4),
-            "puzzle_acceptable_accuracy": round(puzzle_acc, 4),
-            "puzzle_exact_hits": int(puzzle_res.get("exact_hits", 0)),
-            "puzzle_total": int(puzzle_res.get("total", len(self.puzzles))),
-            "failed_puzzles": list(puzzle_res.get("failed_puzzles", [])),
-            "game_score_rate": round(game_score_rate, 4) if game_summary is not None else None,
+            "composite_score": round(score, 6),
+            "puzzle_accuracy": round(exact, 4),
+            "puzzle_acceptable_accuracy": round(acceptable, 4),
+            "puzzle_exact_hits": puzzle_report.get("exact_hits", 0),
+            "puzzle_total": len(self.puzzles),
+            "failed_count": len(puzzle_report.get("failed_puzzles", [])),
+            "regression_total": len(self.regression_puzzles),
+            "regression_exact_hits": regression_report.get("exact_hits", 0),
+            "regression_acceptable_hits": regression_report.get("acceptable_hits", 0),
+            "game_score_rate": game_score,
             "game_summary": game_summary,
         }
 
-    def _compact_metrics(self, eval_result: Dict[str, Any]) -> Dict[str, Any]:
-        """Strip bulky per-puzzle lists when serializing summary metrics."""
-        return {
-            "composite_score": eval_result["composite_score"],
-            "puzzle_accuracy": eval_result["puzzle_accuracy"],
-            "puzzle_acceptable_accuracy": eval_result["puzzle_acceptable_accuracy"],
-            "puzzle_exact_hits": eval_result["puzzle_exact_hits"],
-            "puzzle_total": eval_result["puzzle_total"],
-            "failed_count": len(eval_result.get("failed_puzzles", [])),
-            "game_score_rate": eval_result["game_score_rate"],
-        }
-
-    def _archive_branch(self, gen: int, status: str, record: Dict[str, Any]) -> str:
-        sub = "accepted_attempts" if status == "accepted" else "rejected_attempts"
-        arch_dir = self.output_dir / sub
-        arch_dir.mkdir(parents=True, exist_ok=True)
-        path = arch_dir / f"gen_{gen:02d}_{record['skill_id']}.json"
-        path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
-        return str(path)
+    def _promote(self, skill_id: str, active: SkillLibrary, candidate: SkillLibrary) -> None:
+        validated_card = candidate.get(skill_id)
+        if validated_card is None:
+            raise IncompleteEvaluation(f"The candidate Skill library lacks {skill_id!r}.")
+        # Hold the lock only for the snapshot check and one atomic Skill file update.
+        lock = self.skill_library.library_dir / ".rsi-promotion.lock"
+        lock.mkdir()
+        try:
+            if self.skill_library.snapshot() != active.snapshot():
+                raise IncompleteEvaluation("The input Skill library changed since validation started.")
+            self.skill_library.reload()
+            self.skill_library.save_skill_content(skill_id, validated_card.content, validated_card.version)
+        finally:
+            lock.rmdir()
 
     def run(self, num_generations: int = 2) -> Dict[str, Any]:
-        """Execute `num_generations` cycles of Gated RSI Evolution and save `evolution_history.json`."""
-        started_at = datetime.now(timezone.utc).isoformat()
-        baseline = self.evaluate_current()
-        current_best = baseline
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        run_dir = Path(mkdtemp(prefix="run_", dir=self.output_dir))
+        baseline_dir = run_dir / "baseline"
+        frozen = deepcopy(self.memory_store)
+        if frozen is not None:
+            frozen.store_path = None
+        memory = SimpleNamespace(retrieve=frozen.retrieve) if frozen is not None else None
+        failure_summary = frozen.summarize_frequent_failures(limit=10) if frozen is not None else {}
+        memory_snapshot = {
+            "patch_size": frozen.patch_size if frozen is not None else None,
+            "cases": [case.to_dict() for case in frozen.cases] if frozen is not None else [],
+        }
+        memory_sha256 = hashlib.sha256(
+            json.dumps(memory_snapshot, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        report = {
+            "started_at_utc": datetime.now(timezone.utc).isoformat(),
+            "status": "running",
+            "run_dir": str(run_dir),
+            "baseline_dir": str(baseline_dir),
+            "puzzle_ids": self.puzzle_ids,
+            "memory": {
+                "enabled": memory is not None,
+                "cases": len(memory_snapshot["cases"]),
+                "sha256": memory_sha256,
+            },
+            "evaluation": {
+                **self.evaluation_config,
+                "validation_games": self.validation_games,
+                "arena_candidate_radius": self.candidate_radius,
+                "puzzle_weight": self.puzzle_weight,
+                "game_weight": self.game_weight,
+            },
+            "num_generations": 0,
+            "min_improvement": self.min_improvement,
+            "baseline_score": None,
+            "baseline_metrics": None,
+            "final_score": None,
+            "accepted_count": 0,
+            "rejected_count": 0,
+            "incomplete_count": 0,
+            "generations": [],
+            "history_path": str(run_dir / "evolution_history.json"),
+        }
+        try:
+            active = _copy_library(self.skill_library, baseline_dir / "skills")
+            current = self._evaluate(active, memory, baseline_dir)
+        except Exception as exc:
+            report["status"] = "incomplete"
+            report["baseline_error"] = f"{type(exc).__name__}: {exc}"
+            self._save_history(report)
+            return report
 
-        generations_log: List[Dict[str, Any]] = []
-        rejected_history: List[Dict[str, Any]] = []
-        accepted_count = 0
-        rejected_count = 0
-
-        for gen in range(1, num_generations + 1):
-            # 1. Diagnose
-            failure_summary: Dict[str, Any] = {"total_cases": 0, "top_threat_tags": [], "recent_lessons": [], "summary_text": ""}
-            if self.memory_store is not None and hasattr(self.memory_store, "summarize_frequent_failures"):
-                failure_summary = self.memory_store.summarize_frequent_failures(limit=10)
-            failed_puzzles = current_best.get("failed_puzzles", [])
-
-            # 2. Snapshot current skills atomically before mutation
-            snapshot = self.skill_library.snapshot()
-
-            # 3. Propose & apply mutation to one Skill .md file
-            proposal = self.evolver.propose_mutation(
-                failure_summary=failure_summary,
-                failed_puzzles=failed_puzzles,
-                generation=gen,
-                rejected_history=rejected_history,
-            )
-            self.evolver.apply_proposal(proposal)
-
-            # 4. Gate validate mutated skills
-            candidate_eval = self.evaluate_current()
-            score_before = current_best["composite_score"]
-            score_after = candidate_eval["composite_score"]
-            delta = round(score_after - score_before, 6)
-
-            metrics_before = self._compact_metrics(current_best)
-            # 5. Promote if strictly improved over threshold; otherwise Rollback + Archive
-            if delta > self.min_improvement:
-                status = "accepted"
-                accepted_count += 1
-                failure_analysis = ""
-                current_best = candidate_eval
-            else:
-                status = "rejected"
-                rejected_count += 1
-                self.skill_library.restore(snapshot)
-                if delta < 0:
-                    failure_analysis = (
-                        f"Regression detected (delta={delta:+.4f}): editing `{proposal['skill_id']}` degraded "
-                        f"composite validation score from {score_before:.4f} to {score_after:.4f}. "
-                        f"Likely caused by over-constraining prompt guidance or conflicting tactical priority. "
-                        f"Rolled back cleanly to pre-mutation snapshot."
-                    )
-                else:
-                    failure_analysis = (
-                        f"No measurable gain (delta={delta:+.4f} <= threshold {self.min_improvement:.4f}): "
-                        f"editing `{proposal['skill_id']}` failed to solve additional failed puzzles or win more games. "
-                        f"Rolled back cleanly to avoid prompt bloat."
-                    )
-
-            gen_entry: Dict[str, Any] = {
-                "generation": gen,
+        report.update(baseline_metrics=current, baseline_score=current["composite_score"])
+        for generation in range(1, num_generations + 1):
+            directory = run_dir / f"gen_{generation:02d}"
+            entry = {
+                "generation": generation,
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-                "status": status,
-                "skill_id": proposal["skill_id"],
-                "old_version": proposal.get("old_version", ""),
-                "new_version": proposal.get("new_version", ""),
-                "mode": proposal.get("mode", ""),
-                "hypothesis": proposal["hypothesis"],
-                "diff_summary": proposal["diff_summary"],
-                "score_before": score_before,
-                "score_after": score_after,
-                "delta": delta,
-                "metrics_before": metrics_before,
-                "metrics_after": self._compact_metrics(candidate_eval),
-                "failure_analysis": failure_analysis,
+                "evidence_dir": str(directory),
+                "baseline_evidence_dir": str(active.library_dir.parent),
+                "score_before": current["composite_score"],
+                "metrics_before": current,
+                "score_after": None,
+                "delta": None,
             }
-            gen_entry["archive_path"] = self._archive_branch(gen, status, gen_entry)
-            generations_log.append(gen_entry)
-            if status == "rejected":
-                rejected_history.append(gen_entry)
+            stage = "copy_candidate"
+            try:
+                candidate = _copy_library(active, directory / "skills")
+                stage = "development"
+                failed = []
+                if self.development_puzzles:
+                    development = self._eval_puzzles(
+                        self.engine_factory(active, memory), self.development_puzzles, directory / "development.json"
+                    )
+                    failed = [row for row in development["results"] if not row["exact_hit"]]
+                stage = "propose"
+                candidate_evolver = copy(self.evolver)
+                candidate_evolver.skill_library = candidate
+                proposal = candidate_evolver.propose_mutation(
+                    failure_summary=deepcopy(failure_summary), failed_puzzles=failed, generation=generation
+                )
+                entry.update({key: value for key, value in proposal.items() if key != "new_content"})
+                client = candidate_evolver.llm_client
+                if client is not None and not getattr(client, "mock_mode", False) and proposal.get("mode") != "llm_reflect":
+                    raise IncompleteEvaluation("The reflection request did not produce a model-generated edit.")
+                stage = "apply_to_candidate"
+                candidate_evolver.apply_proposal(proposal)
+                stage = "validate"
+                metrics = self._evaluate(candidate, memory, directory)
+                delta = round(metrics["composite_score"] - current["composite_score"], 6)
+                entry.update(score_after=metrics["composite_score"], delta=delta, metrics_after=metrics)
+                if delta > self.min_improvement:
+                    stage = "promote"
+                    self._promote(proposal["skill_id"], active, candidate)
+                    active, current = candidate, metrics
+                    entry.update(status="accepted", failure_analysis="")
+                else:
+                    reason = "Regression detected" if delta < 0 else "No measurable gain"
+                    entry.update(status="rejected", failure_analysis=f"{reason} (delta={delta:+.4f}).")
+            except Exception as exc:
+                entry.update(status="incomplete", failed_stage=stage, failure_analysis=f"{type(exc).__name__}: {exc}")
 
-            # Save history incrementally after every generation
-            history_payload = {
-                "started_at_utc": started_at,
-                "updated_at_utc": datetime.now(timezone.utc).isoformat(),
-                "num_generations": len(generations_log),
-                "min_improvement": self.min_improvement,
-                "baseline_score": baseline["composite_score"],
-                "baseline_metrics": self._compact_metrics(baseline),
-                "final_score": current_best["composite_score"],
-                "final_metrics": self._compact_metrics(current_best),
-                "accepted_count": accepted_count,
-                "rejected_count": rejected_count,
-                "generations": generations_log,
-            }
-            history_path = self.output_dir / "evolution_history.json"
-            history_path.write_text(json.dumps(history_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            status = entry["status"]
+            archive = directory / f"{status}.json"
+            entry["archive_path"] = str(archive)
+            _write_json(archive, entry)
+            report["generations"].append(entry)
+            report[f"{status}_count"] += 1
+            report.update(num_generations=generation, final_score=current["composite_score"])
+            self._save_history(report)
 
-        history_path = self.output_dir / "evolution_history.json"
-        if not generations_log:
-            history_payload = {
-                "started_at_utc": started_at,
-                "updated_at_utc": datetime.now(timezone.utc).isoformat(),
-                "num_generations": 0,
-                "min_improvement": self.min_improvement,
-                "baseline_score": baseline["composite_score"],
-                "baseline_metrics": self._compact_metrics(baseline),
-                "final_score": current_best["composite_score"],
-                "final_metrics": self._compact_metrics(current_best),
-                "accepted_count": 0,
-                "rejected_count": 0,
-                "generations": [],
-            }
-            history_path.write_text(json.dumps(history_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        report.update(
+            status="incomplete" if report["incomplete_count"] else "completed",
+            final_score=current["composite_score"],
+        )
+        self._save_history(report)
+        return report
 
-        history_payload["history_path"] = str(history_path)
-        return history_payload
+    def _save_history(self, report: Dict[str, Any]) -> None:
+        report["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
+        _write_json(Path(report["history_path"]), report)
+        _write_json(self.output_dir / "evolution_history.json", report)

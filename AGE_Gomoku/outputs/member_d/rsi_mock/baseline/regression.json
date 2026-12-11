@@ -1,0 +1,1054 @@
+{
+  "total": 6,
+  "exact_hits": 6,
+  "acceptable_hits": 6,
+  "accuracy": 1.0,
+  "acceptable_accuracy": 1.0,
+  "by_category": {
+    "forcing_four": {
+      "total": 6,
+      "exact_hits": 6,
+      "acceptable_hits": 6,
+      "accuracy": 1.0,
+      "acceptable_accuracy": 1.0
+    }
+  },
+  "token_usage": {
+    "prompt_tokens": 14456,
+    "completion_tokens": 253,
+    "total_tokens": 14709,
+    "api_calls": 12
+  },
+  "avg_latency_ms": 12.0,
+  "failed_puzzles": [],
+  "results": [
+    {
+      "puzzle_id": "gp4_reg_atk_hard_01",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "edge_forcing_chain",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "G9",
+        "H10",
+        "H9",
+        "I9",
+        "J8",
+        "J10",
+        "G7",
+        "K11",
+        "L12",
+        "K8",
+        "I10",
+        "J11",
+        "K9",
+        "J12",
+        "J13",
+        "L10",
+        "M9",
+        "I12",
+        "L9",
+        "N9",
+        "H13",
+        "H12",
+        "K12",
+        "F12",
+        "G12",
+        "I14",
+        "H11",
+        "F13",
+        "F11"
+      ],
+      "predicted_move": "G11",
+      "final_move": "G11",
+      "best_moves": [
+        "G11",
+        "I13"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2394,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=30 -> diagonal_awareness(220.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(203.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "G10",
+        "G11",
+        "E13"
+      ],
+      "proposed_moves": [
+        "G10",
+        "G11",
+        "E13"
+      ],
+      "model_selected_move": "G10",
+      "simulation_table": {
+        "G10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -6709.0,
+          "score_after_my_move": -360.0,
+          "score_after_opp_reply": -6819.0,
+          "score_delta": -110.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: D9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "G11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E13",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -6709.0,
+          "score_after_my_move": 8115.0,
+          "score_after_opp_reply": 3989.0,
+          "score_delta": 10698.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: E13.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "E13": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": true,
+          "score_before": -6709.0,
+          "score_after_my_move": -4347.0,
+          "score_after_opp_reply": -13731.0,
+          "score_delta": -7022.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: G11.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "G11": [
+          "G11",
+          "E13",
+          "I13",
+          "H14",
+          "F10",
+          "E9",
+          "J14"
+        ],
+        "I13": [
+          "I13",
+          "H14",
+          "G11",
+          "E13",
+          "F10",
+          "E9",
+          "J14"
+        ]
+      },
+      "forcing_guard_move": "G11",
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [],
+      "rationale": "Verified a forced win in 7 plies: G11 E13 I13 H14 F10 E9 J14"
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_02",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "competing_rush_four",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": 1,
+      "moves": [
+        "G9",
+        "H8",
+        "H9",
+        "I9",
+        "G7",
+        "G8",
+        "I8",
+        "G10",
+        "F8",
+        "H6",
+        "E7",
+        "H10",
+        "E9",
+        "E10",
+        "D6",
+        "C5",
+        "D10",
+        "C11"
+      ],
+      "predicted_move": "D9",
+      "final_move": "D9",
+      "best_moves": [
+        "D9"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2334,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 10,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=18 -> diagonal_awareness(220.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "D9",
+        "F9",
+        "F10"
+      ],
+      "proposed_moves": [
+        "D9",
+        "F9",
+        "F10"
+      ],
+      "model_selected_move": "D9",
+      "simulation_table": {
+        "D9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1785.0,
+          "score_after_my_move": 8140.0,
+          "score_after_opp_reply": -5465.0,
+          "score_delta": -3680.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: F9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "F9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1785.0,
+          "score_after_my_move": 7880.0,
+          "score_after_opp_reply": 3173.0,
+          "score_delta": 4958.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: D9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "F10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1785.0,
+          "score_after_my_move": 5521.0,
+          "score_after_opp_reply": -9084.0,
+          "score_delta": -7299.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "D9": [
+          "D9",
+          "F9",
+          "D7",
+          "D8",
+          "F7",
+          "C7",
+          "H7"
+        ]
+      },
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting C11."
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_03",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "counterattack_under_threat",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I7",
+        "I8",
+        "I9",
+        "H9",
+        "G10",
+        "J7",
+        "K6",
+        "G7",
+        "I6",
+        "F6",
+        "I10",
+        "G8",
+        "J8",
+        "H7",
+        "H10"
+      ],
+      "predicted_move": "F8",
+      "final_move": "F8",
+      "best_moves": [
+        "F8",
+        "H6"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2419,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=16 -> urgent_defense(298.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_open_fours+opp_fork_points), diagonal_awareness(196.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours)",
+      "model_proposed_moves": [
+        "F10",
+        "G11",
+        "J10"
+      ],
+      "proposed_moves": [
+        "F10",
+        "G11",
+        "J10"
+      ],
+      "model_selected_move": "F10",
+      "simulation_table": {
+        "F10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "G11",
+            "K7"
+          ],
+          "opp_best_reply": "G11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -8923.0,
+          "score_after_my_move": -26113.0,
+          "score_after_opp_reply": -45959.0,
+          "score_delta": -37036.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['G11', 'K7']; opponent reply G11 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "G11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "F10",
+            "J10"
+          ],
+          "opp_best_reply": "J10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -8923.0,
+          "score_after_my_move": -26113.0,
+          "score_after_opp_reply": -48559.0,
+          "score_delta": -39636.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['F10', 'J10']; opponent reply J10 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "J10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "G11",
+            "K7"
+          ],
+          "opp_best_reply": "G11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -8923.0,
+          "score_after_my_move": -26113.0,
+          "score_after_opp_reply": -45959.0,
+          "score_delta": -37036.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['G11', 'K7']; opponent reply G11 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "H6": [
+          "H6",
+          "H5",
+          "F8",
+          "E8",
+          "I5",
+          "J4",
+          "E9"
+        ],
+        "F8": [
+          "F8",
+          "E8",
+          "H6",
+          "H5",
+          "I5",
+          "J4",
+          "E9"
+        ]
+      },
+      "forcing_guard_move": "F8",
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [],
+      "rationale": "Verified a forced win in 7 plies: F8 E8 H6 H5 I5 J4 E9"
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_04",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "competing_rush_four",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I7",
+        "G7",
+        "J8",
+        "F6",
+        "I9",
+        "E5",
+        "D4",
+        "H6",
+        "I8",
+        "I6",
+        "G6",
+        "I5",
+        "J4",
+        "F8",
+        "E9",
+        "H7",
+        "H9"
+      ],
+      "predicted_move": "H5",
+      "final_move": "H5",
+      "best_moves": [
+        "H5"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2546,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 11,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=18 -> diagonal_awareness(186.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "F9",
+        "H4",
+        "H5"
+      ],
+      "proposed_moves": [
+        "F9",
+        "H4",
+        "H5"
+      ],
+      "model_selected_move": "F9",
+      "simulation_table": {
+        "F9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3095.0,
+          "score_after_my_move": 6424.0,
+          "score_after_opp_reply": -3773.0,
+          "score_delta": -6868.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: I10.",
+          "skill_checks": {
+            "open_three_axes": [
+              "column",
+              "diagonal_up"
+            ]
+          }
+        },
+        "H4": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H5",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3095.0,
+          "score_after_my_move": 6403.0,
+          "score_after_opp_reply": 2254.0,
+          "score_delta": -841.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H5.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H5": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H4",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3095.0,
+          "score_after_my_move": 12080.0,
+          "score_after_opp_reply": 11550.0,
+          "score_delta": 8455.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "H5": [
+          "H5",
+          "H4",
+          "F5",
+          "G5",
+          "F7",
+          "F4",
+          "F9"
+        ]
+      },
+      "forcing_guard_move": "H5",
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "G8",
+        "J5",
+        "K4"
+      ],
+      "rationale": "Verified a forced win in 7 plies: H5 H4 F5 G5 F7 F4 F9"
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_05",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "counterattack_under_threat",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": 1,
+      "moves": [
+        "G8",
+        "H9",
+        "H8",
+        "I8",
+        "G9",
+        "G7",
+        "F9",
+        "F10",
+        "E10",
+        "D11",
+        "D9",
+        "F11",
+        "E9",
+        "C9",
+        "E8",
+        "E11"
+      ],
+      "predicted_move": "E7",
+      "final_move": "E7",
+      "best_moves": [
+        "E7",
+        "F8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2441,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=16 -> urgent_defense(256.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_open_fours), diagonal_awareness(230.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours)",
+      "model_proposed_moves": [
+        "C11",
+        "G10",
+        "G11"
+      ],
+      "proposed_moves": [
+        "C11",
+        "G10",
+        "G11"
+      ],
+      "model_selected_move": "C11",
+      "simulation_table": {
+        "C11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "G10"
+          ],
+          "opp_best_reply": "G10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -6247.0,
+          "score_after_my_move": -17041.0,
+          "score_after_opp_reply": -42746.0,
+          "score_delta": -36499.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['G10']; opponent reply G10 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "G10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "C11",
+            "G11"
+          ],
+          "opp_best_reply": "C11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -6247.0,
+          "score_after_my_move": -10380.0,
+          "score_after_opp_reply": -42084.0,
+          "score_delta": -35837.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; opponent retains open-4 creation at ['C11', 'G11']; opponent reply C11 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": [
+              "C11",
+              "G11"
+            ]
+          }
+        },
+        "G11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "G10"
+          ],
+          "opp_best_reply": "G10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -6247.0,
+          "score_after_my_move": -14637.0,
+          "score_after_opp_reply": -43782.0,
+          "score_delta": -37535.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['G10']; opponent reply G10 forms unstoppable open-4.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "E7": [
+          "E7",
+          "E6",
+          "F8",
+          "D8",
+          "D6",
+          "C5",
+          "H10"
+        ],
+        "F8": [
+          "F8",
+          "D8",
+          "E7",
+          "E6",
+          "D6",
+          "C5",
+          "H10"
+        ]
+      },
+      "forcing_guard_move": "E7",
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [],
+      "rationale": "Verified a forced win in 7 plies: E7 E6 F8 D8 D6 C5 H10"
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_06",
+      "category": "forcing_four",
+      "difficulty": "hard",
+      "regression_group": "edge_forcing_chain",
+      "objective": null,
+      "description": "找出最短连续四威胁的第一手。",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G8",
+        "G9",
+        "I7",
+        "H9",
+        "H7",
+        "G7",
+        "I9",
+        "I8",
+        "I6",
+        "F9",
+        "J5",
+        "K4",
+        "J6",
+        "K5",
+        "J4",
+        "J7",
+        "J3",
+        "J2",
+        "K6",
+        "G10",
+        "F11",
+        "H6",
+        "L6",
+        "M6",
+        "I4",
+        "L7"
+      ],
+      "predicted_move": "H3",
+      "final_move": "H3",
+      "best_moves": [
+        "H3",
+        "I3"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "以连续四威胁的最短完整证明作为严格答案。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2322,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 12,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=27 -> diagonal_awareness(220.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(203.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "E9",
+        "H3",
+        "I3"
+      ],
+      "proposed_moves": [
+        "E9",
+        "H3",
+        "I3"
+      ],
+      "model_selected_move": "E9",
+      "simulation_table": {
+        "E9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I5",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2560.0,
+          "score_after_my_move": 950.0,
+          "score_after_opp_reply": 82.0,
+          "score_delta": 2642.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: I5.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H3": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G2",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2560.0,
+          "score_after_my_move": 3567.0,
+          "score_after_opp_reply": 1340.0,
+          "score_delta": 3900.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: G2.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "I3": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I5",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2560.0,
+          "score_after_my_move": 3602.0,
+          "score_after_opp_reply": 904.0,
+          "score_delta": 3464.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: I5.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {
+        "H3": [
+          "H3",
+          "G2",
+          "I3",
+          "I5",
+          "G3",
+          "F3",
+          "K3"
+        ],
+        "I3": [
+          "I3",
+          "I5",
+          "H3",
+          "G2",
+          "G3",
+          "F3",
+          "K3"
+        ]
+      },
+      "forcing_guard_move": "H3",
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [],
+      "rationale": "Verified a forced win in 7 plies: H3 G2 I3 I5 G3 F3 K3"
+    }
+  ]
+}

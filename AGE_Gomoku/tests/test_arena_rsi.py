@@ -6,20 +6,25 @@
 3. run_match（含课程棋盘文本日志导出）与 run_series（黑白换边统计）
 4. RSIEvolutionLoop 的 Promote（升级生效）与 Rollback（回滚 + 失败归档）双路径验证
 5. export_game_html 自包含交互式复盘网页生成与安全性校验
+6. 统一 CLI 向评测和对局转发题库及卡库配置
 """
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 from typing import Any, Dict, List, Tuple
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import run
 from src.arena.evaluator import _create_board, _get_candidates, run_match, run_series
 from src.arena.opponents import (
     BaselineOption3HarnessOpponent,
@@ -29,9 +34,11 @@ from src.arena.opponents import (
     RuleGreedyOpponent,
     label_to_coord,
 )
-from src.common.schemas import GameRecord, PuzzleCase, SkillDoc, TurnTrace
+from src.common.schemas import GameRecord, MemoryCase, PuzzleCase, TurnTrace
 from src.evolution.evolver import SkillEvolver
 from src.evolution.rsi_loop import RSIEvolutionLoop
+from src.memory.store import EpisodicMemoryStore
+from src.skills.loader import SkillLibrary
 from src.viz.html_replay import export_game_html
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
@@ -62,118 +69,6 @@ class _StubLLMClient:
         else:
             data = {"move": "H8"}
         return data, {"prompt_tokens": 40, "completion_tokens": 12, "total_tokens": 52}
-
-
-class _SandboxSkillLibrary:
-    """Minimal self-contained SkillLibrary mirror for testing RSI even independently of Member B's disk files."""
-
-    def __init__(self, directory: Path) -> None:
-        self.directory = directory
-        self.directory.mkdir(parents=True, exist_ok=True)
-        self._docs: Dict[str, SkillDoc] = {}
-        self._init_default_skills()
-
-    def _init_default_skills(self) -> None:
-        initial = {
-            "diagonal_awareness": (
-                "1.0",
-                80,
-                ["diagonal_defense"],
-                "Diagonal Threat Awareness",
-                "Check diagonal rays for open threes and jump threes.",
-            ),
-            "urgent_defense": (
-                "1.0",
-                95,
-                ["urgent_defense"],
-                "Urgent Defense Protocol",
-                "Always block immediate open fours and five-in-a-row threats.",
-            ),
-        }
-        for sid, (ver, prio, trigs, title, body) in initial.items():
-            p = self.directory / f"{sid}.md"
-            raw = f"---\nskill_id: {sid}\ntitle: {title}\nversion: {ver}\npriority: {prio}\ntriggers: {trigs}\n---\n{body}\n"
-            p.write_text(raw, encoding="utf-8")
-            self._docs[sid] = SkillDoc(
-                skill_id=sid,
-                title=title,
-                version=ver,
-                triggers=list(trigs),
-                priority=prio,
-                content=body,
-                file_path=str(p),
-            )
-
-    def list_skills(self) -> List[SkillDoc]:
-        return sorted(self._docs.values(), key=lambda s: (-s.priority, s.skill_id))
-
-    def get(self, skill_id: str) -> SkillDoc:
-        return self._docs[skill_id]
-
-    def save_skill_content(self, skill_id: str, new_content: str, new_version: str = None) -> SkillDoc:
-        doc = self._docs[skill_id]
-        ver = new_version or doc.version
-        raw = (
-            f"---\nskill_id: {doc.skill_id}\ntitle: {doc.title}\nversion: {ver}\n"
-            f"priority: {doc.priority}\ntriggers: {doc.triggers}\n---\n{new_content}\n"
-        )
-        Path(doc.file_path).write_text(raw, encoding="utf-8")
-        updated = SkillDoc(
-            skill_id=doc.skill_id,
-            title=doc.title,
-            version=ver,
-            triggers=list(doc.triggers),
-            priority=doc.priority,
-            content=new_content,
-            file_path=doc.file_path,
-        )
-        self._docs[skill_id] = updated
-        return updated
-
-    def snapshot(self) -> Dict[str, str]:
-        return {p.name: p.read_text(encoding="utf-8") for p in self.directory.glob("*.md")}
-
-    def restore(self, snap: Dict[str, str]) -> None:
-        for existing in list(self.directory.glob("*.md")):
-            if existing.name not in snap:
-                existing.unlink()
-        for name, raw in snap.items():
-            p = self.directory / name
-            p.write_text(raw, encoding="utf-8")
-            sid = name[:-3]
-            # Parse version and body back cleanly
-            parts = raw.split("---\n", 2)
-            header = parts[1] if len(parts) >= 3 else ""
-            body = parts[2].strip() if len(parts) >= 3 else raw.strip()
-            ver = "1.0"
-            for line in header.splitlines():
-                if line.startswith("version:"):
-                    ver = line.split(":", 1)[1].strip()
-            old = self._docs[sid]
-            self._docs[sid] = SkillDoc(
-                skill_id=old.skill_id,
-                title=old.title,
-                version=ver,
-                triggers=list(old.triggers),
-                priority=old.priority,
-                content=body,
-                file_path=str(p),
-            )
-
-
-class _StubMemoryStore:
-    def summarize_frequent_failures(self, limit: int = 10) -> Dict[str, Any]:
-        return {
-            "total_cases": 2,
-            "top_threat_tags": [{"tag": "diagonal_open_three", "count": 2}],
-            "recent_lessons": [
-                {
-                    "case_id": "mc_01",
-                    "lesson_rule": "Scan diagonal jump-three threats before making quiet developing moves.",
-                }
-            ],
-            "summary_text": "2 recurring diagonal defense misses.",
-        }
 
 
 class TestOpponentsAndArena(unittest.TestCase):
@@ -268,147 +163,166 @@ class TestOpponentsAndArena(unittest.TestCase):
         self.assertEqual(summary["wins"] + summary["losses"] + summary["draws"], 2)
 
 
-class TestRSIEvolutionPromoteAndRollback(unittest.TestCase):
-    """Verify both Promote (accepted) and Rollback (rejected + archived) paths of RSIEvolutionLoop."""
+class TestRSIEvolutionIsolation(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        skill_dir = self.root / "skills"
+        skill_dir.mkdir()
+        self.card = skill_dir / "diagonal_awareness.md"
+        self.card.write_bytes(b"---\r\nversion: 1.0\r\n---\r\nCheck all diagonals.\r\n")
+        self.original_card = self.card.read_bytes()
+        self.library = SkillLibrary(str(skill_dir))
+        self.memory_path = self.root / "memory.json"
+        self.memory = EpisodicMemoryStore(str(self.memory_path))
+        self.memory.add_cases([
+            MemoryCase("history", "other_game", 4, "." * 81, 9, threat_tags=["diagonal_defense"])
+        ])
+        self.original_memory = self.memory_path.read_bytes()
+        self.evolver = SkillEvolver(_StubLLMClient(), self.library)
 
-    def _sample_puzzles(self) -> List[PuzzleCase]:
-        return [
-            PuzzleCase(
-                puzzle_id="P01",
-                category="diagonal_defense",
-                description="Block diagonal open three",
-                moves=["H8", "G7", "I9", "F6", "J10"],
-                side_to_move=-1,
-                best_moves=["K11"],
-                acceptable_moves=["G7"],
-            ),
-            PuzzleCase(
-                puzzle_id="P02",
-                category="diagonal_defense",
-                description="Block second diagonal threat",
-                moves=["H8", "H7", "I9", "I7", "J10"],
-                side_to_move=-1,
-                best_moves=["K11"],
-            ),
+    @staticmethod
+    def _puzzle(puzzle_id: str) -> PuzzleCase:
+        return PuzzleCase(puzzle_id, "diagonal_defense", "Block diagonal open three", ["H8"], -1, ["G7"])
+
+    @staticmethod
+    def _result(puzzles: List[PuzzleCase], correct: bool, error: str = "") -> Dict[str, Any]:
+        rows = [
+            {"puzzle_id": p.puzzle_id, "category": p.category, "exact_hit": correct, "error": error}
+            for p in puzzles
         ]
+        return {
+            "total": len(rows), "accuracy": float(correct), "exact_hits": len(rows) if correct else 0,
+            "failed_puzzles": [] if correct else rows, "results": rows,
+        }
 
-    def test_rsi_promote_path(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            lib = _SandboxSkillLibrary(tmp_path / "skills")
-            mem = _StubMemoryStore()
-            evolver = SkillEvolver(llm_client=_StubLLMClient(mock_mode=True), skill_library=lib)
-            puzzles = self._sample_puzzles()
+    def _loop(self, evaluator, validation_games=0, validation_id="holdout"):
+        def engine_factory(library, memory):
+            self.assertNotEqual(library.library_dir, self.library.library_dir)
+            self.assertTrue(callable(memory.retrieve))
+            self.assertFalse(hasattr(memory, "add_cases"))
+            self.assertFalse(hasattr(memory, "save"))
+            return library
 
-            # Synthetic evaluator: improves from 0.5 -> 1.0 once diagonal_awareness contains RSI Refinement
-            def fake_eval(_engine: Any, puzzles: List[PuzzleCase]) -> Dict[str, Any]:
-                doc = lib.get("diagonal_awareness")
-                improved = "RSI Refinement" in doc.content
-                if improved:
-                    return {
-                        "total": 2,
-                        "exact_hits": 2,
-                        "acceptable_hits": 2,
-                        "accuracy": 1.0,
-                        "acceptable_accuracy": 1.0,
-                        "failed_puzzles": [],
-                    }
-                return {
-                    "total": 2,
-                    "exact_hits": 1,
-                    "acceptable_hits": 1,
-                    "accuracy": 0.5,
-                    "acceptable_accuracy": 0.5,
-                    "failed_puzzles": [
-                        {
-                            "puzzle_id": "P01",
-                            "category": "diagonal_defense",
-                            "description": "Block diagonal open three",
-                            "predicted_move": "G8",
-                            "best_moves": ["K11"],
-                        }
-                    ],
-                }
+        return RSIEvolutionLoop(
+            engine_factory=engine_factory,
+            skill_library=self.library,
+            memory_store=self.memory,
+            puzzles=[self._puzzle(validation_id)],
+            development_puzzles=[self._puzzle("dev")],
+            regression_puzzles=[self._puzzle("regression")],
+            evolver=self.evolver,
+            output_dir=str(self.root / "output"),
+            puzzle_evaluator=evaluator,
+            validation_games=validation_games,
+            candidate_radius=1,
+        )
 
-            loop = RSIEvolutionLoop(
-                engine_factory=lambda: object(),
-                skill_library=lib,
-                memory_store=mem,
-                puzzles=puzzles,
-                evolver=evolver,
-                output_dir=str(tmp_path / "rsi_out"),
-                puzzle_evaluator=fake_eval,
-            )
-            hist = loop.run(num_generations=1)
-            self.assertEqual(hist["accepted_count"], 1)
-            self.assertEqual(hist["rejected_count"], 0)
-            self.assertGreater(hist["final_score"], hist["baseline_score"])
-            self.assertEqual(hist["generations"][0]["status"], "accepted")
-            self.assertIn("RSI Refinement", lib.get("diagonal_awareness").content)
-            self.assertEqual(lib.get("diagonal_awareness").version, "1.1")
-            self.assertTrue((tmp_path / "rsi_out" / "evolution_history.json").exists())
-            self.assertTrue(Path(hist["generations"][0]["archive_path"]).exists())
+    def test_promotes_the_bytes_evaluated_in_the_sandbox(self) -> None:
+        def evaluate(library, puzzles):
+            self.assertEqual(self.card.read_bytes(), self.original_card)
+            correct = "RSI Refinement" in library.get("diagonal_awareness").content
+            return self._result(puzzles, correct)
 
-    def test_rsi_rollback_and_archive_path(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            lib = _SandboxSkillLibrary(tmp_path / "skills")
-            original_content = lib.get("diagonal_awareness").content
-            original_version = lib.get("diagonal_awareness").version
-            mem = _StubMemoryStore()
-            evolver = SkillEvolver(llm_client=_StubLLMClient(mock_mode=True), skill_library=lib)
-            puzzles = self._sample_puzzles()
+        report = self._loop(evaluate).run(1)
+        attempt, = report["generations"]
+        self.assertEqual(attempt["status"], "accepted")
+        self.assertEqual((report["baseline_score"], report["final_score"]), (0.0, 1.0))
+        validated = Path(attempt["evidence_dir"]) / "skills" / self.card.name
+        self.assertEqual(self.card.read_bytes(), validated.read_bytes())
+        self.assertEqual(self.library.get("diagonal_awareness").version, "1.1")
+        self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
 
-            # Synthetic evaluator: REGRESSES from 0.5 -> 0.0 when RSI Refinement is added
-            def regressing_eval(_engine: Any, puzzles: List[PuzzleCase]) -> Dict[str, Any]:
-                doc = lib.get("diagonal_awareness")
-                mutated = "RSI Refinement" in doc.content
-                acc = 0.0 if mutated else 0.5
-                return {
-                    "total": 2,
-                    "exact_hits": 0 if mutated else 1,
-                    "acceptable_hits": 0 if mutated else 1,
-                    "accuracy": acc,
-                    "acceptable_accuracy": acc,
-                    "failed_puzzles": [
-                        {
-                            "puzzle_id": "P01",
-                            "category": "diagonal_defense",
-                            "description": "Block diagonal open three",
-                            "predicted_move": "G8",
-                            "best_moves": ["K11"],
-                        }
-                    ],
-                }
+    def test_rejects_regression_without_feeding_holdout_into_later_proposals(self) -> None:
+        def evaluate(library, puzzles):
+            is_baseline = "RSI Refinement" not in library.get("diagonal_awareness").content
+            return self._result(puzzles, is_baseline and puzzles[0].puzzle_id == "holdout")
 
-            loop = RSIEvolutionLoop(
-                engine_factory=lambda: object(),
-                skill_library=lib,
-                memory_store=mem,
-                puzzles=puzzles,
-                evolver=evolver,
-                output_dir=str(tmp_path / "rsi_rollback_out"),
-                puzzle_evaluator=regressing_eval,
-            )
-            hist = loop.run(num_generations=1)
-            self.assertEqual(hist["accepted_count"], 0)
-            self.assertEqual(hist["rejected_count"], 1)
-            self.assertEqual(hist["final_score"], hist["baseline_score"])
-            gen1 = hist["generations"][0]
-            self.assertEqual(gen1["status"], "rejected")
-            self.assertLess(gen1["delta"], 0.0)
-            self.assertIn("Regression detected", gen1["failure_analysis"])
+        captured = []
+        original_propose = SkillEvolver.propose_mutation
 
-            # Verify Skill file on disk was cleanly rolled back!
-            self.assertEqual(lib.get("diagonal_awareness").content, original_content)
-            self.assertEqual(lib.get("diagonal_awareness").version, original_version)
-            self.assertTrue(Path(gen1["archive_path"]).exists())
-            archived = json.loads(Path(gen1["archive_path"]).read_text(encoding="utf-8"))
+        def capture(evolver, **kwargs):
+            captured.append(kwargs)
+            return original_propose(evolver, **kwargs)
+
+        with patch.object(SkillEvolver, "propose_mutation", capture):
+            report = self._loop(evaluate).run(2)
+        self.assertEqual(report["rejected_count"], 2)
+        for details, attempt in zip(captured, report["generations"]):
+            self.assertEqual([p["puzzle_id"] for p in details["failed_puzzles"]], ["dev"])
+            self.assertNotIn("rejected_history", details)
+            archived = json.loads(Path(attempt["archive_path"]).read_text(encoding="utf-8"))
             self.assertEqual(archived["status"], "rejected")
+            self.assertLess(archived["delta"], 0.0)
+            self.assertTrue((Path(attempt["evidence_dir"]) / "regression.json").is_file())
+        self.assertEqual(len(captured), 2)
+        self.assertEqual(self.card.read_bytes(), self.original_card)
+        self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
+
+    def test_evaluation_faults_leave_the_candidate_unpublished(self) -> None:
+        for fault in ("reported_error", "exception"):
+            with self.subTest(fault=fault):
+                def evaluate(library, puzzles):
+                    candidate = "RSI Refinement" in library.get("diagonal_awareness").content
+                    if not candidate:
+                        return self._result(puzzles, False)
+                    if fault == "exception":
+                        raise TimeoutError("injected timeout")
+                    return self._result(puzzles, True, error="injected API error")
+
+                report = self._loop(evaluate).run(1)
+                attempt, = report["generations"]
+                self.assertEqual(attempt["status"], "incomplete")
+                self.assertEqual(attempt["failed_stage"], "validate")
+                self.assertEqual(report["status"], "incomplete")
+                self.assertEqual(report["accepted_count"], 0)
+                self.assertTrue(Path(attempt["archive_path"]).is_file())
+                if fault == "reported_error":
+                    rows = json.loads((Path(attempt["evidence_dir"]) / "holdout.json").read_text())
+                    self.assertEqual(rows["results"][0]["error"], "injected API error")
+                self.assertEqual(self.card.read_bytes(), self.original_card)
+                self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
+
+    def test_incomplete_baseline_blocks_evolution(self) -> None:
+        def evaluate(_library, puzzles):
+            return self._result(puzzles, False, error="injected baseline error")
+
+        report = self._loop(evaluate).run(1)
+        self.assertEqual(report["status"], "incomplete")
+        self.assertIsNone(report["baseline_score"])
+        self.assertEqual(report["generations"], [])
+        self.assertTrue(Path(report["history_path"]).is_file())
+        self.assertEqual(self.card.read_bytes(), self.original_card)
+
+    def test_validation_games_use_frozen_memory_and_archive_losses(self) -> None:
+        def evaluate(_library, puzzles):
+            return self._result(puzzles, correct=True)
+
+        def losing_series(**kwargs):
+            self.assertEqual(kwargs["num_games"], 2)
+            self.assertTrue(kwargs["swap_sides"])
+            self.assertEqual(kwargs["candidate_radius"], 1)
+            kwargs["agent_factory"](0)
+            records = [GameRecord(f"game_{i}", "black", "white", winner, 5)
+                       for i, winner in enumerate((-1, 1))]
+            return {"score_rate": 0.0, "records": records}
+
+        with patch("src.evolution.rsi_loop.run_series", side_effect=losing_series):
+            report = self._loop(evaluate, validation_games=2).run(1)
+        self.assertEqual(report["baseline_score"], 0.7)
+        self.assertEqual(report["rejected_count"], 1)
+        baseline = Path(report["baseline_dir"])
+        evidence = json.loads((baseline / "games.json").read_text())
+        self.assertEqual(len(evidence["records"]), 2)
+        self.assertEqual(len(self.memory.cases), 1)
+        self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
+
+    def test_split_overlap_is_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "puzzle IDs must be distinct"):
+            self._loop(self._result, validation_id="dev")
 
     def test_evolver_routes_member_c_blunder_critic_tags(self) -> None:
-        from src.skills.loader import SkillLibrary
-
         lib = SkillLibrary()
         evolver = SkillEvolver(llm_client=_StubLLMClient(mock_mode=True), skill_library=lib)
 
@@ -498,6 +412,144 @@ class TestHTMLReplayViz(unittest.TestCase):
             # Zero external CDN dependencies
             self.assertNotIn("https://cdn", content)
             self.assertNotIn("http://cdn", content)
+
+
+class TestMemberDCLI(unittest.TestCase):
+    skill_dir = ROOT / "src" / "skills" / "library_tactical_v3"
+
+    def test_help_exits_successfully(self):
+        with redirect_stdout(io.StringIO()) as output, self.assertRaises(SystemExit) as result:
+            run.main(["--help"])
+        self.assertEqual(result.exception.code, 0)
+        self.assertIn("--puzzle-split", output.getvalue())
+
+    def test_ablation_and_rsi_forward_the_selected_puzzles_and_cards(self):
+        rsi_report = {
+            "num_generations": 0,
+            "baseline_score": 0.0,
+            "final_score": 0.0,
+            "accepted_count": 0,
+            "rejected_count": 0,
+            "history_path": "unused.json",
+        }
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            args = [
+                "--mock", "--benchmark", "v4", "--puzzle-split", "holdout",
+                "--skill-dir", str(self.skill_dir), "--output-dir", directory,
+                "--memory-path", str(Path(directory) / "memory.json"),
+            ]
+            with patch.object(run, "run_ablation_matrix", return_value={"markdown_table": ""}) as ablation:
+                self.assertEqual(run.main(["--mode", "ablation", *args]), 0)
+            with patch.object(run, "RSIEvolutionLoop") as rsi:
+                rsi.return_value.run.return_value = rsi_report
+                self.assertEqual(run.main(["--mode", "rsi", *args]), 0)
+
+                for config in (ablation.call_args.kwargs, rsi.call_args.kwargs):
+                    self.assertEqual(len(config["puzzles"]), 28)
+                    self.assertTrue(all(puzzle.split == "holdout" for puzzle in config["puzzles"]))
+                    self.assertEqual(config["skill_library"].get("urgent_defense").version, "2.0")
+
+                self.assertEqual(len(rsi.call_args.kwargs["development_puzzles"]), 16)
+                self.assertEqual(len(rsi.call_args.kwargs["regression_puzzles"]), 6)
+                chosen = ablation.call_args.kwargs["puzzles"][-1].puzzle_id
+                selection = ["--puzzle-id", chosen, "--max-puzzles", "1"]
+                self.assertEqual(run.main(["--mode", "rsi", *args, *selection]), 0)
+                self.assertEqual([p.puzzle_id for p in rsi.call_args.kwargs["puzzles"]], [chosen])
+
+    def test_live_and_human_build_the_engine_with_the_selected_cards(self):
+        record = GameRecord(game_id="test", black_agent="black", white_agent="white", winner=0, total_moves=0)
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            args = [
+                "--mock", "--skill-dir", str(self.skill_dir), "--output-dir", directory,
+                "--memory-path", str(Path(directory) / "memory.json"),
+            ]
+            for mode in ("live", "human"):
+                with self.subTest(mode=mode), patch.object(run, "run_match", return_value=record) as match:
+                    self.assertEqual(run.main(["--mode", mode, *args]), 0)
+                    library = match.call_args.kwargs["black_agent"].skill_router.library
+                    self.assertEqual(library.library_dir, self.skill_dir)
+                    self.assertEqual(library.get("urgent_defense").version, "2.0")
+
+    def test_ablation_archives_paired_games_and_selected_gomocup_cases(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
+            args = [
+                "--mode", "ablation", "--mock", "--benchmark", "gomocup", "--max-puzzles", "1",
+                "--configs", "M0,M4", "--num-games", "2", "--seed", "37", "--forcing-proof",
+                "--skill-dir", str(self.skill_dir), "--output-dir", directory,
+            ]
+            with patch.object(run, "_build_opponent", wraps=run._build_opponent) as build_opponent:
+                self.assertEqual(run.main(args), 0)
+            self.assertEqual([call.kwargs["seed"] for call in build_opponent.call_args_list], [37] * 4)
+            report = json.loads((Path(directory) / "ablation_report.json").read_text())
+            root = Path(report["run_dir"])
+            self.assertEqual(report["evaluation"]["benchmark"], "gomocup")
+            planned_ids = report["evaluation"]["puzzle_ids"]
+            self.assertEqual(len(planned_ids), 1)
+            self.assertFalse(report["results"]["M0"]["settings"]["forcing_proof"])
+            self.assertTrue(report["results"]["M4"]["settings"]["forcing_proof"])
+            for entry in report["results"].values():
+                puzzles = json.loads((root / entry["puzzles"]["file"]).read_text())
+                self.assertEqual([row["puzzle_id"] for row in puzzles["results"]], planned_ids)
+                games = entry["arena"]["game_summaries"]
+                self.assertEqual([(game["seed"], game["our_side"]) for game in games], [(37, "X"), (37, "O")])
+                for game in games:
+                    files = game["files"]
+                    record = json.loads((root / files["json"]).read_text())
+                    self.assertEqual(record["total_moves"], len(record["turns"]))
+                    self.assertEqual(record["metadata"]["seed"], 37)
+                    self.assertIn("第 1 手", (root / files["txt"]).read_text())
+                    self.assertIn("const GAME_DATA = ", (root / files["html"]).read_text())
+
+    def test_ablation_keeps_completed_evidence_when_a_game_or_puzzle_fails(self):
+        from src.core.engine import GomokuHarnessEngine
+        from src.core.llm_client import LLMRequestError
+
+        choose = GomokuHarnessEngine.choose_move_for_objective
+
+        def fail_second_puzzle(engine, *args, **kwargs):
+            if puzzle_runner.call_count == 2:
+                raise LLMRequestError("injected puzzle timeout")
+            return choose(engine, *args, **kwargs)
+
+        def fail_second_game(*args, **kwargs):
+            if game_runner.call_count == 2:
+                raise LLMRequestError("injected game timeout")
+            return run_match(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            args = [
+                "--mode", "ablation", "--mock", "--benchmark", "v4", "--puzzle-split", "holdout", "--max-puzzles", "2",
+                "--configs", "M4", "--num-games", "2", "--output-dir", directory,
+            ]
+            with patch.object(GomokuHarnessEngine, "choose_move_for_objective", autospec=True,
+                              side_effect=fail_second_puzzle) as puzzle_runner:
+                with patch("src.arena.evaluator.run_match", side_effect=fail_second_game) as game_runner:
+                    self.assertEqual(run.main(args), 1)
+
+            report = json.loads((Path(directory) / "ablation_report.json").read_text())
+            root = Path(report["run_dir"])
+            entry = report["results"]["M4"]
+            self.assertEqual(report["status"], "incomplete")
+            self.assertEqual(entry["puzzles"]["api_errors"], 1)
+            self.assertEqual(entry["puzzles"]["completed"], 1)
+            self.assertEqual(entry["arena"]["total_games"], 1)
+            game, = entry["arena"]["game_summaries"]
+            self.assertTrue(all((root / filename).is_file() for filename in game["files"].values()))
+            self.assertEqual([failure["stage"] for failure in entry["errors"]], ["puzzles", "arena"])
+
+    def test_invalid_inputs_exit_before_creating_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "results"
+            args = ["--mode", "ablation", "--mock", "--output-dir", str(output)]
+            for invalid_args, message in (
+                (["--skill-dir", str(output)], "is not a directory"),
+                (["--skill-dir", directory], "contains no Markdown cards"),
+                (["--benchmark", "v4", "--puzzle-split", "holdout", "--puzzle-id", "diag_01"], "outside the selected split"),
+            ):
+                with self.subTest(invalid_args=invalid_args), redirect_stderr(io.StringIO()) as errors:
+                    self.assertEqual(run.main([*args, *invalid_args]), 2)
+                    self.assertIn(message, errors.getvalue())
+                    self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":
