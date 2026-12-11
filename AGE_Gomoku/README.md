@@ -12,3 +12,5 @@
 - B 的独立 [v4 真实模型结果](reports/v4_live_validation/paired_summary.json) 固定关闭记忆。C 做记忆消融时固定同一 Skill 版本和路由，仅切换记忆，按同一盘面配对。独立回归题的账与主评测分开。
 - [v4 题库](benchmarks/puzzles/puzzles_v4.json) 每题含棋谱来源和原局编号。需要从开发棋局提炼记忆时用 `split=dev`，其余测试棋局及其对称变换留在评测侧，避免记忆库直接命中原题。
 
+
+- [Gomocup 2026 B 基线交接](reports/gomocup_2026/README.md) 提供冻结的 48 题、逐题三组结果和复跑入口。C 做同题记忆消融时，固定 B 的 Skill 设置，只切换记忆，按 `puzzle_id` 配对。
