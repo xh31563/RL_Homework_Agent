@@ -8,10 +8,14 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from copy import deepcopy
+import hashlib
 import inspect
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile, mkdtemp
 import time
+from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 import uuid
 
@@ -25,6 +29,15 @@ from src.arena.opponents import (
 from src.common.schemas import GameRecord, PuzzleCase, TurnTrace
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
+
+ABLATION_CONFIGS = {
+    "M0": ("Option3_Baseline", "none", False, False),
+    "M1": ("Core_Tools", "none", False, False),
+    "M2": ("Plus_SafetyGate", "none", True, False),
+    "M3": ("Static_Skills", "all", True, False),
+    "M4": ("Dynamic_Skills", "dynamic", True, False),
+    "M5": ("Full_AGE_Gomoku", "dynamic", True, True),
+}
 
 
 def _create_board() -> Any:
@@ -354,10 +367,10 @@ def _call_factory(factory: Callable[..., Any], game_idx: int) -> Any:
             for p in sig.parameters.values()
             if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
         ]
-        if len(params) >= 1:
-            return factory(game_idx)
     except (TypeError, ValueError):
-        pass
+        return factory()
+    if params:
+        return factory(game_idx)
     return factory()
 
 
@@ -369,6 +382,7 @@ def run_series(
     candidate_radius: int = 2,
     log_dir: Optional[str] = None,
     verbose: bool = False,
+    on_game: Optional[Callable[[GameRecord, Dict[str, Any]], None]] = None,
 ) -> Dict[str, Any]:
     """Run a multi-game series (optionally swapping Black/White) and aggregate metrics.
 
@@ -380,6 +394,7 @@ def run_series(
         candidate_radius: Candidate search radius passed to `run_match`.
         log_dir: Optional directory where per-game `.txt` logs are saved.
         verbose: Whether to print board states during play.
+        on_game: Optional callback to persist each completed record with its summary.
 
     Returns:
         Aggregated statistics dictionary including `win_rate`, `as_black`, `as_white`,
@@ -455,6 +470,8 @@ def run_series(
                 "total_moves": rec.total_moves,
             }
         )
+        if on_game is not None:
+            on_game(rec, game_summaries[-1])
 
     total_games = max(len(records), 1)
     black_stats["win_rate"] = round(black_stats["wins"] / black_stats["games"], 4) if black_stats["games"] else 0.0
@@ -482,6 +499,35 @@ def run_series(
     }
 
 
+def _write_ablation_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        pending = Path(stream.name)
+    try:
+        pending.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def _input_hash(value: Any) -> str:
+    serialized = json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(serialized).hexdigest()
+
+
+def _archive_ablation_game(
+    record: GameRecord, summary: Dict[str, Any], directory: Path, run_dir: Path
+) -> None:
+    from src.viz.html_replay import export_game_html
+
+    stem = directory / record.game_id
+    paths = {suffix: stem.with_suffix(f".{suffix}") for suffix in ("txt", "json", "html")}
+    summary["files"] = {extension: path.relative_to(run_dir).as_posix() for extension, path in paths.items()}
+    record.metadata["log_path"] = summary["files"]["txt"]
+    _write_ablation_json(paths["json"], record.to_dict())
+    export_game_html(record, str(paths["html"]))
+
+
 def run_ablation_matrix(
     llm_client_factory: Callable[[], Any],
     skill_library: Optional[Any] = None,
@@ -492,172 +538,209 @@ def run_ablation_matrix(
     configs: Optional[List[str]] = None,
     candidate_radius: int = 2,
     output_json_path: Optional[str] = None,
+    *,
+    seed: int = 26,
+    forcing_proof: bool = False,
+    evaluation_config: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Orchestrate layered M0..M5 ablation study across puzzles and arena opponents.
+    """Evaluate M0–M5 against the same puzzles and paired match plan.
 
-    Configurations:
-    - M0: Option 3 baseline (1-ply simulate + unverified revision)
-    - M1: Core Perception + Multi-Ply Tools (no Safety Gate, no Skills, no Memory)
-    - M2: M1 + Verified Safety Gate
-    - M3: M2 + Static Skills (all skills injected)
-    - M4: M2 + Dynamic Routed Skills (context-aware top-2 skills)
-    - M5: Full AGE-Gomoku (M4 + D4 Canonical Episodic Memory)
+    The opponent factory receives a pair index. Construct a fresh opponent per
+    call, with the same seed for both colors in that pair.
     """
+    from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
+    from benchmarks.puzzles.skill_experiment import score_completed, summarize_results
     from src.core.engine import GomokuHarnessEngine
+    from src.skills.loader import SkillLibrary
     from src.skills.router import SkillRouter
 
-    selected = configs or ["M0", "M1", "M2", "M3", "M4", "M5"]
+    selected = configs or list(ABLATION_CONFIGS)
+    if len(set(selected)) != len(selected) or any(tag not in ABLATION_CONFIGS for tag in selected):
+        raise ValueError(f"Expected distinct ablation configs from {', '.join(ABLATION_CONFIGS)}.")
+    if num_games < 0 or num_games % 2:
+        raise ValueError("Ablation games must be zero or a positive even number.")
 
-    def make_agent(tag: str) -> Any:
+    output = Path(output_json_path).resolve() if output_json_path else None
+    run_dir = None
+    history = None
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        run_dir = Path(mkdtemp(prefix="run_", dir=output.parent))
+        history = run_dir / output.name
+
+    skill_snapshot = skill_library.snapshot() if skill_library is not None else {}
+    if run_dir is not None and skill_library is not None:
+        skill_library = SkillLibrary(str(run_dir / "skills"))
+        skill_library.restore(skill_snapshot)
+
+    memory = deepcopy(memory_store)
+    if memory is not None:
+        memory.store_path = None
+    memory_reader = SimpleNamespace(retrieve=memory.retrieve) if memory is not None else None
+    memory_snapshot = {
+        "patch_size": memory.patch_size if memory is not None else None,
+        "cases": [case.to_dict() for case in memory.cases] if memory is not None else [],
+    }
+    puzzle_snapshot = [puzzle.to_dict() for puzzle in puzzles] if puzzles is not None else []
+    pair_seeds = [seed + pair for pair in range(num_games // 2)]
+    game_plan = [
+        {"game_index": idx, "pair": idx // 2 + 1, "seed": pair_seeds[idx // 2], "our_side": "X" if idx % 2 == 0 else "O"}
+        for idx in range(num_games)
+    ]
+    opponents = opponent_factory or (lambda pair: RuleGreedyOpponent(seed=pair_seeds[pair]))
+    if run_dir is not None:
+        _write_ablation_json(run_dir / "puzzle_inputs.json", puzzle_snapshot)
+
+    def options(tag: str) -> Dict[str, Any]:
+        name, mode, safety, use_memory = ABLATION_CONFIGS[tag]
+        return {
+            "name": f"{tag}_{name}",
+            "agent": "option3_adapter" if tag == "M0" else "age_gomoku",
+            "uses_puzzle_objective_when_present": tag != "M0",
+            "simulation_depth": 1 if tag == "M0" else 2,
+            "fast_path": tag != "M0",
+            "safety_gate": safety,
+            "skill_mode": mode if skill_library is not None else "none",
+            "memory_enabled": use_memory and memory_reader is not None,
+            "forcing_proof": tag != "M0" and forcing_proof,
+        }
+
+    def make_agent(tag: str, settings: Dict[str, Any]) -> Any:
         client = llm_client_factory()
         if tag == "M0":
-            return BaselineOption3HarnessOpponent(client, name="M0_Option3_Baseline")
-        if tag == "M1":
-            eng = GomokuHarnessEngine(
-                llm_client=client,
-                skill_router=None,
-                memory_store=None,
-                enable_fast_path=True,
-                enable_tools=True,
-                enable_safety_gate=False,
-                enable_skills=False,
-                enable_memory=False,
-                candidate_radius=candidate_radius,
-            )
-            setattr(eng, "name", "M1_Core_Tools")
-            return eng
-        if tag == "M2":
-            eng = GomokuHarnessEngine(
-                llm_client=client,
-                skill_router=None,
-                memory_store=None,
-                enable_fast_path=True,
-                enable_tools=True,
-                enable_safety_gate=True,
-                enable_skills=False,
-                enable_memory=False,
-                candidate_radius=candidate_radius,
-            )
-            setattr(eng, "name", "M2_Plus_SafetyGate")
-            return eng
-        if tag == "M3":
-            router = SkillRouter(library=skill_library, mode="all") if skill_library is not None else None
-            eng = GomokuHarnessEngine(
-                llm_client=client,
-                skill_router=router,
-                memory_store=None,
-                enable_fast_path=True,
-                enable_tools=True,
-                enable_safety_gate=True,
-                enable_skills=True,
-                enable_memory=False,
-                candidate_radius=candidate_radius,
-            )
-            setattr(eng, "name", "M3_Static_Skills")
-            return eng
-        if tag == "M4":
-            router = SkillRouter(library=skill_library, mode="dynamic") if skill_library is not None else None
-            eng = GomokuHarnessEngine(
-                llm_client=client,
-                skill_router=router,
-                memory_store=None,
-                enable_fast_path=True,
-                enable_tools=True,
-                enable_safety_gate=True,
-                enable_skills=True,
-                enable_memory=False,
-                candidate_radius=candidate_radius,
-            )
-            setattr(eng, "name", "M4_Dynamic_Skills")
-            return eng
-        if tag == "M5":
-            router = SkillRouter(library=skill_library, mode="dynamic") if skill_library is not None else None
-            eng = GomokuHarnessEngine(
-                llm_client=client,
-                skill_router=router,
-                memory_store=memory_store,
-                enable_fast_path=True,
-                enable_tools=True,
-                enable_safety_gate=True,
-                enable_skills=True,
-                enable_memory=memory_store is not None,
-                candidate_radius=candidate_radius,
-            )
-            setattr(eng, "name", "M5_Full_AGE_Gomoku")
-            return eng
-        raise ValueError(f"Unknown ablation config tag: {tag!r}")
-
-    eval_puzzles_fn = None
-    if puzzles is not None:
-        from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
-
-        eval_puzzles_fn = evaluate_puzzles
-
-    results: Dict[str, Any] = {}
-    md_rows = [
-        "| Config | Puzzle Exact | Puzzle Acceptable | Arena Win Rate | Arena W-L-D | Avg Moves | Total Tokens |",
-        "| --- | ---: | ---: | ---: | :---: | ---: | ---: |",
-    ]
-
-    for tag in selected:
-        entry: Dict[str, Any] = {"config": tag}
-        puzzle_exact = 0.0
-        puzzle_acc = 0.0
-        puzzle_tokens = 0
-
-        if puzzles is not None and eval_puzzles_fn is not None:
-            agent = make_agent(tag)
-            p_res = eval_puzzles_fn(agent, puzzles=puzzles)
-            puzzle_exact = float(p_res.get("accuracy", 0.0))
-            puzzle_acc = float(p_res.get("acceptable_accuracy", 0.0))
-            puzzle_tokens = int(p_res.get("token_usage", {}).get("total_tokens", 0))
-            entry["puzzles"] = {
-                "total": p_res.get("total", len(puzzles)),
-                "exact_hits": p_res.get("exact_hits", 0),
-                "acceptable_hits": p_res.get("acceptable_hits", 0),
-                "accuracy": round(puzzle_exact, 4),
-                "acceptable_accuracy": round(puzzle_acc, 4),
-                "by_category": p_res.get("by_category", {}),
-                "token_usage": p_res.get("token_usage", {}),
-                "avg_latency_ms": p_res.get("avg_latency_ms", 0.0),
-            }
-
-        arena_win = 0.0
-        wld = "-"
-        avg_moves = 0.0
-        arena_tokens = 0
-        if num_games > 0:
-            opp_fac = opponent_factory or (lambda idx: RuleGreedyOpponent(seed=26 + idx))
-            s_res = run_series(
-                agent_factory=lambda idx, _t=tag: make_agent(_t),
-                opponent_factory=opp_fac,
-                num_games=num_games,
-                swap_sides=True,
-                candidate_radius=candidate_radius,
-            )
-            arena_win = float(s_res["win_rate"])
-            wld = f"{s_res['wins']}-{s_res['losses']}-{s_res['draws']}"
-            avg_moves = float(s_res["avg_moves"])
-            arena_tokens = int(s_res["total_tokens"])
-            entry["arena"] = {k: v for k, v in s_res.items() if k != "records"}
-
-        results[tag] = entry
-        md_rows.append(
-            f"| {tag} | {puzzle_exact * 100:.1f}% | {puzzle_acc * 100:.1f}% | "
-            f"{arena_win * 100:.1f}% | {wld} | {avg_moves:.1f} | {puzzle_tokens + arena_tokens} |"
+            return BaselineOption3HarnessOpponent(client, name=settings["name"])
+        mode = settings["skill_mode"]
+        router = SkillRouter(library=skill_library, mode=mode) if mode != "none" else None
+        engine = GomokuHarnessEngine(
+            llm_client=client,
+            skill_router=router,
+            memory_store=memory_reader if settings["memory_enabled"] else None,
+            enable_fast_path=settings["fast_path"],
+            enable_tools=True,
+            enable_safety_gate=settings["safety_gate"],
+            enable_skills=router is not None,
+            enable_memory=settings["memory_enabled"],
+            enable_forcing_proof=settings["forcing_proof"],
+            candidate_radius=candidate_radius,
+            sim_depth=settings["simulation_depth"],
         )
+        engine.name = settings["name"]
+        return engine
 
+    rows = [
+        "| Config | Puzzle Exact | Puzzle Acceptable | Arena Win Rate | Arena W-L-D | Avg Moves | Total Tokens | Status |",
+        "| --- | ---: | ---: | ---: | --- | ---: | ---: | --- |",
+    ]
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "status": "running",
         "configs": selected,
-        "results": results,
-        "markdown_table": "\n".join(md_rows),
+        "evaluation": {
+            **(evaluation_config or {}),
+            "arena_candidate_radius": candidate_radius,
+            "puzzle_candidates": "board_candidates (fixed puzzle runner protocol)",
+            "game_plan": game_plan,
+            "puzzle_ids": [puzzle["puzzle_id"] for puzzle in puzzle_snapshot],
+            "selected_puzzles_sha256": _input_hash(puzzle_snapshot),
+            "puzzle_inputs": "puzzle_inputs.json" if run_dir is not None else None,
+            "skill_sha256": _input_hash(skill_snapshot),
+            "skill_snapshot": "skills" if run_dir is not None and skill_library is not None else None,
+            "skill_versions": {card.skill_id: card.version for card in skill_library.list_skills()}
+            if skill_library is not None else {},
+            "memory_sha256": _input_hash(memory_snapshot),
+            "memory_cases": len(memory_snapshot["cases"]),
+        },
+        "results": {},
+        "markdown_table": "\n".join(rows),
     }
+    if history is not None:
+        report.update(run_dir=str(run_dir), output_json_path=str(history))
+        _write_ablation_json(history, report)
 
-    if output_json_path:
-        out = Path(output_json_path).resolve()
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        report["output_json_path"] = str(out)
+    for tag in selected:
+        settings = options(tag)
+        entry = {"config": tag, "settings": settings, "status": "completed", "errors": []}
+        run_games = []
+        exact_score = acceptable_score = "-"
 
+        if puzzles is not None:
+            try:
+                raw = evaluate_puzzles(make_agent(tag, settings), puzzles=puzzles)
+            except Exception as exc:
+                entry["errors"].append({"stage": "puzzles", "error": f"{type(exc).__name__}: {exc}"})
+            else:
+                cases = raw["results"]
+                counts = summarize_results(cases)
+                summary = {**counts, "token_usage": raw["token_usage"], "avg_latency_ms": raw["avg_latency_ms"]}
+                score_completed(summary, counts)
+                by_category = {}
+                for category in raw["by_category"]:
+                    category_counts = summarize_results([case for case in cases if case["category"] == category])
+                    score_completed(category_counts, category_counts)
+                    by_category[category] = category_counts
+                summary["by_category"] = by_category
+                summary["requested"] = len(puzzles)
+                entry["puzzles"] = summary
+                error_ids = [case["puzzle_id"] for case in cases if case["outcome"] == "error"]
+                row_ids = [case["puzzle_id"] for case in cases]
+                if error_ids or row_ids != report["evaluation"]["puzzle_ids"]:
+                    entry["errors"].append({"stage": "puzzles", "failed_puzzle_ids": error_ids})
+                completed = counts["completed"]
+                if completed:
+                    exact_score = f"{counts['exact_hits']}/{completed}"
+                    acceptable_score = f"{counts['acceptable_hits']}/{completed}"
+                if run_dir is not None:
+                    relative = f"{tag}/puzzles.json"
+                    summary["file"] = relative
+                    _write_ablation_json(run_dir / relative, {"summary": summary, "results": cases})
+
+        def record_game(record: GameRecord, summary: Dict[str, Any]) -> None:
+            plan = game_plan[len(run_games)]
+            summary.update(plan)
+            record.metadata.update(plan)
+            record.metadata["ablation_config"] = tag
+            if run_dir is not None:
+                _archive_ablation_game(record, summary, run_dir / tag / "games", run_dir)
+            run_games.append(summary)
+
+        if num_games:
+            try:
+                series = run_series(
+                    agent_factory=lambda _idx: make_agent(tag, settings),
+                    opponent_factory=lambda idx: _call_factory(opponents, idx // 2),
+                    num_games=num_games,
+                    swap_sides=True,
+                    candidate_radius=candidate_radius,
+                    log_dir=str(run_dir / tag / "games") if run_dir is not None else None,
+                    on_game=record_game,
+                )
+            except Exception as exc:
+                entry["errors"].append(
+                    {"stage": "arena", "game": game_plan[len(run_games)], "error": f"{type(exc).__name__}: {exc}"}
+                )
+                entry["arena"] = {"requested": num_games, "total_games": len(run_games), "game_summaries": run_games}
+            else:
+                entry["arena"] = {key: value for key, value in series.items() if key != "records"}
+
+        if entry["errors"]:
+            entry["status"] = "incomplete"
+        report["results"][tag] = entry
+        arena = entry.get("arena", {})
+        win_rate = f"{arena['win_rate'] * 100:.1f}%" if "win_rate" in arena else "-"
+        wld = f"{arena['wins']}-{arena['losses']}-{arena['draws']}" if "wins" in arena else "-"
+        avg_moves = f"{arena['avg_moves']:.1f}" if "avg_moves" in arena else "-"
+        puzzle_tokens = entry.get("puzzles", {}).get("token_usage", {}).get("total_tokens", 0)
+        tokens = puzzle_tokens + arena.get("total_tokens", 0)
+        rows.append(
+            f"| {tag} | {exact_score} | {acceptable_score} | {win_rate} | {wld} | "
+            f"{avg_moves} | {tokens} | {entry['status']} |"
+        )
+        report["markdown_table"] = "\n".join(rows)
+        if history is not None:
+            _write_ablation_json(history, report)
+
+    report["status"] = "completed" if all(row["status"] == "completed" for row in report["results"].values()) else "incomplete"
+    if history is not None:
+        _write_ablation_json(history, report)
+        _write_ablation_json(output, report)
     return report
