@@ -83,7 +83,7 @@ def _build_engine(
 
 
 def _run_compat_option2(args: argparse.Namespace) -> int:
-    """Prove 100% compatibility with RL26Fall_final_project/Option2/game.py:play_game."""
+    """Prove 100%% compatibility with RL26Fall_final_project/Option2/game.py:play_game."""
     opt2_dir = ROOT.parent / "RL26Fall_final_project" / "Option2"
     if not opt2_dir.exists():
         raise FileNotFoundError(f"Option2 directory not found at {opt2_dir}")
@@ -426,7 +426,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--compat-option2",
         action="store_true",
-        help="Run directly via RL26Fall_final_project/Option2/game.py:play_game to verify 100% compatibility",
+        help="Run directly via RL26Fall_final_project/Option2/game.py:play_game to verify 100%% compatibility",
     )
     parser.add_argument(
         "--opponent",
