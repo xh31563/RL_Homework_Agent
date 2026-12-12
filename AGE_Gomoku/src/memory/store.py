@@ -15,6 +15,9 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from src.common.schemas import BoardContext, MemoryCase, MemoryHint, ThreatSummary
 from src.memory.blunder_critic import coord_to_xy, xy_to_coord
+from src.memory.rendering import render_lesson
+from src.memory.validation import verify_advice
+from src.memory.lessons import conditional_lessons
 from src.memory.symmetry_d4 import (
     apply_transform_patch,
     canonicalize_patch,
@@ -135,11 +138,16 @@ class EpisodicMemoryStore:
         self,
         store_path: Optional[str] = None,
         patch_size: int = 9,
+        verify_current: bool = False,
+        enable_conditional_lessons: bool = True,
     ) -> None:
         if patch_size <= 0 or patch_size % 2 == 0:
             raise ValueError(f"patch_size must be a positive odd integer, got {patch_size}")
         self.store_path: Optional[str] = store_path
         self.patch_size: int = patch_size
+        self.verify_current = bool(verify_current)
+        self.enable_conditional_lessons = bool(enable_conditional_lessons)
+        self.last_diagnostics: Dict[str, Any] = {}
         self.cases: List[MemoryCase] = []
         self._dedup_keys: Set[Tuple[str, Tuple[int, int]]] = set()
         if self.store_path and os.path.exists(self.store_path):
@@ -245,6 +253,23 @@ class EpisodicMemoryStore:
         top_k: int = 2,
         min_similarity: float = 0.65,
     ) -> MemoryHint:
+        return self._retrieve(ctx, top_k, min_similarity, self.verify_current)
+
+    def retrieve_verified(self, ctx: BoardContext, top_k: int = 2,
+                          min_similarity: float = 0.65) -> MemoryHint:
+        """Production engine path; standalone geometric retrieval remains compatible."""
+        hint = self._retrieve(ctx, top_k, min_similarity, True)
+        if hint.matched_case_ids:
+            self.last_diagnostics["retrieval_kind"] = "geometric_case"
+            return hint
+        if self.enable_conditional_lessons:
+            hint, diagnostics = conditional_lessons(ctx, self.cases, top_k)
+            self.last_diagnostics.update(diagnostics)
+            self.last_diagnostics["accepted"] = len(hint.matched_case_ids)
+        return hint
+
+    def _retrieve(self, ctx: BoardContext, top_k: int, min_similarity: float,
+                  verify_current: bool) -> MemoryHint:
         """Retrieve symmetry-matched blunder warnings mapped to exact global coordinates.
 
         检索流程：
@@ -253,6 +278,8 @@ class EpisodicMemoryStore:
         3. 计算补丁加权相似度与威胁标签 Jaccard 混合得分；
         4. 对命中的 Top-K 记忆案例执行逆 D4 变换，将历史失误点与建议点精确映射回当前棋盘坐标并校验边界合法性。
         """
+        self.last_diagnostics = {"candidate_cases": 0, "accepted": 0, "rejected": [],
+                                 "validation_enabled": verify_current}
         if not self.cases or top_k <= 0:
             return MemoryHint()
 
@@ -321,16 +348,19 @@ class EpisodicMemoryStore:
         if not best_per_case:
             return MemoryHint()
 
+        self.last_diagnostics["candidate_cases"] = len(best_per_case)
         ranked = sorted(
             best_per_case.values(),
             key=lambda item: (-item[0], -item[1], item[4].case_id),
-        )[:top_k]
+        )[:max(top_k, top_k * 4)]
 
         matched_ids: List[str] = []
         mapped_warnings: List[str] = []
         prompt_lines: List[str] = [
             "[Episodic Memory Warnings — D4-Symmetric Past Blunders]"
         ]
+        allowed = set(ctx.candidates) if ctx.candidates else None
+        verification_cache: Dict[str, Any] = {}
 
         for idx, (hybrid_sim, p_sim, fxy, best_t, case) in enumerate(ranked, start=1):
             bad_xy = self._map_local_to_global(
@@ -354,6 +384,23 @@ class EpisodicMemoryStore:
                 if ctx.board_matrix[better_xy[0]][better_xy[1]] == 0:
                     better_coord = xy_to_coord(better_xy[0], better_xy[1], board_size)
 
+            # A legal board cell may still be outside a caller's restricted pool.
+            if allowed is not None:
+                if bad_coord not in allowed:
+                    bad_coord = None
+                if better_coord not in allowed:
+                    better_coord = None
+
+            evidence = None
+            if verify_current:
+                validation = verify_advice(ctx, case, bad_coord, better_coord, verification_cache)
+                if not validation["accepted"]:
+                    self.last_diagnostics["rejected"].append({"case_id": case.case_id,
+                                                              "reason": validation["reason"]})
+                    continue
+                bad_coord, better_coord = validation["bad"], validation["better"]
+                evidence = validation["evidence"]
+
             action_parts: List[str] = []
             if bad_coord is not None and ctx.board_matrix[bad_xy[0]][bad_xy[1]] == 0:
                 action_parts.append(f"AVOID {bad_coord}")
@@ -363,10 +410,15 @@ class EpisodicMemoryStore:
             if better_coord is not None:
                 action_parts.append(f"CONSIDER {better_coord}")
 
+            if not action_parts:
+                continue
+
+            failure_reason, lesson_rule = render_lesson(case, bad_coord, better_coord)
+
             action_str = "; ".join(action_parts) if action_parts else "Tactical caution"
             warning = (
                 f"{action_str} (sim={hybrid_sim:.2f}, tags={','.join(case.threat_tags)}): "
-                f"{case.failure_reason}"
+                f"{failure_reason}"
             )
             matched_ids.append(case.case_id)
             mapped_warnings.append(warning)
@@ -374,15 +426,21 @@ class EpisodicMemoryStore:
             prompt_lines.append(
                 f"{idx}. [{case.case_id} | sim={hybrid_sim:.2f} (patch={p_sim:.2f})] {action_str}"
             )
-            if case.failure_reason:
-                prompt_lines.append(f"   - Failure: {case.failure_reason}")
-            if case.lesson_rule:
-                prompt_lines.append(f"   - Lesson: {case.lesson_rule}")
+            if failure_reason:
+                prompt_lines.append(f"   - Failure: {failure_reason}")
+            if lesson_rule:
+                prompt_lines.append(f"   - Lesson: {lesson_rule}")
+            if evidence:
+                prompt_lines.append("   - Current bounded checks: " + json.dumps(evidence, ensure_ascii=False))
+            if len(matched_ids) >= top_k:
+                break
+
+        self.last_diagnostics["accepted"] = len(matched_ids)
 
         return MemoryHint(
             matched_case_ids=matched_ids,
             mapped_warnings=mapped_warnings,
-            prompt_text="\n".join(prompt_lines),
+            prompt_text="\n".join(prompt_lines) if matched_ids else "",
         )
 
     def _pick_best_tying_transform(

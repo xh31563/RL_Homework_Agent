@@ -481,6 +481,7 @@ def simulate_candidates(
     board: object,
     candidate_moves: List[str],
     depth: int = 2,
+    include_branches: bool = False,
 ) -> Dict[str, Dict[str, Any]]:
     """Counterfactually simulate each candidate move using fast play_stone/undo_move.
 
@@ -555,6 +556,7 @@ def simulate_candidates(
             worst_score_for_me = score_after_my
             my_best_followup: Optional[str] = None
             score_after_followup: Optional[float] = None
+            branch_evidence = []
 
             if depth >= 2 and not sim.is_ended():
                 opp_perspective_threats = scan_threats(sim, side=opp_side)
@@ -568,6 +570,7 @@ def simulate_candidates(
                     r_is_fork = reply_str in opp_perspective_threats.my_fork_points
                     sim.play_stone(r_pt)
                     try:
+                        followup_evidence = []
                         if sim.winner == opp_side:
                             eval_score = -100000.0
                             r_wins = True
@@ -601,6 +604,8 @@ def simulate_candidates(
                                         )
                                     finally:
                                         sim.undo_move()
+                                    if include_branches:
+                                        followup_evidence.append({"move": fu_str, "score": round(val, 2)})
                                     if val > best_f_val:
                                         best_f_val = val
                                         f_move = fu_str
@@ -609,6 +614,13 @@ def simulate_candidates(
                                     eval_score = f_score
                     finally:
                         sim.undo_move()
+
+                    if include_branches:
+                        branch_evidence.append({"opponent_reply": reply_str, "opponent_wins": r_wins,
+                                                "opponent_unstoppable": r_unstoppable,
+                                                "my_best_followup": f_move, "score_after_followup": f_score,
+                                                "checked_followups": followup_evidence,
+                                                "bounded_value": round(eval_score, 2)})
 
                     if eval_score < worst_score_for_me:
                         worst_score_for_me = round(eval_score, 2)
@@ -667,6 +679,9 @@ def simulate_candidates(
                 "score_after_followup": score_after_followup,
                 "notes": "; ".join(facts) + ".",
             }
+            if include_branches:
+                results[move_str]["reply_branches"] = branch_evidence
+                results[move_str]["verification_scope"] = "bounded_3ply_max4_replies_max3_followups_not_global_proof"
         finally:
             sim.undo_move()
 

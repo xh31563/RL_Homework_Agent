@@ -129,6 +129,11 @@ class GomokuHarnessEngine:
         candidate_radius: int = 2,
         sim_depth: int = 2,
         enable_forcing_proof: bool = False,
+        enable_memory_validation: bool = True,
+        enable_memory_final_context: bool = True,
+        preserve_memory_candidates: bool = False,
+        continuation_node_budget: int = 0,
+        continuation_max_plies: int = 7,
     ) -> None:
         self.llm_client: LLMClient = llm_client
         self.skill_router: Optional[Any] = skill_router
@@ -141,6 +146,11 @@ class GomokuHarnessEngine:
         self.candidate_radius: int = max(1, int(candidate_radius))
         self.sim_depth: int = max(1, min(3, int(sim_depth)))
         self.enable_forcing_proof = enable_forcing_proof
+        self.enable_memory_validation = enable_memory_validation
+        self.enable_memory_final_context = enable_memory_final_context
+        self.preserve_memory_candidates = bool(preserve_memory_candidates)
+        self.continuation_node_budget = max(0,int(continuation_node_budget))
+        self.continuation_max_plies = max(3,int(continuation_max_plies))
 
         self.last_trace: Optional[TurnTrace] = None
         self.trace_history: List[TurnTrace] = []
@@ -174,7 +184,9 @@ class GomokuHarnessEngine:
         if not self.enable_memory or self.memory_store is None:
             return None
         store = self.memory_store
-        if hasattr(store, "retrieve"):
+        if self.enable_memory_validation and hasattr(store, "retrieve_verified"):
+            res = store.retrieve_verified(ctx)
+        elif hasattr(store, "retrieve"):
             res = store.retrieve(ctx)
         elif hasattr(store, "query"):
             res = store.query(ctx)
@@ -279,13 +291,26 @@ class GomokuHarnessEngine:
         forcing_proofs: Optional[Dict[str, List[str]]] = None,
         objective: str = "",
         skill_hint: str = "",
+        memory_hint: Optional[MemoryHint] = None,
     ) -> str:
         """Assemble Call 2 user prompt with objective counterfactual simulation evidence."""
         side_str = "X (Black)" if ctx.side == 1 else "O (White)"
         sim_json = json.dumps(sim_table, ensure_ascii=False, indent=2)
         objective_text = f"Puzzle objective: {objective}\n\n" if objective else ""
         skill_text = f"{skill_hint}\n\n" if skill_hint else ""
+        memory_text = ""
+        if memory_hint and memory_hint.matched_case_ids and memory_hint.prompt_text.strip():
+            memory_text = (
+                "Transferred memory for the final decision (bounded evidence, not a forced move):\n"
+                + memory_hint.prompt_text.strip() + "\n\n"
+            )
         proof_text = ""
+        plan_instruction = (
+            "Compare preserved baseline candidates with added memory alternatives. "
+            "Inspect reply_branches and my_best_followup after meaningful opponent blocks/counterattacks. "
+            "More branches or a historical analogy alone does not establish a better move. "
+            "A verified forcing win outranks a merely flexible-looking position. "
+        ) if self.preserve_memory_candidates else ""
         if forcing_proofs:
             proof_text = (
                 "Verified forced wins (alternating line, shortest first): "
@@ -299,10 +324,12 @@ class GomokuHarnessEngine:
             f"{proof_text}"
             f"{objective_text}"
             f"{skill_text}"
+            f"{memory_text}"
             f"Objective Counterfactual Simulation Evidence (depth={self.sim_depth}):\n{sim_json}\n\n"
             f"Prioritized Focus Candidates: {', '.join(ctx.focus_candidates)}\n"
             f"All Legal Candidates: {', '.join(ctx.candidates)}\n\n"
             "Task (Step 2 - Final Decision): Weigh the objective simulation evidence above "
+            f"{plan_instruction}"
             "(paying close attention to opp_immediate_wins, opp_reply_wins, opp_reply_creates_unstoppable, "
             "creates_unstoppable_open_four, creates_fork, and score_delta). You may pick from your "
             "proposed candidates or another legal candidate if all proposed moves proved unsafe. "
@@ -429,7 +456,7 @@ class GomokuHarnessEngine:
             ctx=ctx,
             turn_num=turn_num,
             skill_inj=skill_inj,
-            memory_hint=memory_hint,
+            memory_hint=None if self.preserve_memory_candidates else memory_hint,
             propose_multiple=self.enable_tools,
             objective=objective,
             skill_hint=skill_hint,
@@ -474,10 +501,45 @@ class GomokuHarnessEngine:
                     proposed.append(fallback_m)
 
             trace.proposed_moves = list(proposed)
+            trace.baseline_candidates = list(proposed)
+            if self.preserve_memory_candidates:
+                # First request is memory-free in both arms; never evict its candidates.
+                supplements = memory_hint.suggested_moves if memory_hint else []
+                for candidate in supplements:
+                    if candidate in cand_set and candidate not in proposed:
+                        proposed.append(candidate)
+                        trace.memory_added_candidates.append(candidate)
+                    if len(proposed)>=5:
+                        break
+                for candidate in ordered_legal:
+                    if len(proposed)>=min(5,len(ordered_legal)):
+                        break
+                    if candidate not in proposed:
+                        proposed.append(candidate)
+                trace.proposed_moves = list(proposed)
             step1_analysis = str(call1_resp.get("analysis", "")).strip()
 
             # 4. Local Counterfactual Simulation (Anti-Puppet objective evidence)
-            sim_table = simulate_candidates(fb, proposed, depth=self.sim_depth)
+            sim_table = simulate_candidates(fb, proposed, depth=self.sim_depth,
+                                            **({'include_branches':True} if self.preserve_memory_candidates else {}))
+            if self.preserve_memory_candidates:
+                if self.continuation_node_budget:
+                    from src.core.continuations import extend_candidates
+                    extension=extend_candidates(fb,proposed,node_budget=self.continuation_node_budget,
+                                                max_total_plies=self.continuation_max_plies)
+                    for candidate,facts in extension.items():
+                        sim_table[candidate]['extended_continuation']=facts
+                trace.simulation_budget = {'candidate_limit':5,'depth':self.sim_depth,
+                                           'opponent_reply_limit':4,'my_followup_limit':3,
+                                           'actual_candidates':len(proposed)}
+                if self.continuation_node_budget:
+                    trace.simulation_budget.update({'extra_node_cap_per_candidate':self.continuation_node_budget,
+                                                     'requested_total_plies':self.continuation_max_plies})
+                if memory_hint and hasattr(self.memory_store,'validate_with_simulation'):
+                    memory_hint = self.memory_store.validate_with_simulation(memory_hint,sim_table)
+                    trace.memory_plan_evidence = memory_hint.plans
+                    trace.memory_warnings = list(memory_hint.mapped_warnings)
+                    trace.memory_hits = list(memory_hint.matched_case_ids)
             for move in proposed:
                 if move in skill_facts:
                     sim_table[move]["skill_checks"] = skill_facts[move]
@@ -493,6 +555,7 @@ class GomokuHarnessEngine:
                 forcing_proofs=trace.forcing_proofs,
                 objective=objective,
                 skill_hint=skill_hint,
+                memory_hint=memory_hint if self.enable_memory_final_context else None,
             )
             call2_schema = _build_final_schema(ordered_legal)
             call2_resp, u2 = self.llm_client.chat_json(

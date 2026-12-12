@@ -1,0 +1,5846 @@
+{
+  "version": 15,
+  "plans": [
+    {
+      "plan_id": "sol61_train_03_memory_t7_0",
+      "game_id": "train_03_memory",
+      "turn": 7,
+      "side": 1,
+      "canonical_key": "........................................OO.......M.........O..............M..M...",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在主动阶段制造可迫使对手回应的开放三，并让被封堵后仍有延伸手段",
+      "lesson": "进攻点的价值不只在当前成型，还要看对手最强封堵后的后续手段；优先选择能保留主动权的形状。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            0,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1114.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            2
+          ],
+          "followup_local": [
+            4,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4583.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -3
+          ],
+          "followup_local": [
+            4,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3105.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 40386.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "对手封堵后没有可行的连续手段",
+        "候选优势只来自浅层或未覆盖的回复",
+        "开放三没有迫使对手承担防守"
+      ],
+      "source_reason": "工具事实记录实际着法形成开放三；对手随后确实封堵，且候选分析仍给出可行后续，但搜索声明为选择性而非全局证明。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K9",
+        "K8",
+        "H7",
+        "H9",
+        "I8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_03_memory_t13_1",
+      "game_id": "train_03_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "........................................O........OMO.M....OMM.O.....O..M........M",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在紧急防守中封住当前连续威胁，同时保留下一回合的反击选择",
+      "lesson": "多个防守点都能暂时封堵时，应比较最坏分支和延伸后的可玩性，而不是只看立即得分或抢先手。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            -2
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -2,
+            0
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1354.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            -2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2494.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            4,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 687.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            5
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1973.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "封堵后仍出现不可阻挡威胁",
+        "较深延续明显劣于另一封堵点",
+        "搜索未检查对手的强制回复"
+      ],
+      "source_reason": "工具事实显示实际着法阻断了对手的开放三；延伸选择性搜索的结果优于另一主要封堵候选，且该候选分支未报告不可阻挡回复。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G9",
+        "E6",
+        "J9",
+        "L11",
+        "F7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_03_memory_t15_2",
+      "game_id": "train_03_memory",
+      "turn": 15,
+      "side": 1,
+      "canonical_key": "........................................O.................OOOM......MMO......OM..",
+      "patch_size": 9,
+      "first_local": [
+        5,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在无法立即化解全部威胁时，用强制手争取节奏并为下一步必要防守争取时间",
+      "lesson": "正的相对分数和强制回应只证明争取到一拍，不证明局面已经转优；若延伸值持续为负，应把结论降级为暂时性假设。",
+      "branches": [
+        {
+          "opponent_local": [
+            7,
+            5
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            7,
+            5
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1435.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "延伸主线在最坏分支仍明显为负",
+        "节点预算耗尽且未覆盖全部合法回复",
+        "强制手之后仍必须依赖唯一防守才能继续"
+      ],
+      "source_reason": "工具事实显示实际着法确实迫使对手回应，但该着法的延伸结果仍为负，且搜索明确是选择性、预算受限；因此将正的相对分数解释为安全优势是不充分的。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J9",
+        "L11",
+        "F7",
+        "H6",
+        "F6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_03_memory_t17_3",
+      "game_id": "train_03_memory",
+      "turn": 17,
+      "side": 1,
+      "canonical_key": "#########...............................O.........MMOM......M.........MO......OMM",
+      "patch_size": 9,
+      "first_local": [
+        6,
+        4
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "先消除对手可直接升级为必胜形状的唯一关键威胁，再恢复自己的计划",
+      "lesson": "当候选中只有一个能阻止不可阻挡的强制线时，必须优先防守；进攻性或次要封堵的静态评分不能覆盖战术必然性。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            5
+          ],
+          "followup_local": [
+            6,
+            5
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            5,
+            7
+          ],
+          "followup_local": [
+            5,
+            6
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2214.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            6
+          ],
+          "followup_local": [
+            5,
+            7
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -5614.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            8,
+            5
+          ],
+          "followup_local": [
+            6,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2327.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            5
+          ],
+          "followup_local": [
+            8,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 329.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "替代着法留下对手下一手不可阻挡的强制线",
+        "只比较自身形状而未枚举对手强制回复",
+        "把较高的局部进攻分误当作安全"
+      ],
+      "source_reason": "工具事实显示其他候选在对手强制回应后均出现不可阻挡的开放四，而实际着法消除了该类分支；这证明了该回合的局部防守目标。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F7",
+        "H6",
+        "F6",
+        "G5",
+        "G4"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_01_memory_t13_0",
+      "game_id": "train_01_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "###########################......O....M.OMM......OOM........M......O.M........O..",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手形成强制性连续威胁时，优先完成必要封堵，并确保封堵后仍能保留主动权。",
+      "lesson": "面对对手的开放三连或类似强制威胁，不能用普通进攻替代关键防守；应比较封堵后对手的后续资源，选择既消除立即危险又保留自身反击的着法。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            2,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            1,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2697.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            4
+          ],
+          "followup_local": [
+            2,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7956.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4964.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4104.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "忽视对手的开放三连，使其下一手直接形成无法应对的开放四。",
+        "只看自身局部进攻收益，没有验证对手的强制回应。"
+      ],
+      "source_reason": "工具评估该着法得分增量最高，检查分支中未发现对手立即胜利或不可阻挡的后续；其他部分候选则允许对手形成不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J12",
+        "G12",
+        "I12",
+        "I10",
+        "K12"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_01_memory_t23_1",
+      "game_id": "train_01_memory",
+      "turn": 23,
+      "side": 1,
+      "canonical_key": "........................................OOOM..O..O.M....OMMMMO....MOOM....M.OMM..",
+      "patch_size": 9,
+      "first_local": [
+        1,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在阻止对手制造分叉的同时，争取形成自己的连续进攻。",
+      "lesson": "防守关键分叉点时，优先选择能同时限制对手强制手段并制造自身威胁的应手，而不是单纯追求表面上的冲四。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2652.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -1
+          ],
+          "followup_local": [
+            -1,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6839.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 44872.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            5
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 46847.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只进行局部冲击，却放任对手占据核心分叉点。",
+        "未比较对手的最佳反击，导致防守手之后仍被连续先手压制。"
+      ],
+      "source_reason": "工具验证该着法既封锁了对手的核心分叉点，又形成自身开放三连，安全分支表现最佳；另一个看似积极的候选在对手反击后显著恶化。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K11",
+        "K10",
+        "L10",
+        "M9",
+        "M10"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_01_memory_t45_2",
+      "game_id": "train_01_memory",
+      "turn": 45,
+      "side": 1,
+      "canonical_key": "##################.....O........MMO.....OMOOM...MOMMMM..M..MMOM....MOOOO...MMOOOO",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在确认对手没有立即反制后，选择能制造双重进攻并缩短强制胜路线的着法。",
+      "lesson": "进攻阶段应优先寻找能同时产生两类连续威胁的手段，并比较对手最佳防守下的胜负步数，而非只看单一冲四的表面价值。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            3,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            3,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 53037.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只制造单一冲四，让对手轻松应对并获得反先。",
+        "没有检查对手最强回应，误把局部高分候选当作强制胜。"
+      ],
+      "source_reason": "工具给出该着法最高的验证得分，并确认存在最短强制胜路线；对手没有立即胜利或不可阻挡的反击。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F11",
+        "G11",
+        "F10",
+        "F13",
+        "F8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_01_memory_t47_3",
+      "game_id": "train_01_memory",
+      "turn": 47,
+      "side": 1,
+      "canonical_key": "......................M..O....MM.M.M..OOOMMO.OMMMMOO...MOMMOO...OOMOOOM...MMMOO..",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在已有进攻基础上，优先完成不可同时化解的连续威胁。",
+      "lesson": "当局面已经具备强制进攻条件时，应选择能直接建立开放四或多方向分叉的着法，并验证对手所有主要应对是否都无法阻止后续取胜。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            3
+          ],
+          "followup_local": [
+            -1,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 100000.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 100000.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "选择只保留单一进攻方向的着法，使对手获得有效防守时间。",
+        "被局部冲四的数值吸引，却没有确认其后续是否仍然强制。"
+      ],
+      "source_reason": "工具验证该着法得分增量最高，所有检查分支均导向已确认的强制胜，且胜利所需步数短于其他候选。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F10",
+        "F13",
+        "F8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_02_memory_t12_0",
+      "game_id": "train_02_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": ".......................................OOO..M....M.......M..O.......MM........O..",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手已有开放三连并准备扩展时，优先封住关键延伸点，同时选择能保留后续防守与反攻空间的位置。",
+      "lesson": "面对迫近的开放四威胁，先验证对手的强制回应；若某一步能阻止不可逆威胁且其他候选会放任其成型，应优先选择该防守点。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3818.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 398.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1101.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4877.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "忽略对手开放三连的两端延伸可能性",
+        "只比较自身局面收益而未检查对手下一手是否形成不可阻挡的开放四",
+        "选择看似积极但无法覆盖关键延伸方向的落点"
+      ],
+      "source_reason": "工具比较显示该实际选择的最坏分支仍无对手不可阻挡威胁，而多个替代候选会允许对手形成不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "D9",
+        "E10",
+        "C12",
+        "G8",
+        "H7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_02_memory_t14_1",
+      "game_id": "train_02_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": ".............................OOOM.M....MO......M..O.......MM........O.....O......",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "用一个落点同时化解多个方向的连续威胁，并在完成防守后制造自己的强制进攻。",
+      "lesson": "当一个候选点兼具封堵和制造开放三的双重作用时，应优先于只做单向防守或仅追求局部进攻的选择。",
+      "branches": [
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -3,
+            -3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3957.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3591.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -3,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4621.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -3,
+            -3
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5777.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只封堵其中一个威胁而留下另一条强制线路",
+        "选择进攻手段却没有检查对手的开放四回应",
+        "忽视防守落点对自身后续进攻形状的增益"
+      ],
+      "source_reason": "工具事实显示该实际选择是候选中唯一同时阻断主要威胁并形成自身开放三的方案，其他若干候选会让对手获得不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "C12",
+        "G8",
+        "H7",
+        "F12",
+        "B12"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_02_memory_t30_2",
+      "game_id": "train_02_memory",
+      "turn": 30,
+      "side": -1,
+      "canonical_key": "........................................O..M.......O...MMMOOOM..MO.OM....OMO..M..",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在尚未出现立即必胜时，用带有防守价值的强制进攻争取主动，并占据对手潜在关键点。",
+      "lesson": "紧急防守不必机械地选择纯封堵；若主动手段能制造冲四、占据关键防守点且经过回应检查仍无对手立即胜势，应优先保留主动权。",
+      "branches": [
+        {
+          "opponent_local": [
+            7,
+            -3
+          ],
+          "followup_local": [
+            1,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            7,
+            -3
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -681.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "进攻手段没有迫使对手回应",
+        "落点虽有进攻形状却放弃了对手下一手的关键威胁",
+        "只看己方当前评分，未检查对手最强回应后的局面"
+      ],
+      "source_reason": "工具分析给出该实际选择更高的安全强制评分，并确认其制造冲四、占据关键点，所有检查到的对手回应都未形成立即胜势或不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "E11",
+        "B14",
+        "H8",
+        "H10",
+        "F8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_02_memory_t34_3",
+      "game_id": "train_02_memory",
+      "turn": 34,
+      "side": -1,
+      "canonical_key": "........................................OMMM.O..M.OO....O.MO....OMMOO.O..OMO.M...",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "当对手形成开放四或双向延伸的直接威胁时，优先完成必需封堵，再寻找下一轮反击。",
+      "lesson": "面对立即成五风险，强制防守的优先级高于表面上的冲四；必须检查一次防守后对手是否仍保留连续胜着。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            3,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            4
+          ],
+          "followup_local": [
+            3,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1278.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            2
+          ],
+          "followup_local": [
+            3,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1434.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            5
+          ],
+          "followup_local": [
+            4,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1067.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            4
+          ],
+          "followup_local": [
+            4,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1068.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "用自己的冲四替代对对手开放四的直接封堵",
+        "只封住一条线路却忽略同一落点关联的另一条延伸",
+        "没有验证防守后对手的最强回应"
+      ],
+      "source_reason": "工具事实将该实际选择判定为必需防守，并显示其在候选中安全评分和改变量最高；其他主动候选会留下更差的回应结果，另有候选直接允许不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F8",
+        "H11",
+        "E8",
+        "G6",
+        "G7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_04_memory_t10_0",
+      "game_id": "train_04_memory",
+      "turn": 10,
+      "side": -1,
+      "canonical_key": "........................................OO......O.......OMMM......M.........O....",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        -3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "优先消除对手的直接成杀威胁，同时保留后续反击和转守为攻的可能。",
+      "lesson": "应急防守中，先封住唯一的强制威胁通常优于追求主动进攻；若某个防守点能让对手无法立即形成开放四，应优先比较其封堵后的最差分支。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            2
+          ],
+          "followup_local": [
+            0,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            -2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 579.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            -1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1739.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            2
+          ],
+          "followup_local": [
+            3,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1214.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            3,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1215.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点只封住表面威胁，却让对手获得新的双重强制手段",
+        "没有继续检查对手的最强回应和己方的后续衔接"
+      ],
+      "source_reason": "工具评估显示该手消除了对手的开放四威胁，最差已检查分支仍优于其他主要候选。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F6",
+        "K9",
+        "L9",
+        "K8",
+        "K7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_04_memory_t12_1",
+      "game_id": "train_04_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": "........................................O........O.M......O.M.O.....OMM.......O..",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "封住连续棋形的关键端点，避免对手把单一进攻扩展成连续强制手。",
+      "lesson": "面对开放三时，应优先封堵其关键延伸端，并比较封堵后对手最强回应；看似主动的落点若留下同类开放四或更强威胁，不能仅凭当前进攻分数选择。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            1
+          ],
+          "followup_local": [
+            0,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            -1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6698.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3761.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5421.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            -1
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2042.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只关注己方局部连子，忽略对手已有的开放三",
+        "防守后仍留下多个可形成开放四的延伸点"
+      ],
+      "source_reason": "候选证据显示该手在对手最佳回应下的界限值最高，并直接阻断了对手的开放三。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "L9",
+        "K8",
+        "K7",
+        "L7",
+        "M6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_04_memory_t14_2",
+      "game_id": "train_04_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": "................................M.......OO......M.O....O.M.O.....MMO.......O.....",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在无法单纯稳守时制造带有强制性的反击，争取夺回主动权。",
+      "lesson": "当多个防守候选都会让对手取得先手时，应寻找能形成冲四或迫使对手应对的反击点；主动性价值必须结合对手最佳回应后的最差结果衡量。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1257.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "所谓反击不能迫使对手应手，只是制造低价值局部棋形",
+        "忽略对手在反击后的强制反击，导致主动权立即丢失"
+      ],
+      "source_reason": "工具评估中该候选是唯一产生正向分数摆动并形成强制冲四的选择，其他候选的最差分支明显更差。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K7",
+        "L7",
+        "M6",
+        "I11",
+        "J10"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_04_memory_t18_3",
+      "game_id": "train_04_memory",
+      "turn": 18,
+      "side": -1,
+      "canonical_key": "........................................O.................OOOM....O..O....OMMMMO.",
+      "patch_size": 9,
+      "first_local": [
+        1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "eventual_source_loss",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_failure",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在数值评估存在冲突时先核对评价口径，再选择真正改善最差分支的防守点。",
+      "lesson": "不能把单步局面分数、分数增量和对手最佳回应后的分支值混为一谈；若分析结论与候选表中的排序相反，应重新核算，而不是直接宣称某步最优。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            0
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            1,
+            0
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -23715.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -5698.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -5118.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1181.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只依据一个指标下结论，忽略最差分支",
+        "分析文字声称某候选领先，但表中其他候选的增量或最差值更好",
+        "没有区分局面静态分数与对手强制回应后的结果"
+      ],
+      "source_reason": "提供的分析称该手在多个指标上领先，但候选证据中的分数增量和最差分支排序并不支持这一说法，说明评估口径或读取存在不一致。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J10",
+        "I10",
+        "H11",
+        "I12",
+        "I8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_05_memory_t11_0",
+      "game_id": "train_05_memory",
+      "turn": 11,
+      "side": 1,
+      "canonical_key": "........................................O.......MOM......OO.M.....M.OM...........",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手同时制造开放三和纵向压力时，选择能覆盖主要威胁并保留后续防守资源的点。",
+      "lesson": "紧急防守不应只看单一棋型，应优先选择能同时压制多类威胁、且被对手继续施压后仍有应对手段的落点。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            0,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            -2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1318.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            0
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1298.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -3
+          ],
+          "followup_local": [
+            3,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 901.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            0,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 181.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只封住一条威胁而放任另一条形成不可阻挡的开放四",
+        "防守点虽能局部应对，却使后续所有防守资源同时失效"
+      ],
+      "source_reason": "候选比较显示该点没有对手立即胜利或不可阻挡开放四，安全性和有界评估均优于其他多数防守点。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H6",
+        "H4",
+        "K7",
+        "G8",
+        "I7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_05_memory_t13_1",
+      "game_id": "train_05_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "#########...............................O........MOM......MOOO.....O.M......MM...",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手的斜向开放三即将升级时，以防守兼具自身发展性的方式争取主动权。",
+      "lesson": "面对迫近的开放三，应优先选择既切断关键连续线、又能改善自身棋形的防守，而不是单纯远端补位。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            -1
+          ],
+          "followup_local": [
+            3,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1083.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1061.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            4
+          ],
+          "followup_local": [
+            2,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1062.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            5
+          ],
+          "followup_local": [
+            2,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3500.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点未切断对手的关键连续线",
+        "为了局部进攻而忽略对手下一步形成不可阻挡开放四的可能"
+      ],
+      "source_reason": "工具评估中该点得分增益最高，多个回复分支都没有对手不可阻挡威胁，并且还能形成自身后续发展。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K7",
+        "G8",
+        "I7",
+        "G5",
+        "F9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_05_memory_t19_2",
+      "game_id": "train_05_memory",
+      "turn": 19,
+      "side": 1,
+      "canonical_key": "........................................O..M....O..O....OMMOM.....OOMM.....MOM...",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在多条威胁交错时，封锁最紧迫的连续线并保持对其他潜在威胁的兼顾能力。",
+      "lesson": "当多个防守点数值接近时，应优先选择能同时降低主要威胁、避免对手获得双重开放四机会的方案，而非仓促追求己方冲四。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            -2
+          ],
+          "followup_local": [
+            6,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -4
+          ],
+          "followup_local": [
+            1,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2079.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -3221.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            4,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -3001.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -4
+          ],
+          "followup_local": [
+            3,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2079.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "主动进攻落点反而同时放开两条对手开放四线路",
+        "防守后对手能通过一个回复制造不可阻挡的连续威胁"
+      ],
+      "source_reason": "该点在候选中取得略高的评估增益，检查的回复分支没有不可阻挡威胁；若选择若干进攻性替代点，则会留下更严重的连续威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "E7",
+        "G4",
+        "L7",
+        "M7",
+        "G6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_05_memory_t23_3",
+      "game_id": "train_05_memory",
+      "turn": 23,
+      "side": 1,
+      "canonical_key": "##################......................O........M........MO.......MOM.....MMOO..",
+      "patch_size": 9,
+      "first_local": [
+        6,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在暂时没有立即胜负时，选择能覆盖横向与纵向关键威胁并保留最强后续防守的点。",
+      "lesson": "选择性搜索不能只依据单个最佳回复；应检查对手的多种强制回应，并优先采用在所有主要分支中都不出现双重威胁的稳健落点。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            3
+          ],
+          "followup_local": [
+            7,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            7,
+            5
+          ],
+          "followup_local": [
+            6,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1938.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            4
+          ],
+          "followup_local": [
+            7,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2878.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            4
+          ],
+          "followup_local": [
+            3,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -7360.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            5
+          ],
+          "followup_local": [
+            4,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1938.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只在单一预测回复下表现良好，却在另一种强制回应中出现分叉",
+        "防守点为局部得分牺牲了后续关键防守资源"
+      ],
+      "source_reason": "该点拥有最高候选增益和最好的对手回复后评估，检查分支中没有立即胜利、不可阻挡威胁或分叉；其他候选存在明显分叉风险。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G6",
+        "I4",
+        "F4",
+        "I3",
+        "I2"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_06_memory_t6_0",
+      "game_id": "train_06_memory",
+      "turn": 6,
+      "side": -1,
+      "canonical_key": "........................................OMO...............M.......O..............",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在开局争夺中心时建立灵活形状，并为后续多方向进攻保留空间。",
+      "lesson": "比较候选着法时，应重视对手最佳回应后的稳定性，而不只看当前局面增益。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -3,
+            -2
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3902.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -1
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2117.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            2
+          ],
+          "followup_local": [
+            -1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3138.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            -2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2874.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "某个候选着法当前评分较高，但对手的强制回应会使后续形状迅速崩溃",
+        "只关注自身进攻计划而忽略对手最强反击"
+      ],
+      "source_reason": "工具评估显示该选择的最差分支仍保持较高价值，且没有发现对手立即胜势或不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G6",
+        "G7",
+        "I8",
+        "J9",
+        "I5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_06_memory_t8_1",
+      "game_id": "train_06_memory",
+      "turn": 8,
+      "side": -1,
+      "canonical_key": "........................................OM......OMO.................M.........O..",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "eventual_source_loss",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_failure",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在形成主动进攻时确认威胁能够经受对手强制应对，并保留后续攻防转换。",
+      "lesson": "浅层评分领先不能直接视为可靠优势；当延伸搜索出现大幅反转时，必须重新核查威胁是否真实有效。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            2
+          ],
+          "followup_local": [
+            3,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3621.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2577.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            3
+          ],
+          "followup_local": [
+            3,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 43123.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -3
+          ],
+          "followup_local": [
+            -1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 42079.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "当前评分和短线分支很高，但更深延伸线显著转负",
+        "搜索预算耗尽，尚未验证对手的连续强制手段",
+        "只依据形成的局部强形而忽略整体防守资源"
+      ],
+      "source_reason": "工具事实显示该选择在浅层指标中明显领先，但延伸验证出现大幅负值，说明选择性搜索未充分揭示后续风险。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I8",
+        "J9",
+        "I5",
+        "I9",
+        "F5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_06_memory_t12_2",
+      "game_id": "train_06_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": "........................................OO......OM......OM.......MO.M.......M.O..",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        -3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在必须防守时同时封堵主要威胁，并争取以带有反击的手段维持主动权。",
+      "lesson": "紧急防守应优先选择既能处理当前威胁、又能避免对手获得不可阻挡强制手段的着法。",
+      "branches": [
+        {
+          "opponent_local": [
+            5,
+            -4
+          ],
+          "followup_local": [
+            3,
+            -3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            5,
+            -4
+          ],
+          "followup_local": [
+            3,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 16.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守着法只解决表面威胁，却开放另一条强制进攻路线",
+        "候选着法的最佳应对会直接形成不可阻挡的连续威胁"
+      ],
+      "source_reason": "候选比较显示该选择兼具最高的防守后评分和较好的延伸结果，并避免了对手的不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F5",
+        "E4",
+        "F6",
+        "J8",
+        "F4"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_06_memory_t14_3",
+      "game_id": "train_06_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": "#########...............................O.........M..M......MO.......OM........OM",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "面对多重进攻线时优先切断最紧迫的组合，同时保留下一回合的反击选择。",
+      "lesson": "当多个防守候选都可能承受压力时，应先排除会立即放任不可阻挡威胁的着法，再选择最能限制对手强制资源的一手。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            5
+          ],
+          "followup_local": [
+            0,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            6,
+            5
+          ],
+          "followup_local": [
+            7,
+            6
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -242.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            7,
+            6
+          ],
+          "followup_local": [
+            6,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 918.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            2
+          ],
+          "followup_local": [
+            5,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1137.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            3
+          ],
+          "followup_local": [
+            5,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1319.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "候选着法无法同时应对对手的关键组合",
+        "忽视对手下一步的强制连接，转而追求局部进攻收益",
+        "存在明显的不可阻挡威胁却未在候选筛选中优先淘汰"
+      ],
+      "source_reason": "工具评估显示该选择是安全候选中后续价值最高者，并能直接阻断关键组合；其他若干候选会放任不可阻挡的强制威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F6",
+        "J8",
+        "F4",
+        "J10",
+        "K11"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_07_memory_t13_0",
+      "game_id": "train_07_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "###########################......O....M.OMM......OOM........M......O.M........O..",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "优先封堵对手的直接连五缺口，同时保留反击与后续防守资源",
+      "lesson": "面对单一致命缺口，应选择既能消除当前胜势、又能维持后续弹性的防守，不要只追求表面上的局部主动",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            3,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            1,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2697.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4964.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4104.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            4
+          ],
+          "followup_local": [
+            2,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7956.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点没有覆盖对手的唯一连续威胁",
+        "封堵后让对手获得不可逆的强制进攻",
+        "只比较眼前分数而忽略对手下一手的强制性"
+      ],
+      "source_reason": "工具评估显示该实战着法的安全分数最高，后续检查中未出现对手立即胜势或不可阻挡威胁；其他候选存在明显漏防风险。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "D10",
+        "D7",
+        "E9",
+        "F10",
+        "C11"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_07_memory_t29_1",
+      "game_id": "train_07_memory",
+      "turn": 29,
+      "side": 1,
+      "canonical_key": "..................................O.....OOMMM......M.O...MOOOMO....OMMOM.......OM",
+      "patch_size": 9,
+      "first_local": [
+        1,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "同时切断对手的连续攻势，并限制其形成开放四的关键连接点",
+      "lesson": "当一个防守点兼具断线和限制扩展两种作用时，应优先于只改善局部形状的防守手",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1225.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4047.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            3
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2115.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            2
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4717.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只补一条线而放任另一条连续攻势",
+        "忽视对手下一步即可形成开放四的连接点",
+        "防守后没有评估对手最强反击"
+      ],
+      "source_reason": "工具事实显示该着法是唯一能避免对手形成不可阻挡开放四的候选，并且阻断了对手的纵向连续形状。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G9",
+        "F7",
+        "F9",
+        "H9",
+        "E6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_07_memory_t33_2",
+      "game_id": "train_07_memory",
+      "turn": 33,
+      "side": 1,
+      "canonical_key": "........................................OM......OMOO....OOMOM.....MMOM....OM.MOO.",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        -3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "封锁对手的斜向开放三和相关纵向威胁，避免局面同时出现多个强制点",
+      "lesson": "面对相互关联的复合威胁，应优先选择覆盖面最大的关键封锁点，而不是只回应其中一条线路",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            5,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            -2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 291.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            -1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 331.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -4
+          ],
+          "followup_local": [
+            4,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 386.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            5,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1229.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只防守单一方向而留下另一条开放进攻线",
+        "没有检查对手在下一手制造开放四的可能",
+        "为了进攻而放弃对复合威胁的整体覆盖"
+      ],
+      "source_reason": "工具评估表明该实战着法在候选中安全性最高，后续分支未产生对手不可阻挡的开放四或分叉。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "E6",
+        "E7",
+        "C7",
+        "I8",
+        "B6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_07_memory_t35_3",
+      "game_id": "train_07_memory",
+      "turn": 35,
+      "side": 1,
+      "canonical_key": "...............................M.......OOO.....OOMMMMO.OMMM.OM..MOOOMOO...OMMOMM.",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "阻断对手的开放三，顺带封住其向开放四扩展的关键点",
+      "lesson": "防守时应优先占据能同时限制当前连线和后续延伸的枢纽位置，以减少对手的强制手数量",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            -4
+          ],
+          "followup_local": [
+            -1,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2076.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2110.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -4
+          ],
+          "followup_local": [
+            4,
+            -5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2109.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -5
+          ],
+          "followup_local": [
+            3,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2149.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只封住现有棋形却留下直接延伸点",
+        "选择边缘防守导致对手获得不可阻挡开放四",
+        "没有比较候选着法对后续强制手数量的影响"
+      ],
+      "source_reason": "工具事实显示该着法的模拟安全分数最高，能同时处理两类连续威胁，而其他若干候选会直接允许对手形成不可阻挡开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "C7",
+        "I8",
+        "B6",
+        "A5",
+        "B5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_08_memory_t12_0",
+      "game_id": "train_08_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": ".......................................OOO..M....M.......M..O.......MM........O..",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在必须防守时封锁对手最紧迫的连续成形点，同时保留自己的后续进攻连接。",
+      "lesson": "面对开放四连威胁，应优先选择既能彻底阻断、又不牺牲后续主动权的防守点，而不是只看局部连接。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3818.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 398.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1101.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4877.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点未覆盖对手下一步的关键成形点",
+        "防守后让对手获得不可阻挡的开放四",
+        "只追求自身连接而忽略对手的强制威胁"
+      ],
+      "source_reason": "工具评估显示该着没有对手立即胜势或不可阻挡威胁，并且在安全防守候选中后续评分最高。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G4",
+        "F5",
+        "D3",
+        "H7",
+        "I8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_08_memory_t14_1",
+      "game_id": "train_08_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": ".............................OOOM.M....MO......M..O.......MM........O.....O......",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "用一个动作同时消除对手的强制威胁并制造自己的主动棋形。",
+      "lesson": "在紧急防守中，应优先搜索兼具封堵与反击功能的着法；纯防守若放弃主动权，可能让对手重新获得先手。",
+      "branches": [
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -3,
+            -3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3957.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            2,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3591.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -3
+          ],
+          "followup_local": [
+            -1,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 9718.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -4
+          ],
+          "followup_local": [
+            -1,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5778.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只封堵当前威胁却允许对手下一手重新形成开放四",
+        "防守着无法制造任何后续强制威胁",
+        "候选着在对手最佳回应后出现不可阻挡的分叉"
+      ],
+      "source_reason": "工具事实表明该着是候选中唯一同时完成有效封堵并制造己方开放三的选择，其他若干候选会放任对手形成不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "D3",
+        "H7",
+        "I8",
+        "D6",
+        "D2"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_08_memory_t24_2",
+      "game_id": "train_08_memory",
+      "turn": 24,
+      "side": -1,
+      "canonical_key": "#########...............M...............O.M.O....MOOO.......OM......OO.M....M.M..",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在多处潜在威胁同时存在时，选择能覆盖最急迫威胁且不留下强制反击的防守点。",
+      "lesson": "选择性搜索不能只比较自身局面收益，还必须检查对手的最强回应是否立即形成开放四或其他不可阻挡威胁。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            1
+          ],
+          "followup_local": [
+            4,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2206.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2228.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            4
+          ],
+          "followup_local": [
+            -2,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2282.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            1
+          ],
+          "followup_local": [
+            4,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7963.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "候选着的静态收益较高但遗漏对手的强制回应",
+        "防守后对手能立即取得开放四",
+        "只验证一个普通回应而未验证对手最强反击"
+      ],
+      "source_reason": "候选比较显示该着的防守后评分和增益最高，且对手的关键回应均未形成立即胜势或不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F7",
+        "H6",
+        "H8",
+        "H4",
+        "H3"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_08_memory_t26_3",
+      "game_id": "train_08_memory",
+      "turn": 26,
+      "side": -1,
+      "canonical_key": ".............................M..MO.....OOO.....MOOOM.M...MMO......M..O......OMMMM",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        -2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在解除紧迫威胁后立即建立具有持续性的主动棋形，并确保对手无法用强制手段反转局面。",
+      "lesson": "防守成功后不应自动转入被动等待；若能在安全范围内制造开放三等后续威胁，应优先恢复主动权。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            2
+          ],
+          "followup_local": [
+            0,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7431.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            3,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8309.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            3
+          ],
+          "followup_local": [
+            0,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 11533.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            2
+          ],
+          "followup_local": [
+            0,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7535.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "主动着法遗漏对手的开放四回应",
+        "只看自身威胁而未检查对手的强制反击",
+        "着法虽有进攻价值却让对手获得不可阻挡的连续手段"
+      ],
+      "source_reason": "工具评估显示该着制造了开放三，所有检查到的对手回应都没有立即胜势或不可阻挡威胁，且验证评分和增益均优于主要替代方案。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H8",
+        "H4",
+        "H3",
+        "J3",
+        "K2"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_09_memory_t9_0",
+      "game_id": "train_09_memory",
+      "turn": 9,
+      "side": 1,
+      "canonical_key": ".......................................OOO.M....OM.......M............M..........",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        -2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "优先封堵对手正在成形的连续威胁，并保留后续反击与防守转换的空间。",
+      "lesson": "面对即将扩展为强制攻势的棋形，应选择直接切断其连续性的关键封锁点，而不是追求外围发展。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3092.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 74.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -86.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2192.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "忽视对手已有的连续三子或开放延伸路线",
+        "选择无法阻止对手下一手形成不可阻挡强攻的非关键点"
+      ],
+      "source_reason": "工具分析显示该着能阻止对手的纵向开放三连，其他若干候选会允许对手形成不可阻挡的开放四连。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I6",
+        "J9",
+        "G6",
+        "K9",
+        "H9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_09_memory_t11_1",
+      "game_id": "train_09_memory",
+      "turn": 11,
+      "side": 1,
+      "canonical_key": "........................................O......M.OOOM......MO........M....M......",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在多条潜在攻线交汇时，选择一次覆盖主要威胁并最大化后续应对能力的防守点。",
+      "lesson": "当对手的开放四威胁已迫近时，应优先处理最核心、最具连接性的攻线；单纯追求自身进攻或较远的封堵会直接失去局面。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 794.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 816.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2173.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2955.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点不能切断对手的主要连续攻线",
+        "选择远离威胁核心、无法应对对手下一步强制延伸的着法"
+      ],
+      "source_reason": "工具事实显示该着的模拟结果最好，并阻止了对手最中心的开放四威胁；多个其他候选都会允许不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G6",
+        "K9",
+        "H9",
+        "K7",
+        "J8"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_09_memory_t13_2",
+      "game_id": "train_09_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "........................................O........O......M.OOOM......MO........MM.",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "用一个具有多重覆盖作用的封锁点，同时限制对手的主攻线和潜在分叉。",
+      "lesson": "对手存在相互关联的多条威胁时，应优先选择覆盖面更广的防守点，而不是只封堵单一方向。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            2
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            -1,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -1241.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            -2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 458.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -2
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 479.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            0
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 478.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只处理一条攻线而放任另一条形成强制威胁",
+        "封锁点不能兼顾对手的纵向、斜向或横向延伸"
+      ],
+      "source_reason": "工具分析显示该着同时限制了对手的开放三连及其他方向威胁，且候选比较中没有出现立即胜势或不可阻挡开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H9",
+        "K7",
+        "J8",
+        "K10",
+        "L11"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_10_memory_t12_0",
+      "game_id": "train_10_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": "#########...............................O........M........M.O....O.M.MO.....MO...",
+      "patch_size": 9,
+      "first_local": [
+        1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "先封堵对手下一步可形成强制连线的关键点，同时保留己方的纵向延伸和后续进攻。",
+      "lesson": "面对开放四或即将升级的连续威胁，应选择既能直接消除威胁、又能维持己方形状的唯一关键防守，而不是只追求表面得分。",
+      "branches": [
+        {
+          "opponent_local": [
+            6,
+            1
+          ],
+          "followup_local": [
+            4,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            6,
+            1
+          ],
+          "followup_local": [
+            4,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6314.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -1
+          ],
+          "followup_local": [
+            6,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2240.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -3
+          ],
+          "followup_local": [
+            4,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7998.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            3
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7654.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "存在必须立即封堵的升级点却选择了远离该点的布局手。",
+        "防守后无法保留任何可继续施压的连接或延伸。"
+      ],
+      "source_reason": "候选评估显示该手没有对手即时胜势或不可阻挡的开放四，且后续仍有稳定延伸；其他若干候选会直接放任对手升级。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H11",
+        "H6",
+        "J8",
+        "H7",
+        "H5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_10_memory_t14_1",
+      "game_id": "train_10_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": "........................................O.........O.......OM.....OM.M.O....O.M...",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "封锁对手开放三的延伸端，阻止其下一手获得不可阻挡的开放四，并保持己方后续选择。",
+      "lesson": "处理开放三时，应优先占据其唯一有效延伸点；只做外围布局会让对手获得强制升级，防守价值远低于主动性。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            0
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            5,
+            -1
+          ],
+          "followup_local": [
+            6,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8833.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5649.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 10396.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6152.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "对手的连续棋形只有一个关键延伸点，而该点仍然空置。",
+        "候选手不能阻止对手下一手制造不可阻挡的开放四。"
+      ],
+      "source_reason": "模拟显示该手的防守评分最高，多个替代手都留下同一关键延伸点并导致对手形成不可阻挡威胁。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J8",
+        "H7",
+        "H5",
+        "H10",
+        "H9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_10_memory_t16_2",
+      "game_id": "train_10_memory",
+      "turn": 16,
+      "side": -1,
+      "canonical_key": "...............................O........OO.......OMM....OM.M.O....O.M.......MM...",
+      "patch_size": 9,
+      "first_local": [
+        -2,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "从开放三的另一端完成封堵，并借防守手加强己方相连棋形。",
+      "lesson": "当对手的威胁有两个端点时，应比较封堵后的后续主动性，优先选择既完成必要防守、又能增强己方连续形状的一端。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            4,
+            -1
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8532.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2233.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 10911.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6082.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只考虑局部连接而忽略对手下一手的开放四。",
+        "所选防守点不能同时限制对手的纵向扩展。"
+      ],
+      "source_reason": "评估显示该手阻止了对手的纵向开放三升级，且保留了后续延伸；其他候选均允许对手形成不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H5",
+        "H10",
+        "H9",
+        "J7",
+        "K7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_10_memory_t22_3",
+      "game_id": "train_10_memory",
+      "turn": 22,
+      "side": -1,
+      "canonical_key": "........................................OO.......OM......MOMOOO..OMMMMO.......MO.",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        -1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在当前威胁已得到控制时，用具有双重威胁的强制手把防守优势转换为进攻主动。",
+      "lesson": "完成必要防守后，不应继续无目的补棋；若己方能制造对手难以同时应对的双重威胁，应优先选择具有强制性的进攻手。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            3
+          ],
+          "followup_local": [
+            1,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            1,
+            2
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 33292.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            -1
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 39996.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            -1
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 40052.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            -2
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 35532.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "对手仍有未处理的即时胜着或不可阻挡威胁。",
+        "进攻手只能形成单一冲四，不能迫使对手同时应对多个后续点。"
+      ],
+      "source_reason": "模拟显示该手形成开放三与分叉威胁，面对多种对手应手仍有高价值后续，并达到胜势评估；其他候选存在被对手反制或直接转入败势的分支。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J11",
+        "F7",
+        "G7",
+        "F8",
+        "F6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_11_memory_t9_0",
+      "game_id": "train_11_memory",
+      "turn": 9,
+      "side": 1,
+      "canonical_key": ".......................................MOM.......OO.....MO.M.....................",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "counterfactual_hypothesis",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在同时存在防守与自身发展需求时，优先选择能化解主要威胁并保留后续反击的着法。",
+      "lesson": "短线评分最高不等于深层可靠；面对多个相互关联的威胁，应扩大搜索深度并检查对手的强制连续手段。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            2
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            1,
+            -2
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5648.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3290.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            -1
+          ],
+          "followup_local": [
+            1,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7777.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2354.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "候选着法的正面评价主要来自浅层分支",
+        "搜索预算耗尽前尚未验证对手的强制进攻",
+        "防守后对手仍能通过转换制造新的连续威胁"
+      ],
+      "source_reason": "工具显示该着法在浅层分支中评分最高且能暂时化解威胁，但延伸搜索出现明显负值，说明选择性搜索可能漏算深层反击。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J11",
+        "L9",
+        "I9",
+        "L8",
+        "I11"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_11_memory_t11_1",
+      "game_id": "train_11_memory",
+      "turn": 11,
+      "side": 1,
+      "canonical_key": "#########...............................O.......MOM.......OOM.....O.M......M.....",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "对开放三形成的直接升级威胁进行最小代价的封堵，同时保持局面可防守。",
+      "lesson": "紧急防守应优先封住能立即升级为开放四的关键端点，而不是追求外围主动手段。",
+      "branches": [
+        {
+          "opponent_local": [
+            0,
+            -1
+          ],
+          "followup_local": [
+            3,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            -2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -184.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            0
+          ],
+          "followup_local": [
+            -1,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -164.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            3
+          ],
+          "followup_local": [
+            3,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3091.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            2
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1315.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "封堵点没有直接切断对手的连续线",
+        "选择外围进攻导致对手获得无阻挡的开放四",
+        "防守后无法应对对手的另一端延伸"
+      ],
+      "source_reason": "工具事实显示该候选的评分最高，其他若干候选均允许对手形成不可阻挡的开放四；实际落点也承担了直接封堵作用。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I9",
+        "L8",
+        "I11",
+        "L10",
+        "I12"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_11_memory_t15_2",
+      "game_id": "train_11_memory",
+      "turn": 15,
+      "side": 1,
+      "canonical_key": "#########...............................OOO......MOM.....MOO......MMMO........M..",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        -2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在必须防守时寻找带有强制性反击的手段，争取把对手的进攻节奏转化为自己的先手。",
+      "lesson": "当防守点本身能制造连续威胁时，应优先考虑以攻代守，但必须确认对手的最佳应对不会重新获得不可阻挡的攻势。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            5,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 575.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "反击只增加己方形状却没有强制性",
+        "对手可以用一步同时化解反击并制造更强威胁",
+        "反击后的后续手段依赖对手非最佳应对"
+      ],
+      "source_reason": "工具显示该候选同时拥有最高的即时评分和较好的对手最佳回应结果，延伸分支仍保持正向或接近均势，说明其确实兼具防守与争先作用。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I12",
+        "I13",
+        "L11",
+        "M9",
+        "N9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_11_memory_t17_3",
+      "game_id": "train_11_memory",
+      "turn": 17,
+      "side": 1,
+      "canonical_key": "##################......................O........M........MM.......MOMO.....MOOO.",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在多个相邻威胁并存时，选择同时封堵关键线路并改善自身连接形状的防守点。",
+      "lesson": "复合防守要比较一次落子能覆盖多少种威胁，优先选择既不留下开放四漏洞、又能保留自身进攻资源的交汇点。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            4
+          ],
+          "followup_local": [
+            4,
+            5
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            2
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1451.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            7,
+            3
+          ],
+          "followup_local": [
+            6,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1152.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            3
+          ],
+          "followup_local": [
+            7,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1634.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            4
+          ],
+          "followup_local": [
+            7,
+            5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1113.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守只覆盖单一线路而放弃另一条直接威胁",
+        "落子后对手能立即利用被忽略的端点升级",
+        "自身进攻形状无法迫使对手回应"
+      ],
+      "source_reason": "工具显示该候选的评分和防守后结果优于其他选择，其他候选存在让对手形成开放四的风险；实际后续短线中也未出现对手立即胜势。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "L11",
+        "M9",
+        "N9",
+        "K11",
+        "J12"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_12_memory_t10_0",
+      "game_id": "train_12_memory",
+      "turn": 10,
+      "side": -1,
+      "canonical_key": ".................................O......O.O.....OMM......M..M.....O..............",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在受到潜在分叉威胁时，优先选择既能制造主动威胁、又能保持多种后续应对的着法。",
+      "lesson": "防守不应只看是否立即封堵；若主动制造强制威胁并保留中心连接，通常比单纯补点更能维持局面。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            4,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 539.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 42656.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2576.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6337.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "主动威胁不能迫使对手回应",
+        "对手有更快的直接胜势",
+        "后续变化显示主动着法无法持续获得先手"
+      ],
+      "source_reason": "工具评估显示该着法制造开放三连，并在对手最佳回应后仍保持正值，优于其他候选。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I10",
+        "I7",
+        "L10",
+        "H10",
+        "H11"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_12_memory_t12_1",
+      "game_id": "train_12_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": "........................................O.......OMO........MO......MM.......M.OO.",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在多个防守点都可能造成被动时，选择同时切断关键延伸并建立自身强制威胁的着法。",
+      "lesson": "高质量防守应兼具遏制与反击；能阻止对手形成连续强制手、同时保留自身进攻节奏的选择更稳健。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            -1
+          ],
+          "followup_local": [
+            4,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            2
+          ],
+          "followup_local": [
+            1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4042.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3478.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3456.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -1
+          ],
+          "followup_local": [
+            5,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7671.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点只解决当前威胁而放任另一条延伸",
+        "对手下一手可形成不可阻挡的连续威胁",
+        "自身威胁并不迫使对手应对"
+      ],
+      "source_reason": "工具事实显示该候选的验证分值最高，既避免对手立即胜势，又形成开放三连；其他防守候选出现严重崩溃分支。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "L10",
+        "H10",
+        "H11",
+        "K8",
+        "K10"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_12_memory_t18_2",
+      "game_id": "train_12_memory",
+      "turn": 18,
+      "side": -1,
+      "canonical_key": "##################......................O........MO.....OOMO.....OMM.....OM.MM...",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "counterfactual_hypothesis",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "面对多个看似强制的进攻手时，先比较对手的最强反击与更深层连续威胁，而不是只追求表面先手。",
+      "lesson": "选择性搜索在防守局面中可能失效：短线分值最高不等于深层最稳，必须延长验证到对手的连续强制手结束。",
+      "branches": [
+        {
+          "opponent_local": [
+            5,
+            -4
+          ],
+          "followup_local": [
+            6,
+            -5
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            6,
+            -5
+          ],
+          "followup_local": [
+            5,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 789.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            -4
+          ],
+          "followup_local": [
+            6,
+            -5
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -133.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            7,
+            3
+          ],
+          "followup_local": [
+            5,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4151.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            6,
+            -4
+          ],
+          "followup_local": [
+            6,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4143.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "候选依赖对手唯一应对才能成立",
+        "更深层出现连续冲击或不可阻挡威胁",
+        "短线评估与延长搜索的结果方向相反"
+      ],
+      "source_reason": "该着法短线评分和回复后评分均为候选中最佳，但延长验证仍显著转负，说明单层数值不足以证明长期安全。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "N11",
+        "H6",
+        "G5",
+        "H7",
+        "H9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_12_memory_t24_3",
+      "game_id": "train_12_memory",
+      "turn": 24,
+      "side": -1,
+      "canonical_key": "..................................M.....O.O.......OO.....OOMO.....OM.M...OMMMMO..",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "当对手已有开放三连或类似高优先级威胁时，优先封堵其最具扩展性的线路，并保留自己的反击资源。",
+      "lesson": "防守顺序应依据威胁的扩展潜力，而非只看当前棋形；正确封堵可以同时避免对手形成强制四连并维持主动。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            1,
+            -1
+          ],
+          "followup_local": [
+            3,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 31509.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            4
+          ],
+          "followup_local": [
+            3,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 44764.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            1
+          ],
+          "followup_local": [
+            5,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8233.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            -1,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1310.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "封堵位置无法覆盖对手下一步的强制延伸",
+        "对手存在另一条同等或更快的胜势线路",
+        "防守后自身没有任何迫使对手回应的资源"
+      ],
+      "source_reason": "工具评估显示该着法是针对中心开放三连的最高分安全防守，其他若干候选允许对手在下一步形成不可阻挡的开放四连。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "G9",
+        "K5",
+        "L4",
+        "K6",
+        "K7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_13_memory_t7_0",
+      "game_id": "train_13_memory",
+      "turn": 7,
+      "side": 1,
+      "canonical_key": "#########...............M....MOO........O......M.................................",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        -2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在已有连续威胁时优先扩大强制性，并预先保留被对手堵住后的有效续攻手段",
+      "lesson": "好的进攻不只看当前威胁强度，还要检查对手最佳封堵后是否仍能获得主动延伸；被阻挡后仍有清晰强制后续，计划才稳健。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -2,
+            -2
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2137.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2707.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -3,
+            -2
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 42076.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            -2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 43326.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "落子只制造单一威胁，且对手一次封堵即可同时破坏后续进攻",
+        "候选点的表面分数较高，但对手最佳应对后没有可持续的强制手段"
+      ],
+      "source_reason": "实际落子后对手选择封堵，随后仍保留有效延伸；分析显示该候选在关键封堵分支中没有让对手形成必胜。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H4",
+        "H6",
+        "H2",
+        "H1",
+        "G5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_13_memory_t13_1",
+      "game_id": "train_13_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": ".................................O......OMM......O.M......OOM....M...M........O..",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "面对对手的开放三，选择同时完成防守和反击的落点",
+      "lesson": "紧急防守应优先寻找兼具封堵与自身发展价值的手段，而不是只消除眼前威胁；单纯防守可能让主动权继续流失。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -2,
+            -1
+          ],
+          "followup_local": [
+            3,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7143.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            -2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5087.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8088.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            0
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 7850.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点只能封住对手，却不能制造任何反击或改善自身棋形",
+        "忽略对手开放三的两个延伸方向，导致其下一手形成开放四或不可阻挡威胁"
+      ],
+      "source_reason": "事实分析表明该落点同时封住对手开放三并形成自身开放三；其他多个候选会留下对手不可阻挡的开放四。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F6",
+        "F2",
+        "F1",
+        "E7",
+        "J2"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_13_memory_t27_2",
+      "game_id": "train_13_memory",
+      "turn": 27,
+      "side": 1,
+      "canonical_key": ".................................O.....OOM......MMO.....MM.O.....OMOO...MMOMOO.M.",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        -3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在防守压力下寻找能以连续强制手段反夺主动的攻击点",
+      "lesson": "当局面存在进攻窗口时，选择经过具体强制变化验证的反击，通常优于只增加静态防守的着法。",
+      "branches": [
+        {
+          "opponent_local": [
+            5,
+            -5
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            5,
+            -5
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3981.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "攻击点不能连续制造强制威胁，给对手留下从容补强或反攻机会",
+        "只依据局面评分选择防守性候选，没有核实对手最佳应对后的强制线路"
+      ],
+      "source_reason": "扩展分析验证该选择在对手最佳应对下仍可连续推进并达到胜势；防守性或不安全的替代候选没有同等强制性。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J3",
+        "L1",
+        "E4",
+        "J4",
+        "K3"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_13_memory_t45_3",
+      "game_id": "train_13_memory",
+      "turn": 45,
+      "side": 1,
+      "canonical_key": "####################################..O.O.O.MOMMMMOMOOOMMMMOMOO.M..OMM.O...O.MMMO",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        -3
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "win",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在已有双重威胁时优先执行最短且经验证的强制胜法",
+      "lesson": "形成复合威胁后，应比较对手所有主要应对并选择最短的可验证胜势，不要被较高的静态分数或较长变化误导。",
+      "branches": [
+        {
+          "opponent_local": [
+            5,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            -3
+          ],
+          "followup_local": [
+            5,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 100000.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            -3
+          ],
+          "followup_local": [
+            0,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 100000.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "所谓双重威胁实际上可被同一手同时化解",
+        "没有检查对手的强制反击，导致攻击线路被打断或反转",
+        "较长变化尚未验证，却被误认为优于已经确认的短胜线路"
+      ],
+      "source_reason": "分析明确验证该选择在对手两类主要应对下都能在极短变化内取胜，并优于其他较慢或较弱的攻击候选。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "M5",
+        "M6",
+        "M1"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_14_memory_t12_0",
+      "game_id": "train_14_memory",
+      "turn": 12,
+      "side": -1,
+      "canonical_key": ".......................................OOO..M....M.......M..O.......MM........O..",
+      "patch_size": 9,
+      "first_local": [
+        0,
+        -2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在必须防守时，优先封锁对手最直接的成攻点，同时保留自己的后续连接和反击空间。",
+      "lesson": "不要只看单一进攻收益；面对对手的强制威胁，应比较防守后对手最强应手，并选择仍能维持后续计划的防守点。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            3,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            0,
+            2
+          ],
+          "followup_local": [
+            0,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 400.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            3
+          ],
+          "followup_local": [
+            0,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 402.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            -1
+          ],
+          "followup_local": [
+            1,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1079.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4881.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点只解决表面威胁，却让对手获得不可阻挡的连续强制手段",
+        "只依据局部进攻价值而忽略对手下一手的强制性"
+      ],
+      "source_reason": "工具分析显示该实际着法是少数能阻止对手形成不可阻挡强攻、且在多个对手应手后仍有后续着法的选择。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "H7",
+        "K8",
+        "J4",
+        "M4",
+        "K6"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_14_memory_t14_1",
+      "game_id": "train_14_memory",
+      "turn": 14,
+      "side": -1,
+      "canonical_key": "........................................O.....M..OOOM......M......O..M.....MM....",
+      "patch_size": 9,
+      "first_local": [
+        4,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在暂时解除直接威胁后，用带有强制性的主动手段争取先手，而不是被动等待对手继续扩大攻势。",
+      "lesson": "安全的主动手应同时满足两个条件：自身制造连续威胁，并能应对对手的关键反击；单纯追求局部连接可能反而丢失先手。",
+      "branches": [
+        {
+          "opponent_local": [
+            4,
+            -2
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            4,
+            2
+          ],
+          "followup_local": [
+            4,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3752.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -2
+          ],
+          "followup_local": [
+            2,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2084.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            0
+          ],
+          "followup_local": [
+            4,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 41738.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            -1
+          ],
+          "followup_local": [
+            1,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 3079.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "主动手没有形成真实的连续威胁",
+        "对手的关键反击会立即制造分叉或不可逆优势",
+        "只看当前形状而没有检查对手最强回应"
+      ],
+      "source_reason": "工具事实显示该实际着法的客观评价最高，能形成主动威胁，并且对关键反击保留了较好的应对能力。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J4",
+        "M4",
+        "K6",
+        "N5",
+        "H4"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_14_memory_t16_2",
+      "game_id": "train_14_memory",
+      "turn": 16,
+      "side": -1,
+      "canonical_key": "###################........#......M.#...O....#..OMO...#...M..OO#...M.MO.#.O..M.O.",
+      "patch_size": 9,
+      "first_local": [
+        2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "优先占据同时承担防守和连接作用的关键交汇点，阻止对手借同一点制造成攻或分叉。",
+      "lesson": "当一个位置既是对手的强攻枢纽又能增强己方形状时，应优先处理这个双重功能点，而不是选择看似更急迫但只带来局部收益的冲击手。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            1
+          ],
+          "followup_local": [
+            5,
+            0
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            5,
+            2
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4259.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            1,
+            3
+          ],
+          "followup_local": [
+            0,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 865.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            0,
+            3
+          ],
+          "followup_local": [
+            1,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 5403.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            0
+          ],
+          "followup_local": [
+            5,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6002.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "忽略对手的关键交汇点，允许其下一手形成开放强攻",
+        "选择只制造短暂威胁的手段，却无法阻止对手的强制反击",
+        "防守后己方没有保留任何连续应手"
+      ],
+      "source_reason": "工具分析将该实际着法判定为最安全且最强的选择，其他候选均暴露出对手形成开放强攻或分叉的风险。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K6",
+        "N5",
+        "H4",
+        "I4",
+        "K2"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_14_memory_t20_3",
+      "game_id": "train_14_memory",
+      "turn": 20,
+      "side": -1,
+      "canonical_key": "#########.............O...........O....MOMMMO....M..O......MM.....MOOO........O..",
+      "patch_size": 9,
+      "first_local": [
+        -2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手存在明确的决定性成攻点时，先消除唯一的直接胜负威胁，再考虑自己的进攻节奏。",
+      "lesson": "面对对手下一手即可形成不可阻挡攻势时，必须把直接封锁置于抢攻之前；即使封锁后的评价不理想，也不能用不封锁的进攻换取虚假的先手。",
+      "branches": [
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            3,
+            4
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            3,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -8694.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 382.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -1,
+            2
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2988.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            4
+          ],
+          "followup_local": [
+            3,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1744.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "自己的冲击手不能迫使对手放弃决定性成攻点",
+        "封锁之外的候选都让对手保留立即形成强攻的机会",
+        "只依据短期分数或局部进攻形状，忽略对手的直接胜负手"
+      ],
+      "source_reason": "工具事实显示该实际着法是候选中唯一能直接移除对手关键成攻点的选择，其他候选都会让对手获得不可阻挡的强攻。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "K2",
+        "L7",
+        "M7",
+        "M6",
+        "J9"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_15_memory_t9_0",
+      "game_id": "train_15_memory",
+      "turn": 9,
+      "side": 1,
+      "canonical_key": "................................O.......O.......O.O.M.....MM...................M.",
+      "patch_size": 9,
+      "first_local": [
+        -2,
+        2
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手形成开放三时优先封堵关键延伸点，同时保留自己的后续进攻机会。",
+      "lesson": "面对开放三等强制威胁，应比较防守后对手是否仍有不可阻挡的连续手段；不能只追求主动进攻而忽视唯一安全防点。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            0
+          ],
+          "followup_local": [
+            1,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            2,
+            3
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1013.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            2,
+            -2
+          ],
+          "followup_local": [
+            3,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2112.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            2,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 4454.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            3
+          ],
+          "followup_local": [
+            2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8950.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守点未覆盖对手的关键延伸",
+        "防守后对手仍能直接形成不可阻挡的开放四",
+        "只按静态分数选择进攻手而未检查对手强制回应"
+      ],
+      "source_reason": "工具评估显示该实际落点是唯一没有留下对手不可阻挡开放四威胁的候选，并保留了后续主动权。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "F12",
+        "H9",
+        "J9",
+        "F8",
+        "E7"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_15_memory_t11_1",
+      "game_id": "train_15_memory",
+      "turn": 11,
+      "side": 1,
+      "canonical_key": "...............................O.......MOO......MO.O.........M..M..M.............",
+      "patch_size": 9,
+      "first_local": [
+        -2,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手已经具备开放四时立即完成唯一有效封堵，避免被迫进入败势。",
+      "lesson": "开放四属于最高优先级的强制威胁，必须先封堵再考虑其他攻守计划；看似有主动性的非封堵手不能替代直接防守。",
+      "branches": [
+        {
+          "opponent_local": [
+            2,
+            -1
+          ],
+          "followup_local": [
+            3,
+            -2
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            3,
+            -1
+          ],
+          "followup_local": [
+            -2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2615.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            -1
+          ],
+          "followup_local": [
+            -3,
+            -2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1616.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -3,
+            -2
+          ],
+          "followup_local": [
+            -2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 6056.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -2
+          ],
+          "followup_local": [
+            2,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 8974.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "对手已有开放四而没有立即封堵",
+        "候选手允许对手下一手继续补成连五",
+        "用局面评分或自身潜在威胁掩盖了对手的直接胜势"
+      ],
+      "source_reason": "工具事实显示实际落点是唯一能避免对手形成不可阻挡开放四的选择，其余候选均被对手的强制回应击破。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "J9",
+        "F8",
+        "E7",
+        "E10",
+        "E5"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_15_memory_t13_2",
+      "game_id": "train_15_memory",
+      "turn": 13,
+      "side": 1,
+      "canonical_key": "..............................M..M..M...O.....O.OM......OOM.......O........M.....",
+      "patch_size": 9,
+      "first_local": [
+        -1,
+        1
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "用一个防守手同时切断对手的开放三，并制造自己的连续进攻资源。",
+      "lesson": "在必须防守时，应优先寻找兼具封堵和反威胁的交叉点；这样的手段比单纯退守更能保留后续选择。",
+      "branches": [
+        {
+          "opponent_local": [
+            -1,
+            -2
+          ],
+          "followup_local": [
+            -1,
+            3
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            -1,
+            0
+          ],
+          "followup_local": [
+            4,
+            0
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 1935.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            3,
+            -3
+          ],
+          "followup_local": [
+            4,
+            -4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 34.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            0
+          ],
+          "followup_local": [
+            5,
+            1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2354.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            4,
+            -4
+          ],
+          "followup_local": [
+            3,
+            -3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": 2376.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "只封堵一条线路却留下另一条强威胁",
+        "防守手完全没有反击价值且对手仍能获得强制先手",
+        "候选点虽有进攻形状却未实际覆盖对手的关键延伸"
+      ],
+      "source_reason": "工具评估显示该实际落点同时阻断对手的开放三并形成己方开放三，安全性和评估增益都优于其他候选。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "E7",
+        "E10",
+        "E5",
+        "E8",
+        "E4"
+      ]
+    },
+    {
+      "plan_id": "sol61_train_15_memory_t21_3",
+      "game_id": "train_15_memory",
+      "turn": 21,
+      "side": 1,
+      "canonical_key": "................................OMOM...MOM.O.....O.OM......OOM.......O........M..",
+      "patch_size": 9,
+      "first_local": [
+        3,
+        0
+      ],
+      "tags": [],
+      "source_outcome": "observed_plan_not_causal_win_proof",
+      "actual_game_outcome": "loss",
+      "evidence_role": "observed_success",
+      "summarizer_model": "gpt-6.1-sol",
+      "evidence_type": "sol61_summary_of_recorded_game_plus_separately_labeled_3ply_checks",
+      "goal": "在对手可能形成分叉时覆盖关键防区，并保留下一手争夺主动权的空间。",
+      "lesson": "面对潜在双威胁或分叉，防守重点不是单线封堵，而是选择能同时限制多种后续手段的枢纽点。",
+      "branches": [
+        {
+          "opponent_local": [
+            1,
+            1
+          ],
+          "followup_local": [
+            -1,
+            -1
+          ],
+          "kind": "observed_actual_continuation"
+        },
+        {
+          "opponent_local": [
+            4,
+            3
+          ],
+          "followup_local": [
+            5,
+            4
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -3466.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            5,
+            4
+          ],
+          "followup_local": [
+            4,
+            3
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -506.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -3,
+            3
+          ],
+          "followup_local": [
+            -2,
+            2
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -3628.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        },
+        {
+          "opponent_local": [
+            -2,
+            2
+          ],
+          "followup_local": [
+            1,
+            -1
+          ],
+          "kind": "verified_legal_bounded_counterfactual_3ply",
+          "score_after_followup": -2144.0,
+          "opponent_wins": false,
+          "opponent_unstoppable": false
+        }
+      ],
+      "failure_conditions": [
+        "防守手只针对单一线路而放任对手形成分叉",
+        "落点远离主要交叉区域，导致对手获得不可同时应对的威胁",
+        "忽略对手下一手的强制回应和分叉潜力"
+      ],
+      "source_reason": "工具评估显示实际落点在候选中安全性最佳，能避免对手形成直接胜势或分叉，并保留后续主动手段。",
+      "causal_status": "summary_hypothesis_not_expert_label",
+      "source_actual_line": [
+        "I11",
+        "G10",
+        "E12",
+        "G12",
+        "G13"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "game_id": "train_03_memory",
+      "summary": "本局我方最终失利。前中段多次形成主动手段或找到必要防守，说明局部判断并非全部失误；但若干结论依赖节点受限的选择性搜索，后续威胁升级后未能保持全局安全。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "ac033641571567daf1b1530f9f8dfeff167587818a54afb056b32d490cf903b4"
+    },
+    {
+      "game_id": "train_01_memory",
+      "summary": "本局执棋方获胜。关键决策表现为先处理对手的强制威胁并保留反攻空间，随后通过连续的强制手段建立胜势。工具验证显示，部分防守候选若忽视对手的冲击点会迅速恶化，而后期进攻选择中存在明确的最短强制胜路线。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "351b4e7a8bb761d9fc0b8c9b5c89c0271f0c9986ea78e6a5cb0a1a56a89c04cc"
+    },
+    {
+      "game_id": "train_02_memory",
+      "summary": "本局代理最终失利，但在多次紧急防守中准确识别并处理了对手的连续威胁。第12、14、30、34回合的实际选择均有工具分析支持，体现出优先封堵成型威胁、同时保留反攻手段的决策原则。终局阶段对手形成双重必胜威胁，单步无法同时封堵，败势并非由前述选择单独造成。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "76e2e5f161763890b9e8dffb34c06deb3e1a07925f8c3d26119d91c6ebe00636"
+    },
+    {
+      "game_id": "train_04_memory",
+      "summary": "本局最终失利。前中段多次面对对手的连续威胁，选择了工具验证下较稳妥的防守或反击方案；但后续形成了无法同时封堵的双端强制威胁，最终未能扭转局面。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "fb8c3b5cbbe7b74f38b432cf064d9c3c1f10bc03a9e9df11a075bde357321533"
+    },
+    {
+      "game_id": "train_05_memory",
+      "summary": "本局后半段以连续紧急防守为主。前期多个防守决策在候选比较中都避免了立即胜负或不可阻挡的强制进攻，并尽量保留后续应对空间；但在对手形成双重直接威胁后，所有候选均无法避免败势，最终被迫进入必败线路。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "48b27a1a241f8d97c325752e31691df7957eea989326b3e660d9e30f45434335"
+    },
+    {
+      "game_id": "train_06_memory",
+      "summary": "本局最终失利。前期曾通过中心布局和主动防守获得较好的局面评价，但中后期搜索出现浅层评分与延伸验证明显反转的情况。若干紧急防守回合中，实际选择在候选中相对稳健，但后续仍未能化解对手的连续强制威胁。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "5ecf21184ff8df3abb612a37da6c6fc06e5430069859dd523c8722dae5fb2294"
+    },
+    {
+      "game_id": "train_07_memory",
+      "summary": "本局最终失利。中盘连续多个紧急防守节点中，实战选择了能封堵对手强制威胁并保留反击空间的着法；但末段对手形成两个同时存在的立即胜势，单步无法兼顾，最终无法避免败局。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "293bd7070ac613488559de75575f29567deea82b7bc174c3f9b36f6620b0c07d"
+    },
+    {
+      "game_id": "train_08_memory",
+      "summary": "代理方获胜。中盘连续优先处理对手的强制性威胁，并在防守中保留反攻机会；后续通过主动制造连续威胁，最终形成可验证的强制胜势。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "b6fc956228a8125ca1e4dd78849a19e1f7bc49d56a2d9d792a16520d037ca9b7"
+    },
+    {
+      "game_id": "train_09_memory",
+      "summary": "本局以失利结束。中段连续采用了针对对手强制威胁的防守手段，数值分析显示这些选择避免了立即形成的不可阻挡攻势；但末段对手形成双重连续威胁，候选着法均无法同时封堵，最终被迫进入败势。",
+      "new_plans": 3,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "e672da7d10d1c19aef6b5c2b866ad89e5cb1cb8d61161ba33da11e2f328fa056"
+    },
+    {
+      "game_id": "train_10_memory",
+      "summary": "本局以防守为主，连续识别并封堵对手的开放三和潜在开放四，同时尽量保留己方后续进攻。中盘曾找到具有双重威胁的强制进攻手段，但后续对手形成双重胜势，最终落败。主要经验是优先处理唯一关键防点，并在安全时由防守转入迫使对手应对的进攻。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "7f7ce5e45a70428c4a0ee4a592a688967ab8fc13f43fd34e7c0c53713738d278"
+    },
+    {
+      "game_id": "train_11_memory",
+      "summary": "黑方在中局连续面对开放三和开放四威胁时，多次选择了经过搜索验证的防守或反击手段，短线判断总体合理；但部分选择性搜索在更深层分支中出现评估反转，最终对手形成双重直接胜势，黑方无法挽回败局。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "985c850595dcad036e41b0c4ea6e83ceb7926eaa23a3017ec70e3248d62d3068"
+    },
+    {
+      "game_id": "train_12_memory",
+      "summary": "本局共31手，执子方为-1，最终负于执子方1。中盘多次在防守压力下选择兼顾阻挡与主动威胁的着法，部分决策在短线验证中表现良好；但后续搜索深度不足时，局面评估可能明显失真。末段对手形成两个同时存在的直接胜势，已无法避免败局。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "d208dedee4e382976386e715ae98df7f8038e5ccc720e95cf5f8f781c4dbfd5d"
+    },
+    {
+      "game_id": "train_13_memory",
+      "summary": "本局获胜。前期通过延伸威胁并在受阻后保留连续进攻，中盘先处理对手的开放三并制造自身威胁，随后以强制攻击取得主动，末段通过连续逼着形成不可阻挡的胜势。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "cffff1f6280fe9fb849067fa31deb35b84f913df1161fa0a8822fe5cb523eb54"
+    },
+    {
+      "game_id": "train_14_memory",
+      "summary": "本局在连续的紧迫防守中，先后选择了多个能够阻止对手直接形成强制攻势、并保留后续反击机会的着法。中段防守判断总体准确，但局面最终出现了无法同时应对的双重胜点，导致对局告负。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "2a7a77d8b885c1ac3a2e263342da33f440ee60d716ffd06cdb65524b09d156dd"
+    },
+    {
+      "game_id": "train_15_memory",
+      "summary": "本局黑方多次在对手形成连续威胁时选择了工具评估中的安全防守点，部分防守还能保留反攻或主动权。但后续局面持续承受多重威胁，最终在无法同时封堵两条取胜线路时失利。主要经验是优先处理不可承受的连攻威胁，并在防守时兼顾反击与后续威胁。",
+      "new_plans": 4,
+      "rejected": [],
+      "summarizer_model": "gpt-6.1-sol",
+      "reflection_sha256": "8ad8e66dd9ec91da3b3fc12854bbe771e7d89f5655e2d572db0f8fb0170254ef"
+    }
+  ],
+  "source_games": [
+    "train_03_memory",
+    "train_01_memory",
+    "train_02_memory",
+    "train_04_memory",
+    "train_05_memory",
+    "train_06_memory",
+    "train_07_memory",
+    "train_08_memory",
+    "train_09_memory",
+    "train_10_memory",
+    "train_11_memory",
+    "train_12_memory",
+    "train_13_memory",
+    "train_14_memory",
+    "train_15_memory"
+  ],
+  "summarizer": "gpt-6.1-sol",
+  "parent_sha256": "083f0dd444bb02d1e458cc3a34a94a6a3cc06e67d44ba7743efd49b2fcef01a4",
+  "created": "2026-12-12T06:25:18.802230+00:00"
+}

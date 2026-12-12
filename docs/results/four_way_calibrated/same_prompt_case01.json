@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "same_candidates": true,
+    "same_simulation": true,
+    "same_first_user_prompt": true,
+    "same_final_user_prompt": true,
+    "same_final_system_prompt": true
+  },
+  "records": {
+    "none": {
+      "move": "L9",
+      "rationale": "L9 blocks the opponent's vertical rush-four (L10-L12 with X at L13) while building our own shape, and has the best objective evidence: highest score_after_my_move (3301) and score_after_opp_reply (4635) with strong score_delta (4661). No opponent immediate wins or unstoppable/fork threats appear in any reply branch. L8 scores lower (2218 after reply), and attacking moves like I10/J11 leave the L8/L9 four-threat unresolved and show weaker or negative extended-continuation values. L9 is the safest and strongest choice.",
+      "memory_ids": [],
+      "candidates": [
+        "L8",
+        "L9",
+        "I10",
+        "I13",
+        "J11"
+      ],
+      "final_system_sha256": "e389b282743d6cb6266442586e832a908e9146391f81cbeb73a58d471e4a8189",
+      "final_user_sha256": "f9facbfb6da7e01f74aeec93cddcde0d0c5d36f4416b44ace05d7d0fd491db42"
+    },
+    "local": {
+      "move": "J11",
+      "rationale": "J11 has the highest score_after_my_move (7877) and strong score_delta (3164), creating an open-three with no opponent immediate wins or unstoppable replies. L9 also scores well but J11's central fork potential and superior followup values (M11, M14) make it the strongest attacking choice, while L8/L9 only passively block.",
+      "memory_ids": [],
+      "candidates": [
+        "L8",
+        "L9",
+        "I10",
+        "I13",
+        "J11"
+      ],
+      "final_system_sha256": "e389b282743d6cb6266442586e832a908e9146391f81cbeb73a58d471e4a8189",
+      "final_user_sha256": "f9facbfb6da7e01f74aeec93cddcde0d0c5d36f4416b44ace05d7d0fd491db42"
+    }
+  },
+  "scope": "hashes refer to original full strings; prompts omitted, public rationale retained"
+}

@@ -1,0 +1,68 @@
+{
+  "created": "2026-12-12T08:48:20.341958+00:00",
+  "arms": [
+    "none",
+    "local",
+    "whole",
+    "both"
+  ],
+  "labels": {
+    "none": "无记忆",
+    "local": "仅局部",
+    "whole": "仅整局",
+    "both": "两者结合"
+  },
+  "games_per_arm": 7,
+  "total_games": 28,
+  "model": "deepseek-v4.1-flash-mb",
+  "thinking": "disabled",
+  "max_tokens": 2400,
+  "temperature": 0,
+  "skill": false,
+  "memory_update": false,
+  "scope": "fixed-memory diagnostic; previous permission to write online memory unchanged",
+  "source": "15 original completed training games only; exclude all earlier test feedback",
+  "local_records": 59,
+  "whole_game_records": 15,
+  "whole_memory": "existing gpt-6.1-sol whole-game review + ordered source milestones; feature retrieval; no extra summarizer calls",
+  "whole_retrieval": {
+    "tactics_jaccard": 0.6,
+    "phase_match": 0.2,
+    "move_count_proximity": 0.1,
+    "previous_state_jaccard": 0.1,
+    "threshold": 0.6,
+    "top_k": 1
+  },
+  "candidate_policy": "preserve all3 base proposals; local may add2; whole adds no coordinates; fill to5",
+  "local_policy": "same PlanMemoryStore and lesson metadata as previous online experiment; no simultaneous role-routing fix",
+  "proposal": "cache memory-free call1 by exact system,user,schema; share actual proposal on identical positions",
+  "tool_budget": {
+    "base_max_nodes_per_candidate": 16,
+    "extra_nodes_per_candidate": 112,
+    "total_max_per_candidate": 128,
+    "target_plies": 12,
+    "candidate_limit": 5
+  },
+  "opponent": {
+    "engine": "same Rapfi classical",
+    "max_depth": 1,
+    "start_depth": 1,
+    "nodes": 0,
+    "search_validation": "completed requested depth + scored PV matching final move OR verified immediate win",
+    "binary_sha256": "385e21d27026c03b000241de3c27eaaac80ba0ae253b4610c268fe00f57221f2"
+  },
+  "difficulty": "selected using separate training-only baseline pilots; all formal configurations share selected depth",
+  "opening_scope": "7 known configurations from6 original official openings; diagnostic not unseen or independent7openings",
+  "order": "rotate arms by scenario; four game workers; global2 network requests",
+  "terminal_rule": "real five-or-more or full board draw; provider errors remain incomplete",
+  "hashes": {
+    "local_frozen.json": "3c713d55ef24987e8eeae04489870886f949c500e652e31118ea385a8db6fc8e",
+    "whole_frozen.json": "728053e92536eb82dbbdc330b597a4d531f3e12bd0285d05013d868015c4e4a9",
+    "empty_cases.json": "0debd8b762d8d3525cb20e0973f3c7a3021d7e79b6a3cb1998393895542a8d09",
+    "schedule.json": "b1437efae7574ceb91ff8374b2d8e986df1b0d2e5fe9383f25e3588479969093",
+    "runner_snapshot.py": "2cca05d1683a082ca18bc232a6cd8dc516f455617c54124c08b404b0458a8855",
+    "calibration_snapshot.py": "a94ec2bffa7182f35c353452cf23d0780aae1e870004aa0c687539f62f018d6e",
+    "engine_adapter_snapshot.py": "849de3a08fc1a52444b39f7b4fdabfd7f0a3b076961a176f598b5baa6b101ec1"
+  },
+  "calibration_selection_sha256": "a8a3280ea8c89d32d6980970d9e2084ac50976ae3b5c1be2ac5c92a6613005cd"
+}

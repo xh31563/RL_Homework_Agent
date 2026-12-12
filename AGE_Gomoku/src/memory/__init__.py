@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from src.memory.blunder_critic import BlunderCritic, coord_to_xy, xy_to_coord
 from src.memory.store import EpisodicMemoryStore
+from src.memory.plans import PlanMemoryStore
 from src.memory.symmetry_d4 import (
     apply_transform_patch,
     best_d4_patch_similarity,
@@ -24,6 +25,7 @@ __author__ = "Member C (D4 Memory & Blunder Critic)"
 __all__ = [
     "BlunderCritic",
     "EpisodicMemoryStore",
+    "PlanMemoryStore",
     "apply_transform_patch",
     "best_d4_patch_similarity",
     "canonicalize_patch",

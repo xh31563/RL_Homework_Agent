@@ -119,6 +119,8 @@ class MemoryHint:
     matched_case_ids: List[str] = field(default_factory=list)
     mapped_warnings: List[str] = field(default_factory=list)
     prompt_text: str = ""
+    suggested_moves: List[str] = field(default_factory=list)
+    plans: List[Dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -156,6 +158,10 @@ class TurnTrace:
     forcing_guard_move: Optional[str] = None
     skill_candidate_checks: List[str] = field(default_factory=list)
     skill_checked_candidates: List[str] = field(default_factory=list)
+    baseline_candidates: List[str] = field(default_factory=list)
+    memory_added_candidates: List[str] = field(default_factory=list)
+    memory_plan_evidence: List[Dict[str, Any]] = field(default_factory=list)
+    simulation_budget: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

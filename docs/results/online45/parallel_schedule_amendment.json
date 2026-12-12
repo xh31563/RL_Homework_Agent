@@ -1,0 +1,10 @@
+{
+  "before_any_completed_formal_game": true,
+  "training_rollouts": "15 independent games at emptyversion0; all summarized before memory testing",
+  "training_workers": 4,
+  "baseline_workers": 2,
+  "online_test_workers": 3,
+  "online_update": "completedgame -> summary -> newversion -> nextqueuedgame; in-flightgames keep startversion",
+  "primary_interpretation": "asynchronous_onlinelearning_not_frozen_holdout",
+  "reason": "fullgamecost; avoid serializing independent training rollouts"
+}

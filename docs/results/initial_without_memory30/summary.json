@@ -1,0 +1,952 @@
+{
+  "protocol": {
+    "created_at": "2026-12-10T15:11:15.233756+00:00",
+    "objective": "Initial core with memory disabled, on the identical 30 no-Skill questions",
+    "selection": "all 28 untouched v4 holdout questions plus 2 of 6 regression questions sampled with seed 20261210; order seed 20261211",
+    "primary_holdout": 28,
+    "secondary_regression": 2,
+    "questions_per_arm": 30,
+    "puzzle_ids": [
+      "gp4_tempo_counterplay_11",
+      "gp4_urgent_defense_08",
+      "gp4_diagonal_pressure_06",
+      "gp4_urgent_defense_06",
+      "gp4_diagonal_pressure_05",
+      "gp4_tempo_counterplay_05",
+      "gp4_double_three_05",
+      "gp4_double_three_07",
+      "gp4_urgent_defense_05",
+      "gp4_diagonal_pressure_12",
+      "gp4_diagonal_pressure_07",
+      "gp4_diagonal_pressure_10",
+      "gp4_tempo_counterplay_07",
+      "gp4_double_three_08",
+      "gp4_double_three_11",
+      "gp4_tempo_counterplay_06",
+      "gp4_reg_atk_hard_05",
+      "gp4_tempo_counterplay_08",
+      "gp4_tempo_counterplay_10",
+      "gp4_diagonal_pressure_11",
+      "gp4_reg_atk_hard_03",
+      "gp4_double_three_10",
+      "gp4_tempo_counterplay_09",
+      "gp4_double_three_09",
+      "gp4_tempo_counterplay_12",
+      "gp4_urgent_defense_07",
+      "gp4_double_three_06",
+      "gp4_diagonal_pressure_08",
+      "gp4_diagonal_pressure_09",
+      "gp4_double_three_12"
+    ],
+    "benchmark_sha256": "228410cd7ef3fa6b94d0ebef53af3320512c33eb27c204dedde1e3bb10b0b1e8",
+    "questions_sha256": "e5a52d508b5de0cd854197716e0d8a1d618286ce3b12db6100c3fff93d41dcac",
+    "arms": {
+      "initial_no_memory": {
+        "snapshot_arm": "initial",
+        "memory_arm": null,
+        "memory_cases": 0,
+        "engine_sha256": "de17e44c8030ae2cbbdeb88259216fd7111236e9692ffe28ad4a62fd8314fec1",
+        "memory_sha256": null
+      }
+    },
+    "skill_directory": "src/skills/library_tactical_v3",
+    "skill_card_sha256": {
+      "vcf_probe.md": "fe5e5283b439512e3ca5133f1e4cc40ba9866452fc46a46438c35292f06b9010",
+      "urgent_defense.md": "a0bf61b1d756ceab2caa4d38c1a879ec58bae10fc0d16c777de65b943c0131bd",
+      "fork_attack.md": "216fce2486747de93beedbc3ab5ee204e227f3efa6aef3f99112bb74cff7fc32",
+      "opening_center.md": "128fb4fde9fa50e7ddeafe9f2f722e2f5db5b364611ee211db388b34b3914cfb",
+      "tempo_control.md": "ae0c0c6a4ba55da27af9d4578718ee58b6062d3b3983745bf8c7b212c2d9a99c",
+      "diagonal_awareness.md": "60ba436322a3f52c540ba2c60b048ec73ff473cb99ae1182f1da34ffec9c6919"
+    },
+    "model": "deepseek-v4.1-flash-mb",
+    "temperature": 0,
+    "max_tokens": 1200,
+    "thinking": "disabled",
+    "response_format": "json_object",
+    "transport_timeout": 45,
+    "transport_attempts_per_call": 2,
+    "transport_sha256": "a377cf1585c1ce032e76e7a06a167a94215a8937ae3c8a01d339604606b87e12",
+    "skill_mode": "none",
+    "candidate_radius": 2,
+    "sim_depth": 2,
+    "fast_path": true,
+    "tools": true,
+    "safety_gate": true,
+    "forcing_proof": true,
+    "memory_read_only": true,
+    "training_game_overlap": [],
+    "training_prefix_D4_overlap": [],
+    "previous_calibration_overlap": [],
+    "comparison_limit": "joint effect of code improvements and experience growth; not an isolated retrieval ablation",
+    "schedule": "same fixed question order; at most three live tasks",
+    "failure_policy": "retain errors and partial calls, no question-level rerun or replacement",
+    "previous_skill_enabled_comparison": "[LOCAL_PATH]",
+    "enable_skills": false,
+    "skill_router": null,
+    "skill_candidate_checks": false,
+    "skill_shortlist_insertion": false,
+    "primary_comparison": "same initial core: no memory vs original 22-case memory",
+    "secondary_comparison": "previous final-core no-memory arm; code version contrast",
+    "evaluation_status": "same 30 diagnostic questions already examined in skill-enabled comparison; no new untouched-holdout claim",
+    "enable_memory": false,
+    "memory_store": null
+  },
+  "groups": {
+    "all": {
+      "initial_no_memory": {
+        "assigned": 30,
+        "completed": 30,
+        "correct": 25,
+        "accuracy_completed": 0.8333333333333334,
+        "accuracy_wilson_95pct_interval": [
+          0.6643564949358398,
+          0.9266345762815145
+        ],
+        "errors": [],
+        "model_questions": 30,
+        "model_raw_correct": 25,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 30
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 224430,
+        "completion_tokens": 17608,
+        "wire_attempts": 60,
+        "elapsed_ms": 189532
+      },
+      "initial_with_22_memory": {
+        "assigned": 30,
+        "completed": 30,
+        "correct": 25,
+        "accuracy_completed": 0.8333333333333334,
+        "accuracy_wilson_95pct_interval": [
+          0.6643564949358398,
+          0.9266345762815145
+        ],
+        "errors": [],
+        "model_questions": 30,
+        "model_raw_correct": 25,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 30
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 239907,
+        "completion_tokens": 17372,
+        "wire_attempts": 60,
+        "elapsed_ms": 234098
+      },
+      "memory_effect": {
+        "paired_completed": 30,
+        "gains": [],
+        "losses": [],
+        "both_correct": 25,
+        "both_wrong": 5,
+        "net_correct_gain": 0,
+        "paired_accuracy_delta": 0.0,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "paired_bootstrap_95pct_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "holdout": {
+      "initial_no_memory": {
+        "assigned": 28,
+        "completed": 28,
+        "correct": 23,
+        "accuracy_completed": 0.8214285714285714,
+        "accuracy_wilson_95pct_interval": [
+          0.6440857521065705,
+          0.9212149805439572
+        ],
+        "errors": [],
+        "model_questions": 28,
+        "model_raw_correct": 23,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 28
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 209276,
+        "completion_tokens": 16462,
+        "wire_attempts": 56,
+        "elapsed_ms": 177846
+      },
+      "initial_with_22_memory": {
+        "assigned": 28,
+        "completed": 28,
+        "correct": 23,
+        "accuracy_completed": 0.8214285714285714,
+        "accuracy_wilson_95pct_interval": [
+          0.6440857521065705,
+          0.9212149805439572
+        ],
+        "errors": [],
+        "model_questions": 28,
+        "model_raw_correct": 23,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 28
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 224861,
+        "completion_tokens": 16301,
+        "wire_attempts": 56,
+        "elapsed_ms": 222075
+      },
+      "memory_effect": {
+        "paired_completed": 28,
+        "gains": [],
+        "losses": [],
+        "both_correct": 23,
+        "both_wrong": 5,
+        "net_correct_gain": 0,
+        "paired_accuracy_delta": 0.0,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "paired_bootstrap_95pct_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "regression": {
+      "initial_no_memory": {
+        "assigned": 2,
+        "completed": 2,
+        "correct": 2,
+        "accuracy_completed": 1.0,
+        "accuracy_wilson_95pct_interval": [
+          0.34238022750665303,
+          1.0
+        ],
+        "errors": [],
+        "model_questions": 2,
+        "model_raw_correct": 2,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 2
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 15154,
+        "completion_tokens": 1146,
+        "wire_attempts": 4,
+        "elapsed_ms": 11686
+      },
+      "initial_with_22_memory": {
+        "assigned": 2,
+        "completed": 2,
+        "correct": 2,
+        "accuracy_completed": 1.0,
+        "accuracy_wilson_95pct_interval": [
+          0.34238022750665303,
+          1.0
+        ],
+        "errors": [],
+        "model_questions": 2,
+        "model_raw_correct": 2,
+        "fast_path_questions": 0,
+        "memory_hit_questions": 0,
+        "memory_retrieval_kinds": {
+          "none": 2
+        },
+        "safety_retry_questions": 0,
+        "forcing_guard_questions": 0,
+        "prompt_tokens": 15046,
+        "completion_tokens": 1071,
+        "wire_attempts": 4,
+        "elapsed_ms": 12023
+      },
+      "memory_effect": {
+        "paired_completed": 2,
+        "gains": [],
+        "losses": [],
+        "both_correct": 2,
+        "both_wrong": 0,
+        "net_correct_gain": 0,
+        "paired_accuracy_delta": 0.0,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "paired_bootstrap_95pct_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "by_category": {
+    "diagonal_pressure": {
+      "assigned": 8,
+      "completed": 8,
+      "correct": 4,
+      "accuracy_completed": 0.5,
+      "accuracy_wilson_95pct_interval": [
+        0.21521606221387757,
+        0.7847839377861224
+      ],
+      "errors": [],
+      "model_questions": 8,
+      "model_raw_correct": 4,
+      "fast_path_questions": 0,
+      "memory_hit_questions": 0,
+      "memory_retrieval_kinds": {
+        "none": 8
+      },
+      "safety_retry_questions": 0,
+      "forcing_guard_questions": 0,
+      "prompt_tokens": 61909,
+      "completion_tokens": 5114,
+      "wire_attempts": 16,
+      "elapsed_ms": 56036
+    },
+    "double_three": {
+      "assigned": 8,
+      "completed": 8,
+      "correct": 7,
+      "accuracy_completed": 0.875,
+      "accuracy_wilson_95pct_interval": [
+        0.5291118177871464,
+        0.9775825085499433
+      ],
+      "errors": [],
+      "model_questions": 8,
+      "model_raw_correct": 7,
+      "fast_path_questions": 0,
+      "memory_hit_questions": 0,
+      "memory_retrieval_kinds": {
+        "none": 8
+      },
+      "safety_retry_questions": 0,
+      "forcing_guard_questions": 0,
+      "prompt_tokens": 55060,
+      "completion_tokens": 4163,
+      "wire_attempts": 16,
+      "elapsed_ms": 47290
+    },
+    "forcing_four": {
+      "assigned": 2,
+      "completed": 2,
+      "correct": 2,
+      "accuracy_completed": 1.0,
+      "accuracy_wilson_95pct_interval": [
+        0.34238022750665303,
+        1.0
+      ],
+      "errors": [],
+      "model_questions": 2,
+      "model_raw_correct": 2,
+      "fast_path_questions": 0,
+      "memory_hit_questions": 0,
+      "memory_retrieval_kinds": {
+        "none": 2
+      },
+      "safety_retry_questions": 0,
+      "forcing_guard_questions": 0,
+      "prompt_tokens": 15154,
+      "completion_tokens": 1146,
+      "wire_attempts": 4,
+      "elapsed_ms": 11686
+    },
+    "tempo_counterplay": {
+      "assigned": 8,
+      "completed": 8,
+      "correct": 8,
+      "accuracy_completed": 1.0,
+      "accuracy_wilson_95pct_interval": [
+        0.6755924351161198,
+        1.0
+      ],
+      "errors": [],
+      "model_questions": 8,
+      "model_raw_correct": 8,
+      "fast_path_questions": 0,
+      "memory_hit_questions": 0,
+      "memory_retrieval_kinds": {
+        "none": 8
+      },
+      "safety_retry_questions": 0,
+      "forcing_guard_questions": 0,
+      "prompt_tokens": 55692,
+      "completion_tokens": 4467,
+      "wire_attempts": 16,
+      "elapsed_ms": 45660
+    },
+    "urgent_defense": {
+      "assigned": 4,
+      "completed": 4,
+      "correct": 4,
+      "accuracy_completed": 1.0,
+      "accuracy_wilson_95pct_interval": [
+        0.5101091635454027,
+        1.0
+      ],
+      "errors": [],
+      "model_questions": 4,
+      "model_raw_correct": 4,
+      "fast_path_questions": 0,
+      "memory_hit_questions": 0,
+      "memory_retrieval_kinds": {
+        "none": 4
+      },
+      "safety_retry_questions": 0,
+      "forcing_guard_questions": 0,
+      "prompt_tokens": 36615,
+      "completion_tokens": 2718,
+      "wire_attempts": 8,
+      "elapsed_ms": 28860
+    }
+  },
+  "per_question": [
+    {
+      "puzzle_id": "gp4_tempo_counterplay_11",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "I10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "I10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_08",
+      "split": "holdout",
+      "category": "urgent_defense",
+      "no_memory": {
+        "final_move": "C8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "C8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_06",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "G9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "G9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_06",
+      "split": "holdout",
+      "category": "urgent_defense",
+      "no_memory": {
+        "final_move": "L5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "L5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_05",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "E9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "E9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_05",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "F10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "F10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_05",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "I12",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "I12",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_07",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "H7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "H7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_05",
+      "split": "holdout",
+      "category": "urgent_defense",
+      "no_memory": {
+        "final_move": "F9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "F9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_12",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "G10",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "G10",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_07",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "J8",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "J8",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_10",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "D13",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "D13",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_07",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "F10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "F10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_08",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "F9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "F9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_11",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "G5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "G5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_06",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "G8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "G8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_05",
+      "split": "regression",
+      "category": "forcing_four",
+      "no_memory": {
+        "final_move": "E7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "E7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_08",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "G10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "G10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_10",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "H12",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "H12",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_11",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "I7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "I7",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_reg_atk_hard_03",
+      "split": "regression",
+      "category": "forcing_four",
+      "no_memory": {
+        "final_move": "H6",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "H6",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_10",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "J10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "J10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_09",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "H11",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "H11",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_09",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "I5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "I5",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_12",
+      "split": "holdout",
+      "category": "tempo_counterplay",
+      "no_memory": {
+        "final_move": "E10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "E10",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_07",
+      "split": "holdout",
+      "category": "urgent_defense",
+      "no_memory": {
+        "final_move": "B13",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "B13",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_06",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "J8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "J8",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_08",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "J9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "J9",
+        "exact_hit": true,
+        "model_raw_hit": true,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_09",
+      "split": "holdout",
+      "category": "diagonal_pressure",
+      "no_memory": {
+        "final_move": "I10",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "I10",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "first_request_identical": true
+    },
+    {
+      "puzzle_id": "gp4_double_three_12",
+      "split": "holdout",
+      "category": "double_three",
+      "no_memory": {
+        "final_move": "D6",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "with_22_memory": {
+        "final_move": "D6",
+        "exact_hit": false,
+        "model_raw_hit": false,
+        "error": null
+      },
+      "first_request_identical": true
+    }
+  ]
+}

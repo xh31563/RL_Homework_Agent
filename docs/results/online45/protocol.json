@@ -1,0 +1,62 @@
+{
+  "created": "2026-12-12T05:55:57.809852+00:00",
+  "mode": "complete_games_online_learning",
+  "train_games": 15,
+  "test_games_total": 30,
+  "test_games_per_arm": 15,
+  "arms": [
+    "no_memory",
+    "memory"
+  ],
+  "schedule_sha256": "bc756a9a21908501aeecf2f924e311304abfa8bde50e937acc9f7d311299e802",
+  "opening_source_sha256": "bfb257e004674727cd362065cfd31c5b9ea47bf7107df4f514b0a9ec9cbdd99b",
+  "train_opening_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_opening_ids": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "agent_model": "deepseek-v4.1-flash-mb",
+  "thinking": "enabled",
+  "max_tokens_per_call": 3200,
+  "summarizer_model": "gpt-6.1-sol",
+  "summarizer_input": "only_this_completed_game_before_current_version",
+  "skill": false,
+  "tool_budget": {
+    "candidate_limit": 5,
+    "shared3ply_nodes_max": 16,
+    "extra_nodes_per_candidate": 112,
+    "total_nodes_cap": 128,
+    "relative_to_original3ply_cap": 8,
+    "target_plies": 12
+  },
+  "opponents": {
+    "engine": "Rapfi classical model260809",
+    "nodes": [
+      128,
+      512,
+      2048
+    ],
+    "threads": 1,
+    "binary_sha256": "385e21d27026c03b000241de3c27eaaac80ba0ae253b4610c268fe00f57221f2",
+    "config_sha256": "43ff2fadbfbc299e0453ed143ead7821c6049111509071545691bea359dbd2be"
+  },
+  "memory": "fresh15games_only; old519and373kept_as_history_not_mixed",
+  "write_policy": "after_each_training_and_each_memory_test_game; none_midgame; no_memory_test_games_never_ingested",
+  "online_causality": "eachgame_reads_previous_version_only; preserves_all_versions; testorder_fixed",
+  "outcome": "actual_five_or_more_or_full_board_draw; errors_are_incomplete_not_losses",
+  "match_comparison": "same15opening_color_opponent_configurations; paired outcomes; no_holdout_learning_claim",
+  "temperature": 0,
+  "training_agent_memory": true,
+  "automatic_forcing_and_safety": true
+}

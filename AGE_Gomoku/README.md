@@ -1,4 +1,30 @@
-# AGE-Gomoku｜B → C 接入说明
+# AGE-Gomoku：Memory模块与代理集成
+
+本目录为15×15自由五子棋代理。Memory实验的完整整理请阅读：
+
+- [项目首页](../README.md)与[方案／结果总览](../docs/Memory实验总览.md)
+- [局部、分支与整局Memory机制](../docs/Memory机制说明.md)
+- [精简证据与离线棋谱](../docs/results/README.md)
+- [提交边界与复现条件](../docs/提交与复现.md)
+
+最新有效搜索对手四组复测：无记忆2胜5负、仅局部3胜4负、仅整局2胜5负、结合3胜4负；各7盘、Skill关闭、同8倍本地节点上限。496次对手应手全部完成有效搜索；两次表面改善均存在同提示不同输出证据，尚未证明Memory稳定增益。
+
+## 本地使用与验证
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m benchmarks.memory.export_review --verify
+```
+
+新检出仓库可运行离线机制测试和精简证据校验；依赖完整本地归档的测试会跳过。本机完整看板启动方式为`python3 -m benchmarks.memory.serve_dashboard start --open`，需要被忽略的完整`reports/`目录；下载仓库的读者可改用[自包含离线棋谱页](../docs/results/replay.html)。
+
+## Memory接入
+
+旧接口`EpisodicMemoryStore`保持可用，工作副本在[data/](data/README.md)。分支实验需显式构造`PlanMemoryStore(cases_path, plans_path)`并设置`sim_depth=3, preserve_memory_candidates=True`；加深预算用`continuation_node_budget`与`continuation_max_plies`。新四组实验的`LocalSummaryStore`、`WholeGameMemoryStore`、`CombinedMemoryStore`位于[src/memory/episodes.py](src/memory/episodes.py)。
+
+保留无记忆首次提议的全部3候选，最多补至5个；验证复用共同工具表。Memory只提供上下文与候选，不强制执行历史落点。更多字段、冲突处理与尚未修复的问题见机制说明。
+
+下面保留原项目与队友模块的对接约定。它们描述集成接口，不代表本轮额外实现或新增实验收益。
 
 ## 对接接口
 

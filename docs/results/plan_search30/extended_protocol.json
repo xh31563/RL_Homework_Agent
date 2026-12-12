@@ -1,0 +1,18 @@
+{
+  "base_protocol_sha256": "00e26140d8c8612ce664b03fe501864141bc45af169a2705d306b4691927057a",
+  "user_requested": "all options: decision4x and12ply plus both external judge budgets",
+  "variants": {
+    "budget4x": {
+      "extra_node_cap_per_candidate": 48,
+      "requested_total_plies": 7
+    },
+    "horizon12": {
+      "extra_node_cap_per_candidate": 240,
+      "requested_total_plies": 12
+    }
+  },
+  "budget_accounting": "shared3ply visits <=4 opponent+12 followup=16 per candidate; budget4x adds48 =><=64; horizon12 adds240 =><=256",
+  "limits": "caps not guaranteed consumption; iterative depth completion separately logged; selective tactical beam, never exhaustive12ply proof",
+  "proposal": "identical shared live proposal reused across all3 variants/2 arms",
+  "source_compatibility": "standard source remains frozen; extended source adds disabled-by-default bounded search only"
+}
