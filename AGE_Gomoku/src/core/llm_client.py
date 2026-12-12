@@ -192,6 +192,7 @@ class LLMClient:
     - 读取 GOMOKU_BASE_URL / GOMOKU_API_KEY / GOMOKU_MODEL / GOMOKU_REFLECT_MODEL / GOMOKU_JSON_SCHEMA
     - System 前置以最大化 Prompt Prefix Cache 命中率
     - 支持 429/5xx/超时指数退避重试与 JSON 自动修复提取
+    - GOMOKU_MAX_CONCURRENCY（默认5）限制单客户端同时进行的HTTP请求
     - 支持 mock_mode=True 离线零成本测试
     """
 
@@ -209,6 +210,7 @@ class LLMClient:
         mock_handler: Optional[
             Callable[[str, str, Optional[Dict[str, Any]], bool], Dict[str, Any]]
         ] = None,
+        max_concurrency: Optional[int] = None,
     ) -> None:
         raw_base = base_url if base_url is not None else os.environ.get("GOMOKU_BASE_URL", "")
         self.base_url: str = raw_base.strip().rstrip("/")
@@ -235,6 +237,17 @@ class LLMClient:
         self.retry_backoff_base: float = max(0.0, float(retry_backoff_base))
         self.mock_handler = mock_handler
 
+        # A final acceptance: bound in-flight HTTP attempts per shared client.
+        # The permit covers opening, reading and closing the response, not backoff.
+        raw_limit = (max_concurrency if max_concurrency is not None
+                     else os.environ.get("GOMOKU_MAX_CONCURRENCY", "5"))
+        try:
+            self.max_concurrency = int(raw_limit)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("GOMOKU_MAX_CONCURRENCY must be a positive integer") from exc
+        if self.max_concurrency < 1:
+            raise ValueError("GOMOKU_MAX_CONCURRENCY must be a positive integer")
+        self._request_slots = threading.BoundedSemaphore(self.max_concurrency)
         self._lock = threading.Lock()
         self._stats: Dict[str, Any] = {
             "calls": 0,
@@ -383,8 +396,9 @@ class LLMClient:
             )
 
             try:
-                with urlopen(req, timeout=self.timeout) as resp:
-                    raw_body = resp.read().decode("utf-8")
+                with self._request_slots:
+                    with urlopen(req, timeout=self.timeout) as resp:
+                        raw_body = resp.read().decode("utf-8")
                 body = json.loads(raw_body)
                 content = body["choices"][0]["message"]["content"]
                 if not isinstance(content, str):
