@@ -31,13 +31,13 @@ class ExperimentConfigError(ValueError):
     """The experiment cannot start with the supplied inputs."""
 
 
-def select_puzzles(split, puzzle_ids=(), limit=0, benchmark="v1"):
-    puzzles = load_puzzles(str(BENCHMARKS[benchmark]))
+def select_puzzles(split, puzzle_ids=(), limit=0, benchmark="v1", *, benchmark_path=None):
+    puzzles = load_puzzles(str(benchmark_path if benchmark_path is not None else BENCHMARKS[benchmark]))
     if split == "smoke":
         smoke_id = {"v1": "fork_01", "v2": "gp_easy_b01", "v3": "gp3_def_easy_01",
                     "v4": "gp4_urgent_defense_01"}[benchmark]
         puzzles = [puzzle for puzzle in puzzles if puzzle.puzzle_id == smoke_id]
-    elif split == "regression" or split in ("dev", "holdout") and benchmark in ("v2", "v3", "v4"):
+    elif split == "regression" or split in ("dev", "holdout") and benchmark != "v1":
         puzzles = [puzzle for puzzle in puzzles if puzzle.split == split]
     elif split in ("dev", "holdout"):
         category_indices = Counter()

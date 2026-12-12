@@ -1,0 +1,3529 @@
+{
+  "total": 16,
+  "exact_hits": 9,
+  "acceptable_hits": 9,
+  "accuracy": 0.5625,
+  "acceptable_accuracy": 0.5625,
+  "by_category": {
+    "urgent_defense": {
+      "total": 4,
+      "exact_hits": 4,
+      "acceptable_hits": 4,
+      "accuracy": 1.0,
+      "acceptable_accuracy": 1.0
+    },
+    "diagonal_pressure": {
+      "total": 4,
+      "exact_hits": 1,
+      "acceptable_hits": 1,
+      "accuracy": 0.25,
+      "acceptable_accuracy": 0.25
+    },
+    "double_three": {
+      "total": 4,
+      "exact_hits": 4,
+      "acceptable_hits": 4,
+      "accuracy": 1.0,
+      "acceptable_accuracy": 1.0
+    },
+    "tempo_counterplay": {
+      "total": 4,
+      "exact_hits": 0,
+      "acceptable_hits": 0,
+      "accuracy": 0.0,
+      "acceptable_accuracy": 0.0
+    }
+  },
+  "token_usage": {
+    "prompt_tokens": 39682,
+    "completion_tokens": 693,
+    "total_tokens": 40375,
+    "api_calls": 33
+  },
+  "avg_latency_ms": 16.62,
+  "failed_puzzles": [
+    {
+      "puzzle_id": "gp4_diagonal_pressure_01",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "H7",
+        "I9",
+        "G7",
+        "I7",
+        "G9",
+        "I10",
+        "I8",
+        "G8",
+        "H9",
+        "G10",
+        "F8",
+        "H6",
+        "E9"
+      ],
+      "predicted_move": "D9",
+      "final_move": "D9",
+      "best_moves": [
+        "G5",
+        "J8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2556,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=14 -> diagonal_awareness(470.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours+check_diagonal_lines), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "D9",
+        "D10",
+        "F9"
+      ],
+      "proposed_moves": [
+        "D9",
+        "D10",
+        "G5"
+      ],
+      "model_selected_move": "D9",
+      "simulation_table": {
+        "D9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": -1167.0,
+          "score_after_opp_reply": -10995.0,
+          "score_delta": -8919.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: E7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "D10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": -1168.0,
+          "score_after_opp_reply": -10996.0,
+          "score_delta": -8920.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: E7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "G5": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": 4232.0,
+          "score_after_opp_reply": -5945.0,
+          "score_delta": -3869.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: D9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "G5",
+        "J8"
+      ],
+      "rationale": "Deterministic mock analysis selecting E9."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_02",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G9",
+        "H10",
+        "H9",
+        "I9",
+        "G11",
+        "J10",
+        "G7",
+        "K11",
+        "L12",
+        "I10",
+        "G10",
+        "G8",
+        "I8",
+        "J7",
+        "F11",
+        "E12",
+        "H11",
+        "I11",
+        "E11",
+        "D11",
+        "G12",
+        "G13",
+        "H12",
+        "I12",
+        "I13",
+        "F10",
+        "J14",
+        "K15",
+        "H13",
+        "I14",
+        "E10",
+        "D9"
+      ],
+      "predicted_move": "H14",
+      "final_move": "H14",
+      "best_moves": [
+        "K13",
+        "M11"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2613,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 15,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=33 -> diagonal_awareness(436.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours+check_diagonal_lines), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "H14",
+        "H15",
+        "K10"
+      ],
+      "proposed_moves": [
+        "H14",
+        "H15",
+        "K13"
+      ],
+      "model_selected_move": "H14",
+      "simulation_table": {
+        "H14": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H15",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 2498.0,
+          "score_after_opp_reply": -3927.0,
+          "score_delta": -1721.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H15.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H15": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H14",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 2461.0,
+          "score_after_opp_reply": -3083.0,
+          "score_delta": -877.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H14.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "K13": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 476.0,
+          "score_after_opp_reply": -5919.0,
+          "score_delta": -3713.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: K10.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "K13",
+        "M11"
+      ],
+      "rationale": "Deterministic mock analysis selecting D9."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_04",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G9",
+        "G8",
+        "I8",
+        "H9",
+        "F7",
+        "H10",
+        "H7",
+        "H12",
+        "H11",
+        "G11"
+      ],
+      "predicted_move": "E7",
+      "final_move": "E7",
+      "best_moves": [
+        "G6",
+        "J9"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2465,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 10,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=11 -> diagonal_awareness(376.0:diagonal+urgent_defense+opp_open_threes+check_diagonal_lines), urgent_defense(101.0:urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "E7",
+        "G6",
+        "G7"
+      ],
+      "proposed_moves": [
+        "E7",
+        "G6",
+        "G7"
+      ],
+      "model_selected_move": "E7",
+      "simulation_table": {
+        "E7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 2006.0,
+          "score_after_opp_reply": -4002.0,
+          "score_delta": -3660.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ]
+          }
+        },
+        "G6": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 7545.0,
+          "score_after_opp_reply": 534.0,
+          "score_delta": 876.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        },
+        "G7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 6506.0,
+          "score_after_opp_reply": -524.0,
+          "score_delta": -182.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ]
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "G6",
+        "J9"
+      ],
+      "rationale": "Deterministic mock analysis selecting G11."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_01",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "I8",
+        "I7",
+        "H7",
+        "G9",
+        "J6",
+        "F10",
+        "E11",
+        "F8",
+        "G6",
+        "F5",
+        "J9",
+        "K10",
+        "G8",
+        "H10",
+        "E7",
+        "I11",
+        "J12",
+        "I6",
+        "F9",
+        "E10",
+        "G10",
+        "H11",
+        "H12",
+        "K12"
+      ],
+      "predicted_move": "J7",
+      "final_move": "J7",
+      "best_moves": [
+        "J11"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2578,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 21,
+      "active_skills": [
+        "tempo_control",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=25 -> tempo_control(259.8:check_counterplay), diagonal_awareness(162.0:diagonal+jump_threat+urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "J7",
+        "K11",
+        "F11"
+      ],
+      "proposed_moves": [
+        "J7",
+        "K11",
+        "J11"
+      ],
+      "model_selected_move": "J7",
+      "simulation_table": {
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 2906.0,
+          "score_after_opp_reply": 8936.0,
+          "score_delta": 7097.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: J8.",
+          "skill_checks": {
+            "open_three_axes": [
+              "column",
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "K11"
+            ]
+          }
+        },
+        "K11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 5465.0,
+          "score_after_opp_reply": -120.0,
+          "score_delta": -1959.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F11.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "J11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 5586.0,
+          "score_after_opp_reply": -5400.0,
+          "score_delta": -7239.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J10.",
+          "skill_checks": {
+            "open_three_axes": [
+              "column"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "J11"
+      ],
+      "rationale": "Deterministic mock analysis selecting K12."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_02",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I9",
+        "I7",
+        "G9",
+        "H9",
+        "H10",
+        "J8",
+        "F8",
+        "E7",
+        "I11",
+        "J12",
+        "F10"
+      ],
+      "predicted_move": "I10",
+      "final_move": "I10",
+      "best_moves": [
+        "I8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2472,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 14,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=12 -> tempo_control(259.8:check_counterplay), urgent_defense(145.0:urgent_defense+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "I10",
+        "H6",
+        "I8"
+      ],
+      "proposed_moves": [
+        "I10",
+        "H6",
+        "I8"
+      ],
+      "model_selected_move": "I10",
+      "simulation_table": {
+        "I10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 1434.0,
+          "score_after_opp_reply": -5851.0,
+          "score_delta": -2976.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H6": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G5",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 1855.0,
+          "score_after_opp_reply": -3255.0,
+          "score_delta": -380.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G5.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "I10"
+            ]
+          }
+        },
+        "I8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 2650.0,
+          "score_after_opp_reply": -1999.0,
+          "score_delta": 876.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G8.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "I8"
+      ],
+      "rationale": "Deterministic mock analysis selecting F10."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_03",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H9",
+        "G10",
+        "I9",
+        "F9",
+        "J9",
+        "G9",
+        "I10",
+        "G8",
+        "G11",
+        "G7",
+        "G6"
+      ],
+      "predicted_move": "I8",
+      "final_move": "I8",
+      "best_moves": [
+        "H7"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2532,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=11 -> tempo_control(259.8:check_counterplay), urgent_defense(203.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "I8",
+        "K9",
+        "E8"
+      ],
+      "proposed_moves": [
+        "I8",
+        "K9",
+        "H7"
+      ],
+      "model_selected_move": "I8",
+      "simulation_table": {
+        "I8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -3731.0,
+          "score_after_my_move": -1118.0,
+          "score_after_opp_reply": -6696.0,
+          "score_delta": -2965.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: K9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "K9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": true,
+          "score_before": -3731.0,
+          "score_after_my_move": -4721.0,
+          "score_after_opp_reply": -10088.0,
+          "score_delta": -6357.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: I8.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -3731.0,
+          "score_after_my_move": 6758.0,
+          "score_after_opp_reply": -3420.0,
+          "score_delta": 311.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: K9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "H7"
+      ],
+      "rationale": "Deterministic mock analysis selecting G6."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_04",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I7",
+        "H10",
+        "H9",
+        "I9",
+        "I8",
+        "H11",
+        "I10",
+        "G11",
+        "J8",
+        "K9",
+        "J9"
+      ],
+      "predicted_move": "J7",
+      "final_move": "J7",
+      "best_moves": [
+        "J10"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2575,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=12 -> tempo_control(259.8:check_counterplay), urgent_defense(145.0:urgent_defense+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "J7",
+        "J11",
+        "F12"
+      ],
+      "proposed_moves": [
+        "J7",
+        "J11",
+        "J10"
+      ],
+      "model_selected_move": "J7",
+      "simulation_table": {
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 554.0,
+          "score_after_opp_reply": -1997.0,
+          "score_delta": 2660.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "J11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 772.0,
+          "score_after_opp_reply": -3116.0,
+          "score_delta": 1541.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I11.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "J7"
+            ]
+          }
+        },
+        "J10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 10829.0,
+          "score_after_opp_reply": -2183.0,
+          "score_delta": 2474.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "J10"
+      ],
+      "rationale": "Deterministic mock analysis selecting J9."
+    }
+  ],
+  "results": [
+    {
+      "puzzle_id": "gp4_urgent_defense_01",
+      "category": "urgent_defense",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Prevent all opponent forced wins by consecutive fours within 3 plies.",
+      "description": "Prevent the opponent's short forced win by consecutive fours.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I9",
+        "H9",
+        "H10",
+        "I10",
+        "G8",
+        "G9",
+        "I7",
+        "I8",
+        "J7",
+        "J9",
+        "K8",
+        "J8",
+        "G10",
+        "J10",
+        "H11",
+        "I11",
+        "H7",
+        "G7",
+        "I12",
+        "F9",
+        "G11",
+        "H12",
+        "G13",
+        "K10",
+        "G12",
+        "G14",
+        "J13",
+        "K14",
+        "F13",
+        "K7",
+        "L11",
+        "L8",
+        "K9",
+        "J6",
+        "M9",
+        "L10",
+        "M10"
+      ],
+      "predicted_move": "E9",
+      "final_move": "E9",
+      "best_moves": [
+        "E9",
+        "I5",
+        "J11",
+        "J12"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated all legal model candidates; the recorded reply refutes each rejected move.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 3456,
+      "completion_tokens": 63,
+      "api_calls": 3,
+      "latency_ms": 58,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=38 -> urgent_defense(298.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_open_fours+opp_fork_points), diagonal_awareness(230.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours)",
+      "model_proposed_moves": [
+        "K12",
+        "L9",
+        "E13"
+      ],
+      "proposed_moves": [
+        "K12",
+        "L9",
+        "E13"
+      ],
+      "model_selected_move": "K12",
+      "simulation_table": {
+        "K12": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "L9"
+          ],
+          "opp_best_reply": "L9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -14094.0,
+          "score_after_my_move": -24387.0,
+          "score_after_opp_reply": -46968.0,
+          "score_delta": -32874.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['L9']; opponent reply L9 forms unstoppable open-4."
+        },
+        "L9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "K12"
+          ],
+          "opp_best_reply": "K12",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -14094.0,
+          "score_after_my_move": -25691.0,
+          "score_after_opp_reply": -50034.0,
+          "score_delta": -35940.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['K12']; opponent reply K12 forms unstoppable open-4."
+        },
+        "E13": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "K12",
+            "L9"
+          ],
+          "opp_best_reply": "L9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -14094.0,
+          "score_after_my_move": -22528.0,
+          "score_after_opp_reply": -52249.0,
+          "score_delta": -38155.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "opponent retains open-4 creation at ['K12', 'L9']; opponent reply L9 forms unstoppable open-4."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": true,
+      "safety_reason": "Unsafe: K12 leaves unblocked opponent open-4 creation at ['L9'] when a defensive block or forcing counter exists.",
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Safety-gate fallback to E9 after retry (K12) remained unsafe (Unsafe: K12 leaves unblocked opponent open-4 creation at ['L9'] when a defensive block or forcing counter exists.)."
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_02",
+      "category": "urgent_defense",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Prevent all opponent forced wins by consecutive fours within 3 plies.",
+      "description": "阻止对方在 3 手内用连续四威胁取胜。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I8",
+        "I7",
+        "J7",
+        "J6",
+        "K5",
+        "K6",
+        "I6",
+        "L6",
+        "K8",
+        "M6",
+        "N6",
+        "L9",
+        "H5",
+        "G4",
+        "H6",
+        "L8",
+        "L7",
+        "H4",
+        "I5",
+        "J5",
+        "J4"
+      ],
+      "predicted_move": "G7",
+      "final_move": "G7",
+      "best_moves": [
+        "G7",
+        "G9",
+        "K3"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "答案为逐一枚举模型合法候选后，能解除限定手数内全部已验证连续四胜法的落点。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2252,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=22 -> urgent_defense(210.0:urgent_defense+opp_rush_fours+opp_open_fours), diagonal_awareness(150.0:diagonal+urgent_defense+opp_rush_fours)",
+      "model_proposed_moves": [
+        "G7",
+        "K3",
+        "G9"
+      ],
+      "proposed_moves": [
+        "G7",
+        "K3",
+        "G9"
+      ],
+      "model_selected_move": "G7",
+      "simulation_table": {
+        "G7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K3",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -7077.0,
+          "score_after_my_move": 3033.0,
+          "score_after_opp_reply": -3661.0,
+          "score_delta": 3416.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: K3."
+        },
+        "K3": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -7077.0,
+          "score_after_my_move": 929.0,
+          "score_after_opp_reply": -4651.0,
+          "score_delta": 2426.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: G7."
+        },
+        "G9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "G7",
+            "K3"
+          ],
+          "opp_best_reply": "F10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -7077.0,
+          "score_after_my_move": 3633.0,
+          "score_after_opp_reply": -7897.0,
+          "score_delta": -820.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: F10."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting J4."
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_03",
+      "category": "urgent_defense",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Prevent all opponent forced wins by consecutive fours within 3 plies.",
+      "description": "阻止对方在 3 手内用连续四威胁取胜。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "F6",
+        "G9",
+        "E7",
+        "I7",
+        "F10",
+        "J6",
+        "K5",
+        "J8",
+        "G5"
+      ],
+      "predicted_move": "D8",
+      "final_move": "D8",
+      "best_moves": [
+        "D8",
+        "H4"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "答案为逐一枚举模型合法候选后，能解除限定手数内全部已验证连续四胜法的落点。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2284,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 12,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=10 -> urgent_defense(210.0:urgent_defense+opp_rush_fours+opp_open_fours), diagonal_awareness(150.0:diagonal+urgent_defense+opp_rush_fours)",
+      "model_proposed_moves": [
+        "D8",
+        "H4",
+        "G8"
+      ],
+      "proposed_moves": [
+        "D8",
+        "H4",
+        "G8"
+      ],
+      "model_selected_move": "D8",
+      "simulation_table": {
+        "D8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I3",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -5732.0,
+          "score_after_my_move": 2278.0,
+          "score_after_opp_reply": -4960.0,
+          "score_delta": 772.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: I3."
+        },
+        "H4": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -5732.0,
+          "score_after_my_move": 2278.0,
+          "score_after_opp_reply": -4980.0,
+          "score_delta": 752.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: D8."
+        },
+        "G8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "D8",
+            "H4"
+          ],
+          "opp_best_reply": "D8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": -5732.0,
+          "score_after_my_move": -14443.0,
+          "score_after_opp_reply": -42351.0,
+          "score_delta": -36619.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; opponent retains open-4 creation at ['D8', 'H4']; opponent reply D8 forms unstoppable open-4."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting G5."
+    },
+    {
+      "puzzle_id": "gp4_urgent_defense_04",
+      "category": "urgent_defense",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Prevent all opponent forced wins by consecutive fours within 3 plies.",
+      "description": "阻止对方在 3 手内用连续四威胁取胜。",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "H7",
+        "I8",
+        "G8",
+        "J8",
+        "K8",
+        "K7",
+        "L6",
+        "I9",
+        "H10",
+        "I7",
+        "I6",
+        "J5",
+        "I10",
+        "F9",
+        "J7",
+        "H5",
+        "J9",
+        "L7",
+        "L9",
+        "M10",
+        "H11",
+        "G12",
+        "H9",
+        "J11",
+        "F7",
+        "E6",
+        "H12",
+        "H13",
+        "G10"
+      ],
+      "predicted_move": "F10",
+      "final_move": "F10",
+      "best_moves": [
+        "F10",
+        "J10"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "答案为逐一枚举模型合法候选后，能解除限定手数内全部已验证连续四胜法的落点。",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2374,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 20,
+      "active_skills": [
+        "urgent_defense",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=30 -> urgent_defense(256.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_open_fours), diagonal_awareness(196.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours)",
+      "model_proposed_moves": [
+        "F10",
+        "J10",
+        "G5"
+      ],
+      "proposed_moves": [
+        "F10",
+        "J10",
+        "G5"
+      ],
+      "model_selected_move": "F10",
+      "simulation_table": {
+        "F10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 244.0,
+          "score_after_my_move": 9912.0,
+          "score_after_opp_reply": 3968.0,
+          "score_delta": 3724.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G9."
+        },
+        "J10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 244.0,
+          "score_after_my_move": 12530.0,
+          "score_after_opp_reply": 5624.0,
+          "score_delta": 5380.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G7."
+        },
+        "G5": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [
+            "F10",
+            "J10"
+          ],
+          "opp_best_reply": "J10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": true,
+          "opp_reply_creates_fork": false,
+          "score_before": 244.0,
+          "score_after_my_move": -8648.0,
+          "score_after_opp_reply": -38014.0,
+          "score_delta": -38258.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; opponent retains open-4 creation at ['F10', 'J10']; opponent reply J10 forms unstoppable open-4."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting G10."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_01",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "H7",
+        "I9",
+        "G7",
+        "I7",
+        "G9",
+        "I10",
+        "I8",
+        "G8",
+        "H9",
+        "G10",
+        "F8",
+        "H6",
+        "E9"
+      ],
+      "predicted_move": "D9",
+      "final_move": "D9",
+      "best_moves": [
+        "G5",
+        "J8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2556,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=14 -> diagonal_awareness(470.0:diagonal+jump_threat+urgent_defense+opp_open_threes+opp_rush_fours+check_diagonal_lines), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "D9",
+        "D10",
+        "F9"
+      ],
+      "proposed_moves": [
+        "D9",
+        "D10",
+        "G5"
+      ],
+      "model_selected_move": "D9",
+      "simulation_table": {
+        "D9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": -1167.0,
+          "score_after_opp_reply": -10995.0,
+          "score_delta": -8919.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: E7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "D10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": -1168.0,
+          "score_after_opp_reply": -10996.0,
+          "score_delta": -8920.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: E7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "G5": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2076.0,
+          "score_after_my_move": 4232.0,
+          "score_after_opp_reply": -5945.0,
+          "score_delta": -3869.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: D9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "G5",
+        "J8"
+      ],
+      "rationale": "Deterministic mock analysis selecting E9."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_02",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G9",
+        "H10",
+        "H9",
+        "I9",
+        "G11",
+        "J10",
+        "G7",
+        "K11",
+        "L12",
+        "I10",
+        "G10",
+        "G8",
+        "I8",
+        "J7",
+        "F11",
+        "E12",
+        "H11",
+        "I11",
+        "E11",
+        "D11",
+        "G12",
+        "G13",
+        "H12",
+        "I12",
+        "I13",
+        "F10",
+        "J14",
+        "K15",
+        "H13",
+        "I14",
+        "E10",
+        "D9"
+      ],
+      "predicted_move": "H14",
+      "final_move": "H14",
+      "best_moves": [
+        "K13",
+        "M11"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2613,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 15,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=33 -> diagonal_awareness(436.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours+check_diagonal_lines), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "H14",
+        "H15",
+        "K10"
+      ],
+      "proposed_moves": [
+        "H14",
+        "H15",
+        "K13"
+      ],
+      "model_selected_move": "H14",
+      "simulation_table": {
+        "H14": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H15",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 2498.0,
+          "score_after_opp_reply": -3927.0,
+          "score_delta": -1721.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H15.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H15": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H14",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 2461.0,
+          "score_after_opp_reply": -3083.0,
+          "score_delta": -877.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: H14.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "K13": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2206.0,
+          "score_after_my_move": 476.0,
+          "score_after_opp_reply": -5919.0,
+          "score_delta": -3713.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: K10.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "K13",
+        "M11"
+      ],
+      "rationale": "Deterministic mock analysis selecting D9."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_03",
+      "category": "diagonal_pressure",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G9",
+        "I9",
+        "H10",
+        "O1",
+        "O15",
+        "A1",
+        "A15",
+        "B15",
+        "C15",
+        "D15",
+        "E15",
+        "F15",
+        "G15",
+        "H15",
+        "I15",
+        "J15",
+        "H11",
+        "K15",
+        "G12",
+        "I10",
+        "I8",
+        "H13",
+        "G10",
+        "F11",
+        "G11",
+        "G13",
+        "H9",
+        "G8",
+        "J7",
+        "K6"
+      ],
+      "predicted_move": "F8",
+      "final_move": "F8",
+      "best_moves": [
+        "F8",
+        "F9",
+        "I11",
+        "I12"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2631,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 19,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=31 -> diagonal_awareness(376.0:diagonal+urgent_defense+opp_open_threes+check_diagonal_lines), urgent_defense(101.0:urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "F8",
+        "F9",
+        "I11"
+      ],
+      "proposed_moves": [
+        "F8",
+        "F9",
+        "I11"
+      ],
+      "model_selected_move": "F8",
+      "simulation_table": {
+        "F8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -50.0,
+          "score_after_my_move": 6780.0,
+          "score_after_opp_reply": -6348.0,
+          "score_delta": -6298.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I11.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        },
+        "F9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I12",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -50.0,
+          "score_after_my_move": 7637.0,
+          "score_after_opp_reply": -3790.0,
+          "score_delta": -3740.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I12.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        },
+        "I11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -50.0,
+          "score_after_my_move": 7636.0,
+          "score_after_opp_reply": -294.0,
+          "score_delta": -244.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: F8.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "F8",
+        "F9",
+        "I11",
+        "I12"
+      ],
+      "rationale": "Deterministic mock analysis selecting K6."
+    },
+    {
+      "puzzle_id": "gp4_diagonal_pressure_04",
+      "category": "diagonal_pressure",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create exactly one open three on a diagonal and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "G9",
+        "G8",
+        "I8",
+        "H9",
+        "F7",
+        "H10",
+        "H7",
+        "H12",
+        "H11",
+        "G11"
+      ],
+      "predicted_move": "E7",
+      "final_move": "E7",
+      "best_moves": [
+        "G6",
+        "J9"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2465,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 10,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=11 -> diagonal_awareness(376.0:diagonal+urgent_defense+opp_open_threes+check_diagonal_lines), urgent_defense(101.0:urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "E7",
+        "G6",
+        "G7"
+      ],
+      "proposed_moves": [
+        "E7",
+        "G6",
+        "G7"
+      ],
+      "model_selected_move": "E7",
+      "simulation_table": {
+        "E7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 2006.0,
+          "score_after_opp_reply": -4002.0,
+          "score_delta": -3660.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ]
+          }
+        },
+        "G6": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 7545.0,
+          "score_after_opp_reply": 534.0,
+          "score_delta": 876.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": []
+          }
+        },
+        "G7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -342.0,
+          "score_after_my_move": 6506.0,
+          "score_after_opp_reply": -524.0,
+          "score_delta": -182.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ]
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_diagonal_lines"
+      ],
+      "skill_checked_candidates": [
+        "G6",
+        "J9"
+      ],
+      "rationale": "Deterministic mock analysis selecting G11."
+    },
+    {
+      "puzzle_id": "gp4_double_three_01",
+      "category": "double_three",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "F8",
+        "G8",
+        "I10",
+        "G9",
+        "G7",
+        "H9",
+        "F10",
+        "F9",
+        "I9"
+      ],
+      "predicted_move": "H7",
+      "final_move": "H7",
+      "best_moves": [
+        "H7"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2178,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 9,
+      "active_skills": [
+        "fork_attack",
+        "vcf_probe"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=10 -> fork_attack(146.8:attack+my_fork_points+my_open_threes), vcf_probe(145.5:attack+my_rush_fours+vcf)",
+      "model_proposed_moves": [
+        "H7",
+        "E9",
+        "E10"
+      ],
+      "proposed_moves": [
+        "H7",
+        "E9",
+        "E10"
+      ],
+      "model_selected_move": "H7",
+      "simulation_table": {
+        "H7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H6",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4914.0,
+          "score_after_my_move": 6323.0,
+          "score_after_opp_reply": 9993.0,
+          "score_delta": 5079.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: H6."
+        },
+        "E9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "D9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4914.0,
+          "score_after_my_move": 8222.0,
+          "score_after_opp_reply": 4093.0,
+          "score_delta": -821.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: D9."
+        },
+        "E10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "H7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4914.0,
+          "score_after_my_move": 9941.0,
+          "score_after_opp_reply": -4170.0,
+          "score_delta": -9084.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: H7."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting I9."
+    },
+    {
+      "puzzle_id": "gp4_double_three_02",
+      "category": "double_three",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "I13",
+        "I11",
+        "K11",
+        "J12",
+        "H10",
+        "J10",
+        "K9",
+        "J9",
+        "J11",
+        "I12",
+        "K12",
+        "K10",
+        "I8",
+        "H12",
+        "G12",
+        "G13",
+        "F14",
+        "G11",
+        "L11",
+        "M11",
+        "L13",
+        "I10"
+      ],
+      "predicted_move": "J13",
+      "final_move": "J13",
+      "best_moves": [
+        "J13"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2298,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 12,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=22 -> diagonal_awareness(186.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "J13",
+        "M14",
+        "L10"
+      ],
+      "proposed_moves": [
+        "J13",
+        "M14",
+        "L10"
+      ],
+      "model_selected_move": "J13",
+      "simulation_table": {
+        "J13": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "M10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 5988.0,
+          "score_after_my_move": 8951.0,
+          "score_after_opp_reply": -4664.0,
+          "score_delta": -10652.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: M10."
+        },
+        "M14": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "N15",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 5988.0,
+          "score_after_my_move": 8869.0,
+          "score_after_opp_reply": 5168.0,
+          "score_delta": -820.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates forcing rush-4; strongest opponent reply: N15."
+        },
+        "L10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "L12",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 5988.0,
+          "score_after_my_move": 7990.0,
+          "score_after_opp_reply": 4726.0,
+          "score_delta": -1262.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: L12."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting I10."
+    },
+    {
+      "puzzle_id": "gp4_double_three_03",
+      "category": "double_three",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "G8",
+        "H9",
+        "H7",
+        "H10",
+        "H11",
+        "G11",
+        "F9",
+        "I6",
+        "E10",
+        "D11",
+        "G10",
+        "E8",
+        "I12",
+        "J13",
+        "G9",
+        "G7",
+        "F10"
+      ],
+      "predicted_move": "I9",
+      "final_move": "I9",
+      "best_moves": [
+        "I9"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2311,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 14,
+      "active_skills": [
+        "diagonal_awareness",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=18 -> diagonal_awareness(186.0:diagonal+urgent_defense+opp_open_threes+opp_rush_fours), urgent_defense(161.0:urgent_defense+opp_rush_fours+opp_open_threes)",
+      "model_proposed_moves": [
+        "I9",
+        "C10",
+        "D10"
+      ],
+      "proposed_moves": [
+        "I9",
+        "C10",
+        "D10"
+      ],
+      "model_selected_move": "I9",
+      "simulation_table": {
+        "I9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F12",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4016.0,
+          "score_after_my_move": 6482.0,
+          "score_after_opp_reply": 16534.0,
+          "score_delta": 12518.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: F12."
+        },
+        "C10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4016.0,
+          "score_after_my_move": 3141.0,
+          "score_after_opp_reply": -4022.0,
+          "score_delta": -8038.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F11."
+        },
+        "D10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 4016.0,
+          "score_after_my_move": 3142.0,
+          "score_after_opp_reply": -4021.0,
+          "score_delta": -8037.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F11."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting F10."
+    },
+    {
+      "puzzle_id": "gp4_double_three_04",
+      "category": "double_three",
+      "difficulty": "easy",
+      "regression_group": null,
+      "objective": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "description": "Create two open threes in different directions and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "I7",
+        "H9",
+        "H10",
+        "H7",
+        "H6",
+        "G9",
+        "I9",
+        "I8"
+      ],
+      "predicted_move": "J8",
+      "final_move": "J8",
+      "best_moves": [
+        "J8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": true,
+      "acceptable_hit": true,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "exact",
+      "prompt_tokens": 2107,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 10,
+      "active_skills": [
+        "fork_attack",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=attack, moves=9 -> fork_attack(146.8:attack+my_fork_points+my_open_threes), diagonal_awareness(126.0:diagonal+urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "J8",
+        "G5",
+        "G11"
+      ],
+      "proposed_moves": [
+        "J8",
+        "G5",
+        "G11"
+      ],
+      "model_selected_move": "J8",
+      "simulation_table": {
+        "J8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3853.0,
+          "score_after_my_move": 5261.0,
+          "score_after_opp_reply": 15251.0,
+          "score_delta": 11398.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: G11."
+        },
+        "G5": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3853.0,
+          "score_after_my_move": 8881.0,
+          "score_after_opp_reply": -11529.0,
+          "score_delta": -15382.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J8."
+        },
+        "G11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 3853.0,
+          "score_after_my_move": 8881.0,
+          "score_after_opp_reply": -11529.0,
+          "score_delta": -15382.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J8."
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "rationale": "Deterministic mock analysis selecting I8."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_01",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H8",
+        "I8",
+        "I7",
+        "H7",
+        "G9",
+        "J6",
+        "F10",
+        "E11",
+        "F8",
+        "G6",
+        "F5",
+        "J9",
+        "K10",
+        "G8",
+        "H10",
+        "E7",
+        "I11",
+        "J12",
+        "I6",
+        "F9",
+        "E10",
+        "G10",
+        "H11",
+        "H12",
+        "K12"
+      ],
+      "predicted_move": "J7",
+      "final_move": "J7",
+      "best_moves": [
+        "J11"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2578,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 21,
+      "active_skills": [
+        "tempo_control",
+        "diagonal_awareness"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=25 -> tempo_control(259.8:check_counterplay), diagonal_awareness(162.0:diagonal+jump_threat+urgent_defense+opp_open_threes)",
+      "model_proposed_moves": [
+        "J7",
+        "K11",
+        "F11"
+      ],
+      "proposed_moves": [
+        "J7",
+        "K11",
+        "J11"
+      ],
+      "model_selected_move": "J7",
+      "simulation_table": {
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": true,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 2906.0,
+          "score_after_opp_reply": 8936.0,
+          "score_delta": 7097.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates multi-direction fork; strongest opponent reply: J8.",
+          "skill_checks": {
+            "open_three_axes": [
+              "column",
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "K11"
+            ]
+          }
+        },
+        "K11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 5465.0,
+          "score_after_opp_reply": -120.0,
+          "score_delta": -1959.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F11.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "J11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 1839.0,
+          "score_after_my_move": 5586.0,
+          "score_after_opp_reply": -5400.0,
+          "score_delta": -7239.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: J10.",
+          "skill_checks": {
+            "open_three_axes": [
+              "column"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "J11"
+      ],
+      "rationale": "Deterministic mock analysis selecting K12."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_02",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I9",
+        "I7",
+        "G9",
+        "H9",
+        "H10",
+        "J8",
+        "F8",
+        "E7",
+        "I11",
+        "J12",
+        "F10"
+      ],
+      "predicted_move": "I10",
+      "final_move": "I10",
+      "best_moves": [
+        "I8"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2472,
+      "completion_tokens": 43,
+      "api_calls": 2,
+      "latency_ms": 14,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=12 -> tempo_control(259.8:check_counterplay), urgent_defense(145.0:urgent_defense+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "I10",
+        "H6",
+        "I8"
+      ],
+      "proposed_moves": [
+        "I10",
+        "H6",
+        "I8"
+      ],
+      "model_selected_move": "I10",
+      "simulation_table": {
+        "I10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 1434.0,
+          "score_after_opp_reply": -5851.0,
+          "score_delta": -2976.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H6": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G5",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 1855.0,
+          "score_after_opp_reply": -3255.0,
+          "score_delta": -380.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G5.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "I10"
+            ]
+          }
+        },
+        "I8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2875.0,
+          "score_after_my_move": 2650.0,
+          "score_after_opp_reply": -1999.0,
+          "score_delta": 876.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G8.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "I8"
+      ],
+      "rationale": "Deterministic mock analysis selecting F10."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_03",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": -1,
+      "moves": [
+        "H9",
+        "G10",
+        "I9",
+        "F9",
+        "J9",
+        "G9",
+        "I10",
+        "G8",
+        "G11",
+        "G7",
+        "G6"
+      ],
+      "predicted_move": "I8",
+      "final_move": "I8",
+      "best_moves": [
+        "H7"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2532,
+      "completion_tokens": 41,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=11 -> tempo_control(259.8:check_counterplay), urgent_defense(203.0:urgent_defense+opp_rush_fours+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "I8",
+        "K9",
+        "E8"
+      ],
+      "proposed_moves": [
+        "I8",
+        "K9",
+        "H7"
+      ],
+      "model_selected_move": "I8",
+      "simulation_table": {
+        "I8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -3731.0,
+          "score_after_my_move": -1118.0,
+          "score_after_opp_reply": -6696.0,
+          "score_delta": -2965.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: K9.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "K9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": true,
+          "score_before": -3731.0,
+          "score_after_my_move": -4721.0,
+          "score_after_opp_reply": -10088.0,
+          "score_delta": -6357.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: I8.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "H7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "K9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -3731.0,
+          "score_after_my_move": 6758.0,
+          "score_after_opp_reply": -3420.0,
+          "score_delta": 311.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: K9.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_up"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "H7"
+      ],
+      "rationale": "Deterministic mock analysis selecting G6."
+    },
+    {
+      "puzzle_id": "gp4_tempo_counterplay_04",
+      "category": "tempo_counterplay",
+      "difficulty": "medium",
+      "regression_group": null,
+      "objective": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "description": "Stop every opponent fork threat, create your own open three, and prevent any opponent consecutive-four win within five plies.",
+      "side_to_move": 1,
+      "moves": [
+        "H8",
+        "I7",
+        "H10",
+        "H9",
+        "I9",
+        "I8",
+        "H11",
+        "I10",
+        "G11",
+        "J8",
+        "K9",
+        "J9"
+      ],
+      "predicted_move": "J7",
+      "final_move": "J7",
+      "best_moves": [
+        "J10"
+      ],
+      "acceptable_moves": [],
+      "exact_hit": false,
+      "acceptable_hit": false,
+      "legal": true,
+      "explanation": "Enumerated every legal model candidate under the listed tactical objective.",
+      "error": null,
+      "decision_path": "model",
+      "outcome": "wrong",
+      "prompt_tokens": 2575,
+      "completion_tokens": 42,
+      "api_calls": 2,
+      "latency_ms": 13,
+      "active_skills": [
+        "tempo_control",
+        "urgent_defense"
+      ],
+      "skill_routing_reason": "mode=dynamic, phase=urgent_defense, moves=12 -> tempo_control(259.8:check_counterplay), urgent_defense(145.0:urgent_defense+opp_open_threes+opp_fork_points)",
+      "model_proposed_moves": [
+        "J7",
+        "J11",
+        "F12"
+      ],
+      "proposed_moves": [
+        "J7",
+        "J11",
+        "J10"
+      ],
+      "model_selected_move": "J7",
+      "simulation_table": {
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 554.0,
+          "score_after_opp_reply": -1997.0,
+          "score_delta": 2660.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "strongest opponent reply: F7.",
+          "skill_checks": {
+            "open_three_axes": []
+          }
+        },
+        "J11": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I11",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 772.0,
+          "score_after_opp_reply": -3116.0,
+          "score_delta": 1541.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: I11.",
+          "skill_checks": {
+            "open_three_axes": [
+              "row"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": [
+              "J7"
+            ]
+          }
+        },
+        "J10": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -4657.0,
+          "score_after_my_move": 10829.0,
+          "score_after_opp_reply": -2183.0,
+          "score_delta": 2474.0,
+          "my_best_followup": null,
+          "score_after_followup": null,
+          "notes": "creates open-3 threat; strongest opponent reply: G7.",
+          "skill_checks": {
+            "open_three_axes": [
+              "diagonal_down"
+            ],
+            "opponent_consecutive_four_starts": [],
+            "opponent_remaining_fork_points": []
+          }
+        }
+      },
+      "fast_path": null,
+      "safety_retried": false,
+      "safety_reason": null,
+      "token_usage_estimated": true,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [
+        "check_counterplay"
+      ],
+      "skill_checked_candidates": [
+        "J10"
+      ],
+      "rationale": "Deterministic mock analysis selecting J9."
+    }
+  ]
+}

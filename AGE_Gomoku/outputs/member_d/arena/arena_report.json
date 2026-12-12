@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-12-11T11:19:20.435696+00:00",
+  "status": "completed",
+  "configs": [
+    "M4"
+  ],
+  "evaluation": {
+    "model": "deepseek-flash",
+    "mock": false,
+    "opponent": "rule_greedy",
+    "arena_candidate_radius": 2,
+    "puzzle_candidates": "board_candidates (fixed puzzle runner protocol)",
+    "game_plan": [
+      {
+        "game_index": 0,
+        "pair": 1,
+        "seed": 26,
+        "our_side": "X"
+      },
+      {
+        "game_index": 1,
+        "pair": 1,
+        "seed": 26,
+        "our_side": "O"
+      }
+    ],
+    "puzzle_ids": [],
+    "selected_puzzles_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "puzzle_inputs": "puzzle_inputs.json",
+    "skill_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+    "skill_snapshot": "../../../src/skills/library_tactical_v3",
+    "skill_versions": {
+      "urgent_defense": "2.0",
+      "vcf_probe": "1.0",
+      "fork_attack": "1.0",
+      "diagonal_awareness": "2.0",
+      "opening_center": "1.0",
+      "tempo_control": "2.0"
+    },
+    "memory_sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0",
+    "memory_cases": 0
+  },
+  "results": {
+    "M4": {
+      "config": "M4",
+      "settings": {
+        "name": "M4_Dynamic_Skills",
+        "agent": "age_gomoku",
+        "uses_puzzle_objective_when_present": true,
+        "simulation_depth": 2,
+        "fast_path": true,
+        "safety_gate": true,
+        "skill_mode": "dynamic",
+        "memory_enabled": false,
+        "forcing_proof": true
+      },
+      "status": "completed",
+      "errors": [],
+      "arena": {
+        "total_games": 2,
+        "wins": 1,
+        "losses": 1,
+        "draws": 0,
+        "win_rate": 0.5,
+        "score_rate": 0.5,
+        "as_black": {
+          "games": 1,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "win_rate": 0.0
+        },
+        "as_white": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "win_rate": 1.0
+        },
+        "avg_moves": 57.0,
+        "avg_latency_ms": 1734.23,
+        "total_api_calls": 84,
+        "total_prompt_tokens": 181743,
+        "total_completion_tokens": 10022,
+        "total_tokens": 191765,
+        "safety_retries": 0,
+        "memory_hits_turns": 0,
+        "game_summaries": [
+          {
+            "game_id": "series_g01_B",
+            "our_side": "X",
+            "black_agent": "M4_Dynamic_Skills",
+            "white_agent": "RuleGreedy(seed=26)",
+            "winner": -1,
+            "outcome": "loss",
+            "total_moves": 66,
+            "game_index": 0,
+            "pair": 1,
+            "seed": 26,
+            "files": {
+              "txt": "M4/games/series_g01_B.txt",
+              "json": "M4/games/series_g01_B.json",
+              "html": "M4/games/series_g01_B.html"
+            }
+          },
+          {
+            "game_id": "series_g02_W",
+            "our_side": "O",
+            "black_agent": "RuleGreedy(seed=26)",
+            "white_agent": "M4_Dynamic_Skills",
+            "winner": -1,
+            "outcome": "win",
+            "total_moves": 48,
+            "game_index": 1,
+            "pair": 1,
+            "seed": 26,
+            "files": {
+              "txt": "M4/games/series_g02_W.txt",
+              "json": "M4/games/series_g02_W.json",
+              "html": "M4/games/series_g02_W.html"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "markdown_table": "| Config | Puzzle Exact | Puzzle Acceptable | Arena Win Rate | Arena W-L-D | Avg Moves | Total Tokens | Status |\n| --- | ---: | ---: | ---: | --- | ---: | ---: | --- |\n| M4 | - | - | 50.0% | 1-1-0 | 57.0 | 191765 | completed |",
+  "run_dir": ".",
+  "output_json_path": "arena_report.json"
+}
