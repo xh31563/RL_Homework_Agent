@@ -8,13 +8,13 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile, mkdtemp
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
 from src.arena.evaluator import run_series
 from src.arena.opponents import RuleGreedyOpponent
 from src.common.schemas import PuzzleCase
-from src.evolution.evolver import SkillEvolver
+from src.evolution.evolver import SkillEvolver, describe_development_miss
 from src.memory.store import EpisodicMemoryStore
 from src.skills.loader import SkillLibrary
 
@@ -48,6 +48,40 @@ def _copy_library(library: SkillLibrary, target: Path) -> SkillLibrary:
     return copied
 
 
+def _fingerprint(data: Any) -> str:
+    return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def _puzzle_pairing(parent: Dict[str, Any], candidate: Dict[str, Any], skill_id: str) -> Dict[str, Any]:
+    def decision(row: Dict[str, Any]) -> Dict[str, Any]:
+        original = row.get("model_selected_move")
+        return {
+            "exact_hit": row["exact_hit"],
+            "acceptable_hit": row.get("acceptable_hit", row["exact_hit"]),
+            "target_skill_loaded": skill_id in (row.get("active_skills") or []),
+            "decision_path": row.get("decision_path"),
+            "model_selected_move": original,
+            "model_exact_hit": original in (row.get("best_moves") or []) if original else None,
+            "final_move": row.get("final_move") or row.get("predicted_move"),
+            "forcing_guard_move": row.get("forcing_guard_move"),
+            "safety_retried": bool(row.get("safety_retried")),
+        }
+
+    before = {row["puzzle_id"]: row for row in parent.get("results", [])}
+    after = {row["puzzle_id"]: row for row in candidate.get("results", [])}
+    improved = [pid for pid in before if not before[pid]["exact_hit"] and after[pid]["exact_hit"]]
+    regressed = [pid for pid in before if before[pid]["exact_hit"] and not after[pid]["exact_hit"]]
+    return {
+        "improved_ids": improved,
+        "regressed_ids": regressed,
+        "net_exact_gain": len(improved) - len(regressed),
+        "results": [
+            {"puzzle_id": pid, "parent": decision(row), "candidate": decision(after[pid])}
+            for pid, row in before.items()
+        ],
+    }
+
+
 class RSIEvolutionLoop:
     """Propose edits from development data and gate them on separate validation data."""
 
@@ -70,6 +104,8 @@ class RSIEvolutionLoop:
         regression_puzzles: Optional[List[PuzzleCase]] = None,
         candidate_radius: int = 2,
         evaluation_config: Optional[Dict[str, Any]] = None,
+        min_exact_gain: Optional[int] = None,
+        veto_regression: bool = False,
     ) -> None:
         self.engine_factory = engine_factory
         self.skill_library = skill_library
@@ -86,7 +122,13 @@ class RSIEvolutionLoop:
         self.candidate_radius = candidate_radius
         if not self.puzzles and not self.validation_games:
             raise ValueError("RSI requires validation puzzles or paired validation games.")
+        if min_exact_gain is not None and (min_exact_gain < 1 or not self.puzzles):
+            raise ValueError("An exact-gain gate requires validation puzzles and a positive hit count.")
+        if veto_regression and not self.regression_puzzles:
+            raise ValueError("A regression veto requires regression puzzles.")
         self.min_improvement = float(min_improvement)
+        self.min_exact_gain = min_exact_gain
+        self.veto_regression = veto_regression
         self.puzzle_weight = float(puzzle_weight)
         self.game_weight = float(game_weight)
         self._puzzle_evaluator = puzzle_evaluator or evaluate_puzzles
@@ -114,7 +156,9 @@ class RSIEvolutionLoop:
             raise IncompleteEvaluation(f"{report_path.stem}: evaluation error on {', '.join(errors)}")
         return result
 
-    def _evaluate(self, library: SkillLibrary, memory: Any, directory: Path) -> Dict[str, Any]:
+    def _evaluate(
+        self, library: SkillLibrary, memory: Any, directory: Path,
+    ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         def make_engine() -> Any:
             return self.engine_factory(library, memory)
 
@@ -153,7 +197,7 @@ class RSIEvolutionLoop:
         else:
             score = quality if self.puzzles else game_score
 
-        return {
+        metrics = {
             "composite_score": round(score, 6),
             "puzzle_accuracy": round(exact, 4),
             "puzzle_acceptable_accuracy": round(acceptable, 4),
@@ -165,7 +209,22 @@ class RSIEvolutionLoop:
             "regression_acceptable_hits": regression_report.get("acceptable_hits", 0),
             "game_score_rate": game_score,
             "game_summary": game_summary,
+            "holdout_token_usage": puzzle_report.get("token_usage", {}),
+            "regression_token_usage": regression_report.get("token_usage", {}),
         }
+        return metrics, {"holdout": puzzle_report, "regression": regression_report}
+
+    def _gate_reasons(self, delta: float, exact_gain: int, regressions: List[str]) -> List[str]:
+        reasons = []
+        if self.min_exact_gain is not None:
+            if exact_gain < self.min_exact_gain:
+                reasons.append(f"Holdout exact gain {exact_gain:+d} is below {self.min_exact_gain}.")
+        elif delta <= self.min_improvement:
+            reason = "Composite score fell" if delta < 0 else "No measurable gain"
+            reasons.append(f"{reason} (delta={delta:+.4f}).")
+        if self.veto_regression and regressions:
+            reasons.append(f"Previously solved regression puzzles missed: {', '.join(regressions)}.")
+        return reasons
 
     def _promote(self, skill_id: str, active: SkillLibrary, candidate: SkillLibrary) -> None:
         validated_card = candidate.get(skill_id)
@@ -195,9 +254,25 @@ class RSIEvolutionLoop:
             "patch_size": frozen.patch_size if frozen is not None else None,
             "cases": [case.to_dict() for case in frozen.cases] if frozen is not None else [],
         }
-        memory_sha256 = hashlib.sha256(
-            json.dumps(memory_snapshot, sort_keys=True, ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
+        puzzle_inputs = {
+            "development": [puzzle.to_dict() for puzzle in self.development_puzzles],
+            "holdout": [puzzle.to_dict() for puzzle in self.puzzles],
+            "regression": [puzzle.to_dict() for puzzle in self.regression_puzzles],
+        }
+        _write_json(run_dir / "puzzle_inputs.json", puzzle_inputs)
+        evaluation = {
+            **self.evaluation_config,
+            "validation_games": self.validation_games,
+            "arena_candidate_radius": self.candidate_radius,
+            "puzzle_weight": self.puzzle_weight,
+            "game_weight": self.game_weight,
+            "gate": {
+                "metric": "exact_hit_gain" if self.min_exact_gain is not None else "composite_score",
+                "min_exact_gain": self.min_exact_gain,
+                "min_improvement": self.min_improvement,
+                "veto_regression": self.veto_regression,
+            },
+        }
         report = {
             "started_at_utc": datetime.now(timezone.utc).isoformat(),
             "status": "running",
@@ -207,15 +282,11 @@ class RSIEvolutionLoop:
             "memory": {
                 "enabled": memory is not None,
                 "cases": len(memory_snapshot["cases"]),
-                "sha256": memory_sha256,
+                "sha256": _fingerprint(memory_snapshot),
             },
-            "evaluation": {
-                **self.evaluation_config,
-                "validation_games": self.validation_games,
-                "arena_candidate_radius": self.candidate_radius,
-                "puzzle_weight": self.puzzle_weight,
-                "game_weight": self.game_weight,
-            },
+            "evaluation": evaluation,
+            "evaluation_sha256": _fingerprint(evaluation),
+            "puzzle_inputs_sha256": _fingerprint(puzzle_inputs),
             "num_generations": 0,
             "min_improvement": self.min_improvement,
             "baseline_score": None,
@@ -224,12 +295,15 @@ class RSIEvolutionLoop:
             "accepted_count": 0,
             "rejected_count": 0,
             "incomplete_count": 0,
+            "skipped_count": 0,
             "generations": [],
             "history_path": str(run_dir / "evolution_history.json"),
         }
         try:
             active = _copy_library(self.skill_library, baseline_dir / "skills")
-            current = self._evaluate(active, memory, baseline_dir)
+            active_sha256 = _fingerprint(active.snapshot())
+            report["baseline_skill_sha256"] = active_sha256
+            current, current_results = self._evaluate(active, memory, baseline_dir)
         except Exception as exc:
             report["status"] = "incomplete"
             report["baseline_error"] = f"{type(exc).__name__}: {exc}"
@@ -244,6 +318,7 @@ class RSIEvolutionLoop:
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                 "evidence_dir": str(directory),
                 "baseline_evidence_dir": str(active.library_dir.parent),
+                "parent_skill_sha256": active_sha256,
                 "score_before": current["composite_score"],
                 "metrics_before": current,
                 "score_after": None,
@@ -259,6 +334,10 @@ class RSIEvolutionLoop:
                         self.engine_factory(active, memory), self.development_puzzles, directory / "development.json"
                     )
                     failed = [row for row in development["results"] if not row["exact_hit"]]
+                    entry["development_token_usage"] = development.get("token_usage", {})
+                    _write_json(directory / "development_diagnosis.json", {
+                        "misses": [describe_development_miss(row, self.evolver.target_id) for row in failed],
+                    })
                 stage = "propose"
                 candidate_evolver = copy(self.evolver)
                 candidate_evolver.skill_library = candidate
@@ -266,23 +345,40 @@ class RSIEvolutionLoop:
                     failure_summary=deepcopy(failure_summary), failed_puzzles=failed, generation=generation
                 )
                 entry.update({key: value for key, value in proposal.items() if key != "new_content"})
-                client = candidate_evolver.llm_client
-                if client is not None and not getattr(client, "mock_mode", False) and proposal.get("mode") != "llm_reflect":
-                    raise IncompleteEvaluation("The reflection request did not produce a model-generated edit.")
-                stage = "apply_to_candidate"
-                candidate_evolver.apply_proposal(proposal)
-                stage = "validate"
-                metrics = self._evaluate(candidate, memory, directory)
-                delta = round(metrics["composite_score"] - current["composite_score"], 6)
-                entry.update(score_after=metrics["composite_score"], delta=delta, metrics_after=metrics)
-                if delta > self.min_improvement:
-                    stage = "promote"
-                    self._promote(proposal["skill_id"], active, candidate)
-                    active, current = candidate, metrics
-                    entry.update(status="accepted", failure_analysis="")
+                if proposal.get("mode") == "no_proposal":
+                    entry.update(status="skipped", failure_analysis=proposal["proposal_reason"])
                 else:
-                    reason = "Regression detected" if delta < 0 else "No measurable gain"
-                    entry.update(status="rejected", failure_analysis=f"{reason} (delta={delta:+.4f}).")
+                    client = candidate_evolver.llm_client
+                    if client is not None and not getattr(client, "mock_mode", False) and proposal.get("mode") != "llm_reflect":
+                        raise IncompleteEvaluation(proposal.get("proposal_reason", "No valid model-generated patch."))
+                    stage = "apply_to_candidate"
+                    updated = candidate_evolver.apply_proposal(proposal)
+                    candidate_sha256 = _fingerprint(candidate.snapshot())
+                    entry.update(candidate_skill_sha256=candidate_sha256, candidate_card_version=updated.version)
+                    stage = "validate"
+                    metrics, candidate_results = self._evaluate(candidate, memory, directory)
+                    delta = round(metrics["composite_score"] - current["composite_score"], 6)
+                    pairs = {
+                        split: _puzzle_pairing(current_results[split], candidate_results[split], proposal["skill_id"])
+                        for split in ("holdout", "regression")
+                    }
+                    _write_json(directory / "paired_puzzles.json", pairs)
+                    exact_gain = pairs["holdout"]["net_exact_gain"]
+                    regressions = pairs["regression"]["regressed_ids"]
+                    reasons = self._gate_reasons(delta, exact_gain, regressions)
+                    entry.update(
+                        score_after=metrics["composite_score"], delta=delta, metrics_after=metrics,
+                        holdout_exact_gain=exact_gain, regression_lost_ids=regressions, gate_reasons=reasons,
+                        paired_puzzles_file="paired_puzzles.json",
+                    )
+                    if reasons:
+                        entry.update(status="rejected", failure_analysis=" ".join(reasons))
+                    else:
+                        stage = "promote"
+                        self._promote(proposal["skill_id"], active, candidate)
+                        active, active_sha256 = candidate, candidate_sha256
+                        current, current_results = metrics, candidate_results
+                        entry.update(status="accepted", failure_analysis="")
             except Exception as exc:
                 entry.update(status="incomplete", failed_stage=stage, failure_analysis=f"{type(exc).__name__}: {exc}")
 
@@ -292,12 +388,13 @@ class RSIEvolutionLoop:
             _write_json(archive, entry)
             report["generations"].append(entry)
             report[f"{status}_count"] += 1
-            report.update(num_generations=generation, final_score=current["composite_score"])
+            report.update(num_generations=generation, final_score=current["composite_score"], final_skill_sha256=active_sha256)
             self._save_history(report)
 
         report.update(
             status="incomplete" if report["incomplete_count"] else "completed",
             final_score=current["composite_score"],
+            final_skill_sha256=active_sha256,
         )
         self._save_history(report)
         return report

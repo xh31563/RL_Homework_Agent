@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 import shutil
 import sys
+from tempfile import mkdtemp
 from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent
@@ -424,25 +425,43 @@ def _run_rsi(args: argparse.Namespace) -> int:
         raise ExperimentConfigError("--validation-games must be zero or a positive even number.")
     if args.generations < 0:
         raise ExperimentConfigError("--generations must be non-negative.")
+    if args.rsi_min_exact_gain is not None and args.rsi_min_exact_gain < 1:
+        raise ExperimentConfigError("--rsi-min-exact-gain must be positive.")
+    if args.rsi_veto_regression and args.benchmark != "v4":
+        raise ExperimentConfigError("--rsi-veto-regression requires the v4 regression split.")
 
     puzzles = select_puzzles(
         "holdout", puzzle_ids=args.puzzle_id, limit=args.max_puzzles, benchmark=args.benchmark
     )
     development = select_puzzles("dev", benchmark=args.benchmark)
     regression = select_puzzles("regression", benchmark=args.benchmark) if args.benchmark == "v4" else []
-    lib = _load_skill_library(args.skill_dir)
     out_dir = Path(args.output_dir or (ROOT / "outputs" / "rsi")).resolve()
+
+    target_id = None
+    if args.rsi_general_rule:
+        if args.skill_dir:
+            raise ExperimentConfigError("--rsi-general-rule supplies its own single-card library.")
+        seed = _load_skill_library(str(ROOT / "src/evolution/general_rule"))
+        target_id = "general_decision"
+        if [card.skill_id for card in seed.list_skills()] != [target_id]:
+            raise ExperimentConfigError("Expected only the Member D general decision rule.")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        lib = SkillLibrary(mkdtemp(prefix="general_parent_", dir=out_dir))
+        lib.restore(seed.snapshot())
+    else:
+        lib = _load_skill_library(args.skill_dir)
+    skill_mode = "all" if args.rsi_general_rule else "dynamic"
 
     mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
     mem_store = None if args.no_memory else EpisodicMemoryStore(store_path=str(mem_path))
     client = LLMClient(mock_mode=args.mock)
-    evolver = SkillEvolver(llm_client=client, skill_library=lib)
+    evolver = SkillEvolver(llm_client=client, skill_library=lib, target_id=target_id)
 
     def engine_factory(library: SkillLibrary, memory: Any) -> Any:
         eng, _, _ = _build_engine(
             mock_mode=args.mock,
             skill_library=library,
-            skill_mode="dynamic",
+            skill_mode=skill_mode,
             memory_store=memory,
             candidate_radius=args.candidate_radius,
         )
@@ -467,11 +486,16 @@ def _run_rsi(args: argparse.Namespace) -> int:
         opponent_factory=opp_factory,
         validation_games=args.validation_games,
         candidate_radius=args.candidate_radius,
+        min_exact_gain=args.rsi_min_exact_gain,
+        veto_regression=args.rsi_veto_regression,
         evaluation_config={
             "benchmark": args.benchmark,
             "mock": args.mock,
             "model": client.model,
+            "skill_mode": skill_mode,
+            "fixed_target_id": target_id,
             "reflect_model": client.reflect_model,
+            "use_json_schema": client.use_json_schema,
             "forcing_proof": args.forcing_proof,
             "puzzle_candidates": "board_candidates",
             "opponent": args.opponent,
@@ -487,7 +511,8 @@ def _run_rsi(args: argparse.Namespace) -> int:
         f"RSI Evolution Complete ({report['num_generations']} generations):\n"
         f"  Baseline Score : {report['baseline_score']:.4f}\n"
         f"  Final Score    : {report['final_score']:.4f}\n"
-        f"  Accepted       : {report['accepted_count']} | Rejected: {report['rejected_count']}\n"
+        f"  Accepted       : {report['accepted_count']} | Rejected: {report['rejected_count']}"
+        f" | Skipped: {report.get('skipped_count', 0)}\n"
         f"  History JSON   : {report['history_path']}"
     )
     return 0
@@ -552,8 +577,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Enable the forced-win guard in live, human, puzzle, skill-compare, ablation, and RSI",
     )
     parser.add_argument("--no-memory", action="store_true", help="Disable memory in puzzle, ablation, and RSI modes")
+    parser.add_argument("--rsi-general-rule", action="store_true",
+                        help="Start RSI with Member D's single editable general decision rule in a fresh sandbox")
     parser.add_argument("--generations", type=int, default=3, help="RSI evolution generations (default: 3)")
     parser.add_argument("--validation-games", type=int, default=0, help="RSI validation games (0 for puzzles only, or a positive even number)")
+    parser.add_argument(
+        "--rsi-min-exact-gain", type=int,
+        help="Use net exact holdout hits as the RSI promotion metric with this minimum gain (default: composite score)",
+    )
+    parser.add_argument(
+        "--rsi-veto-regression", action="store_true",
+        help="Veto RSI promotion if the candidate misses any regression puzzle solved by its parent",
+    )
     parser.add_argument(
         "--skill-dir",
         help="Custom Skill library for live, human, puzzle, skill-compare, ablation, and rsi",
