@@ -1,0 +1,216 @@
+{
+  "planned_puzzles": 32,
+  "paired_puzzles": 32,
+  "excluded_ids": [],
+  "modes": {
+    "none": {
+      "total": 32,
+      "completed": 32,
+      "exact_hits": 17,
+      "acceptable_hits": 17,
+      "model_puzzles": 32,
+      "model_exact_hits": 17,
+      "model_wrong": 15,
+      "fast_path_puzzles": 0,
+      "prompt_tokens": 99041,
+      "estimated_usage_puzzles": 0,
+      "api_errors": 0,
+      "evaluation_errors": 0,
+      "forcing_guard_interventions": 0,
+      "urgent_defense_loaded": 0,
+      "attempts": 32,
+      "reruns": 0,
+      "api_error_attempts": 0,
+      "evaluation_error_attempts": 0,
+      "checkpoint_reused": 1,
+      "paired_exact_hits": 17,
+      "paired_acceptable_hits": 17,
+      "paired_input_tokens": 99041
+    },
+    "all": {
+      "total": 32,
+      "completed": 32,
+      "exact_hits": 22,
+      "acceptable_hits": 22,
+      "model_puzzles": 32,
+      "model_exact_hits": 22,
+      "model_wrong": 10,
+      "fast_path_puzzles": 0,
+      "prompt_tokens": 174984,
+      "estimated_usage_puzzles": 0,
+      "api_errors": 0,
+      "evaluation_errors": 0,
+      "forcing_guard_interventions": 0,
+      "urgent_defense_loaded": 32,
+      "attempts": 32,
+      "reruns": 0,
+      "api_error_attempts": 0,
+      "evaluation_error_attempts": 0,
+      "checkpoint_reused": 1,
+      "paired_exact_hits": 22,
+      "paired_acceptable_hits": 22,
+      "paired_input_tokens": 174984
+    },
+    "dynamic": {
+      "total": 32,
+      "completed": 32,
+      "exact_hits": 19,
+      "acceptable_hits": 19,
+      "model_puzzles": 32,
+      "model_exact_hits": 19,
+      "model_wrong": 13,
+      "fast_path_puzzles": 0,
+      "prompt_tokens": 132428,
+      "estimated_usage_puzzles": 0,
+      "api_errors": 0,
+      "evaluation_errors": 0,
+      "forcing_guard_interventions": 0,
+      "urgent_defense_loaded": 24,
+      "attempts": 32,
+      "reruns": 0,
+      "api_error_attempts": 0,
+      "evaluation_error_attempts": 0,
+      "checkpoint_reused": 1,
+      "paired_exact_hits": 19,
+      "paired_acceptable_hits": 19,
+      "paired_input_tokens": 132428
+    }
+  },
+  "paired_exact_results": {
+    "none_vs_all": {
+      "both_exact": 16,
+      "neither_exact": 9,
+      "left_only_exact": [
+        "gc26_ext_diagonal_pressure_09"
+      ],
+      "right_only_exact": [
+        "gc26_ext_diagonal_pressure_12",
+        "gc26_ext_double_three_04",
+        "gc26_ext_tempo_counterplay_02",
+        "gc26_ext_tempo_counterplay_03",
+        "gc26_ext_tempo_counterplay_09",
+        "gc26_ext_tempo_counterplay_12"
+      ]
+    },
+    "none_vs_dynamic": {
+      "both_exact": 17,
+      "neither_exact": 13,
+      "left_only_exact": [],
+      "right_only_exact": [
+        "gc26_ext_diagonal_pressure_12",
+        "gc26_ext_double_three_04"
+      ]
+    },
+    "all_vs_dynamic": {
+      "both_exact": 18,
+      "neither_exact": 9,
+      "left_only_exact": [
+        "gc26_ext_tempo_counterplay_02",
+        "gc26_ext_tempo_counterplay_03",
+        "gc26_ext_tempo_counterplay_09",
+        "gc26_ext_tempo_counterplay_12"
+      ],
+      "right_only_exact": [
+        "gc26_ext_diagonal_pressure_09"
+      ]
+    }
+  },
+  "configuration": {
+    "none": {
+      "puzzle_sha256": "6c525f4661c749fa67cdbf1d0ab85f143e8c712ed9c13f95bc7e4877c138622e",
+      "skill_library_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+      "code_sha256": "213270a3bee5802bc4d50abbfe5513be763ddc1eb9dd1230071122b43391b4b7",
+      "api_service_sha256": "dcce7f6eef05089513047cd7885260c416d67bb046b63c8f2fc11e4c79450a4c",
+      "model": "deepseek-v4-flash",
+      "skill_mode": "none",
+      "use_puzzle_objective": false,
+      "request_settings": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 1200
+      },
+      "timeout": 42,
+      "max_retries": 2,
+      "direct": false,
+      "engine": {
+        "candidate_radius": 2,
+        "simulation_depth": 2,
+        "max_skills": 2,
+        "tools": true,
+        "skills": false,
+        "memory": false,
+        "fast_path": true,
+        "forcing_proof": true,
+        "safety_gate": true
+      }
+    },
+    "all": {
+      "puzzle_sha256": "6c525f4661c749fa67cdbf1d0ab85f143e8c712ed9c13f95bc7e4877c138622e",
+      "skill_library_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+      "code_sha256": "213270a3bee5802bc4d50abbfe5513be763ddc1eb9dd1230071122b43391b4b7",
+      "api_service_sha256": "dcce7f6eef05089513047cd7885260c416d67bb046b63c8f2fc11e4c79450a4c",
+      "model": "deepseek-v4-flash",
+      "skill_mode": "all",
+      "use_puzzle_objective": false,
+      "request_settings": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 1200
+      },
+      "timeout": 42,
+      "max_retries": 2,
+      "direct": false,
+      "engine": {
+        "candidate_radius": 2,
+        "simulation_depth": 2,
+        "max_skills": 2,
+        "tools": true,
+        "skills": true,
+        "memory": false,
+        "fast_path": true,
+        "forcing_proof": true,
+        "safety_gate": true
+      }
+    },
+    "dynamic": {
+      "puzzle_sha256": "6c525f4661c749fa67cdbf1d0ab85f143e8c712ed9c13f95bc7e4877c138622e",
+      "skill_library_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+      "code_sha256": "213270a3bee5802bc4d50abbfe5513be763ddc1eb9dd1230071122b43391b4b7",
+      "api_service_sha256": "dcce7f6eef05089513047cd7885260c416d67bb046b63c8f2fc11e4c79450a4c",
+      "model": "deepseek-v4-flash",
+      "skill_mode": "dynamic",
+      "use_puzzle_objective": false,
+      "request_settings": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 1200
+      },
+      "timeout": 42,
+      "max_retries": 2,
+      "direct": false,
+      "engine": {
+        "candidate_radius": 2,
+        "simulation_depth": 2,
+        "max_skills": 2,
+        "tools": true,
+        "skills": true,
+        "memory": false,
+        "fast_path": true,
+        "forcing_proof": true,
+        "safety_gate": true
+      }
+    }
+  }
+}
