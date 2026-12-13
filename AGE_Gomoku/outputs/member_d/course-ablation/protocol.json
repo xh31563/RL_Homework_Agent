@@ -1,0 +1,87 @@
+{
+  "D_commit": "1f23d73",
+  "integration_commit": "9113838327c830acdd41bc6ead1e9a34abe58dc5",
+  "B30_sha256": "3ac9038d06520c61c49fe18b0e9a30aa11f82acdcf12f9b0c4413a9706f3c250",
+  "B_cards_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "C_memory_sha256": "49afb689f13c4e7df2b970412aec7fc3aa9f4d60107bc31ff8c5cd0cdc9caf02",
+  "source_sha256": {
+    "RL26Fall_final_project/Option1/MCTS/Agent.py": "895fa06335d263f6d5cdaad2017ebc422e53ee5a16c720a5168d36b91e648e38",
+    "RL26Fall_final_project/Option1/MCTS/Node.py": "fcd268adbb1ccccfd545b0b05d139c3e794d78aa05aa487cba81a6602b4fc69a",
+    "RL26Fall_final_project/Option1/MCTS/ChessBoard.py": "fd0dea732a01aad38c6b27e853c88fd5f617ff2c2d9fbfc2801a2760f014c617",
+    "RL26Fall_final_project/Option2/llm_agent.py": "40252ed107b29f4a4d09d2b9303dc6308a2287f90c8cb522584e9f3339f4cc5f",
+    "RL26Fall_final_project/Option3/harness.py": "804ad7759c47d16e3368e8401bcd0afe9cf9bdff362dcc6b003550f411fdaccd"
+  },
+  "arena_seed": 26051,
+  "arena_radius": 2,
+  "puzzle_radius": 1,
+  "puzzle_ids": [
+    "gc26_ext_diagonal_pressure_01",
+    "gc26_ext_diagonal_pressure_02",
+    "gc26_ext_diagonal_pressure_03",
+    "gc26_ext_diagonal_pressure_04",
+    "gc26_ext_diagonal_pressure_05",
+    "gc26_ext_diagonal_pressure_06",
+    "gc26_ext_diagonal_pressure_07",
+    "gc26_ext_diagonal_pressure_09",
+    "gc26_ext_diagonal_pressure_10",
+    "gc26_ext_diagonal_pressure_11",
+    "gc26_ext_diagonal_pressure_12",
+    "gc26_ext_double_three_01",
+    "gc26_ext_double_three_02",
+    "gc26_ext_double_three_03",
+    "gc26_ext_double_three_04",
+    "gc26_ext_double_three_05",
+    "gc26_ext_double_three_06",
+    "gc26_ext_double_three_07",
+    "gc26_ext_double_three_08",
+    "gc26_ext_tempo_counterplay_01",
+    "gc26_ext_tempo_counterplay_02",
+    "gc26_ext_tempo_counterplay_03",
+    "gc26_ext_tempo_counterplay_04",
+    "gc26_ext_tempo_counterplay_05",
+    "gc26_ext_tempo_counterplay_06",
+    "gc26_ext_tempo_counterplay_07",
+    "gc26_ext_tempo_counterplay_08",
+    "gc26_ext_tempo_counterplay_09",
+    "gc26_ext_tempo_counterplay_10",
+    "gc26_ext_tempo_counterplay_12"
+  ],
+  "memory_write": false,
+  "normalized_transport": {
+    "provider": "https://api.deepseek.com",
+    "settings": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      },
+      "max_tokens": 1200
+    },
+    "environment": {
+      "GOMOKU_MODEL": "deepseek-flash",
+      "GOMOKU_REFLECT_MODEL": "deepseek-flash",
+      "GOMOKU_JSON_SCHEMA": "0",
+      "GOMOKU_MAX_CONCURRENCY": "1",
+      "GOMOKU_A_CONTEXT_REPLAY": "0",
+      "GOMOKU_A_EVIDENCE_BOUND": "0",
+      "GOMOKU_A_PERCEPTION": "0",
+      "GOMOKU_A_LOOKAHEAD": "0",
+      "GOMOKU_A_ADAPTIVE": "0"
+    },
+    "chess": {
+      "temperature": 0.0,
+      "client_attempts": 3,
+      "timeout_seconds": 90,
+      "transport_stream_fallback": true
+    },
+    "proposal_and_repair": {
+      "temperature": 0.2,
+      "wire_attempts_per_call": 1,
+      "timeout_seconds": 90,
+      "stream": false
+    }
+  },
+  "operational_retry": "Retained first errors and retried only 429 cases in the A/B/C run. Exact course baseline invalid selections after original retries remain failures.",
+  "first_attempt_retention": "Working copy outside Git. MCTS-500 X and RuleGreedy X were restarted at the same seed following HTTP 429."
+}

@@ -1,0 +1,96 @@
+{
+  "generation": 2,
+  "timestamp_utc": "2026-12-12T04:24:16.214899+00:00",
+  "evidence_dir": "source-record:b-skill/gen_02",
+  "baseline_evidence_dir": "source-record:b-skill/baseline",
+  "parent_skill_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "score_before": 0.9286,
+  "metrics_before": {
+    "composite_score": 0.9286,
+    "puzzle_accuracy": 0.9286,
+    "puzzle_acceptable_accuracy": 0.9286,
+    "puzzle_exact_hits": 26,
+    "puzzle_total": 28,
+    "failed_count": 2,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 114796,
+      "completion_tokens": 6587,
+      "total_tokens": 121383,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 25985,
+      "completion_tokens": 1494,
+      "total_tokens": 27479,
+      "api_calls": 12
+    }
+  },
+  "score_after": 0.9286,
+  "delta": 0.0,
+  "development_token_usage": {
+    "prompt_tokens": 67978,
+    "completion_tokens": 3718,
+    "total_tokens": 71696,
+    "api_calls": 33
+  },
+  "skill_id": "tempo_control",
+  "old_version": "2.0",
+  "proposal_model": "deepseek-flash",
+  "proposal_token_usage": {
+    "prompt_tokens": 1510,
+    "completion_tokens": 193,
+    "total_tokens": 1703,
+    "token_usage_estimated": false
+  },
+  "available_evidence_ids": [
+    "gp4_tempo_counterplay_01"
+  ],
+  "mode": "llm_reflect",
+  "evidence_ids": [
+    "gp4_tempo_counterplay_01"
+  ],
+  "hypothesis": "When a candidate creates a multi-direction fork/open three but leaves an opponent fork point unaddressed, the tempo gained can be reversed; require verifying that the chosen attacking point also removes or neutralizes all opponent remaining fork points before committing, rather than accepting a fork that leaves a live counter-fork.",
+  "new_version": "2.1",
+  "diff_summary": "--- a/tempo_control.md\n+++ b/tempo_control.md\n@@ -6,4 +6,4 @@\n 2. **抢占外势封锁头**：对手局部三子或两子向外发展时，优先封堵朝向棋盘开阔区域的一侧，将对手压制在狭小边角内。\n 3. **警惕盲目跟手**：对手刚落子若仅是普通眠二或孤子，不必盲从防守；应审视全局，把先手投入到己方优势翼率先发动活三迫使对手回头应手。\n 4. **守住关键交叉点**：中盘经常隐伏「再补一子就成双三」的潜伏点，提前占领可瞬间瓦解对手整片攻势。\n-5. **逐点核查攻守兼备**：先列出对方已有的双三、双四和四三点。对每个候选分别复核落点是否真正给己方造活三、对方还剩哪些交叉点、有无短程连续冲四胜法。只占掉一个交叉点可能仍会漏掉另一个；推演里一条应手安全也不代表其它威胁都消失。筛过这些条件后再比较评分。\n+5. **逐点核查攻守兼备**：先列出对方已有的双三、双四和四三点；若己方候选点造出活三或分叉却仍留下对方可用的分叉点，则该先手不成立，须改选能同时消除对方剩余分叉点的落点。对每个候选分别复核落点是否真正给己方造活三、对方还剩哪些交叉点、有无短程连续冲四胜法。只占掉一个交叉点可能仍会漏掉另一个；推演里一条应手安全也不代表其它威胁都消失。筛过这些条件后再比较评分。",
+  "candidate_skill_sha256": "787fe8bb526d4dae7c98ea491f9c4f2322c8d66f4d74f44a389824d53a43b736",
+  "candidate_card_version": "2.1",
+  "metrics_after": {
+    "composite_score": 0.9286,
+    "puzzle_accuracy": 0.9286,
+    "puzzle_acceptable_accuracy": 0.9286,
+    "puzzle_exact_hits": 26,
+    "puzzle_total": 28,
+    "failed_count": 2,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 115111,
+      "completion_tokens": 6396,
+      "total_tokens": 121507,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 25847,
+      "completion_tokens": 1270,
+      "total_tokens": 27117,
+      "api_calls": 12
+    }
+  },
+  "holdout_exact_gain": 0,
+  "regression_lost_ids": [],
+  "gate_reasons": [
+    "Holdout exact gain +0 is below 1."
+  ],
+  "paired_puzzles_file": "paired_puzzles.json",
+  "status": "rejected",
+  "failure_analysis": "Holdout exact gain +0 is below 1.",
+  "archive_path": "source-record:b-skill/rejected.json"
+}

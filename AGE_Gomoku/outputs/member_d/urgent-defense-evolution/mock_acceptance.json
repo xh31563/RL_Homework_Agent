@@ -1,0 +1,49 @@
+{
+  "complete": true,
+  "protocol_sha256": "3a617e8acfd61bdb4d22f13d13e14b95d5cdb02debe9190776d3b3df3f09ec65",
+  "wire_attempts": 0,
+  "puzzles": 216,
+  "gate_games": 24,
+  "external_games": 16,
+  "plies": 1442,
+  "generations": [
+    {
+      "generation": 1,
+      "status": "accepted",
+      "delta": 0.046667
+    },
+    {
+      "generation": 2,
+      "status": "rejected",
+      "delta": 0.0
+    },
+    {
+      "generation": 3,
+      "status": "rejected",
+      "delta": 0.0
+    }
+  ],
+  "cases": {
+    "threshold_equal": {
+      "delta": "1/100",
+      "promotable": true,
+      "reasons": []
+    },
+    "below_threshold": {
+      "delta": "9999/1000000",
+      "promotable": false,
+      "reasons": [
+        "Composite gain 9999/1000000 is below 1/100."
+      ]
+    },
+    "key_regression_veto": {
+      "delta": "1/50",
+      "promotable": false,
+      "reasons": [
+        "Previously solved regression puzzles missed: gp4_reg_atk_hard_01."
+      ]
+    }
+  },
+  "format_only_repair_passed": true,
+  "semantic_repair_rejected": true
+}

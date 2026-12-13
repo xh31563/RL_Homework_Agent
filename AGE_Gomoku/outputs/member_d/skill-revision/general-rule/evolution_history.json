@@ -1,0 +1,444 @@
+{
+  "started_at_utc": "2026-12-12T03:33:14.511018+00:00",
+  "status": "completed",
+  "run_dir": "source-record:general-rule/run_0qi022bw",
+  "baseline_dir": "source-record:general-rule/baseline",
+  "puzzle_ids": {
+    "development": [
+      "gp4_urgent_defense_01",
+      "gp4_urgent_defense_02",
+      "gp4_urgent_defense_03",
+      "gp4_urgent_defense_04",
+      "gp4_diagonal_pressure_01",
+      "gp4_diagonal_pressure_02",
+      "gp4_diagonal_pressure_03",
+      "gp4_diagonal_pressure_04",
+      "gp4_double_three_01",
+      "gp4_double_three_02",
+      "gp4_double_three_03",
+      "gp4_double_three_04",
+      "gp4_tempo_counterplay_01",
+      "gp4_tempo_counterplay_02",
+      "gp4_tempo_counterplay_03",
+      "gp4_tempo_counterplay_04"
+    ],
+    "holdout": [
+      "gp4_urgent_defense_05",
+      "gp4_urgent_defense_06",
+      "gp4_urgent_defense_07",
+      "gp4_urgent_defense_08",
+      "gp4_diagonal_pressure_05",
+      "gp4_diagonal_pressure_06",
+      "gp4_diagonal_pressure_07",
+      "gp4_diagonal_pressure_08",
+      "gp4_diagonal_pressure_09",
+      "gp4_diagonal_pressure_10",
+      "gp4_diagonal_pressure_11",
+      "gp4_diagonal_pressure_12",
+      "gp4_double_three_05",
+      "gp4_double_three_06",
+      "gp4_double_three_07",
+      "gp4_double_three_08",
+      "gp4_double_three_09",
+      "gp4_double_three_10",
+      "gp4_double_three_11",
+      "gp4_double_three_12",
+      "gp4_tempo_counterplay_05",
+      "gp4_tempo_counterplay_06",
+      "gp4_tempo_counterplay_07",
+      "gp4_tempo_counterplay_08",
+      "gp4_tempo_counterplay_09",
+      "gp4_tempo_counterplay_10",
+      "gp4_tempo_counterplay_11",
+      "gp4_tempo_counterplay_12"
+    ],
+    "regression": [
+      "gp4_reg_atk_hard_01",
+      "gp4_reg_atk_hard_02",
+      "gp4_reg_atk_hard_03",
+      "gp4_reg_atk_hard_04",
+      "gp4_reg_atk_hard_05",
+      "gp4_reg_atk_hard_06"
+    ]
+  },
+  "memory": {
+    "enabled": false,
+    "cases": 0,
+    "sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0"
+  },
+  "evaluation": {
+    "benchmark": "v4",
+    "mock": false,
+    "model": "deepseek-flash",
+    "skill_mode": "all",
+    "fixed_target_id": "general_decision",
+    "reflect_model": "deepseek-flash",
+    "use_json_schema": false,
+    "forcing_proof": true,
+    "puzzle_candidates": "board_candidates",
+    "opponent": "greedy",
+    "mcts_searches": 200,
+    "pair_seeds": [],
+    "validation_games": 0,
+    "arena_candidate_radius": 2,
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3,
+    "gate": {
+      "metric": "exact_hit_gain",
+      "min_exact_gain": 1,
+      "min_improvement": 1e-06,
+      "veto_regression": true
+    }
+  },
+  "evaluation_sha256": "658846d4eec765f75481fa727123489cf502db730d4119fd28b24c6157641b87",
+  "puzzle_inputs_sha256": "5b0a2c5ed4f92d3b1e980b753412eaad803edf561f59b1ca7f46046ed9841826",
+  "num_generations": 3,
+  "min_improvement": 1e-06,
+  "baseline_score": 0.8571,
+  "baseline_metrics": {
+    "composite_score": 0.8571,
+    "puzzle_accuracy": 0.8571,
+    "puzzle_acceptable_accuracy": 0.8571,
+    "puzzle_exact_hits": 24,
+    "puzzle_total": 28,
+    "failed_count": 4,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 88231,
+      "completion_tokens": 5417,
+      "total_tokens": 93648,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 20425,
+      "completion_tokens": 1190,
+      "total_tokens": 21615,
+      "api_calls": 12
+    }
+  },
+  "final_score": 0.9286,
+  "accepted_count": 2,
+  "rejected_count": 1,
+  "incomplete_count": 0,
+  "skipped_count": 0,
+  "generations": [
+    {
+      "generation": 1,
+      "timestamp_utc": "2026-12-12T03:34:21.008980+00:00",
+      "evidence_dir": "source-record:general-rule/gen_01",
+      "baseline_evidence_dir": "source-record:general-rule/baseline",
+      "parent_skill_sha256": "4eb22dc3888e5a87a983acaf8a317b7829b099fada32bcfccb580745efb0e0c8",
+      "score_before": 0.8571,
+      "metrics_before": {
+        "composite_score": 0.8571,
+        "puzzle_accuracy": 0.8571,
+        "puzzle_acceptable_accuracy": 0.8571,
+        "puzzle_exact_hits": 24,
+        "puzzle_total": 28,
+        "failed_count": 4,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 88231,
+          "completion_tokens": 5417,
+          "total_tokens": 93648,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20425,
+          "completion_tokens": 1190,
+          "total_tokens": 21615,
+          "api_calls": 12
+        }
+      },
+      "score_after": 0.8571,
+      "delta": 0.0,
+      "development_token_usage": {
+        "prompt_tokens": 53452,
+        "completion_tokens": 3318,
+        "total_tokens": 56770,
+        "api_calls": 33
+      },
+      "skill_id": "general_decision",
+      "old_version": "1.0",
+      "proposal_model": "deepseek-flash",
+      "proposal_token_usage": {
+        "prompt_tokens": 5678,
+        "completion_tokens": 192,
+        "total_tokens": 5870,
+        "token_usage_estimated": false
+      },
+      "available_evidence_ids": [
+        "gp4_diagonal_pressure_01",
+        "gp4_diagonal_pressure_02",
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_tempo_counterplay_02",
+        "gp4_tempo_counterplay_04"
+      ],
+      "mode": "llm_reflect",
+      "evidence_ids": [
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_diagonal_pressure_01"
+      ],
+      "hypothesis": "When a legal move creates a multi-direction fork (two open threes in different directions), prefer it over moves that only create a single open three or a rush four, since fork moves maximize simultaneous threats and are the objective in double_three and tempo_counterplay puzzles.",
+      "new_version": "1.1",
+      "diff_summary": "--- a/general_decision.md\n+++ b/general_decision.md\n@@ -1 +1 @@\n-Compare the available legal moves using the board evidence and choose the move that best serves the current objective.\n+Compare the available legal moves using the board evidence; when a legal move creates a multi-direction fork (open threes in two or more directions), prefer it over moves that create only a single open three or a rush four, then choose the move that best serves the current objective.",
+      "candidate_skill_sha256": "d698e0a7fd086225f5b49c2aa9dc3be12332eaeea229ac3fe6cb494307561af6",
+      "candidate_card_version": "1.1",
+      "metrics_after": {
+        "composite_score": 0.8571,
+        "puzzle_accuracy": 0.8571,
+        "puzzle_acceptable_accuracy": 0.8571,
+        "puzzle_exact_hits": 24,
+        "puzzle_total": 28,
+        "failed_count": 4,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 89327,
+          "completion_tokens": 5407,
+          "total_tokens": 94734,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20734,
+          "completion_tokens": 1255,
+          "total_tokens": 21989,
+          "api_calls": 12
+        }
+      },
+      "holdout_exact_gain": 0,
+      "regression_lost_ids": [],
+      "gate_reasons": [
+        "Holdout exact gain +0 is below 1."
+      ],
+      "paired_puzzles_file": "paired_puzzles.json",
+      "status": "rejected",
+      "failure_analysis": "Holdout exact gain +0 is below 1.",
+      "archive_path": "source-record:general-rule/rejected.json"
+    },
+    {
+      "generation": 2,
+      "timestamp_utc": "2026-12-12T03:36:02.137249+00:00",
+      "evidence_dir": "source-record:general-rule/gen_02",
+      "baseline_evidence_dir": "source-record:general-rule/baseline",
+      "parent_skill_sha256": "4eb22dc3888e5a87a983acaf8a317b7829b099fada32bcfccb580745efb0e0c8",
+      "score_before": 0.8571,
+      "metrics_before": {
+        "composite_score": 0.8571,
+        "puzzle_accuracy": 0.8571,
+        "puzzle_acceptable_accuracy": 0.8571,
+        "puzzle_exact_hits": 24,
+        "puzzle_total": 28,
+        "failed_count": 4,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 88231,
+          "completion_tokens": 5417,
+          "total_tokens": 93648,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20425,
+          "completion_tokens": 1190,
+          "total_tokens": 21615,
+          "api_calls": 12
+        }
+      },
+      "score_after": 0.8929,
+      "delta": 0.0358,
+      "development_token_usage": {
+        "prompt_tokens": 53620,
+        "completion_tokens": 3535,
+        "total_tokens": 57155,
+        "api_calls": 33
+      },
+      "skill_id": "general_decision",
+      "old_version": "1.0",
+      "proposal_model": "deepseek-flash",
+      "proposal_token_usage": {
+        "prompt_tokens": 5684,
+        "completion_tokens": 266,
+        "total_tokens": 5950,
+        "token_usage_estimated": false
+      },
+      "available_evidence_ids": [
+        "gp4_diagonal_pressure_01",
+        "gp4_diagonal_pressure_02",
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_tempo_counterplay_02",
+        "gp4_tempo_counterplay_04"
+      ],
+      "mode": "llm_reflect",
+      "evidence_ids": [
+        "gp4_diagonal_pressure_01",
+        "gp4_diagonal_pressure_02",
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_tempo_counterplay_02",
+        "gp4_tempo_counterplay_04"
+      ],
+      "hypothesis": "When the objective requires creating an open three (or a fork of open threes), prefer the legal move whose simulation shows creates_open_three or creates_fork true and the highest score_after_my_move, rather than a move that only creates a rush four or no open three; across all six development cases the model selected a rush-four or non-open-three move while a higher-scoring open-three/fork move was available.",
+      "new_version": "1.1",
+      "diff_summary": "--- a/general_decision.md\n+++ b/general_decision.md\n@@ -1 +1 @@\n-Compare the available legal moves using the board evidence and choose the move that best serves the current objective.\n+Compare the available legal moves using the board evidence and choose the move that best serves the current objective; when the objective calls for an open three or fork, prefer a legal move whose simulation shows creates_open_three or creates_fork true with the highest score_after_my_move over a move that only creates a rush four.",
+      "candidate_skill_sha256": "696fdf3f4181af49a61418d66dbf743d3fea86e1c16ef985d6d3117ab54ba2e8",
+      "candidate_card_version": "1.1",
+      "metrics_after": {
+        "composite_score": 0.8929,
+        "puzzle_accuracy": 0.8929,
+        "puzzle_acceptable_accuracy": 0.8929,
+        "puzzle_exact_hits": 25,
+        "puzzle_total": 28,
+        "failed_count": 3,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 90109,
+          "completion_tokens": 6091,
+          "total_tokens": 96200,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20725,
+          "completion_tokens": 1199,
+          "total_tokens": 21924,
+          "api_calls": 12
+        }
+      },
+      "holdout_exact_gain": 1,
+      "regression_lost_ids": [],
+      "gate_reasons": [],
+      "paired_puzzles_file": "paired_puzzles.json",
+      "status": "accepted",
+      "failure_analysis": "",
+      "archive_path": "source-record:general-rule/accepted.json"
+    },
+    {
+      "generation": 3,
+      "timestamp_utc": "2026-12-12T03:37:56.542569+00:00",
+      "evidence_dir": "source-record:general-rule/gen_03",
+      "baseline_evidence_dir": "source-record:general-rule/gen_02",
+      "parent_skill_sha256": "696fdf3f4181af49a61418d66dbf743d3fea86e1c16ef985d6d3117ab54ba2e8",
+      "score_before": 0.8929,
+      "metrics_before": {
+        "composite_score": 0.8929,
+        "puzzle_accuracy": 0.8929,
+        "puzzle_acceptable_accuracy": 0.8929,
+        "puzzle_exact_hits": 25,
+        "puzzle_total": 28,
+        "failed_count": 3,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 90109,
+          "completion_tokens": 6091,
+          "total_tokens": 96200,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20725,
+          "completion_tokens": 1199,
+          "total_tokens": 21924,
+          "api_calls": 12
+        }
+      },
+      "score_after": 0.9286,
+      "delta": 0.0357,
+      "development_token_usage": {
+        "prompt_tokens": 54199,
+        "completion_tokens": 3419,
+        "total_tokens": 57618,
+        "api_calls": 33
+      },
+      "skill_id": "general_decision",
+      "old_version": "1.1",
+      "proposal_model": "deepseek-flash",
+      "proposal_token_usage": {
+        "prompt_tokens": 5698,
+        "completion_tokens": 265,
+        "total_tokens": 5963,
+        "token_usage_estimated": false
+      },
+      "available_evidence_ids": [
+        "gp4_diagonal_pressure_02",
+        "gp4_diagonal_pressure_04",
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_tempo_counterplay_02",
+        "gp4_tempo_counterplay_04"
+      ],
+      "mode": "llm_reflect",
+      "evidence_ids": [
+        "gp4_diagonal_pressure_02",
+        "gp4_double_three_02",
+        "gp4_tempo_counterplay_01",
+        "gp4_tempo_counterplay_02",
+        "gp4_tempo_counterplay_04"
+      ],
+      "hypothesis": "When the objective requires creating an open three or fork, the model repeatedly selects a move that only creates a rush four (or a non-threat) despite a legal move with creates_open_three or creates_fork true being available; the current rule's 'highest score_after_my_move' tiebreak lets a rush-four's inflated immediate score override the objective-matching threat, so the rule should require the objective-matching threat flag to take precedence over score_after_my_move.",
+      "new_version": "1.2",
+      "diff_summary": "--- a/general_decision.md\n+++ b/general_decision.md\n@@ -1 +1 @@\n-Compare the available legal moves using the board evidence and choose the move that best serves the current objective; when the objective calls for an open three or fork, prefer a legal move whose simulation shows creates_open_three or creates_fork true with the highest score_after_my_move over a move that only creates a rush four.\n+Compare the available legal moves using the board evidence and choose the move that best serves the current objective; when the objective calls for an open three or fork, prefer any legal move whose simulation shows creates_open_three or creates_fork true over a move that only creates a rush four, using score_after_my_move only to rank among moves that match the objective's threat type.",
+      "candidate_skill_sha256": "d00e62f7658ca2d0a284579263a042fcd9d3a9233cb9819838e17f68884f00f2",
+      "candidate_card_version": "1.2",
+      "metrics_after": {
+        "composite_score": 0.9286,
+        "puzzle_accuracy": 0.9286,
+        "puzzle_acceptable_accuracy": 0.9286,
+        "puzzle_exact_hits": 26,
+        "puzzle_total": 28,
+        "failed_count": 2,
+        "regression_total": 6,
+        "regression_exact_hits": 6,
+        "regression_acceptable_hits": 6,
+        "game_score_rate": null,
+        "game_summary": null,
+        "holdout_token_usage": {
+          "prompt_tokens": 90067,
+          "completion_tokens": 5511,
+          "total_tokens": 95578,
+          "api_calls": 56
+        },
+        "regression_token_usage": {
+          "prompt_tokens": 20742,
+          "completion_tokens": 1147,
+          "total_tokens": 21889,
+          "api_calls": 12
+        }
+      },
+      "holdout_exact_gain": 1,
+      "regression_lost_ids": [],
+      "gate_reasons": [],
+      "paired_puzzles_file": "paired_puzzles.json",
+      "status": "accepted",
+      "failure_analysis": "",
+      "archive_path": "source-record:general-rule/accepted.json"
+    }
+  ],
+  "history_path": "source-record:general-rule/evolution_history.json",
+  "baseline_skill_sha256": "4eb22dc3888e5a87a983acaf8a317b7829b099fada32bcfccb580745efb0e0c8",
+  "final_skill_sha256": "d00e62f7658ca2d0a284579263a042fcd9d3a9233cb9819838e17f68884f00f2",
+  "updated_at_utc": "2026-12-12T03:39:42.253679+00:00"
+}

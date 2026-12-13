@@ -46,6 +46,7 @@ from src.arena.opponents import (
 from src.evolution.evolver import SkillEvolver
 from src.evolution.rsi_loop import RSIEvolutionLoop
 from src.skills.loader import SkillLibrary
+from src.viz.game_jsonl import write_game_jsonl
 from src.viz.html_replay import export_game_html
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
@@ -59,9 +60,13 @@ def _build_opponent(kind: str, seed: int, mcts_searches: int, llm_client: Any) -
         return RuleGreedyOpponent(seed=seed)
     if k == "mcts":
         return PurePythonMCTSOpponent(max_searches=mcts_searches, seed=seed)
+    if k == "course-mcts":
+        from src.arena.course_mcts import CourseMCTSOpponent
+
+        return CourseMCTSOpponent(max_searches=mcts_searches, seed=seed)
     if k == "baseline":
         return BaselineOption3HarnessOpponent(llm_client=llm_client)
-    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|baseline.")
+    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|course-mcts|baseline.")
 
 
 def _build_engine(
@@ -284,6 +289,7 @@ def _run_live_match(args: argparse.Namespace) -> int:
         verbose=True,
     )
     record_json.write_text(json.dumps(record.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    write_game_jsonl(record, record_json.with_suffix(".jsonl"))
     export_game_html(record, str(replay_html))
     print(f"\nSaved board log: {log_txt}")
     print(f"Saved HTML replay: {replay_html}")
@@ -609,7 +615,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--opponent",
-        choices=["random", "greedy", "mcts", "baseline"],
+        choices=["random", "greedy", "mcts", "course-mcts", "baseline"],
         default="greedy",
         help="Arena opponent type (default: greedy)",
     )
@@ -670,7 +676,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--rsi-development-evidence", metavar="D1_JSON",
-        help="Evolve executable proof policies using verified D1 development evidence and the locked paired gate",
+        help="Evolve executable proof policies using verified loss evidence and the locked paired gate",
     )
     parser.add_argument(
         "--rsi-proof-policy-file", metavar="JSON",

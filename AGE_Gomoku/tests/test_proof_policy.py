@@ -1,4 +1,4 @@
-"""D2 regression tests for the proof policy and restricted proposal repair."""
+"""Regression tests for the proof policy and restricted proposal repair."""
 import json
 from pathlib import Path
 import unittest

@@ -1,0 +1,120 @@
+{
+  "status": "rejected",
+  "proposal_budget": 1,
+  "target": "urgent_defense",
+  "dev_activation_counts": {
+    "urgent_defense": 13,
+    "diagonal_awareness": 12,
+    "fork_attack": 2,
+    "vcf_probe": 1,
+    "tempo_control": 4
+  },
+  "prompt_token_reduction_minimum": 0.02,
+  "gate": "fresh holdout exact and acceptable counts >= parent; preserve every parent exact regression hit; holdout aggregate prompt tokens fall at least 2%",
+  "source_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "evaluation": {
+    "benchmark": "v4",
+    "mock": false,
+    "model": "deepseek-flash",
+    "skill_mode": "dynamic",
+    "fixed_target_id": null,
+    "reflect_model": "deepseek-flash",
+    "use_json_schema": false,
+    "forcing_proof": true,
+    "puzzle_candidates": "board_candidates",
+    "opponent": "greedy",
+    "mcts_searches": 200,
+    "pair_seeds": [],
+    "validation_games": 0,
+    "arena_candidate_radius": 2,
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3,
+    "gate": {
+      "metric": "exact_hit_gain",
+      "min_exact_gain": 1,
+      "min_improvement": 1e-06,
+      "veto_regression": true
+    }
+  },
+  "memory": {
+    "enabled": false,
+    "cases": 0,
+    "sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0"
+  },
+  "request_options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1200
+  },
+  "puzzle_inputs_sha256": "5b0a2c5ed4f92d3b1e980b753412eaad803edf561f59b1ca7f46046ed9841826",
+  "development_sha256": "b985ee37a7f35c84d1b598e7db2b626a4175d3f03fcea1a0564fd0a8282450bc",
+  "runner_sha256": "7c30233155dc228b0b4d697c188701f480ca834c86484137282044e528a2dcb0",
+  "tracked_diff_sha256": "9166dbd30fe1d7d427581f456fefb10e06857af001d785b747e304f9bac80499",
+  "code_commit": "b1a0e39046c42c7208739546be1995a995921e6f",
+  "proposal_tokens": {
+    "prompt_tokens": 520,
+    "completion_tokens": 346,
+    "total_tokens": 866,
+    "token_usage_estimated": false
+  },
+  "diff": "--- a/urgent_defense.md\n+++ b/urgent_defense.md\n@@ -1,9 +1,9 @@\n ## 战术目标\n-严格遵循无禁手五子棋的生死威胁层级，杜绝漏防冲四、跳四与活三导致瞬间暴毙。\n+遵循无禁手五子棋生死威胁层级，杜绝漏防冲四、跳四、活三。\n \n-## 绝对优先级排序（由高到低）\n-1. **己方立即连五（胜）**：若己方存在一步成五点，直接落子取胜，无需防守。\n-2. **封堵对方成五点（必防）**：若对方存在冲四（含 `OOOO_` 与跳四 `OOO_O`、`OO_OO`），必须在唯一成五点拦截；若对方已有双成五点且己方无成五，局面已败。\n-3. **己方造活四/双四（反杀）**：对方仅有活三而无即刻成五点时，己方一步成活四优先于被动防守。\n-4. **封堵对方活三与跳活三**：对方连活三 `_OOO_` 或跳活三 `_O_OO_` 必须立即拦截；跳活三优先落子于**内部断点**彻底拆散棋型，连活三优先挡在对方外势更广或靠近己方子力的一端。\n-5. **复核双三和四三杀点**：先找出对手下一手能形成双三或冲四活三的交叉点。若有一手既能封住这个点，又能形成己方活三或更强威胁，把它保留为候选。对仍留下杀点的候选，单独推演对手落在该点的后果，初选分析要记下杀点和双方应手，供最后复核。只有确认己方有更快的强制胜法，或能化解该杀点，才考虑放弃攻守兼备的落点；短期评分较高不能替代这项检查。\n+## 绝对优先级（高到低）\n+1. **己方连五**：一步成五即落子取胜，无需防守。\n+2. **封堵对方成五点**：对方有冲四（`OOOO_`、跳四`OOO_O`、`OO_OO`）须在唯一成五点拦截；对方双成五点且己方无成五则已败。\n+3. **己方造活四/双四**：对方仅活三无即刻成五时，己方一步成活四优先于被动防守。\n+4. **封堵活三与跳活三**：连活三`_OOO_`或跳活三`_O_OO_`须立即拦截；跳活三优先落内部断点拆散棋型，连活三优先挡在对方外势更广或靠近己方子力的一端。\n+5. **复核双三与四三杀点**：先找对手下一手可成双三或冲四活三的交叉点；若一手既封该点又形成己方活三或更强威胁，保留为候选。对仍留杀点的候选，单独推演对手落该点后果，初选须记下杀点与双方应手供复核。仅当确认己方有更快强制胜法或能化解该杀点，才可放弃攻守兼备落点；短期评分高不能替代此检查。",
+  "candidate_sha256": "dcbd6f0416f1a0bd226783396eecbab448fd25ab9dd0966f1e331996a2f27ba6",
+  "evaluations": {
+    "holdout": {
+      "parent": {
+        "total": 28,
+        "exact_hits": 27,
+        "acceptable_hits": 27,
+        "token_usage": {
+          "prompt_tokens": 114662,
+          "completion_tokens": 6407,
+          "total_tokens": 121069,
+          "api_calls": 56
+        }
+      },
+      "candidate": {
+        "total": 28,
+        "exact_hits": 26,
+        "acceptable_hits": 26,
+        "token_usage": {
+          "prompt_tokens": 113791,
+          "completion_tokens": 6492,
+          "total_tokens": 120283,
+          "api_calls": 56
+        }
+      }
+    },
+    "regression": {
+      "parent": {
+        "total": 6,
+        "exact_hits": 6,
+        "acceptable_hits": 6,
+        "token_usage": {
+          "prompt_tokens": 25916,
+          "completion_tokens": 1367,
+          "total_tokens": 27283,
+          "api_calls": 12
+        }
+      },
+      "candidate": {
+        "total": 6,
+        "exact_hits": 6,
+        "acceptable_hits": 6,
+        "token_usage": {
+          "prompt_tokens": 25523,
+          "completion_tokens": 1254,
+          "total_tokens": 26777,
+          "api_calls": 12
+        }
+      }
+    }
+  },
+  "gate_reasons": [
+    "holdout quality fell",
+    "input token savings below 2%"
+  ]
+}

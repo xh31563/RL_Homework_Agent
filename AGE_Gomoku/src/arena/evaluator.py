@@ -522,13 +522,15 @@ def _input_hash(value: Any) -> str:
 def _archive_ablation_game(
     record: GameRecord, summary: Dict[str, Any], directory: Path, run_dir: Path
 ) -> None:
+    from src.viz.game_jsonl import write_game_jsonl
     from src.viz.html_replay import export_game_html
 
     stem = directory / record.game_id
-    paths = {suffix: stem.with_suffix(f".{suffix}") for suffix in ("txt", "json", "html")}
+    paths = {suffix: stem.with_suffix(f".{suffix}") for suffix in ("txt", "json", "jsonl", "html")}
     summary["files"] = {extension: path.relative_to(run_dir).as_posix() for extension, path in paths.items()}
     record.metadata["log_path"] = summary["files"]["txt"]
     _write_ablation_json(paths["json"], record.to_dict())
+    write_game_jsonl(record, paths["jsonl"])
     export_game_html(record, str(paths["html"]))
 
 

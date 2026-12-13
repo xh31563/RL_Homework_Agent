@@ -1,0 +1,105 @@
+{
+  "original_run": "tactical-v3-live-2qbs3a3v/results/run_v14hwf47",
+  "generation": 3,
+  "extra_proposal_budget": 1,
+  "parent_skill_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "evaluation": {
+    "benchmark": "v4",
+    "mock": false,
+    "model": "deepseek-flash",
+    "skill_mode": "dynamic",
+    "fixed_target_id": null,
+    "reflect_model": "deepseek-flash",
+    "use_json_schema": false,
+    "forcing_proof": true,
+    "puzzle_candidates": "board_candidates",
+    "opponent": "greedy",
+    "mcts_searches": 200,
+    "pair_seeds": [],
+    "validation_games": 0,
+    "arena_candidate_radius": 2,
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3,
+    "gate": {
+      "metric": "exact_hit_gain",
+      "min_exact_gain": 1,
+      "min_improvement": 1e-06,
+      "veto_regression": true
+    }
+  },
+  "request_options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1200
+  },
+  "memory": {
+    "enabled": false,
+    "cases": 0,
+    "sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0"
+  },
+  "puzzle_inputs_sha256": "5b0a2c5ed4f92d3b1e980b753412eaad803edf561f59b1ca7f46046ed9841826",
+  "development_sha256": "b985ee37a7f35c84d1b598e7db2b626a4175d3f03fcea1a0564fd0a8282450bc",
+  "tracked_diff_sha256": "9166dbd30fe1d7d427581f456fefb10e06857af001d785b747e304f9bac80499",
+  "code_commit": "b1a0e39046c42c7208739546be1995a995921e6f",
+  "parent_reports": {
+    "holdout": "f51fac53bbe746cd17cf2de03ecd31e0ffe776011d6d59a9e1448d65b4db0921",
+    "regression": "b7823636cdb406132f0e15b5ac72717ea07669e3ee7bb32271c87f0f7df78e3e"
+  },
+  "status": "rejected",
+  "proposal": {
+    "skill_id": "tempo_control",
+    "old_version": "2.0",
+    "proposal_model": "deepseek-flash",
+    "proposal_token_usage": {
+      "prompt_tokens": 1552,
+      "completion_tokens": 236,
+      "total_tokens": 1788,
+      "token_usage_estimated": false
+    },
+    "available_evidence_ids": [
+      "gp4_tempo_counterplay_01"
+    ],
+    "mode": "llm_reflect",
+    "evidence_ids": [
+      "gp4_tempo_counterplay_01"
+    ],
+    "hypothesis": "The evidence shows a fork-creating move (J7) scored far better than a single-axis open-three move (J11) that left the opponent a strong reply, yet the current principle 1 only rewards connecting into an open two/three and does not explicitly prioritize multi-direction fork points over single-axis threats. Adding a fork-priority clause makes the rule testable: when a candidate creates threats on two or more axes, rank it above a single-axis open three even if both connect friendly stones.",
+    "new_version": "2.1",
+    "new_content": "## 战术目标\n中盘均势阶段，胜负取决于谁先拿到主动权（先手）。拒绝机械跟在对手最后一手旁边贴防，优先寻找攻守兼备的急所。\n\n## 决策原则\n1. **攻防合一（一石二鸟）**：在多个可行候选点中，优先选择既能限制对手活二/潜在双三交汇点、又能同时连接己方子力形成活二或活三的「双效点」；若某候选能在两条及以上轴线同时形成活三或活二（多向叉点），应优先于仅单轴成三的候选。\n2. **抢占外势封锁头**：对手局部三子或两子向外发展时，优先封堵朝向棋盘开阔区域的一侧，将对手压制在狭小边角内。\n3. **警惕盲目跟手**：对手刚落子若仅是普通眠二或孤子，不必盲从防守；应审视全局，把先手投入到己方优势翼率先发动活三迫使对手回头应手。\n4. **守住关键交叉点**：中盘经常隐伏「再补一子就成双三」的潜伏点，提前占领可瞬间瓦解对手整片攻势。\n5. **逐点核查攻守兼备**：先列出对方已有的双三、双四和四三点。对每个候选分别复核落点是否真正给己方造活三、对方还剩哪些交叉点、有无短程连续冲四胜法。只占掉一个交叉点可能仍会漏掉另一个；推演里一条应手安全也不代表其它威胁都消失。筛过这些条件后再比较评分。",
+    "diff_summary": "--- a/tempo_control.md\n+++ b/tempo_control.md\n@@ -2,7 +2,7 @@\n 中盘均势阶段，胜负取决于谁先拿到主动权（先手）。拒绝机械跟在对手最后一手旁边贴防，优先寻找攻守兼备的急所。\n \n ## 决策原则\n-1. **攻防合一（一石二鸟）**：在多个可行候选点中，优先选择既能限制对手活二/潜在双三交汇点、又能同时连接己方子力形成活二或活三的「双效点」。\n+1. **攻防合一（一石二鸟）**：在多个可行候选点中，优先选择既能限制对手活二/潜在双三交汇点、又能同时连接己方子力形成活二或活三的「双效点」；若某候选能在两条及以上轴线同时形成活三或活二（多向叉点），应优先于仅单轴成三的候选。\n 2. **抢占外势封锁头**：对手局部三子或两子向外发展时，优先封堵朝向棋盘开阔区域的一侧，将对手压制在狭小边角内。\n 3. **警惕盲目跟手**：对手刚落子若仅是普通眠二或孤子，不必盲从防守；应审视全局，把先手投入到己方优势翼率先发动活三迫使对手回头应手。\n 4. **守住关键交叉点**：中盘经常隐伏「再补一子就成双三」的潜伏点，提前占领可瞬间瓦解对手整片攻势。"
+  },
+  "candidate_skill_sha256": "4a954bcba321c7eadcea74e85670aeb0ed2dd6619ee6afa59f6990e9e366b1a2",
+  "metrics": {
+    "composite_score": 0.9286,
+    "puzzle_accuracy": 0.9286,
+    "puzzle_acceptable_accuracy": 0.9286,
+    "puzzle_exact_hits": 26,
+    "puzzle_total": 28,
+    "failed_count": 2,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 115168,
+      "completion_tokens": 6614,
+      "total_tokens": 121782,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 25869,
+      "completion_tokens": 1374,
+      "total_tokens": 27243,
+      "api_calls": 12
+    }
+  },
+  "gate_reasons": [
+    "Holdout exact gain +0 is below 1."
+  ],
+  "final_skill_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e"
+}
