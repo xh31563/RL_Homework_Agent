@@ -8,6 +8,7 @@
 | [v4_holdout](v4_holdout/ablation_report.json) | v4 holdout 无记忆消融的实验配置、题目输入、逐题结果和 [配对统计](v4_holdout/paired_summary.json) | 140 个有效题次，280 次模型调用，评测错误 0 |
 | [arena](arena/arena_report.json) | M4 对 RuleGreedy 的换边对局，含 TXT、JSON、HTML 和 [逐手核验](arena/arena_verification.json) | 种子 26，执黑 66 手负、执白 48 手胜，共核对 114 手 |
 | [rsi_mock](rsi_mock/evolution_history.json) | 重新运行的两代离线 RSI 验证，含分题结果、候选卡和拒绝记录 | 两代均以 0.549980 持平被拒绝，记忆关闭 |
+| [d4-20261213](d4-20261213/README.md) | D1 开发证据、D2 Mock 验收、D3 真实固定对照、D4 真实门控与定稿外评 | 逐代版本指纹、逐题判分、逐局终局、请求预算和外评配对均见归档 |
 
 ## 真实实验口径
 
@@ -15,4 +16,4 @@
 
 - v4 holdout 的 M0–M4 精确命中依次为 **5、24、25、26、26**。M3 和 M4 答对同一批 26 题，M4 输入 Token 低 **23.53%**。M0 沿用 Option3，残局目标提示和 M1–M4 有差异。
 - 两盘真实对局可分别打开 [执黑复盘](arena/M4/games/series_g01_B.html) 和 [执白复盘](arena/M4/games/series_g02_W.html)。将 HTML 保存到本地即可逐手查看。白方第 42 手的强制胜改选 `H3 → F7` 已核验，供 A 与 D 做同盘面对照。
-- M4/M5 的正式记忆对照等待 C 的冻结快照，真实模型 RSI 待晋升门槛确定后运行。这里的 RSI 记录用于离线流程验收。
+- M4/M5 的正式记忆对照等待 C 的冻结快照。表中 `rsi_mock` 保留历史离线流程验收，真实策略演化与独立外评见 D4 归档。

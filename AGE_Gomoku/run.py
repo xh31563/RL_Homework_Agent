@@ -13,6 +13,8 @@
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
@@ -415,7 +417,22 @@ def _run_ablation(args: argparse.Namespace) -> int:
 
 
 def _run_rsi(args: argparse.Namespace) -> int:
-    """Run gated Skill evolution on distinct development and validation splits."""
+    """Run gated evolution on distinct development and validation splits."""
+    if args.rsi_development_evidence is None:
+        if args.rsi_proof_policy_file:
+            raise ExperimentConfigError("--rsi-proof-policy-file requires --rsi-development-evidence.")
+        return _run_configured_rsi(args)
+
+    from src.evolution.policy_runtime import policy_runtime
+
+    try:
+        with policy_runtime(args.mock) as (profile, request_raw):
+            return _run_configured_rsi(args, profile=profile, request_raw=request_raw)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ExperimentConfigError(f"Policy experiment setup failed: {exc}") from exc
+
+
+def _run_configured_rsi(args: argparse.Namespace, *, profile=None, request_raw=None) -> int:
     from src.core.llm_client import LLMClient
     from src.memory.store import EpisodicMemoryStore
 
@@ -427,14 +444,65 @@ def _run_rsi(args: argparse.Namespace) -> int:
         raise ExperimentConfigError("--generations must be non-negative.")
     if args.rsi_min_exact_gain is not None and args.rsi_min_exact_gain < 1:
         raise ExperimentConfigError("--rsi-min-exact-gain must be positive.")
-    if args.rsi_veto_regression and args.benchmark != "v4":
-        raise ExperimentConfigError("--rsi-veto-regression requires the v4 regression split.")
+    composite_gain = None
+    if args.rsi_min_composite_gain is not None:
+        try:
+            threshold = Decimal(args.rsi_min_composite_gain)
+        except InvalidOperation as exc:
+            raise ExperimentConfigError("--rsi-min-composite-gain must be a decimal in (0, 1].") from exc
+        if not threshold.is_finite() or not 0 < threshold <= 1:
+            raise ExperimentConfigError("--rsi-min-composite-gain must be a decimal in (0, 1].")
+        if args.validation_games != 4:
+            raise ExperimentConfigError("--rsi-min-composite-gain requires --validation-games 4.")
+        if args.opponent == "baseline":
+            raise ExperimentConfigError("Paired composite validation requires a seeded opponent.")
+        composite_gain = Fraction(threshold)
+    if (args.rsi_veto_regression or composite_gain is not None) and args.benchmark != "v4":
+        raise ExperimentConfigError("The regression veto requires the v4 regression split.")
 
-    puzzles = select_puzzles(
-        "holdout", puzzle_ids=args.puzzle_id, limit=args.max_puzzles, benchmark=args.benchmark
-    )
-    development = select_puzzles("dev", benchmark=args.benchmark)
+    holdout_sha256 = None
+    if args.rsi_holdout_file:
+        from src.common.schemas import PuzzleCase
+
+        if args.puzzle_id or args.max_puzzles:
+            raise ExperimentConfigError("--rsi-holdout-file supplies the full lock; omit puzzle filters.")
+        try:
+            raw_holdout = Path(args.rsi_holdout_file).read_bytes()
+            payload = json.loads(raw_holdout)
+            items = payload["puzzles"] if isinstance(payload, dict) else payload
+            puzzles = [PuzzleCase.from_dict(item) for item in items]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ExperimentConfigError(f"Invalid --rsi-holdout-file: {exc}") from exc
+        if not puzzles or any(puzzle.split != "holdout" for puzzle in puzzles):
+            raise ExperimentConfigError("--rsi-holdout-file must contain nonempty holdout rows.")
+        holdout_sha256 = hashlib.sha256(raw_holdout).hexdigest()
+    else:
+        puzzles = select_puzzles(
+            "holdout", puzzle_ids=args.puzzle_id, limit=args.max_puzzles, benchmark=args.benchmark
+        )
     regression = select_puzzles("regression", benchmark=args.benchmark) if args.benchmark == "v4" else []
+    policy_proposer = initial_policy = None
+    if profile is not None:
+        from src.evolution.policy_proposer import PolicyProposer, load_development_evidence
+        from src.evolution.proof_policy import ProofPolicy
+
+        if (composite_gain != Fraction(1, 100) or not holdout_sha256 or len(puzzles) != 30
+                or len(regression) != 6 or args.rsi_general_rule or not args.forcing_proof
+                or not args.no_memory or args.opponent != "greedy" or args.seed != 26001
+                or args.candidate_radius != 2 or (not args.mock and args.generations != 5)):
+            raise ExperimentConfigError(
+                "Policy evolution uses frozen 30+6, inclusive 0.01, RuleGreedy seed 26001, radius 2, "
+                "enabled core proofs, dynamic B skills, and memory disabled during play. Live runs use five generations."
+            )
+        evidence = load_development_evidence(Path(args.rsi_development_evidence), ROOT)
+        policy_proposer = PolicyProposer(evidence, request_raw=request_raw)
+        if args.rsi_proof_policy_file:
+            raw_policy = json.loads(Path(args.rsi_proof_policy_file).read_bytes())
+            if raw_policy is not None:
+                initial_policy = ProofPolicy.from_dict(raw_policy)
+        development = []
+    else:
+        development = select_puzzles("dev", benchmark=args.benchmark)
     out_dir = Path(args.output_dir or (ROOT / "outputs" / "rsi")).resolve()
 
     target_id = None
@@ -487,13 +555,18 @@ def _run_rsi(args: argparse.Namespace) -> int:
         validation_games=args.validation_games,
         candidate_radius=args.candidate_radius,
         min_exact_gain=args.rsi_min_exact_gain,
+        min_composite_gain=composite_gain,
         veto_regression=args.rsi_veto_regression,
+        policy_proposer=policy_proposer,
+        initial_policy=initial_policy,
         evaluation_config={
             "benchmark": args.benchmark,
             "mock": args.mock,
             "model": client.model,
             "skill_mode": skill_mode,
             "fixed_target_id": target_id,
+            "holdout_file_sha256": holdout_sha256,
+            "policy_request_profile": profile,
             "reflect_model": client.reflect_model,
             "use_json_schema": client.use_json_schema,
             "forcing_proof": args.forcing_proof,
@@ -507,10 +580,11 @@ def _run_rsi(args: argparse.Namespace) -> int:
     if report.get("status") == "incomplete":
         print(f"RSI evaluation incomplete. See {report['history_path']}", file=sys.stderr)
         return 1
+    baseline_score, final_score = report["baseline_score"], report["final_score"]
     print(
         f"RSI Evolution Complete ({report['num_generations']} generations):\n"
-        f"  Baseline Score : {report['baseline_score']:.4f}\n"
-        f"  Final Score    : {report['final_score']:.4f}\n"
+        f"  Baseline Score : {format(baseline_score, '.4f') if baseline_score is not None else 'unmeasured'}\n"
+        f"  Final Score    : {format(final_score, '.4f') if final_score is not None else 'unmeasured'}\n"
         f"  Accepted       : {report['accepted_count']} | Rejected: {report['rejected_count']}"
         f" | Skipped: {report.get('skipped_count', 0)}\n"
         f"  History JSON   : {report['history_path']}"
@@ -581,9 +655,26 @@ def build_arg_parser() -> argparse.ArgumentParser:
                         help="Start RSI with Member D's single editable general decision rule in a fresh sandbox")
     parser.add_argument("--generations", type=int, default=3, help="RSI evolution generations (default: 3)")
     parser.add_argument("--validation-games", type=int, default=0, help="RSI validation games (0 for puzzles only, or a positive even number)")
-    parser.add_argument(
+    rsi_gate = parser.add_mutually_exclusive_group()
+    rsi_gate.add_argument(
         "--rsi-min-exact-gain", type=int,
         help="Use net exact holdout hits as the RSI promotion metric with this minimum gain (default: composite score)",
+    )
+    rsi_gate.add_argument(
+        "--rsi-min-composite-gain", metavar="DECIMAL",
+        help="Inclusive composite gain for same-generation paired validation (four games per version and v4 regression veto)",
+    )
+    parser.add_argument(
+        "--rsi-holdout-file", metavar="JSON",
+        help="Frozen holdout rows; use --benchmark v4 for separate development and regression splits",
+    )
+    parser.add_argument(
+        "--rsi-development-evidence", metavar="D1_JSON",
+        help="Evolve executable proof policies using verified D1 development evidence and the locked paired gate",
+    )
+    parser.add_argument(
+        "--rsi-proof-policy-file", metavar="JSON",
+        help="Initial executable proof condition for policy evolution (default: policy disabled)",
     )
     parser.add_argument(
         "--rsi-veto-regression", action="store_true",

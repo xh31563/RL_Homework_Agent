@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -462,6 +463,47 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
         self.assertEqual(len(evidence["records"]), 2)
         self.assertEqual(len(self.memory.cases), 1)
         self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
+
+    def test_paired_gate_keeps_parent_and_archives_missing_or_duplicate_games(self) -> None:
+        black_win = ["H8", "H9", "I8", "I9", "J8", "J9", "K8", "K9", "L8"]
+
+        def evaluate(library, puzzles):
+            mutated = "RSI Refinement" in library.get("diagonal_awareness").content
+            return self._result(puzzles, mutated or puzzles[0].puzzle_id == "regression")
+
+        for fault, role in (("timeout", "parent"), ("duplicate", "candidate"), ("unfinished", "candidate")):
+            with self.subTest(fault=fault, role=role):
+                calls = []
+
+                def match(black, white, *, game_id, **_):
+                    calls.append(game_id)
+                    replay = black_win
+                    if game_id == f"gen01_{role}_g02_W":
+                        if fault == "timeout":
+                            raise TimeoutError("fixture timeout")
+                        if fault == "duplicate":
+                            game_id = f"gen01_{role}_g01_B"
+                        else:
+                            replay = black_win[:-1]
+                    return GameRecord(game_id, "black", "white", 1, len(replay), moves=replay)
+
+                with patch("src.arena.evaluator.run_match", side_effect=match):
+                    report = self._loop(
+                        evaluate, validation_games=4, min_composite_gain=Fraction(1, 100),
+                        evaluation_config={"pair_seeds": [26, 27]},
+                    ).run(2)
+                first, second = report["generations"]
+                self.assertEqual(first["status"], "incomplete")
+                self.assertEqual(first["failed_stage"], "validate_pair")
+                self.assertIn(role, first["evaluation_errors"])
+                self.assertEqual(second["parent_skill_sha256"], first["parent_skill_sha256"])
+                self.assertEqual(second["status"], "accepted")
+                directory = first["baseline_evidence_dir" if role == "parent" else "evidence_dir"]
+                evidence = json.loads((Path(directory) / "games.json").read_text())
+                self.assertIn(f"gen01_{role}_g02_W", evidence["missing_game_ids"])
+                self.assertEqual(len(set(calls)), len(calls))
+                self.assertEqual(len(calls), 14 if fault == "timeout" else 16)
+                self.library.restore({"diagonal_awareness.md": self.original_card.decode()})
 
     def test_split_overlap_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "puzzle IDs must be distinct"):

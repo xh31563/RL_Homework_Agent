@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-13",
+  "d2_lock_sha256": "c6233960e7f7eca3c5d01daea830ee06f98d3e59f7fc10ecba5d716e41881e66",
+  "runner_sha256": "9b5bb79283f76bd5006e57ffc6f891ebe113e39062367ddb45050b9218c9f607",
+  "model": {
+    "provider": "https://api.deepseek.com",
+    "settings": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      },
+      "max_tokens": 1200
+    },
+    "environment": {
+      "GOMOKU_MODEL": "deepseek-flash",
+      "GOMOKU_REFLECT_MODEL": "deepseek-flash",
+      "GOMOKU_JSON_SCHEMA": "0",
+      "GOMOKU_MAX_CONCURRENCY": "1",
+      "GOMOKU_A_CONTEXT_REPLAY": "0",
+      "GOMOKU_A_EVIDENCE_BOUND": "0",
+      "GOMOKU_A_PERCEPTION": "0",
+      "GOMOKU_A_LOOKAHEAD": "0",
+      "GOMOKU_A_ADAPTIVE": "0"
+    },
+    "chess": {
+      "temperature": 0.0,
+      "client_attempts": 3,
+      "timeout_seconds": 90,
+      "transport_stream_fallback": true
+    },
+    "proposal_and_repair": {
+      "temperature": 0.2,
+      "wire_attempts_per_call": 1,
+      "timeout_seconds": 90,
+      "stream": false
+    }
+  },
+  "physical_requests": {
+    "gate": 3200,
+    "external": 1600
+  },
+  "parallel_jobs": 8,
+  "max_whole_game_or_puzzle_slot_attempts": 2,
+  "proposal_per_generation": 1,
+  "format_repair_at_most": 1,
+  "generations": 5,
+  "gate_seeds": [
+    26001,
+    26002
+  ],
+  "external_seeds": [
+    26011,
+    26012,
+    26013,
+    26014
+  ],
+  "planned_games": [
+    40,
+    16
+  ],
+  "start_policy": null,
+  "holdout": 30,
+  "regression": 6
+}
