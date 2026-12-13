@@ -1,6 +1,21 @@
 # 精简实验数据
 
-此目录适合随Git提交，不依赖本机完整`reports/`。主结论见[实验总览](../Memory实验总览.md)。
+此目录适合随Git提交，不依赖本机完整`reports/`。全部阶段主结论见[总报告](../全部实验总结与结果分析-20261214.md)和[实验目录](../experiment-catalog.json)。
+
+## 后期工具/A对局浏览
+
+| 数据 | 内容 |
+| --- | --- |
+| [最新四组120场景](a-four-revised-30games-replay.html) | 95真终局、25未完成；A引用前批，三组新补跑 |
+| [原八组240场景](eight-groups-30games-replay.html) | 211真终局、29未完成 |
+| [修改A与旧A对照](a-revised-30games-replay.html) | 30场景，修改A含授权429恢复 |
+| [原三组子集](three-groups-30games-replay.html) | 历史浏览页保留；完整八组见上方 |
+
+这些HTML内嵌棋谱，不依赖服务器。后期JSON摘要位于上一级docs目录，逐项出处和哈希见实验目录。下方104盘是早期Memory证据包的范围，不是全部对局总数。
+
+## 早期Memory精简证据
+
+该部分机制和归因分析见[Memory实验总览](../Memory实验总览.md)。
 
 | 数据 | 路径 |
 | --- | --- |

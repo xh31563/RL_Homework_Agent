@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-14",
+  "scope": "Current conversation memory/tool/A iterations plus explicitly labeled inherited B reports",
+  "counting_rule": "scheduled decisions != network requests != independent positions; G90 references but does not rerun G30",
+  "model_default": "deepseek-v4.1-flash-mb",
+  "experiments": [
+    {
+      "id": "M01",
+      "title": "五题Memory逐步修复与扩容",
+      "kind": "development",
+      "status": "completed",
+      "evidence": [
+        "docs/results/development5.json"
+      ],
+      "summary": "22条零命中；条件原则5/5；45条4/5；100局519条5/5、重复4/5。开发集反复使用。",
+      "report": "docs/Memory实验总览.md",
+      "model": "deepseek-v4.1-flash-mb",
+      "unit": "5 reused positions",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/development5.json": "d0507f7990e675a3cd2e0d6293afa6527c72fcebcdf97b7cb37140d8f1172737"
+      }
+    },
+    {
+      "id": "M02",
+      "title": "原项目30目标题，Skill开启",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/results/skill30/summary.json"
+      ],
+      "summary": "初始29/30、最终28/30；框架同时变化，不能归因于Memory。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/skill30/summary.json": "47e9823fcac4f369affd1844374a44432260796002ac3d051bd973fc2419e7ab"
+      }
+    },
+    {
+      "id": "M03",
+      "title": "原项目30目标题，Skill关闭",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/results/no_skill30/summary.json",
+        "docs/results/initial_without_memory30/summary.json"
+      ],
+      "summary": "最终无记忆、旧22条、最终519条、补测初始无记忆均25/30。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/no_skill30/summary.json": "c7355703ccd990ad09ae4ed9b3ed881077e43e34b10bff333896373a81231d0b",
+        "docs/results/initial_without_memory30/summary.json": "f382a82a890d5564ac12d4c1f2eb6e5b0c1b89f6e60fec6531fda84f1830aa12"
+      }
+    },
+    {
+      "id": "M04",
+      "title": "Gomocup独立来源30题Memory",
+      "kind": "natural_positions",
+      "status": "completed",
+      "evidence": [
+        "docs/results/gomocup30/summary.json",
+        "docs/results/gomocup30/summary_deep.json"
+      ],
+      "summary": "原裁判21/30对21/30；4倍裁判22/30对23/30，新增合格点未命中Memory。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/gomocup30/summary.json": "75e118602c525e06a39d15c84f6062b58d42986b4fbc06505c94329b58ae2c2c",
+        "docs/results/gomocup30/summary_deep.json": "fcdd53d9686a28fc427ce972b74154a22fa44c7be68519185606470a2f23c0cc"
+      }
+    },
+    {
+      "id": "M05",
+      "title": "计划记忆与三档搜索预算",
+      "kind": "natural_positions",
+      "status": "completed",
+      "evidence": [
+        "docs/results/plan_search30/comparison.json"
+      ],
+      "summary": "三档无/有记忆20/20、21/21、20/20（分母30），每档均同落点。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/plan_search30/comparison.json": "afd90ba6d5b01faa12f6ac1b38324f2e589ae157f03c4ff4879a0cf4d82e2795"
+      }
+    },
+    {
+      "id": "M06",
+      "title": "15盘训练及30盘在线Memory",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/results/online45/final_results.json"
+      ],
+      "summary": "训练3胜12负；无记忆1胜14负，在线记忆0胜15负；59→118条计划。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/online45/final_results.json": "4e042bbf14ac484a68ac406f4381ad98a667cd1b7d3b7858d517cf3410a2aa95"
+      }
+    },
+    {
+      "id": "M07",
+      "title": "低节点对手四组",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/results/four_way_low_nodes/final_results.json"
+      ],
+      "summary": "每组7盘，7/7/6/6胜；206/449应手深度0，不能据此评棋力。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "quality": "diagnostic_invalid_opponent",
+      "evidence_sha256": {
+        "docs/results/four_way_low_nodes/final_results.json": "d40d6774b034c36905e3952c4bd59a971604a0e64aa85b7fc8bfd2b951e6e7c8"
+      }
+    },
+    {
+      "id": "M08",
+      "title": "校准有效depth1四组",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/results/four_way_calibrated/final_results.json"
+      ],
+      "summary": "每组7盘，2/3/2/3胜；496次有效搜索；两例增益含同提示不同输出。",
+      "report": "docs/Memory实验总览.md",
+      "phase": "memory",
+      "evidence_sha256": {
+        "docs/results/four_way_calibrated/final_results.json": "512ec96ee5efd512d7c18d695a9db14e4992606ee4a6abbf3f00a2158b8089ff"
+      }
+    },
+    {
+      "id": "T00",
+      "title": "工具链离线与真实MCP预检",
+      "kind": "tool_validation",
+      "status": "completed",
+      "evidence": [
+        "docs/tool-planning-verification.json"
+      ],
+      "summary": "157项前置测试；真实MCP握手/调用与mock整局，不是模型成绩；后续T01阶段扩展为162项。",
+      "report": "docs/五子棋工具调研与候选推演方案-20261212.md",
+      "phase": "tool",
+      "model": "none/mock",
+      "evidence_sha256": {
+        "docs/tool-planning-verification.json": "17bd2040d472f7a049951a329f2f80250e9a3755c3dad5754ef85955545e826f"
+      }
+    },
+    {
+      "id": "T01",
+      "title": "裸模型与Rapfi同候选30题",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/tool-ab-deepseek-mb-results.json"
+      ],
+      "summary": "两轮均8/30→15/30；另4盘尝试3真实终局全负、1中断。",
+      "report": "docs/DeepSeek工具有无配对实验-20261212.md",
+      "phase": "tool",
+      "repetitions": 2,
+      "evidence_sha256": {
+        "docs/tool-ab-deepseek-mb-results.json": "d8ba69a77e318d6a525b2de0184a08265720e7d58e8f269f968f339227b7bf83"
+      }
+    },
+    {
+      "id": "A00",
+      "title": "GitHub feature/a-core源码审阅",
+      "kind": "code_audit",
+      "status": "completed",
+      "evidence": [
+        "docs/feature-a-core工具实现核查-20261212.md"
+      ],
+      "summary": "冻结3f089cc，116项测试；没有新增真实模型实验。",
+      "report": "docs/feature-a-core工具实现核查-20261212.md",
+      "phase": "A",
+      "model": "none",
+      "evidence_sha256": {
+        "docs/feature-a-core工具实现核查-20261212.md": "92b8ddbb80a8d15e859680705c4aaf1572712123e882a1f0dee1789c009b91d4"
+      }
+    },
+    {
+      "id": "A01",
+      "title": "原A与附加Rapfi/MCP",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/a-vs-a-rapfi-mcp-results-20261212.json"
+      ],
+      "summary": "两轮均A24/30、A+工具22/30；固定候选覆盖24/30。",
+      "report": "docs/A与A加Rapfi-MCP同30题对照-20261212.md",
+      "phase": "A",
+      "repetitions": 2,
+      "evidence_sha256": {
+        "docs/a-vs-a-rapfi-mcp-results-20261212.json": "3b95d2fc2816fc91d2485ac31ad1d945ea440944e3b7173e3375a0ec687333c1"
+      }
+    },
+    {
+      "id": "A02",
+      "title": "统一视角与简洁证据修复",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/rapfi-evidence-repair-results-20261212.json"
+      ],
+      "summary": "两轮均24/22/21（分母30）；抄分正确仍未提高总分。",
+      "report": "docs/Rapfi证据视图修复与30题复测-20261212.md",
+      "phase": "A",
+      "repetitions": 2,
+      "evidence_sha256": {
+        "docs/rapfi-evidence-repair-results-20261212.json": "9e1dcf4b6fccb92dad017ae68817ea23521787b920ff0fdb0212a2dae2c2ad13"
+      }
+    },
+    {
+      "id": "A03",
+      "title": "降分原因独立复核",
+      "kind": "read_only_diagnostic",
+      "status": "completed",
+      "evidence": [
+        "docs/rapfi-degradation-reaudit-20261212.json"
+      ],
+      "summary": "三候选上限、课程域、目标不匹配；不新增模型请求。",
+      "report": "docs/Rapfi降分原因独立复核-20261212.md",
+      "phase": "A",
+      "evidence_sha256": {
+        "docs/rapfi-degradation-reaudit-20261212.json": "b8fcbe8a584233ece967a12d7919686fb12d33ebda51fa8f1c1a3cfc1d37f59f"
+      }
+    },
+    {
+      "id": "A04",
+      "title": "课程域与目标规划验证",
+      "kind": "tool_validation",
+      "status": "completed",
+      "evidence": [
+        "docs/rapfi-objective-fix-verification-20261213.json"
+      ],
+      "summary": "最终30次MCP/95搜索/0模型；四次开发共62次MCP/196搜索。",
+      "report": "docs/Rapfi目标核验与候选范围修复-20261213.md",
+      "phase": "A",
+      "model": "none/mock",
+      "evidence_sha256": {
+        "docs/rapfi-objective-fix-verification-20261213.json": "356d86d555ba79f958807cf9529f9c64fc4cc2914b4dffeef75feba178efe1b4"
+      }
+    },
+    {
+      "id": "A05",
+      "title": "目标核验混合系统同30题",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "evidence": [
+        "docs/a-vs-objective-rapfi-live-results-20261213.json"
+      ],
+      "summary": "两轮均27/30→30/30；运行时谓词约束合格集合，不是纯Rapfi或LLM推理收益。",
+      "report": "docs/修复版A与目标工具同30题实测-20261213.md",
+      "phase": "A",
+      "repetitions": 2,
+      "evidence_sha256": {
+        "docs/a-vs-objective-rapfi-live-results-20261213.json": "67f589fce985cbb4d5fb067c6cadd87a5769d55f0bd3defd01c8028f5cc87312"
+      }
+    },
+    {
+      "id": "H50",
+      "title": "八组自然困难50题",
+      "kind": "natural_positions",
+      "status": "completed",
+      "evidence": [
+        "docs/gomocup-hard50-eight-results-20261213.json"
+      ],
+      "summary": "无A/工具/Skill/Memory/A/A+工具/A+Skill/A+Memory=9/33/9/10/26/30/24/24。",
+      "report": "docs/Gomocup难题50与八组30盘消融-20261213.md",
+      "phase": "ablation",
+      "scheduled": 400,
+      "evidence_sha256": {
+        "docs/gomocup-hard50-eight-results-20261213.json": "afe16c5dac0fb4efe6c9bc796f389698268aa93cd304f3baa298c1e46e5971f1"
+      }
+    },
+    {
+      "id": "G240",
+      "title": "旧版八组各30场景",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/gomocup-eight-30games-results-20261213.json"
+      ],
+      "summary": "240场景211终局29未完成；八组胜0/8/0/0/6/17/8/7，最后一组1和。",
+      "report": "docs/Gomocup难题50与八组30盘消融-20261213.md",
+      "phase": "ablation",
+      "scheduled": 240,
+      "evidence_sha256": {
+        "docs/gomocup-eight-30games-results-20261213.json": "6aa859b61856a1bba8e6f420ea43c1369a48693db0fc32789be92dcc5150cd4a"
+      }
+    },
+    {
+      "id": "D01",
+      "title": "对手与负增益逐题复核",
+      "kind": "read_only_diagnostic",
+      "status": "completed",
+      "evidence": [
+        "docs/对手强度与八组反向增益复核-20261213.md"
+      ],
+      "summary": "工具信息融合、Skill/Memory过度防守与小样本；不新增模型请求。",
+      "report": "docs/对手强度与八组反向增益复核-20261213.md",
+      "phase": "diagnostic",
+      "evidence_sha256": {
+        "docs/对手强度与八组反向增益复核-20261213.md": "8b1266ab19167d412ca542967981e43020739a189d9b7ef38a6f255693e2dcce"
+      }
+    },
+    {
+      "id": "D02",
+      "title": "单Skill零胜独立坐标诊断",
+      "kind": "read_only_diagnostic",
+      "status": "completed",
+      "evidence": [
+        "docs/skill-only-games-diagnostic-20261213.json"
+      ],
+      "summary": "106次卡注入；26/30盘找到可避免短杀，不能等价为26盘可胜。",
+      "report": "docs/单Skill零胜与对手强度复核-20261213.md",
+      "phase": "diagnostic",
+      "evidence_sha256": {
+        "docs/skill-only-games-diagnostic-20261213.json": "bcb68c95c5f520c258ce2133114b7f2a5ec4f775a9c94ef2b57d1f2b66df1f4f"
+      }
+    },
+    {
+      "id": "D03",
+      "title": "单工具建议采纳诊断",
+      "kind": "read_only_diagnostic",
+      "status": "completed",
+      "evidence": [
+        "docs/tool-only-games-adoption-20261213.json"
+      ],
+      "summary": "323次落子228采纳最高建议、85较低分、10未分析；4次拒绝一步败局警告。",
+      "report": "docs/单工具输棋与建议采纳复核-20261213.md",
+      "phase": "diagnostic",
+      "evidence_sha256": {
+        "docs/tool-only-games-adoption-20261213.json": "455751014fa03e95634065818418b1ff937e9bf2084bd4f4732ec1981c5ce949"
+      }
+    },
+    {
+      "id": "E1",
+      "title": "证据分层严格门槛与单句消融",
+      "kind": "review_only",
+      "status": "completed",
+      "evidence": [
+        "docs/evidence-revision-hard50-results-20261213.json"
+      ],
+      "summary": "本轮旧24/32/31，新25/36/36；去分数强调A24、A+工具33。保留初选。",
+      "report": "docs/A证据分层与冲突核验试验-20261213.md",
+      "phase": "revision",
+      "scheduled": 400,
+      "evidence_sha256": {
+        "docs/evidence-revision-hard50-results-20261213.json": "8b9dd5fbac6396c53f3003d8302cec0bfa7b27eb4d9078c280a30b285094339a"
+      }
+    },
+    {
+      "id": "E2",
+      "title": "证据分层软核验",
+      "kind": "review_only",
+      "status": "completed",
+      "evidence": [
+        "docs/evidence-revision-v2-hard50-results-20261213.json"
+      ],
+      "summary": "本轮旧25/32/32，新26/33/36；反驳线可选、最终合法域不变。",
+      "report": "docs/A证据分层软核验修改-20261213.md",
+      "phase": "revision",
+      "scheduled": 300,
+      "evidence_sha256": {
+        "docs/evidence-revision-v2-hard50-results-20261213.json": "0a160ca426140e126b33cecae196ff3976ca0e423b10418670795fb68b9a4ef0"
+      }
+    },
+    {
+      "id": "G30",
+      "title": "修改A单组30场景及6次授权恢复",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/a-revised-30games-results-20261213.json"
+      ],
+      "summary": "首次7胜16负7中断；6次429恢复后9胜18负3中断；共同20终局2改善3退步。",
+      "report": "docs/修改版A单组30盘复测-20261213.md",
+      "phase": "revision",
+      "scheduled": 30,
+      "retries": 6,
+      "evidence_sha256": {
+        "docs/a-revised-30games-results-20261213.json": "585b47a5114e6985f39ef8a51a3d9d9e5fcd2b95bb51ba98f87dc4ac013defc9"
+      }
+    },
+    {
+      "id": "G90",
+      "title": "修改A其余三组各30场景",
+      "kind": "full_games",
+      "status": "completed",
+      "evidence": [
+        "docs/a-four-revised-30games-results-20261213.json"
+      ],
+      "summary": "新增90场景68终局22中断；A+工具23/0/3/4，A+Skill7/0/14/9，A+Memory8/1/12/9；引用G30组成120。",
+      "report": "docs/修改版A四组各30盘补充实验-20261213.md",
+      "phase": "revision",
+      "scheduled": 90,
+      "baseline_reference": "G30",
+      "warning": "This export includes referenced A results; do not count those30 twice.",
+      "evidence_sha256": {
+        "docs/a-four-revised-30games-results-20261213.json": "2ff894bdd221d99b9328162ea21af4a5c04d45c0a50d7e879c548c001b6b5b97"
+      }
+    }
+  ],
+  "reference_manifest": "AGE_Gomoku/reference/feature_a_core_3f089cc/manifest.json"
+}

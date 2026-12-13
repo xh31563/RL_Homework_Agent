@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-12",
+  "status": "implementation_and_flow_verified_not_strength_evaluation",
+  "real_model_calls": 0,
+  "tests": {
+    "python": "3.12",
+    "mcp": "1.28.1",
+    "total": 157,
+    "new_tool_tests": 15,
+    "failed": 0,
+    "skipped": 0,
+    "log": "AGE_Gomoku/reports/tool_planning_research_20261212/final-tests.log"
+  },
+  "mcp": {
+    "client": "official Python MCP SDK ClientSession",
+    "protocol_version": "2025-11-25",
+    "tools": [
+      "inspect_position",
+      "simulate_line",
+      "analyze_candidates"
+    ],
+    "actual_rapfi_candidates": 3,
+    "actual_depth_after_candidate": 3
+  },
+  "mock_game": {
+    "unique_game_inputs": 1,
+    "flow_attempts": 2,
+    "failed_attempts": 1,
+    "completed_attempts": 1,
+    "failed_attempt_reason": "initial positive-node validation rejected a legitimate engine mate-in-one shortcut; fixed by local exact verification, not by fabricating a search",
+    "completed_run": "AGE_Gomoku/reports/tool_planning_mock_20261212_v2",
+    "mode": "mock_wiring_only_not_a_strength_result",
+    "total_plies": 53,
+    "terminal_replayed_and_verified": true,
+    "winner": 1,
+    "mock_model_decisions": 54,
+    "real_engine_searches": 73,
+    "search_depths_after_candidate": [
+      3
+    ],
+    "actual_nodes_total": 35588,
+    "local_terminal_or_win_in_one_checks": 6,
+    "changed_from_first_proposal": [],
+    "source_snapshot": "Exact source hashes are in this run protocol.json. Subsequent guidance/schema tightening is covered by final tests; the recorded game was not rerun to replace it."
+  },
+  "same_candidates_diagnostic": {
+    "history": [
+      "H8",
+      "I8",
+      "H9",
+      "I9"
+    ],
+    "rows": [
+      {
+        "move": "H10",
+        "local_reply": "H7",
+        "local_score_after_followup": 2590.0,
+        "rapfi_reply": "H11",
+        "rapfi_root_score": 29,
+        "principal_variation": [
+          "H10",
+          "H11",
+          "H7",
+          "H6",
+          "I7"
+        ],
+        "completed_depth_after_candidate": 3,
+        "nodes_used": 38
+      },
+      {
+        "move": "G8",
+        "local_reply": "I10",
+        "local_score_after_followup": 2272.0,
+        "rapfi_reply": "I10",
+        "rapfi_root_score": 37,
+        "principal_variation": [
+          "G8",
+          "I10",
+          "I11",
+          "I7",
+          "I6"
+        ],
+        "completed_depth_after_candidate": 3,
+        "nodes_used": 915
+      },
+      {
+        "move": "J8",
+        "local_reply": "I7",
+        "local_score_after_followup": 2233.0,
+        "rapfi_reply": "I7",
+        "rapfi_root_score": 51,
+        "principal_variation": [
+          "J8",
+          "I7",
+          "I6",
+          "I10",
+          "I11"
+        ],
+        "completed_depth_after_candidate": 3,
+        "nodes_used": 1026
+      }
+    ],
+    "interpretation": "Different replies/rankings, not evidence of better play. Local and Rapfi scores use different scales."
+  },
+  "memory_evidence_regression": {
+    "files_verified": 42,
+    "formal_and_training_games_replayed": 101,
+    "calibration_games_replayed": 3,
+    "original_valid_opponent_replies": 496,
+    "new_model_calls": 0
+  },
+  "trajectory_audit": {
+    "zero_leak_passed": true,
+    "leaks_detected": 0,
+    "remote_mirror": "[LOCAL_PATH]"
+  },
+  "raw_artifacts_local_only_sha256": {
+    "AGE_Gomoku/reports/tool_planning_mock_20261212_v2/protocol.json": "a577bc621af325518f59bc23aa4f0ee9a12152d6f41e10bc5f8f2684da758391",
+    "AGE_Gomoku/reports/tool_planning_mock_20261212_v2/summary.json": "12060128d1d06f5a4bd0779e1632d8300856b1dd0fc3e22285a4f8dd840ecae6",
+    "AGE_Gomoku/reports/tool_planning_mock_20261212_v2/turns.jsonl": "b9db753d7000d6c49a0236114baadd957ec118d06db5836bfac372b38eb10fdd",
+    "AGE_Gomoku/reports/tool_planning_mock_20261212_v2/boards.txt": "0578466e14aabe84122a0766c2bd5118c52598db42af59069229f028bb54695d",
+    "AGE_Gomoku/reports/tool_planning_research_20261212/same_candidates.json": "898ac1a1bd19e22597870ba16bc053d49c5b8ab48df9e877768786bd8a596045",
+    "AGE_Gomoku/reports/tool_planning_research_20261212/mcp-rapfi-smoke.json": "39d611974710d51b11756fdc9180436798b2e2d93a8347ac46da65eb6406b6e0",
+    "AGE_Gomoku/reports/tool_planning_research_20261212/sources/manifest.json": "141c10e7bc5b5a027def9a0bac3eecdbb75c29ca4bba99d1606083e1bd1ef7b0",
+    "AGE_Gomoku/reports/tool_planning_research_20261212/sources/source-manifest.json": "77e608b6c074c6ffb5b8ce391b84111bde015c8f22ffb747154b1e583487daca"
+  },
+  "not_run": [
+    "live LLM tool ablation against course reference and AGE local",
+    "new held-out strength benchmark",
+    "independent paired repeated games"
+  ],
+  "changed_file_credential_pattern_scan": {
+    "files": 17,
+    "hits": 0
+  }
+}

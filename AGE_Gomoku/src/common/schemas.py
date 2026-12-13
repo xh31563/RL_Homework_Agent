@@ -162,6 +162,7 @@ class TurnTrace:
     memory_added_candidates: List[str] = field(default_factory=list)
     memory_plan_evidence: List[Dict[str, Any]] = field(default_factory=list)
     simulation_budget: Dict[str, Any] = field(default_factory=dict)
+    tool_records: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

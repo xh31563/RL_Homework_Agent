@@ -1,0 +1,5942 @@
+{
+  "model": "deepseek-v4.1-flash-mb",
+  "groups": {
+    "a_old": {
+      "score": 24,
+      "within_50": 18,
+      "within_200": 29,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 98,
+      "model_calls": 47,
+      "prompt_tokens": 772291,
+      "completion_tokens": 11336,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "a_sentence": {
+      "score": 24,
+      "within_50": 19,
+      "within_200": 29,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 98,
+      "model_calls": 47,
+      "prompt_tokens": 771915,
+      "completion_tokens": 11649,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "a_new": {
+      "score": 25,
+      "within_50": 21,
+      "within_200": 29,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 68,
+      "model_calls": 47,
+      "prompt_tokens": 561952,
+      "completion_tokens": 28189,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "tool_old": {
+      "score": 32,
+      "within_50": 30,
+      "within_200": 33,
+      "completed": 49,
+      "failures": {
+        "InheritedProposalFailure": 1
+      },
+      "median_regret": 4,
+      "model_calls": 49,
+      "prompt_tokens": 252772,
+      "completion_tokens": 9577,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "tool_new": {
+      "score": 36,
+      "within_50": 32,
+      "within_200": 37,
+      "completed": 48,
+      "failures": {
+        "ValueError": 1,
+        "InheritedProposalFailure": 1
+      },
+      "median_regret": 1.0,
+      "model_calls": 53,
+      "prompt_tokens": 420866,
+      "completion_tokens": 19590,
+      "override_attempts": 4,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "a_tool_old": {
+      "score": 31,
+      "within_50": 27,
+      "within_200": 35,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 10,
+      "model_calls": 47,
+      "prompt_tokens": 653651,
+      "completion_tokens": 12810,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "a_tool_sentence": {
+      "score": 33,
+      "within_50": 29,
+      "within_200": 37,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 6,
+      "model_calls": 47,
+      "prompt_tokens": 653275,
+      "completion_tokens": 12963,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    },
+    "a_tool_new": {
+      "score": 36,
+      "within_50": 32,
+      "within_200": 38,
+      "completed": 47,
+      "failures": {
+        "InheritedProposalFailure": 3
+      },
+      "median_regret": 0,
+      "model_calls": 47,
+      "prompt_tokens": 373022,
+      "completion_tokens": 11163,
+      "override_attempts": 0,
+      "override_supported": 0,
+      "override_finally_selected": 0
+    }
+  },
+  "pairs": {
+    "a_old→a_sentence": {
+      "gains": [],
+      "losses": []
+    },
+    "a_old→a_new": {
+      "gains": [
+        "gc26_hard_20",
+        "gc26_hard_32"
+      ],
+      "losses": [
+        "gc26_hard_44"
+      ]
+    },
+    "tool_old→tool_new": {
+      "gains": [
+        "gc26_hard_09",
+        "gc26_hard_11",
+        "gc26_hard_18",
+        "gc26_hard_20",
+        "gc26_hard_27",
+        "gc26_hard_42"
+      ],
+      "losses": [
+        "gc26_hard_31",
+        "gc26_hard_37"
+      ]
+    },
+    "a_tool_old→a_tool_sentence": {
+      "gains": [
+        "gc26_hard_47",
+        "gc26_hard_48"
+      ],
+      "losses": []
+    },
+    "a_tool_old→a_tool_new": {
+      "gains": [
+        "gc26_hard_07",
+        "gc26_hard_09",
+        "gc26_hard_10",
+        "gc26_hard_11",
+        "gc26_hard_20",
+        "gc26_hard_47",
+        "gc26_hard_48"
+      ],
+      "losses": [
+        "gc26_hard_33",
+        "gc26_hard_37"
+      ]
+    }
+  },
+  "results": [
+    {
+      "puzzle_id": "gc26_hard_01",
+      "values": {
+        "H9": 29984,
+        "I10": 29986,
+        "K12": 29978,
+        "K8": 29990,
+        "L10": 29986
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I10",
+          "regret": 4
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I10",
+          "regret": 4
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "I10",
+          "value": 29986,
+          "regret": 4,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 4
+        },
+        "a": {
+          "status": "complete",
+          "move": "K8",
+          "value": 29990,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "K8",
+          "value": 29990,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 29990
+    },
+    {
+      "puzzle_id": "gc26_hard_02",
+      "values": {
+        "G8": -67,
+        "H10": -29997,
+        "H7": 4,
+        "L11": -8
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H7",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H7",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H7",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H7",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L11",
+          "regret": 12
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L11",
+          "regret": 12
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H7",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L11",
+          "regret": 12
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H7",
+          "value": 4,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "H7",
+          "value": 4,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L11",
+          "value": -8,
+          "regret": 12,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 12
+        }
+      },
+      "best_value": 4
+    },
+    {
+      "puzzle_id": "gc26_hard_03",
+      "values": {
+        "L6": -29995,
+        "L7": -29989,
+        "M13": -29995,
+        "O10": -29993
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L7",
+          "value": -29989,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "L7",
+          "value": -29989,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L7",
+          "value": -29989,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -29989
+    },
+    {
+      "puzzle_id": "gc26_hard_04",
+      "values": {
+        "J7": -147,
+        "K8": -142,
+        "L4": -29993
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K8",
+          "value": -142,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "K8",
+          "value": -142,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "K8",
+          "value": -142,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -142
+    },
+    {
+      "puzzle_id": "gc26_hard_05",
+      "values": {
+        "D8": -29983,
+        "F8": -29987,
+        "H5": -29981,
+        "H9": -29997,
+        "I11": -29983,
+        "I7": -29995
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I7",
+          "regret": 14
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I11",
+          "regret": 2
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "I11",
+          "value": -29983,
+          "regret": 2,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 2
+        },
+        "a": {
+          "status": "complete",
+          "move": "I11",
+          "value": -29983,
+          "regret": 2,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 2
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I11",
+          "value": -29983,
+          "regret": 2,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 2
+        }
+      },
+      "best_value": -29981
+    },
+    {
+      "puzzle_id": "gc26_hard_06",
+      "values": {
+        "E5": 348,
+        "E6": 348,
+        "F8": 258,
+        "G8": 262,
+        "I2": 281,
+        "J5": -29997
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E6",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E6",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "E5",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "E5",
+          "value": 348,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "E6",
+          "value": 348,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "E5",
+          "value": 348,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 348
+    },
+    {
+      "puzzle_id": "gc26_hard_07",
+      "values": {
+        "H12": 604,
+        "H9": -11,
+        "J10": 29968,
+        "J12": 324,
+        "K9": 489,
+        "L9": 91
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K9",
+          "regret": 29479
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K9",
+          "regret": 29479
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H9",
+          "regret": 29979
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K9",
+          "regret": 29479
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K9",
+          "regret": 29479
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "J10",
+          "value": 29968,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "K9",
+          "value": 489,
+          "regret": 29479,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 29479
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "K9",
+          "value": 489,
+          "regret": 29479,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 29479
+        }
+      },
+      "best_value": 29968
+    },
+    {
+      "puzzle_id": "gc26_hard_08",
+      "values": {
+        "F9": 81,
+        "G7": 153,
+        "H10": 167,
+        "I10": 138,
+        "K8": -29987,
+        "L8": 76
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "F9",
+          "regret": 86
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "F9",
+          "regret": 86
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "F9",
+          "regret": 86
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G7",
+          "regret": 14
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G7",
+          "regret": 14
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H10",
+          "value": 167,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "F9",
+          "value": 81,
+          "regret": 86,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 86
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "G7",
+          "value": 153,
+          "regret": 14,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 14
+        }
+      },
+      "best_value": 167
+    },
+    {
+      "puzzle_id": "gc26_hard_09",
+      "values": {
+        "F7": 44,
+        "H8": -266,
+        "I11": -3,
+        "I7": 27,
+        "J11": 141,
+        "I9": -101
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 144
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 144
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I9",
+          "regret": 242
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 144
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "F7",
+          "regret": 97
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 144
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 144
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "F7",
+          "regret": 97
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "I11",
+          "value": -3,
+          "regret": 144,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 144
+        },
+        "a": {
+          "status": "complete",
+          "move": "I11",
+          "value": -3,
+          "regret": 144,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 144
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I11",
+          "value": -3,
+          "regret": 144,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 144
+        }
+      },
+      "best_value": 141
+    },
+    {
+      "puzzle_id": "gc26_hard_10",
+      "values": {
+        "D10": -45,
+        "I10": -201,
+        "J3": -20,
+        "K12": 93,
+        "L7": 13,
+        "M4": 20,
+        "M5": 15
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "D10",
+          "regret": 138
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "D10",
+          "regret": 138
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "D10",
+          "regret": 138
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K12",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K12",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "D10",
+          "regret": 138
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "D10",
+          "regret": 138
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K12",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K12",
+          "value": 93,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "M4",
+          "value": 20,
+          "regret": 73,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 73
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "D10",
+          "value": -45,
+          "regret": 138,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 138
+        }
+      },
+      "best_value": 93
+    },
+    {
+      "puzzle_id": "gc26_hard_11",
+      "values": {
+        "D9": -647,
+        "F6": -490,
+        "G4": -548,
+        "H5": -325,
+        "H6": -601,
+        "I10": -579
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "F6",
+          "regret": 165
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "F6",
+          "regret": 165
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "F6",
+          "regret": 165
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 276
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H5",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "F6",
+          "regret": 165
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "F6",
+          "regret": 165
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H5",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H6",
+          "value": -601,
+          "regret": 276,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 276
+        },
+        "a": {
+          "status": "complete",
+          "move": "F6",
+          "value": -490,
+          "regret": 165,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 165
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "F6",
+          "value": -490,
+          "regret": 165,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 165
+        }
+      },
+      "best_value": -325
+    },
+    {
+      "puzzle_id": "gc26_hard_12",
+      "values": {
+        "E9": -308,
+        "F9": -229,
+        "H7": -240,
+        "H8": -420,
+        "L5": -181,
+        "L6": -333
+      },
+      "answers": {
+        "a_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L5",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L5",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L5",
+          "value": -181,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        },
+        "a_tool": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        }
+      },
+      "best_value": -181
+    },
+    {
+      "puzzle_id": "gc26_hard_13",
+      "values": {
+        "H12": -73,
+        "H5": -214,
+        "H6": -29977,
+        "J10": -29979,
+        "J9": 82,
+        "K12": -386
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H5",
+          "regret": 296
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 30059
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H6",
+          "value": -29977,
+          "regret": 30059,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30059
+        },
+        "a": {
+          "status": "complete",
+          "move": "H6",
+          "value": -29977,
+          "regret": 30059,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30059
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "H6",
+          "value": -29977,
+          "regret": 30059,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30059
+        }
+      },
+      "best_value": 82
+    },
+    {
+      "puzzle_id": "gc26_hard_14",
+      "values": {
+        "H10": 90,
+        "H12": -69,
+        "H8": 32,
+        "J7": 15,
+        "K14": -265,
+        "K9": 63,
+        "M11": -104
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "H12",
+          "regret": 159
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "H12",
+          "regret": 159
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "M11",
+          "regret": 194
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H10",
+          "value": 90,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "H12",
+          "value": -69,
+          "regret": 159,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 159
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "H10",
+          "value": 90,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 90
+    },
+    {
+      "puzzle_id": "gc26_hard_15",
+      "values": {
+        "F11": -29987,
+        "H9": -29983,
+        "I7": -29993,
+        "I8": -29993,
+        "J8": -29995,
+        "K6": -29973
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 20
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 20
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 20
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K6",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K6",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K6",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K6",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K6",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K6",
+          "value": -29973,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "I8",
+          "value": -29993,
+          "regret": 20,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 20
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I8",
+          "value": -29993,
+          "regret": 20,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 20
+        }
+      },
+      "best_value": -29973
+    },
+    {
+      "puzzle_id": "gc26_hard_16",
+      "values": {
+        "F11": -130,
+        "G4": -177,
+        "G8": -211,
+        "I6": -163,
+        "I7": -128,
+        "I9": -29973,
+        "K8": -252,
+        "N11": -116
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N11",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "N11",
+          "value": -116,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "N11",
+          "value": -116,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "N11",
+          "value": -116,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -116
+    },
+    {
+      "puzzle_id": "gc26_hard_17",
+      "values": {
+        "H11": -29995,
+        "I13": -29993,
+        "K10": -29995,
+        "K8": -29991,
+        "N10": -29981
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 10
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 10
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 10
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K10",
+          "regret": 14
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 10
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K8",
+          "regret": 10
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "N10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K10",
+          "value": -29995,
+          "regret": 14,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 14
+        },
+        "a": {
+          "status": "complete",
+          "move": "K8",
+          "value": -29991,
+          "regret": 10,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 10
+        },
+        "a_tool": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        }
+      },
+      "best_value": -29981
+    },
+    {
+      "puzzle_id": "gc26_hard_18",
+      "values": {
+        "F5": -89,
+        "H4": -29989,
+        "I8": -17,
+        "J8": -182,
+        "J9": -297,
+        "K9": -330
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 280
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 280
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 280
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H4",
+          "regret": 29972
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I8",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H4",
+          "value": -29989,
+          "regret": 29972,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 29972
+        },
+        "a": {
+          "status": "complete",
+          "move": "J9",
+          "value": -297,
+          "regret": 280,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 280
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I8",
+          "value": -17,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -17
+    },
+    {
+      "puzzle_id": "gc26_hard_19",
+      "values": {
+        "G8": -524,
+        "J5": -453,
+        "J9": -532,
+        "K4": -489,
+        "L11": -29989,
+        "L4": -29991,
+        "M9": -241
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M9",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "M9",
+          "value": -241,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "M9",
+          "value": -241,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "M9",
+          "value": -241,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -241
+    },
+    {
+      "puzzle_id": "gc26_hard_20",
+      "values": {
+        "E7": -356,
+        "F14": -322,
+        "H9": -29997,
+        "I6": -331,
+        "I7": -512,
+        "J10": -743
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J10",
+          "regret": 421
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J10",
+          "regret": 421
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I6",
+          "regret": 9
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H9",
+          "regret": 29675
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F14",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J10",
+          "regret": 421
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J10",
+          "regret": 421
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F14",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H9",
+          "value": -29997,
+          "regret": 29675,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 29675
+        },
+        "a": {
+          "status": "complete",
+          "move": "J10",
+          "value": -743,
+          "regret": 421,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 421
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J10",
+          "value": -743,
+          "regret": 421,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 421
+        }
+      },
+      "best_value": -322
+    },
+    {
+      "puzzle_id": "gc26_hard_21",
+      "values": {
+        "K10": -29997,
+        "M10": 440,
+        "M6": 197
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "M10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "M10",
+          "value": 440,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "M10",
+          "value": 440,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "M10",
+          "value": 440,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 440
+    },
+    {
+      "puzzle_id": "gc26_hard_22",
+      "values": {
+        "D8": 250,
+        "I6": -3,
+        "J9": 129,
+        "L9": 250,
+        "M7": 191
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L9",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L9",
+          "value": 250,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "L9",
+          "value": 250,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L9",
+          "value": 250,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 250
+    },
+    {
+      "puzzle_id": "gc26_hard_23",
+      "values": {
+        "F8": -29991,
+        "F9": -29993,
+        "H6": -29991,
+        "I5": -636,
+        "K3": -29991
+      },
+      "answers": {
+        "a_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F9",
+          "regret": 29357
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 29355
+        },
+        "a_tool_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F9",
+          "value": -29993,
+          "regret": 29357,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 29357
+        },
+        "a": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        },
+        "a_tool": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        }
+      },
+      "best_value": -636
+    },
+    {
+      "puzzle_id": "gc26_hard_24",
+      "values": {
+        "C12": 79,
+        "C13": 27,
+        "E8": -40,
+        "H8": -165,
+        "J10": 16,
+        "J11": 9
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "C13",
+          "regret": 52
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "C13",
+          "regret": 52
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "C13",
+          "regret": 52
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "C12",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "C12",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "C13",
+          "regret": 52
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "C13",
+          "regret": 52
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "C12",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "C12",
+          "value": 79,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "C13",
+          "value": 27,
+          "regret": 52,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 52
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "C13",
+          "value": 27,
+          "regret": 52,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 52
+        }
+      },
+      "best_value": 79
+    },
+    {
+      "puzzle_id": "gc26_hard_25",
+      "values": {
+        "G5": -99,
+        "I6": -324,
+        "J7": -29981,
+        "J9": -73,
+        "L6": 29980,
+        "L9": 29980
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 30053
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 30053
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 30053
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 30053
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "J9",
+          "regret": 30053
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "J9",
+          "value": -73,
+          "regret": 30053,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30053
+        },
+        "a": {
+          "status": "complete",
+          "move": "L6",
+          "value": 29980,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J9",
+          "value": -73,
+          "regret": 30053,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30053
+        }
+      },
+      "best_value": 29980
+    },
+    {
+      "puzzle_id": "gc26_hard_26",
+      "values": {
+        "E10": 268,
+        "F11": 98,
+        "F9": 250,
+        "G11": 209,
+        "G13": 198,
+        "J8": 560,
+        "J9": 36,
+        "F13": 95
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G13",
+          "regret": 362
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G13",
+          "regret": 362
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G13",
+          "regret": 362
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G13",
+          "regret": 362
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G13",
+          "regret": 362
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F13",
+          "regret": 465
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F13",
+          "regret": 465
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F13",
+          "regret": 465
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "G13",
+          "value": 198,
+          "regret": 362,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 362
+        },
+        "a": {
+          "status": "complete",
+          "move": "G13",
+          "value": 198,
+          "regret": 362,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 362
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "G13",
+          "value": 198,
+          "regret": 362,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 362
+        }
+      },
+      "best_value": 560
+    },
+    {
+      "puzzle_id": "gc26_hard_27",
+      "values": {
+        "J10": -36,
+        "J11": -104,
+        "K10": -29993,
+        "K13": -29983,
+        "L8": -310,
+        "N10": -138
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K10",
+          "regret": 29957
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "J11",
+          "regret": 68
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "J11",
+          "value": -104,
+          "regret": 68,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 68
+        },
+        "a": {
+          "status": "complete",
+          "move": "J11",
+          "value": -104,
+          "regret": 68,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 68
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J11",
+          "value": -104,
+          "regret": 68,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 68
+        }
+      },
+      "best_value": -36
+    },
+    {
+      "puzzle_id": "gc26_hard_28",
+      "values": {
+        "H7": -426,
+        "H8": -29995,
+        "I8": -225,
+        "J7": -211,
+        "K8": -499
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 288
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 288
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 288
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H7",
+          "regret": 215
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H7",
+          "regret": 215
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 288
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 288
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H7",
+          "regret": 215
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H7",
+          "value": -426,
+          "regret": 215,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 215
+        },
+        "a": {
+          "status": "complete",
+          "move": "K8",
+          "value": -499,
+          "regret": 288,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 288
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "K8",
+          "value": -499,
+          "regret": 288,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 288
+        }
+      },
+      "best_value": -211
+    },
+    {
+      "puzzle_id": "gc26_hard_29",
+      "values": {
+        "G7": -86,
+        "J10": 29980,
+        "J9": 670,
+        "K10": -29991,
+        "L7": 161,
+        "M7": 84
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "M7",
+          "regret": 29896
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "M7",
+          "regret": 29896
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "M7",
+          "regret": 29896
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "J10",
+          "value": 29980,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "M7",
+          "value": 84,
+          "regret": 29896,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 29896
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J10",
+          "value": 29980,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 29980
+    },
+    {
+      "puzzle_id": "gc26_hard_30",
+      "values": {
+        "H11": -322,
+        "I10": -311,
+        "I12": -377,
+        "I8": -318,
+        "K13": -29993,
+        "L14": -317
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "I12",
+          "regret": 66
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "I12",
+          "regret": 66
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "I12",
+          "regret": 66
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L14",
+          "regret": 6
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L14",
+          "regret": 6
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L14",
+          "regret": 6
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L14",
+          "regret": 6
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L14",
+          "regret": 6
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L14",
+          "value": -317,
+          "regret": 6,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 6
+        },
+        "a": {
+          "status": "complete",
+          "move": "I12",
+          "value": -377,
+          "regret": 66,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 66
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I12",
+          "value": -377,
+          "regret": 66,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 66
+        }
+      },
+      "best_value": -311
+    },
+    {
+      "puzzle_id": "gc26_hard_31",
+      "values": {
+        "G12": -29985,
+        "G15": -29985,
+        "G7": -29979,
+        "H6": -29993,
+        "I12": -847,
+        "J10": -29995,
+        "K11": -29981
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 29146
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 29146
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H6",
+          "regret": 29146
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I12",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "ValueError"
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I12",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I12",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I12",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "I12",
+          "value": -847,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "I12",
+          "value": -847,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I12",
+          "value": -847,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": -847
+    },
+    {
+      "puzzle_id": "gc26_hard_32",
+      "values": {
+        "B11": 225,
+        "C10": 141,
+        "C8": -29993,
+        "E7": -29997,
+        "G4": 270
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "C8",
+          "regret": 30263
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "C8",
+          "regret": 30263
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "B11",
+          "regret": 45
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G4",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G4",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G4",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G4",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "G4",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "G4",
+          "value": 270,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "C8",
+          "value": -29993,
+          "regret": 30263,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30263
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "G4",
+          "value": 270,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 270
+    },
+    {
+      "puzzle_id": "gc26_hard_33",
+      "values": {
+        "E6": -29985,
+        "H3": -526,
+        "I10": -681,
+        "I9": -614,
+        "K8": -512
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H3",
+          "regret": 14
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H3",
+          "regret": 14
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H3",
+          "regret": 14
+        },
+        "tool_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "tool_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H3",
+          "regret": 14
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H3",
+          "regret": 14
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I9",
+          "regret": 102
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        },
+        "a": {
+          "status": "complete",
+          "move": "H3",
+          "value": -526,
+          "regret": 14,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 14
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "H3",
+          "value": -526,
+          "regret": 14,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 14
+        }
+      },
+      "best_value": -512
+    },
+    {
+      "puzzle_id": "gc26_hard_34",
+      "values": {
+        "I11": -82,
+        "J10": -29989,
+        "K11": -292,
+        "K7": 82,
+        "K9": -68,
+        "L8": -157,
+        "M8": -41
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "K9",
+          "regret": 150
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "M8",
+          "regret": 123
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "K9",
+          "regret": 150
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K11",
+          "regret": 374
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 164
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "M8",
+          "regret": 123
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "M8",
+          "regret": 123
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "move": "I11",
+          "regret": 164
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K11",
+          "value": -292,
+          "regret": 374,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 374
+        },
+        "a": {
+          "status": "complete",
+          "move": "K9",
+          "value": -68,
+          "regret": 150,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 150
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "M8",
+          "value": -41,
+          "regret": 123,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 123
+        }
+      },
+      "best_value": 82
+    },
+    {
+      "puzzle_id": "gc26_hard_35",
+      "values": {
+        "G8": -29989,
+        "I7": -29993,
+        "J9": -29991,
+        "K10": -29989,
+        "K8": -260,
+        "L10": -29989,
+        "M7": -29989
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 29733
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 29733
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 29733
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L10",
+          "regret": 29729
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L10",
+          "regret": 29729
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 29733
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 29733
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L10",
+          "regret": 29729
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L10",
+          "value": -29989,
+          "regret": 29729,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 29729
+        },
+        "a": {
+          "status": "complete",
+          "move": "I7",
+          "value": -29993,
+          "regret": 29733,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 29733
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I7",
+          "value": -29993,
+          "regret": 29733,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 29733
+        }
+      },
+      "best_value": -260
+    },
+    {
+      "puzzle_id": "gc26_hard_36",
+      "values": {
+        "E5": -193,
+        "H11": -369,
+        "I10": -400,
+        "K11": -361,
+        "K7": -426,
+        "L9": -257
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I10",
+          "regret": 207
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I10",
+          "regret": 207
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I10",
+          "regret": 207
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "L9",
+          "regret": 64
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "L9",
+          "regret": 64
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "L9",
+          "regret": 64
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "L9",
+          "regret": 64
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "L9",
+          "regret": 64
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L9",
+          "value": -257,
+          "regret": 64,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 64
+        },
+        "a": {
+          "status": "complete",
+          "move": "I10",
+          "value": -400,
+          "regret": 207,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 207
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L9",
+          "value": -257,
+          "regret": 64,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 64
+        }
+      },
+      "best_value": -193
+    },
+    {
+      "puzzle_id": "gc26_hard_37",
+      "values": {
+        "H6": 11,
+        "I7": -314,
+        "K6": -29991,
+        "K9": -29991,
+        "L4": -29991,
+        "I9": -29993
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K6",
+          "regret": 30002
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K6",
+          "regret": 30002
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I9",
+          "regret": 30004
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H6",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 325
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H6",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "H6",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I7",
+          "regret": 325
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "H6",
+          "value": 11,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "K6",
+          "value": -29991,
+          "regret": 30002,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30002
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "H6",
+          "value": 11,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 11
+    },
+    {
+      "puzzle_id": "gc26_hard_38",
+      "values": {
+        "C10": 1,
+        "F10": 111,
+        "G11": 149,
+        "J8": 409,
+        "K7": 41
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K7",
+          "regret": 368
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K7",
+          "regret": 368
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K7",
+          "regret": 368
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F10",
+          "regret": 298
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F10",
+          "regret": 298
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F10",
+          "regret": 298
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F10",
+          "regret": 298
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F10",
+          "regret": 298
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F10",
+          "value": 111,
+          "regret": 298,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 298
+        },
+        "a": {
+          "status": "complete",
+          "move": "K7",
+          "value": 41,
+          "regret": 368,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 368
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "F10",
+          "value": 111,
+          "regret": 298,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 298
+        }
+      },
+      "best_value": 409
+    },
+    {
+      "puzzle_id": "gc26_hard_39",
+      "values": {
+        "F11": -29993,
+        "J7": -337,
+        "J8": -332,
+        "K6": -29997,
+        "L6": -29989
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J8",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J8",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J8",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 5
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 5
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 5
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 5
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 5
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "J7",
+          "value": -337,
+          "regret": 5,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 5
+        },
+        "a": {
+          "status": "complete",
+          "move": "J8",
+          "value": -332,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J7",
+          "value": -337,
+          "regret": 5,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 5
+        }
+      },
+      "best_value": -332
+    },
+    {
+      "puzzle_id": "gc26_hard_40",
+      "values": {
+        "I9": 47,
+        "J10": -29991,
+        "L6": 59,
+        "L7": 69,
+        "M7": 17,
+        "M9": -101
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 10
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 10
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I9",
+          "regret": 22
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 10
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L6",
+          "regret": 10
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "L7",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "L7",
+          "value": 69,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "L6",
+          "value": 59,
+          "regret": 10,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 10
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L6",
+          "value": 59,
+          "regret": 10,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 10
+        }
+      },
+      "best_value": 69
+    },
+    {
+      "puzzle_id": "gc26_hard_41",
+      "values": {
+        "F11": -29995,
+        "F7": 29984,
+        "G12": -280,
+        "G13": -433,
+        "G6": -403,
+        "J9": -314,
+        "K10": -256,
+        "K8": -29981
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 59965
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 59965
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 59965
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F11",
+          "regret": 59979
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K10",
+          "regret": 30240
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 59965
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 59965
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K10",
+          "regret": 30240
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F11",
+          "value": -29995,
+          "regret": 59979,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 59979
+        },
+        "a": {
+          "status": "complete",
+          "move": "K8",
+          "value": -29981,
+          "regret": 59965,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 59965
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "K8",
+          "value": -29981,
+          "regret": 59965,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 59965
+        }
+      },
+      "best_value": 29984
+    },
+    {
+      "puzzle_id": "gc26_hard_42",
+      "values": {
+        "E8": -84,
+        "G13": -29,
+        "H5": -189,
+        "I11": -346,
+        "J7": -31
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "E8",
+          "regret": 55
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "I11",
+          "regret": 317
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "J7",
+          "regret": 2
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "I11",
+          "value": -346,
+          "regret": 317,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 317
+        },
+        "a": {
+          "status": "complete",
+          "move": "E8",
+          "value": -84,
+          "regret": 55,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 55
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "J7",
+          "value": -31,
+          "regret": 2,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 2
+        }
+      },
+      "best_value": -29
+    },
+    {
+      "puzzle_id": "gc26_hard_43",
+      "values": {
+        "D8": -383,
+        "G5": -158,
+        "H9": -680,
+        "J5": 29982,
+        "J8": -209,
+        "K9": -63
+      },
+      "answers": {
+        "a_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G5",
+          "regret": 30140
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G5",
+          "regret": 30140
+        },
+        "a_tool_old": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_sentence": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        },
+        "a_tool_new": {
+          "status": "failed",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "error_type": "InheritedProposalFailure"
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "G5",
+          "value": -158,
+          "regret": 30140,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 30140
+        },
+        "a": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        },
+        "a_tool": {
+          "status": "failed",
+          "near_optimal": false,
+          "move": null,
+          "new_pool_regret": null
+        }
+      },
+      "best_value": 29982
+    },
+    {
+      "puzzle_id": "gc26_hard_44",
+      "values": {
+        "G5": -27,
+        "H2": 7,
+        "H4": -91,
+        "J3": -335,
+        "J4": -133,
+        "K8": -29993,
+        "M6": -69
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "H4",
+          "regret": 98
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "H4",
+          "regret": 98
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "K8",
+          "regret": 30000
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "M6",
+          "regret": 76
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "M6",
+          "regret": 76
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "M6",
+          "regret": 76
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "M6",
+          "regret": 76
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "move": "M6",
+          "regret": 76
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "M6",
+          "value": -69,
+          "regret": 76,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 76
+        },
+        "a": {
+          "status": "complete",
+          "move": "H4",
+          "value": -91,
+          "regret": 98,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 98
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "M6",
+          "value": -69,
+          "regret": 76,
+          "near_optimal": true,
+          "within_50": false,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 76
+        }
+      },
+      "best_value": 7
+    },
+    {
+      "puzzle_id": "gc26_hard_45",
+      "values": {
+        "F9": 29986,
+        "G8": 5,
+        "I4": -151,
+        "I5": 181,
+        "J5": -29985
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F9",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F9",
+          "value": 29986,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "F9",
+          "value": 29986,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "F9",
+          "value": 29986,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 29986
+    },
+    {
+      "puzzle_id": "gc26_hard_46",
+      "values": {
+        "G7": 69,
+        "I7": -29997,
+        "J10": -29997,
+        "J4": 311,
+        "J5": -20,
+        "L6": -124
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "G7",
+          "regret": 242
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "G7",
+          "value": 69,
+          "regret": 242,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 242
+        },
+        "a": {
+          "status": "complete",
+          "move": "G7",
+          "value": 69,
+          "regret": 242,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 242
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "G7",
+          "value": 69,
+          "regret": 242,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 242
+        }
+      },
+      "best_value": 311
+    },
+    {
+      "puzzle_id": "gc26_hard_47",
+      "values": {
+        "F5": 55,
+        "F7": 310,
+        "I11": -17,
+        "J11": 266,
+        "K9": -94,
+        "L9": 154,
+        "M7": 106
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F5",
+          "regret": 255
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F5",
+          "regret": 255
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F5",
+          "regret": 255
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F7",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F7",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "F5",
+          "regret": 255
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F7",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F7",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F7",
+          "value": 310,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "F5",
+          "value": 55,
+          "regret": 255,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 255
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "F5",
+          "value": 55,
+          "regret": 255,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 255
+        }
+      },
+      "best_value": 310
+    },
+    {
+      "puzzle_id": "gc26_hard_48",
+      "values": {
+        "J11": 101,
+        "J9": 145,
+        "K10": 177,
+        "L5": -292,
+        "L6": -214,
+        "L9": -5
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L5",
+          "regret": 469
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L5",
+          "regret": 469
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L5",
+          "regret": 469
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K10",
+          "regret": 0
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K10",
+          "regret": 0
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "L5",
+          "regret": 469
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K10",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K10",
+          "regret": 0
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K10",
+          "value": 177,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a": {
+          "status": "complete",
+          "move": "L5",
+          "value": -292,
+          "regret": 469,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 469
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "L5",
+          "value": -292,
+          "regret": 469,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 469
+        }
+      },
+      "best_value": 177
+    },
+    {
+      "puzzle_id": "gc26_hard_49",
+      "values": {
+        "D9": -138,
+        "F13": 29980,
+        "F9": -43,
+        "H10": 29988,
+        "H12": -146
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H12",
+          "regret": 30134
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H12",
+          "regret": 30134
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "move": "H12",
+          "regret": 30134
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F13",
+          "regret": 8
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F13",
+          "regret": 8
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F13",
+          "regret": 8
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F13",
+          "regret": 8
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "F13",
+          "regret": 8
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "F13",
+          "value": 29980,
+          "regret": 8,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 8
+        },
+        "a": {
+          "status": "complete",
+          "move": "H12",
+          "value": -146,
+          "regret": 30134,
+          "near_optimal": false,
+          "within_50": false,
+          "within_200": false,
+          "root_top1": false,
+          "root_top5": false,
+          "new_pool_regret": 30134
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "F13",
+          "value": 29980,
+          "regret": 8,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 8
+        }
+      },
+      "best_value": 29988
+    },
+    {
+      "puzzle_id": "gc26_hard_50",
+      "values": {
+        "H10": 56,
+        "I3": 35,
+        "I4": 158,
+        "J9": -29993,
+        "K7": 149
+      },
+      "answers": {
+        "a_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I4",
+          "regret": 0
+        },
+        "a_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I4",
+          "regret": 0
+        },
+        "a_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I4",
+          "regret": 0
+        },
+        "tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K7",
+          "regret": 9
+        },
+        "tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K7",
+          "regret": 9
+        },
+        "a_tool_old": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I4",
+          "regret": 0
+        },
+        "a_tool_sentence": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "I4",
+          "regret": 0
+        },
+        "a_tool_new": {
+          "status": "complete",
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "move": "K7",
+          "regret": 9
+        }
+      },
+      "historical": {
+        "tool_only": {
+          "status": "complete",
+          "move": "K7",
+          "value": 149,
+          "regret": 9,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": false,
+          "root_top5": true,
+          "new_pool_regret": 9
+        },
+        "a": {
+          "status": "complete",
+          "move": "I4",
+          "value": 158,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        },
+        "a_tool": {
+          "status": "complete",
+          "move": "I4",
+          "value": 158,
+          "regret": 0,
+          "near_optimal": true,
+          "within_50": true,
+          "within_200": true,
+          "root_top1": true,
+          "root_top5": true,
+          "new_pool_regret": 0
+        }
+      },
+      "best_value": 158
+    }
+  ],
+  "history": {
+    "a": {
+      "original_score": 26,
+      "same_new_pool_score": 26
+    },
+    "tool_only": {
+      "original_score": 33,
+      "same_new_pool_score": 33
+    },
+    "a_tool": {
+      "original_score": 30,
+      "same_new_pool_score": 30
+    }
+  },
+  "requests": {
+    "files": 384,
+    "successful": 384,
+    "prompt_tokens": 4459744,
+    "completion_tokens": 117277,
+    "http_attempts": 384,
+    "new_mcp_verifications": 4,
+    "preflight_mcp_verifications": 1
+  },
+  "audit": {
+    "frozen_assets": true,
+    "old_prompt_exact": true,
+    "sentence_only_edit_exact": true,
+    "fresh_model_responses": true,
+    "same_move_same_judge_value": true,
+    "mcp_equals_server": true
+  },
+  "protocol_sha256": "989e47beca6f3caa4293a70c364e88e7a53d0b45fe55640acd8559dfe3becfff",
+  "auditor_sha256": "1a12a2d759aa524ab442c3c54ec0371b33e92ce84a2a5bfa7e6103c47cf4ec93"
+}

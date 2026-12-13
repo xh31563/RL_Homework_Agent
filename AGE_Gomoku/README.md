@@ -1,13 +1,15 @@
-# AGE-Gomoku：Memory模块与代理集成
+# AGE Gomoku：运行代码
 
-本目录为15×15自由五子棋代理。Memory实验的完整整理请阅读：
+整体结论见[全部实验总结](../docs/全部实验总结与结果分析-20261214.md)；先读[版本与代码说明](../docs/代码结构与版本说明-20261214.md)，再选[实验入口](benchmarks/tool_planning/README.md)。
 
-- [项目首页](../README.md)与[方案／结果总览](../docs/Memory实验总览.md)
-- [局部、分支与整局Memory机制](../docs/Memory机制说明.md)
-- [精简证据与离线棋谱](../docs/results/README.md)
-- [提交边界与复现条件](../docs/提交与复现.md)
+当前main提供原底座及可插拔工具接口；最新软核验和修改A实验通过独立入口调用，不等于默认核心已合并原始A。原始A位于[reference](reference/feature_a_core_3f089cc/README.md)，每批真实运行版本以本地冻结清单为准。
 
-最新有效搜索对手四组复测：无记忆2胜5负、仅局部3胜4负、仅整局2胜5负、结合3胜4负；各7盘、Skill关闭、同8倍本地节点上限。496次对手应手全部完成有效搜索；两次表面改善均存在同提示不同输出证据，尚未证明Memory稳定增益。
+最新A／A＋工具／A＋Skill／A＋Memory各30场景：9胜18负3未完成／23胜3负4未完成／7胜14负9未完成／8胜1和12负9未完成。共95终局，完整对局仍有初选和对手接口中断。自然题50分、指定战术30分和整局胜负分别统计，不能混为一个分数。
+
+- [工具Python/CLI/MCP](src/tools/README.md)
+- [Memory机制](../docs/Memory机制说明.md)
+- [证据包及旧Memory棋谱](../docs/results/README.md)
+- [待提交清单](../docs/核验与待提交清单-20261214.md)
 
 ## 本地使用与验证
 

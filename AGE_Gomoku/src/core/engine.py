@@ -134,6 +134,7 @@ class GomokuHarnessEngine:
         preserve_memory_candidates: bool = False,
         continuation_node_budget: int = 0,
         continuation_max_plies: int = 7,
+        candidate_analyzer: Optional[Any] = None,
     ) -> None:
         self.llm_client: LLMClient = llm_client
         self.skill_router: Optional[Any] = skill_router
@@ -151,6 +152,7 @@ class GomokuHarnessEngine:
         self.preserve_memory_candidates = bool(preserve_memory_candidates)
         self.continuation_node_budget = max(0,int(continuation_node_budget))
         self.continuation_max_plies = max(3,int(continuation_max_plies))
+        self.candidate_analyzer = candidate_analyzer
 
         self.last_trace: Optional[TurnTrace] = None
         self.trace_history: List[TurnTrace] = []
@@ -317,6 +319,21 @@ class GomokuHarnessEngine:
                 + json.dumps(forcing_proofs, ensure_ascii=False)
                 + ". Prefer a shortest verified win over a heuristic score.\n\n"
             )
+        analyzer_guidance = (
+            "Analysis tool interpretation: " + self.candidate_analyzer.guidance + "\n\n"
+            if self.candidate_analyzer is not None else ""
+        )
+        evidence_label = (
+            "Candidate Analysis Evidence (depth and budget are recorded per candidate)"
+            if self.candidate_analyzer is not None
+            else f"Objective Counterfactual Simulation Evidence (depth={self.sim_depth})"
+        )
+        selection_instruction = (
+            "Choose one of the analyzed candidates; explain if all appear losing. "
+            if self.candidate_analyzer is not None else
+            "You may pick from your proposed candidates or another legal candidate "
+            "if all proposed moves proved unsafe. "
+        )
         return (
             f"Turn {turn_num} | Side to move: {side_str} | Last move: {ctx.last_move or 'None'} | Phase: {ctx.threats.phase}\n\n"
             f"Your Step-1 proposed candidates: {proposed_moves}\n"
@@ -325,14 +342,15 @@ class GomokuHarnessEngine:
             f"{objective_text}"
             f"{skill_text}"
             f"{memory_text}"
-            f"Objective Counterfactual Simulation Evidence (depth={self.sim_depth}):\n{sim_json}\n\n"
+            f"{analyzer_guidance}"
+            f"{evidence_label}:\n{sim_json}\n\n"
             f"Prioritized Focus Candidates: {', '.join(ctx.focus_candidates)}\n"
             f"All Legal Candidates: {', '.join(ctx.candidates)}\n\n"
             "Task (Step 2 - Final Decision): Weigh the objective simulation evidence above "
             f"{plan_instruction}"
             "(paying close attention to opp_immediate_wins, opp_reply_wins, opp_reply_creates_unstoppable, "
-            "creates_unstoppable_open_four, creates_fork, and score_delta). You may pick from your "
-            "proposed candidates or another legal candidate if all proposed moves proved unsafe. "
+            "creates_unstoppable_open_four, creates_fork, and score_delta). "
+            f"{selection_instruction}"
             'Output JSON strictly as {"final_move": "M1", "rationale": "concise justification"}.'
         )
 
@@ -517,11 +535,18 @@ class GomokuHarnessEngine:
                     if candidate not in proposed:
                         proposed.append(candidate)
                 trace.proposed_moves = list(proposed)
+            proposed = self._prepare_review_candidates(fb, proposed, ordered_legal, objective)
+            trace.proposed_moves = list(proposed)
             step1_analysis = str(call1_resp.get("analysis", "")).strip()
 
             # 4. Local Counterfactual Simulation (Anti-Puppet objective evidence)
-            sim_table = simulate_candidates(fb, proposed, depth=self.sim_depth,
-                                            **({'include_branches':True} if self.preserve_memory_candidates else {}))
+            if self.candidate_analyzer is not None:
+                sim_table = self.candidate_analyzer(fb, proposed)
+                trace.simulation_budget = dict(self.candidate_analyzer.last_budget)
+                trace.tool_records = dict(self.candidate_analyzer.last_records)
+            else:
+                sim_table = simulate_candidates(fb, proposed, depth=self.sim_depth,
+                                                **({'include_branches':True} if self.preserve_memory_candidates else {}))
             if self.preserve_memory_candidates:
                 if self.continuation_node_budget:
                     from src.core.continuations import extend_candidates
@@ -529,9 +554,9 @@ class GomokuHarnessEngine:
                                                 max_total_plies=self.continuation_max_plies)
                     for candidate,facts in extension.items():
                         sim_table[candidate]['extended_continuation']=facts
-                trace.simulation_budget = {'candidate_limit':5,'depth':self.sim_depth,
+                trace.simulation_budget.update({'candidate_limit':5,'depth':self.sim_depth,
                                            'opponent_reply_limit':4,'my_followup_limit':3,
-                                           'actual_candidates':len(proposed)}
+                                           'actual_candidates':len(proposed)})
                 if self.continuation_node_budget:
                     trace.simulation_budget.update({'extra_node_cap_per_candidate':self.continuation_node_budget,
                                                      'requested_total_plies':self.continuation_max_plies})
@@ -557,7 +582,8 @@ class GomokuHarnessEngine:
                 skill_hint=skill_hint,
                 memory_hint=memory_hint if self.enable_memory_final_context else None,
             )
-            call2_schema = _build_final_schema(ordered_legal)
+            final_options = self._review_options(proposed, ordered_legal)
+            call2_schema = _build_final_schema(final_options)
             call2_resp, u2 = self.llm_client.chat_json(
                 system_prompt=_SYSTEM_PROMPT,
                 user_prompt=call2_prompt,
@@ -572,7 +598,7 @@ class GomokuHarnessEngine:
 
             final_move = self._normalize_move(
                 call2_resp.get("final_move") or call2_resp.get("move"),
-                cand_set,
+                set(final_options),
             )
             trace.model_selected_move = final_move
             rationale = str(call2_resp.get("rationale", "")).strip()
@@ -666,6 +692,13 @@ class GomokuHarnessEngine:
         self.last_trace = trace
         self.trace_history.append(trace)
         return final_move, trace
+
+    def _prepare_review_candidates(self, board, proposed, options, objective):
+        """Integration hook; the unwrapped engine preserves its existing policy."""
+        return list(proposed)
+
+    def _review_options(self, proposed, ordered_legal):
+        return proposed if self.candidate_analyzer is not None else ordered_legal
 
     def choose_move_for_objective(self, board, options, objective):
         return self.choose_move(board, options, objective=objective)
