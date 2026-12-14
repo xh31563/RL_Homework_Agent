@@ -2,7 +2,7 @@
 
 将一局五子棋对弈记录（GameRecord）导出为单个无外部依赖的交互式 HTML 复盘页面：
 - 15x15 交互棋盘（支持步进、自动播放、拖动进度条、键盘左右键、候选走法高亮与胜势五连高亮）
-- 侧边决策透视面板（局势阶段、评估分、动态挂载 Skill、D4 记忆库预警、多步推演对比表、安全闸门拦截记录与 Token/延迟统计）
+- 侧边决策透视面板（局势阶段、评估分、动态挂载 Skill、对称记忆库预警、多步推演对比表、安全闸门拦截记录与 Token/延迟统计）
 """
 from __future__ import annotations
 
@@ -360,7 +360,8 @@ def export_game_html(record: GameRecord, output_html_path: str) -> str:
         <button id="btn-next" title="Next (Right Arrow)">Next &gt;</button>
         <button id="btn-last" title="Last (End)">&gt;&gt;|</button>
         <button id="btn-speed">Speed: 1x</button>
-        <button id="btn-numbers">Numbers: ON</button>
+        <button id="btn-numbers" aria-pressed="true">Numbers: ON</button>
+        <button id="btn-before" aria-pressed="false">Before Move</button>
       </div>
       <div class="legend">
         <span><i class="dot" style="background:#111;border:1px solid #666"></i> Black (X)</span>
@@ -386,6 +387,18 @@ def export_game_html(record: GameRecord, output_html_path: str) -> str:
         <div class="kv-item"><div class="k">Tokens (In / Out)</div><div class="v" id="kv-tokens">-</div></div>
       </div>
 
+      <div style="margin-top:10px;">
+        <div class="section-label">Move Selection and Proof</div>
+        <div id="selection-box" class="sub-box"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Four Direction Sequences</div>
+        <pre id="rays-box" class="sub-box" style="white-space:pre-wrap; margin-bottom:0;"></pre>
+      </div>
+
+      <div id="comparison-box" class="sub-box" style="display:none; margin-top:10px;"></div>
+
       <div id="safety-container" style="margin-top:10px; display:none;"></div>
 
       <div style="margin-top:10px;">
@@ -394,7 +407,7 @@ def export_game_html(record: GameRecord, output_html_path: str) -> str:
       </div>
 
       <div style="margin-top:10px;">
-        <div class="section-label">D4 Canonical Memory Warnings</div>
+        <div class="section-label">Symmetry-Aware Memory Warnings</div>
         <div id="memory-box" class="sub-box" style="font-size:13px; color:var(--muted);">No matching historical blunder cases.</div>
       </div>
 
@@ -410,7 +423,7 @@ def export_game_html(record: GameRecord, output_html_path: str) -> str:
     </div>
 
     <div class="card">
-      <div class="section-label">Clickable Move Timeline (Red dot = Safety Gate Retry | Amber dot = D4 Memory Hit)</div>
+      <div class="section-label">Clickable Move Timeline (Red dot = Safety Gate Retry | Amber dot = Memory Hit)</div>
       <div id="timeline" class="timeline"></div>
     </div>
   </div>
@@ -442,8 +455,10 @@ const GAME_DATA = {json_blob};
   const stepLabel = document.getElementById("step-label");
   slider.max = String(moves.length);
 
-  let currentStep = moves.length;
+  const linkedStep = /^#turn=([0-9]+)$/.exec(location.hash);
+  let currentStep = linkedStep ? Math.min(moves.length, Number(linkedStep[1])) : moves.length;
   let showNumbers = true;
+  let beforeMove = false;
   let playing = false;
   let timer = null;
   let speedIdx = 1;
@@ -534,7 +549,8 @@ const GAME_DATA = {json_blob};
       ctx.fill();
     }}
 
-    const {{ grid, numGrid }} = buildBoardAt(step);
+    const boardStep = beforeMove ? Math.max(0, step - 1) : step;
+    const {{ grid, numGrid }} = buildBoardAt(boardStep);
     const trace = step > 0 ? traceByTurn[step] : null;
 
     // Proposed moves overlay (for current turn)
@@ -602,8 +618,8 @@ const GAME_DATA = {json_blob};
     }}
 
     // Last move highlight
-    if (step > 0 && moves[step - 1]) {{
-      const lp = parseMove(moves[step - 1]);
+    if (boardStep > 0 && moves[boardStep - 1]) {{
+      const lp = parseMove(moves[boardStep - 1]);
       if (lp) {{
         const cx = pad + lp[0] * cell;
         const cy = pad + lp[1] * cell;
@@ -730,6 +746,59 @@ const GAME_DATA = {json_blob};
     box.innerHTML = htmlStr;
   }}
 
+  function renderDecisionEvidence(trace, step) {{
+    const selection = document.getElementById("selection-box");
+    const rays = document.getElementById("rays-box");
+    const comparison = document.getElementById("comparison-box");
+    rays.textContent = trace?.ray_views || "No direction sequence recorded.";
+    selection.textContent = "";
+    comparison.style.display = "none";
+
+    function line(parent, label, value) {{
+      const row = document.createElement("div");
+      row.textContent = `${{label}}: ${{value}}`;
+      parent.appendChild(row);
+    }}
+
+    if (step && moves[step - 1]) {{
+      line(selection, "Final move", moves[step - 1]);
+    }}
+    if (trace?.model_proposed_moves?.length) {{
+      line(selection, "Model candidates", trace.model_proposed_moves.join(", "));
+    }}
+    if (trace?.model_selected_move) {{
+      line(selection, "Model choice before guards", trace.model_selected_move);
+    }}
+    if (trace?.forcing_guard_move) {{
+      line(selection, "Core forcing guard", trace.forcing_guard_move);
+    }}
+    for (const [move, proof] of Object.entries(trace?.forcing_proofs || {{}})) {{
+      line(selection, `Core proof for ${{move}}`, proof.join(" → "));
+    }}
+    const policy = Object.values(trace?.simulation_table || {{}})
+      .find(row => row && row.d_proof_policy)?.d_proof_policy;
+    if (policy) {{
+      line(selection, "D proof policy", policy.status);
+      if (policy.parent_move !== policy.final_move) {{
+        line(selection, "Policy change", `${{policy.parent_move}} → ${{policy.final_move}}`);
+      }}
+      for (const [move, proof] of Object.entries(policy.proofs || {{}})) {{
+        line(selection, `Policy proof for ${{move}}`, proof.join(" → "));
+      }}
+      if (policy.safety_veto) line(selection, "Policy safety veto", policy.safety_veto);
+    }}
+    if (!selection.childElementCount) selection.textContent = "No move selected.";
+
+    const samePosition = GAME_DATA.metadata?.key_turn_comparison;
+    if (step && step === samePosition?.turn) {{
+      comparison.textContent = "";
+      comparison.style.display = "block";
+      for (const row of samePosition.rows) {{
+        line(comparison, row.arm, row.decision);
+      }}
+    }}
+  }}
+
   function renderSidePanel(step) {{
     stepLabel.textContent = `${{step}} / ${{moves.length}}`;
     slider.value = String(step);
@@ -740,6 +809,9 @@ const GAME_DATA = {json_blob};
     const skillsEl = document.getElementById("skills-box");
     const memEl = document.getElementById("memory-box");
     const ratEl = document.getElementById("rationale-box");
+
+    const trace = step ? traceByTurn[step] : null;
+    renderDecisionEvidence(trace, step);
 
     if (step === 0) {{
       titleEl.textContent = "Start of Game (Empty 15×15 Board)";
@@ -759,9 +831,9 @@ const GAME_DATA = {json_blob};
     const mv = moves[step - 1] || "?";
     const sideStr = (step % 2 === 1) ? "Black (X)" : "White (O)";
     const agentName = (step % 2 === 1) ? GAME_DATA.black_agent : GAME_DATA.white_agent;
-    const trace = traceByTurn[step] || null;
-
-    titleEl.textContent = `Turn ${{step}} — ${{sideStr}} plays ${{mv}} (${{agentName}})`;
+    titleEl.textContent = beforeMove
+      ? `Before turn ${{step}} — ${{sideStr}} to move (${{agentName}})`
+      : `Turn ${{step}} — ${{sideStr}} plays ${{mv}} (${{agentName}})`;
 
     let bHtml = "";
     if (trace && trace.fast_path) {{
@@ -772,6 +844,9 @@ const GAME_DATA = {json_blob};
     }}
     if (trace && trace.memory_hits && trace.memory_hits.length > 0) {{
       bHtml += `<span class="badge badge-amber">Memory Hit (${{trace.memory_hits.length}})</span>`;
+    }}
+    if (trace && trace.forcing_guard_move) {{
+      bHtml += '<span class="badge badge-green">Forcing Guard</span> ';
     }}
     badgesEl.innerHTML = bHtml;
 
@@ -790,6 +865,11 @@ const GAME_DATA = {json_blob};
 
     if (trace && trace.active_skills && trace.active_skills.length > 0) {{
       skillsEl.innerHTML = trace.active_skills.map(s => `<span class="badge badge-skill">${{escapeHtml(s)}}</span>`).join("");
+      if (trace.skill_routing_reason) {{
+        const why = document.createElement("div");
+        why.textContent = trace.skill_routing_reason;
+        skillsEl.appendChild(why);
+      }}
     }} else {{
       skillsEl.innerHTML = `<span style="color:var(--muted)">None</span>`;
     }}
@@ -817,7 +897,7 @@ const GAME_DATA = {json_blob};
       const sideMark = (step % 2 === 1) ? "X" : "O";
       let dots = "";
       if (trace && trace.safety_retried) dots += `<i class="chip-dot" style="background:#ef4444" title="Safety Gate Retried"></i>`;
-      if (trace && trace.memory_hits && trace.memory_hits.length) dots += `<i class="chip-dot" style="background:#f59e0b" title="D4 Memory Hit"></i>`;
+      if (trace && trace.memory_hits && trace.memory_hits.length) dots += `<i class="chip-dot" style="background:#f59e0b" title="Memory Hit"></i>`;
       chip.innerHTML = `<span>${{step}}.${{sideMark}} ${{escapeHtml(mv)}}</span>${{dots}}`;
       chip.addEventListener("click", () => {{ stopPlay(); setStep(step); }});
       tl.appendChild(chip);
@@ -873,8 +953,15 @@ const GAME_DATA = {json_blob};
   }});
   document.getElementById("btn-numbers").addEventListener("click", (e) => {{
     showNumbers = !showNumbers;
-    e.target.textContent = "Numbers: " + (showNumbers ? "ON" : "OFF");
+    e.currentTarget.textContent = "Numbers: " + (showNumbers ? "ON" : "OFF");
+    e.currentTarget.setAttribute("aria-pressed", String(showNumbers));
     drawBoard(currentStep);
+  }});
+  document.getElementById("btn-before").addEventListener("click", (e) => {{
+    stopPlay();
+    beforeMove = !beforeMove;
+    e.currentTarget.setAttribute("aria-pressed", String(beforeMove));
+    setStep(currentStep);
   }});
   slider.addEventListener("input", (e) => {{ stopPlay(); setStep(Number(e.target.value)); }});
 

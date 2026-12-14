@@ -1,0 +1,752 @@
+{
+  "mode": "live",
+  "model": "deepseek-flash",
+  "integration_commit": "9113838327c830acdd41bc6ead1e9a34abe58dc5",
+  "overlay_sha256": {
+    "run.py": "6a40396c3f0175987f055974acd875418acd17ccedf05cb2e108bab3b9fdcb3d",
+    "src/arena/evaluator.py": "9e4228193ef43cfce534452c16fc0a2f0ea0f4f358d5d7abdc73cf8bf8b18e96",
+    "src/evolution/rsi_loop.py": "87255b5030bf7d43e4238ed64ff571ff09d909d1110f19bc4468790987df4420",
+    "src/evolution/proof_policy.py": "d3431b83081aca013ab1544f28f0f7f8c409886e4dadd90692d57a135a925cad",
+    "src/evolution/policy_proposer.py": "a3b89895bd9c7fa5fd540928dae13e7193a4950c74e6e7278f765af17e7306b1",
+    "src/evolution/policy_runtime.py": "8b2a2394b98ba312d4ba086a6ff256c9d978fe1472ceb7780bc7aa97efac9bca",
+    "tests/test_arena_rsi.py": "840538e31fd2f9c050408a27011161e02a0a2311a05c6316d200070b169effb6",
+    "tests/test_proof_policy.py": "bffd3ce128bd172ce511b94b78ad4118c36cc2d438ca75a7a14e5237d9ba3b5d"
+  },
+  "inputs": {
+    "holdout_sha256": "3ac9038d06520c61c49fe18b0e9a30aa11f82acdcf12f9b0c4413a9706f3c250",
+    "v4_sha256": "228410cd7ef3fa6b94d0ebef53af3320512c33eb27c204dedde1e3bb10b0b1e8",
+    "b_skill_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+    "verified_d1_projection_sha256": "379f445dbf1da2fe505a10d84e687982a058444d27b25b18c1035fab488bef0c"
+  },
+  "threshold": "1/100",
+  "attempted_generations": 5,
+  "valid_generations": 5,
+  "status_counts": {
+    "rejected": 5
+  },
+  "gate_games": 40,
+  "external_games": 16,
+  "total_plies_verified": 3549,
+  "start_version_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+  "final_version_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+  "gate": [
+    {
+      "generation": 1,
+      "status": "rejected",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "bfa09e9cb9bb5a444e49589a79b293906c21909b57bc80318a0535f7f57a90eb",
+      "parent_policy": null,
+      "candidate_policy": {
+        "preparations": 5,
+        "max_plies": 11,
+        "min_candidates": 2
+      },
+      "policy_diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"preparations\": 5,\n+  \"max_plies\": 11,\n+  \"min_candidates\": 2\n+}",
+      "evidence_id": "series_g01_B:59:fd90f6892b116e6f",
+      "calls": [
+        {
+          "stage": "proposal",
+          "usage": {
+            "prompt_tokens": 694,
+            "completion_tokens": 82,
+            "total_tokens": 776,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 694
+          }
+        }
+      ],
+      "repair_semantics_equal": null,
+      "failure_stage": null,
+      "delta": -0.046667,
+      "delta_fraction": "-7/150",
+      "gate_reasons": [
+        "Composite gain -7/150 is below 1/100."
+      ],
+      "regression_lost": [],
+      "arms": {
+        "parent": {
+          "holdout": {
+            "rows": 30,
+            "exact": 19,
+            "acceptable": 19
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen01_parent_g01_B",
+            "gen01_parent_g02_W",
+            "gen01_parent_g03_B",
+            "gen01_parent_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            3,
+            0,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151265,
+            "completion_tokens": 7953,
+            "latency_ms": 67760,
+            "estimated_decisions": 0,
+            "policy_status": {}
+          },
+          "puzzle_changes": [],
+          "score": "401/600"
+        },
+        "candidate": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen01_candidate_g01_B",
+            "gen01_candidate_g02_W",
+            "gen01_candidate_g03_B",
+            "gen01_candidate_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            3,
+            0,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151747,
+            "completion_tokens": 8556,
+            "latency_ms": 75029,
+            "estimated_decisions": 0,
+            "policy_status": {
+              "no_proof": 29,
+              "parent_already_proven": 1,
+              "existing_guard": 4
+            }
+          },
+          "puzzle_changes": [],
+          "score": "373/600"
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "status": "rejected",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "bfa09e9cb9bb5a444e49589a79b293906c21909b57bc80318a0535f7f57a90eb",
+      "parent_policy": null,
+      "candidate_policy": {
+        "preparations": 5,
+        "max_plies": 11,
+        "min_candidates": 2
+      },
+      "policy_diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"preparations\": 5,\n+  \"max_plies\": 11,\n+  \"min_candidates\": 2\n+}",
+      "evidence_id": "series_g01_B:59:fd90f6892b116e6f",
+      "calls": [
+        {
+          "stage": "proposal",
+          "usage": {
+            "prompt_tokens": 694,
+            "completion_tokens": 82,
+            "total_tokens": 776,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 182
+          }
+        }
+      ],
+      "repair_semantics_equal": null,
+      "failure_stage": null,
+      "delta": 0.0,
+      "delta_fraction": "0",
+      "gate_reasons": [
+        "Composite gain 0 is below 1/100."
+      ],
+      "regression_lost": [],
+      "arms": {
+        "parent": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen02_parent_g01_B",
+            "gen02_parent_g02_W",
+            "gen02_parent_g03_B",
+            "gen02_parent_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            3,
+            0,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151222,
+            "completion_tokens": 7897,
+            "latency_ms": 70523,
+            "estimated_decisions": 0,
+            "policy_status": {}
+          },
+          "puzzle_changes": [],
+          "score": "373/600"
+        },
+        "candidate": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen02_candidate_g01_B",
+            "gen02_candidate_g02_W",
+            "gen02_candidate_g03_B",
+            "gen02_candidate_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            3,
+            0,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151234,
+            "completion_tokens": 8069,
+            "latency_ms": 71234,
+            "estimated_decisions": 0,
+            "policy_status": {
+              "no_proof": 29,
+              "parent_already_proven": 1,
+              "existing_guard": 3
+            }
+          },
+          "puzzle_changes": [],
+          "score": "373/600"
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "status": "rejected",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "bfa09e9cb9bb5a444e49589a79b293906c21909b57bc80318a0535f7f57a90eb",
+      "parent_policy": null,
+      "candidate_policy": {
+        "preparations": 5,
+        "max_plies": 11,
+        "min_candidates": 2
+      },
+      "policy_diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"preparations\": 5,\n+  \"max_plies\": 11,\n+  \"min_candidates\": 2\n+}",
+      "evidence_id": "series_g01_B:59:fd90f6892b116e6f",
+      "calls": [
+        {
+          "stage": "proposal",
+          "usage": {
+            "prompt_tokens": 694,
+            "completion_tokens": 82,
+            "total_tokens": 776,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 182
+          }
+        }
+      ],
+      "repair_semantics_equal": null,
+      "failure_stage": null,
+      "delta": -0.0375,
+      "delta_fraction": "-3/80",
+      "gate_reasons": [
+        "Composite gain -3/80 is below 1/100."
+      ],
+      "regression_lost": [],
+      "arms": {
+        "parent": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen03_parent_g01_B",
+            "gen03_parent_g02_W",
+            "gen03_parent_g03_B",
+            "gen03_parent_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            3,
+            0,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151229,
+            "completion_tokens": 8008,
+            "latency_ms": 72898,
+            "estimated_decisions": 0,
+            "policy_status": {}
+          },
+          "puzzle_changes": [],
+          "score": "373/600"
+        },
+        "candidate": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen03_candidate_g01_B",
+            "gen03_candidate_g02_W",
+            "gen03_candidate_g03_B",
+            "gen03_candidate_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            2,
+            1,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151099,
+            "completion_tokens": 7927,
+            "latency_ms": 73528,
+            "estimated_decisions": 0,
+            "policy_status": {
+              "no_proof": 29,
+              "parent_already_proven": 1,
+              "existing_guard": 3
+            }
+          },
+          "puzzle_changes": [],
+          "score": "701/1200"
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "status": "rejected",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "bfa09e9cb9bb5a444e49589a79b293906c21909b57bc80318a0535f7f57a90eb",
+      "parent_policy": null,
+      "candidate_policy": {
+        "preparations": 5,
+        "max_plies": 11,
+        "min_candidates": 2
+      },
+      "policy_diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"preparations\": 5,\n+  \"max_plies\": 11,\n+  \"min_candidates\": 2\n+}",
+      "evidence_id": "series_g01_B:59:fd90f6892b116e6f",
+      "calls": [
+        {
+          "stage": "proposal",
+          "usage": {
+            "prompt_tokens": 694,
+            "completion_tokens": 82,
+            "total_tokens": 776,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 182
+          }
+        }
+      ],
+      "repair_semantics_equal": null,
+      "failure_stage": null,
+      "delta": -0.075,
+      "delta_fraction": "-3/40",
+      "gate_reasons": [
+        "Composite gain -3/40 is below 1/100."
+      ],
+      "regression_lost": [],
+      "arms": {
+        "parent": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen04_parent_g01_B",
+            "gen04_parent_g02_W",
+            "gen04_parent_g03_B",
+            "gen04_parent_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            2,
+            1,
+            1
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151119,
+            "completion_tokens": 8061,
+            "latency_ms": 102168,
+            "estimated_decisions": 0,
+            "policy_status": {}
+          },
+          "puzzle_changes": [],
+          "score": "701/1200"
+        },
+        "candidate": {
+          "holdout": {
+            "rows": 30,
+            "exact": 17,
+            "acceptable": 17
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen04_candidate_g01_B",
+            "gen04_candidate_g02_W",
+            "gen04_candidate_g03_B",
+            "gen04_candidate_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            1,
+            1,
+            2
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151270,
+            "completion_tokens": 8080,
+            "latency_ms": 102380,
+            "estimated_decisions": 0,
+            "policy_status": {
+              "no_proof": 29,
+              "parent_already_proven": 1,
+              "existing_guard": 3
+            }
+          },
+          "puzzle_changes": [],
+          "score": "611/1200"
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "status": "rejected",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "bfa09e9cb9bb5a444e49589a79b293906c21909b57bc80318a0535f7f57a90eb",
+      "parent_policy": null,
+      "candidate_policy": {
+        "preparations": 5,
+        "max_plies": 11,
+        "min_candidates": 2
+      },
+      "policy_diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"preparations\": 5,\n+  \"max_plies\": 11,\n+  \"min_candidates\": 2\n+}",
+      "evidence_id": "series_g01_B:59:fd90f6892b116e6f",
+      "calls": [
+        {
+          "stage": "proposal",
+          "usage": {
+            "prompt_tokens": 694,
+            "completion_tokens": 82,
+            "total_tokens": 776,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 182
+          }
+        }
+      ],
+      "repair_semantics_equal": null,
+      "failure_stage": null,
+      "delta": -0.196667,
+      "delta_fraction": "-59/300",
+      "gate_reasons": [
+        "Composite gain -59/300 is below 1/100."
+      ],
+      "regression_lost": [],
+      "arms": {
+        "parent": {
+          "holdout": {
+            "rows": 30,
+            "exact": 18,
+            "acceptable": 18
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen05_parent_g01_B",
+            "gen05_parent_g02_W",
+            "gen05_parent_g03_B",
+            "gen05_parent_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            4,
+            0,
+            0
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151178,
+            "completion_tokens": 7958,
+            "latency_ms": 87633,
+            "estimated_decisions": 0,
+            "policy_status": {}
+          },
+          "puzzle_changes": [],
+          "score": "18/25"
+        },
+        "candidate": {
+          "holdout": {
+            "rows": 30,
+            "exact": 16,
+            "acceptable": 16
+          },
+          "regression": {
+            "rows": 6,
+            "exact": 6,
+            "acceptable": 6
+          },
+          "games": [
+            "gen05_candidate_g01_B",
+            "gen05_candidate_g02_W",
+            "gen05_candidate_g03_B",
+            "gen05_candidate_g04_W"
+          ],
+          "missing_games": [],
+          "WDL": [
+            2,
+            0,
+            2
+          ],
+          "puzzle_telemetry": {
+            "api_calls": 72,
+            "prompt_tokens": 151322,
+            "completion_tokens": 8211,
+            "latency_ms": 78819,
+            "estimated_decisions": 0,
+            "policy_status": {
+              "no_proof": 29,
+              "parent_already_proven": 1,
+              "existing_guard": 3
+            }
+          },
+          "puzzle_changes": [],
+          "score": "157/300"
+        }
+      }
+    }
+  ],
+  "external_by_seed": [
+    {
+      "seed": 26011,
+      "start": {
+        "games": [
+          "external_26011_X_start",
+          "external_26011_O_start"
+        ],
+        "points": 1,
+        "WDL": [
+          1,
+          0,
+          1
+        ],
+        "missing": []
+      },
+      "final": {
+        "games": [
+          "external_26011_X_final",
+          "external_26011_O_final"
+        ],
+        "points": 2,
+        "WDL": [
+          2,
+          0,
+          0
+        ],
+        "missing": []
+      },
+      "paired_delta": 1,
+      "identical_sides": [
+        "X"
+      ]
+    },
+    {
+      "seed": 26012,
+      "start": {
+        "games": [
+          "external_26012_X_start",
+          "external_26012_O_start"
+        ],
+        "points": 2,
+        "WDL": [
+          2,
+          0,
+          0
+        ],
+        "missing": []
+      },
+      "final": {
+        "games": [
+          "external_26012_X_final",
+          "external_26012_O_final"
+        ],
+        "points": 2,
+        "WDL": [
+          2,
+          0,
+          0
+        ],
+        "missing": []
+      },
+      "paired_delta": 0,
+      "identical_sides": []
+    },
+    {
+      "seed": 26013,
+      "start": {
+        "games": [
+          "external_26013_X_start",
+          "external_26013_O_start"
+        ],
+        "points": 1,
+        "WDL": [
+          1,
+          0,
+          1
+        ],
+        "missing": []
+      },
+      "final": {
+        "games": [
+          "external_26013_X_final",
+          "external_26013_O_final"
+        ],
+        "points": 1,
+        "WDL": [
+          1,
+          0,
+          1
+        ],
+        "missing": []
+      },
+      "paired_delta": 0,
+      "identical_sides": [
+        "O"
+      ]
+    },
+    {
+      "seed": 26014,
+      "start": {
+        "games": [
+          "external_26014_X_start",
+          "external_26014_O_start"
+        ],
+        "points": 1,
+        "WDL": [
+          1,
+          0,
+          1
+        ],
+        "missing": []
+      },
+      "final": {
+        "games": [
+          "external_26014_X_final",
+          "external_26014_O_final"
+        ],
+        "points": 1.5,
+        "WDL": [
+          1,
+          1,
+          0
+        ],
+        "missing": []
+      },
+      "paired_delta": 0.5,
+      "identical_sides": [
+        "X"
+      ]
+    }
+  ],
+  "verified_usage": {
+    "proposal": {
+      "prompt_tokens": 3470,
+      "completion_tokens": 410,
+      "api_calls": 5
+    },
+    "puzzles": {
+      "prompt_tokens": 1512685,
+      "completion_tokens": 80720,
+      "api_calls": 720
+    },
+    "gate_games": {
+      "prompt_tokens": 4837493,
+      "completion_tokens": 268562,
+      "api_calls": 2304
+    },
+    "external_games": {
+      "prompt_tokens": 1341192,
+      "completion_tokens": 76327,
+      "api_calls": 648
+    }
+  },
+  "wire_counts": {
+    "gate": 3032,
+    "external": 648
+  },
+  "wire_caps": {
+    "gate": 3200,
+    "external": 1600
+  },
+  "failure_files": []
+}

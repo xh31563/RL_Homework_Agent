@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-13",
+  "design": "same-batch course ablation M4 versus course ablation M4 plus independently promoted D policy",
+  "shared": {
+    "course_ablation_protocol_sha256": "7d50e55ec25e039ac04fe3df1507a49a0a7580e722cab7dfb477c1aea323dc82",
+    "puzzles_sha256": "3ac9038d06520c61c49fe18b0e9a30aa11f82acdcf12f9b0c4413a9706f3c250",
+    "skill_snapshot_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+    "memory_sha256": "49afb689f13c4e7df2b970412aec7fc3aa9f4d60107bc31ff8c5cd0cdc9caf02",
+    "memory_count": 519,
+    "skill_mode": "dynamic",
+    "memory_read_only": true,
+    "model": {
+      "provider": "https://api.deepseek.com",
+      "settings": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "response_format": {
+          "type": "json_object"
+        },
+        "max_tokens": 1200
+      },
+      "environment": {
+        "GOMOKU_MODEL": "deepseek-flash",
+        "GOMOKU_REFLECT_MODEL": "deepseek-flash",
+        "GOMOKU_JSON_SCHEMA": "0",
+        "GOMOKU_MAX_CONCURRENCY": "1",
+        "GOMOKU_A_CONTEXT_REPLAY": "0",
+        "GOMOKU_A_EVIDENCE_BOUND": "0",
+        "GOMOKU_A_PERCEPTION": "0",
+        "GOMOKU_A_LOOKAHEAD": "0",
+        "GOMOKU_A_ADAPTIVE": "0"
+      },
+      "chess": {
+        "temperature": 0.0,
+        "client_attempts": 3,
+        "timeout_seconds": 90,
+        "transport_stream_fallback": true
+      },
+      "proposal_and_repair": {
+        "temperature": 0.2,
+        "wire_attempts_per_call": 1,
+        "timeout_seconds": 90,
+        "stream": false
+      }
+    },
+    "fast_path": true,
+    "tools": true,
+    "native_forcing_proof": true,
+    "safety_gate_and_retry": true,
+    "game_candidate_radius": 2,
+    "puzzle_candidate_generator": "D5 board_candidates (adjacency radius 1)",
+    "puzzle_objectives": "exact frozen D5 inputs",
+    "seed": 26051,
+    "colors": [
+      "X",
+      "O"
+    ],
+    "opponents": {
+      "random": "RandomAdjacent",
+      "greedy": "RuleGreedy",
+      "mcts200": "original Option1 Agent 200 iterations per turn",
+      "mcts500": "original Option1 Agent 500 iterations per turn",
+      "option3": "original course ask_model + think/review; abort on third illegal candidate"
+    },
+    "course_illegal_fallback": false
+  },
+  "shared_config_sha256": "0ddc1f128574fb9529efb192a5a0120a98924ff00e0bac9893f59111b8750747",
+  "puzzle_ids": [
+    "gc26_ext_diagonal_pressure_01",
+    "gc26_ext_diagonal_pressure_02",
+    "gc26_ext_diagonal_pressure_03",
+    "gc26_ext_diagonal_pressure_04",
+    "gc26_ext_diagonal_pressure_05",
+    "gc26_ext_diagonal_pressure_06",
+    "gc26_ext_diagonal_pressure_07",
+    "gc26_ext_diagonal_pressure_09",
+    "gc26_ext_diagonal_pressure_10",
+    "gc26_ext_diagonal_pressure_11",
+    "gc26_ext_diagonal_pressure_12",
+    "gc26_ext_double_three_01",
+    "gc26_ext_double_three_02",
+    "gc26_ext_double_three_03",
+    "gc26_ext_double_three_04",
+    "gc26_ext_double_three_05",
+    "gc26_ext_double_three_06",
+    "gc26_ext_double_three_07",
+    "gc26_ext_double_three_08",
+    "gc26_ext_tempo_counterplay_01",
+    "gc26_ext_tempo_counterplay_02",
+    "gc26_ext_tempo_counterplay_03",
+    "gc26_ext_tempo_counterplay_04",
+    "gc26_ext_tempo_counterplay_05",
+    "gc26_ext_tempo_counterplay_06",
+    "gc26_ext_tempo_counterplay_07",
+    "gc26_ext_tempo_counterplay_08",
+    "gc26_ext_tempo_counterplay_09",
+    "gc26_ext_tempo_counterplay_10",
+    "gc26_ext_tempo_counterplay_12"
+  ],
+  "planned": {
+    "puzzles": 60,
+    "game_attempt_slots": 20,
+    "colors_per_opponent_and_arm": 2
+  },
+  "versions": {
+    "M4": {
+      "policy": null,
+      "sha256": "aa635725a7a7721b12b223cf389ddecc6f7509ed97c518cead2b43866e8037d9"
+    },
+    "M5": {
+      "policy": {
+        "reply_preparations": 3,
+        "max_refutation_plies": 7,
+        "focus_limit": 4
+      },
+      "sha256": "58c538ddd695ee75cc76ad01748b5709424679fc0da3fa1f27818ee636503dc0",
+      "promotion_evidence_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1"
+    }
+  },
+  "compatibility": {
+    "stage": "awaiting_group_confirmation_and_separate_budget",
+    "runs_authorized": false,
+    "proposed_single_change": "after all three original responses are illegal, pick first move in fixed A1-A15 then B1-B15 column order within the actual legal candidates; capture attempted outputs, fallback and resulting decision; keep original and compatible records distinct"
+  },
+  "requests": {
+    "physical_attempt_cap": 1500,
+    "per_attempt_output_tokens": 1200,
+    "max_output_tokens_across_attempts": 1800000,
+    "include_failures_and_retries": true,
+    "concurrent_jobs": 12,
+    "max_attempts_per_operational_slot": 2
+  },
+  "frozen_file_sha256": {
+    "docs/skill-memory-rsi/course_ablation_audit.py": "20161d422559ebfa7cb18ffff2ecf232a83224bed1be1a5619b44cf8c6545cb6",
+    "docs/skill-memory-rsi/run_ablation.py": "edd9565e4daca834b1afaa1bbb4f47392d7aea11e4a3059d6d6b6ad46add3a3a",
+    "docs/skill-memory-rsi/historical_audit.json": "ed7d6fcf3e5c88a592f5b69ec70af596a5929aceba9b0a404f66fc9756fb870b",
+    "docs/urgent-defense-evolution/version_lock.json": "68bfbce753dfe8cc80935e5452dc7e0f5cf8fce5ccdab7f71dd1888bc6c562ee",
+    "docs/urgent-defense-evolution/defense_policy.py": "059bb67b1cc5cd66048c0c17b011491c8cb7674c0b986264a836caaf1ecef9f0",
+    "source-record:course-ablation/course_ablation_runner.py": "2fed9db4f2400e5b1b1f956535a79cf7ad3c0093e5c22a878928a3bf711d15f4",
+    "docs/rsi-start-comparison/run_comparison.py": "17a2e466b9cf0d2baea2ed960df37c7feefeaef7efa5f9b56ce2fc28802aa2ba",
+    "docs/rsi-start-comparison/protocol.json": "9b85aa47a748e378c6bbdb7a7587a00ac3b6b10debe5a0923df358e7ccffc9b7"
+  }
+}

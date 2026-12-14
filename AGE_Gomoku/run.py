@@ -13,11 +13,14 @@
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
 import shutil
 import sys
+from tempfile import mkdtemp
 from typing import Any, Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parent
@@ -43,6 +46,7 @@ from src.arena.opponents import (
 from src.evolution.evolver import SkillEvolver
 from src.evolution.rsi_loop import RSIEvolutionLoop
 from src.skills.loader import SkillLibrary
+from src.viz.game_jsonl import write_game_jsonl
 from src.viz.html_replay import export_game_html
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
@@ -56,9 +60,13 @@ def _build_opponent(kind: str, seed: int, mcts_searches: int, llm_client: Any) -
         return RuleGreedyOpponent(seed=seed)
     if k == "mcts":
         return PurePythonMCTSOpponent(max_searches=mcts_searches, seed=seed)
+    if k == "course-mcts":
+        from src.arena.course_mcts import CourseMCTSOpponent
+
+        return CourseMCTSOpponent(max_searches=mcts_searches, seed=seed)
     if k == "baseline":
         return BaselineOption3HarnessOpponent(llm_client=llm_client)
-    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|baseline.")
+    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|course-mcts|baseline.")
 
 
 def _build_engine(
@@ -281,6 +289,7 @@ def _run_live_match(args: argparse.Namespace) -> int:
         verbose=True,
     )
     record_json.write_text(json.dumps(record.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+    write_game_jsonl(record, record_json.with_suffix(".jsonl"))
     export_game_html(record, str(replay_html))
     print(f"\nSaved board log: {log_txt}")
     print(f"Saved HTML replay: {replay_html}")
@@ -414,7 +423,22 @@ def _run_ablation(args: argparse.Namespace) -> int:
 
 
 def _run_rsi(args: argparse.Namespace) -> int:
-    """Run gated Skill evolution on distinct development and validation splits."""
+    """Run gated evolution on distinct development and validation splits."""
+    if args.rsi_development_evidence is None:
+        if args.rsi_proof_policy_file:
+            raise ExperimentConfigError("--rsi-proof-policy-file requires --rsi-development-evidence.")
+        return _run_configured_rsi(args)
+
+    from src.evolution.policy_runtime import policy_runtime
+
+    try:
+        with policy_runtime(args.mock) as (profile, request_raw):
+            return _run_configured_rsi(args, profile=profile, request_raw=request_raw)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ExperimentConfigError(f"Policy experiment setup failed: {exc}") from exc
+
+
+def _run_configured_rsi(args: argparse.Namespace, *, profile=None, request_raw=None) -> int:
     from src.core.llm_client import LLMClient
     from src.memory.store import EpisodicMemoryStore
 
@@ -424,25 +448,94 @@ def _run_rsi(args: argparse.Namespace) -> int:
         raise ExperimentConfigError("--validation-games must be zero or a positive even number.")
     if args.generations < 0:
         raise ExperimentConfigError("--generations must be non-negative.")
+    if args.rsi_min_exact_gain is not None and args.rsi_min_exact_gain < 1:
+        raise ExperimentConfigError("--rsi-min-exact-gain must be positive.")
+    composite_gain = None
+    if args.rsi_min_composite_gain is not None:
+        try:
+            threshold = Decimal(args.rsi_min_composite_gain)
+        except InvalidOperation as exc:
+            raise ExperimentConfigError("--rsi-min-composite-gain must be a decimal in (0, 1].") from exc
+        if not threshold.is_finite() or not 0 < threshold <= 1:
+            raise ExperimentConfigError("--rsi-min-composite-gain must be a decimal in (0, 1].")
+        if args.validation_games != 4:
+            raise ExperimentConfigError("--rsi-min-composite-gain requires --validation-games 4.")
+        if args.opponent == "baseline":
+            raise ExperimentConfigError("Paired composite validation requires a seeded opponent.")
+        composite_gain = Fraction(threshold)
+    if (args.rsi_veto_regression or composite_gain is not None) and args.benchmark != "v4":
+        raise ExperimentConfigError("The regression veto requires the v4 regression split.")
 
-    puzzles = select_puzzles(
-        "holdout", puzzle_ids=args.puzzle_id, limit=args.max_puzzles, benchmark=args.benchmark
-    )
-    development = select_puzzles("dev", benchmark=args.benchmark)
+    holdout_sha256 = None
+    if args.rsi_holdout_file:
+        from src.common.schemas import PuzzleCase
+
+        if args.puzzle_id or args.max_puzzles:
+            raise ExperimentConfigError("--rsi-holdout-file supplies the full lock; omit puzzle filters.")
+        try:
+            raw_holdout = Path(args.rsi_holdout_file).read_bytes()
+            payload = json.loads(raw_holdout)
+            items = payload["puzzles"] if isinstance(payload, dict) else payload
+            puzzles = [PuzzleCase.from_dict(item) for item in items]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ExperimentConfigError(f"Invalid --rsi-holdout-file: {exc}") from exc
+        if not puzzles or any(puzzle.split != "holdout" for puzzle in puzzles):
+            raise ExperimentConfigError("--rsi-holdout-file must contain nonempty holdout rows.")
+        holdout_sha256 = hashlib.sha256(raw_holdout).hexdigest()
+    else:
+        puzzles = select_puzzles(
+            "holdout", puzzle_ids=args.puzzle_id, limit=args.max_puzzles, benchmark=args.benchmark
+        )
     regression = select_puzzles("regression", benchmark=args.benchmark) if args.benchmark == "v4" else []
-    lib = _load_skill_library(args.skill_dir)
+    policy_proposer = initial_policy = None
+    if profile is not None:
+        from src.evolution.policy_proposer import PolicyProposer, load_development_evidence
+        from src.evolution.proof_policy import ProofPolicy
+
+        if (composite_gain != Fraction(1, 100) or not holdout_sha256 or len(puzzles) != 30
+                or len(regression) != 6 or args.rsi_general_rule or not args.forcing_proof
+                or not args.no_memory or args.opponent != "greedy" or args.seed != 26001
+                or args.candidate_radius != 2 or (not args.mock and args.generations != 5)):
+            raise ExperimentConfigError(
+                "Policy evolution uses frozen 30+6, inclusive 0.01, RuleGreedy seed 26001, radius 2, "
+                "enabled core proofs, dynamic B skills, and memory disabled during play. Live runs use five generations."
+            )
+        evidence = load_development_evidence(Path(args.rsi_development_evidence), ROOT)
+        policy_proposer = PolicyProposer(evidence, request_raw=request_raw)
+        if args.rsi_proof_policy_file:
+            raw_policy = json.loads(Path(args.rsi_proof_policy_file).read_bytes())
+            if raw_policy is not None:
+                initial_policy = ProofPolicy.from_dict(raw_policy)
+        development = []
+    else:
+        development = select_puzzles("dev", benchmark=args.benchmark)
     out_dir = Path(args.output_dir or (ROOT / "outputs" / "rsi")).resolve()
+
+    target_id = None
+    if args.rsi_general_rule:
+        if args.skill_dir:
+            raise ExperimentConfigError("--rsi-general-rule supplies its own single-card library.")
+        seed = _load_skill_library(str(ROOT / "src/evolution/general_rule"))
+        target_id = "general_decision"
+        if [card.skill_id for card in seed.list_skills()] != [target_id]:
+            raise ExperimentConfigError("Expected only the Member D general decision rule.")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        lib = SkillLibrary(mkdtemp(prefix="general_parent_", dir=out_dir))
+        lib.restore(seed.snapshot())
+    else:
+        lib = _load_skill_library(args.skill_dir)
+    skill_mode = "all" if args.rsi_general_rule else "dynamic"
 
     mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
     mem_store = None if args.no_memory else EpisodicMemoryStore(store_path=str(mem_path))
     client = LLMClient(mock_mode=args.mock)
-    evolver = SkillEvolver(llm_client=client, skill_library=lib)
+    evolver = SkillEvolver(llm_client=client, skill_library=lib, target_id=target_id)
 
     def engine_factory(library: SkillLibrary, memory: Any) -> Any:
         eng, _, _ = _build_engine(
             mock_mode=args.mock,
             skill_library=library,
-            skill_mode="dynamic",
+            skill_mode=skill_mode,
             memory_store=memory,
             candidate_radius=args.candidate_radius,
         )
@@ -467,11 +560,21 @@ def _run_rsi(args: argparse.Namespace) -> int:
         opponent_factory=opp_factory,
         validation_games=args.validation_games,
         candidate_radius=args.candidate_radius,
+        min_exact_gain=args.rsi_min_exact_gain,
+        min_composite_gain=composite_gain,
+        veto_regression=args.rsi_veto_regression,
+        policy_proposer=policy_proposer,
+        initial_policy=initial_policy,
         evaluation_config={
             "benchmark": args.benchmark,
             "mock": args.mock,
             "model": client.model,
+            "skill_mode": skill_mode,
+            "fixed_target_id": target_id,
+            "holdout_file_sha256": holdout_sha256,
+            "policy_request_profile": profile,
             "reflect_model": client.reflect_model,
+            "use_json_schema": client.use_json_schema,
             "forcing_proof": args.forcing_proof,
             "puzzle_candidates": "board_candidates",
             "opponent": args.opponent,
@@ -483,11 +586,13 @@ def _run_rsi(args: argparse.Namespace) -> int:
     if report.get("status") == "incomplete":
         print(f"RSI evaluation incomplete. See {report['history_path']}", file=sys.stderr)
         return 1
+    baseline_score, final_score = report["baseline_score"], report["final_score"]
     print(
         f"RSI Evolution Complete ({report['num_generations']} generations):\n"
-        f"  Baseline Score : {report['baseline_score']:.4f}\n"
-        f"  Final Score    : {report['final_score']:.4f}\n"
-        f"  Accepted       : {report['accepted_count']} | Rejected: {report['rejected_count']}\n"
+        f"  Baseline Score : {format(baseline_score, '.4f') if baseline_score is not None else 'unmeasured'}\n"
+        f"  Final Score    : {format(final_score, '.4f') if final_score is not None else 'unmeasured'}\n"
+        f"  Accepted       : {report['accepted_count']} | Rejected: {report['rejected_count']}"
+        f" | Skipped: {report.get('skipped_count', 0)}\n"
         f"  History JSON   : {report['history_path']}"
     )
     return 0
@@ -510,7 +615,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--opponent",
-        choices=["random", "greedy", "mcts", "baseline"],
+        choices=["random", "greedy", "mcts", "course-mcts", "baseline"],
         default="greedy",
         help="Arena opponent type (default: greedy)",
     )
@@ -552,8 +657,35 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Enable the forced-win guard in live, human, puzzle, skill-compare, ablation, and RSI",
     )
     parser.add_argument("--no-memory", action="store_true", help="Disable memory in puzzle, ablation, and RSI modes")
+    parser.add_argument("--rsi-general-rule", action="store_true",
+                        help="Start RSI with Member D's single editable general decision rule in a fresh sandbox")
     parser.add_argument("--generations", type=int, default=3, help="RSI evolution generations (default: 3)")
     parser.add_argument("--validation-games", type=int, default=0, help="RSI validation games (0 for puzzles only, or a positive even number)")
+    rsi_gate = parser.add_mutually_exclusive_group()
+    rsi_gate.add_argument(
+        "--rsi-min-exact-gain", type=int,
+        help="Use net exact holdout hits as the RSI promotion metric with this minimum gain (default: composite score)",
+    )
+    rsi_gate.add_argument(
+        "--rsi-min-composite-gain", metavar="DECIMAL",
+        help="Inclusive composite gain for same-generation paired validation (four games per version and v4 regression veto)",
+    )
+    parser.add_argument(
+        "--rsi-holdout-file", metavar="JSON",
+        help="Frozen holdout rows; use --benchmark v4 for separate development and regression splits",
+    )
+    parser.add_argument(
+        "--rsi-development-evidence", metavar="D1_JSON",
+        help="Evolve executable proof policies using verified loss evidence and the locked paired gate",
+    )
+    parser.add_argument(
+        "--rsi-proof-policy-file", metavar="JSON",
+        help="Initial executable proof condition for policy evolution (default: policy disabled)",
+    )
+    parser.add_argument(
+        "--rsi-veto-regression", action="store_true",
+        help="Veto RSI promotion if the candidate misses any regression puzzle solved by its parent",
+    )
     parser.add_argument(
         "--skill-dir",
         help="Custom Skill library for live, human, puzzle, skill-compare, ablation, and rsi",

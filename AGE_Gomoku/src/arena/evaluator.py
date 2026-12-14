@@ -383,6 +383,7 @@ def run_series(
     log_dir: Optional[str] = None,
     verbose: bool = False,
     on_game: Optional[Callable[[GameRecord, Dict[str, Any]], None]] = None,
+    game_id_prefix: str = "series",
 ) -> Dict[str, Any]:
     """Run a multi-game series (optionally swapping Black/White) and aggregate metrics.
 
@@ -395,6 +396,7 @@ def run_series(
         log_dir: Optional directory where per-game `.txt` logs are saved.
         verbose: Whether to print board states during play.
         on_game: Optional callback to persist each completed record with its summary.
+        game_id_prefix: Identifies the evaluation that owns these games.
 
     Returns:
         Aggregated statistics dictionary including `win_rate`, `as_black`, `as_white`,
@@ -421,7 +423,7 @@ def run_series(
         our_side = 1 if (not swap_sides or i % 2 == 0) else -1
         our_side_str = "X" if our_side == 1 else "O"
 
-        gid = f"series_g{i + 1:02d}_{'B' if our_side == 1 else 'W'}"
+        gid = f"{game_id_prefix}_g{i + 1:02d}_{'B' if our_side == 1 else 'W'}"
         log_path = str(Path(log_dir) / f"{gid}.txt") if log_dir else None
 
         if our_side == 1:
@@ -429,6 +431,8 @@ def run_series(
         else:
             rec = run_match(opp_agent, our_agent, game_id=gid, candidate_radius=candidate_radius, log_path=log_path, verbose=verbose)
 
+        rec.metadata["our_side"] = our_side_str
+        rec.metadata["seed"] = getattr(opp_agent, "seed", None)
         records.append(rec)
         side_bucket = black_stats if our_side == 1 else white_stats
         side_bucket["games"] += 1
@@ -518,13 +522,15 @@ def _input_hash(value: Any) -> str:
 def _archive_ablation_game(
     record: GameRecord, summary: Dict[str, Any], directory: Path, run_dir: Path
 ) -> None:
+    from src.viz.game_jsonl import write_game_jsonl
     from src.viz.html_replay import export_game_html
 
     stem = directory / record.game_id
-    paths = {suffix: stem.with_suffix(f".{suffix}") for suffix in ("txt", "json", "html")}
+    paths = {suffix: stem.with_suffix(f".{suffix}") for suffix in ("txt", "json", "jsonl", "html")}
     summary["files"] = {extension: path.relative_to(run_dir).as_posix() for extension, path in paths.items()}
     record.metadata["log_path"] = summary["files"]["txt"]
     _write_ablation_json(paths["json"], record.to_dict())
+    write_game_jsonl(record, paths["jsonl"])
     export_game_html(record, str(paths["html"]))
 
 

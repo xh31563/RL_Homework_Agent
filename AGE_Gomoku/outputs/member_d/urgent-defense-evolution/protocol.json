@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-13",
+  "generations": 3,
+  "planned_game_counts": {
+    "gate": 24,
+    "external": 16
+  },
+  "planned_puzzle_trials": 216,
+  "gate_puzzle_ids": [
+    "rsi_followup_gate_01",
+    "rsi_followup_gate_02",
+    "rsi_followup_gate_03",
+    "rsi_followup_gate_04",
+    "rsi_followup_gate_05",
+    "rsi_followup_gate_06",
+    "rsi_followup_gate_07",
+    "rsi_followup_gate_08",
+    "rsi_followup_gate_09",
+    "rsi_followup_gate_10",
+    "rsi_followup_gate_11",
+    "rsi_followup_gate_12",
+    "rsi_followup_gate_13",
+    "rsi_followup_gate_14",
+    "rsi_followup_gate_15",
+    "rsi_followup_gate_16",
+    "rsi_followup_gate_17",
+    "rsi_followup_gate_18",
+    "rsi_followup_gate_19",
+    "rsi_followup_gate_20",
+    "rsi_followup_gate_21",
+    "rsi_followup_gate_22",
+    "rsi_followup_gate_23",
+    "rsi_followup_gate_24",
+    "rsi_followup_gate_25",
+    "rsi_followup_gate_26",
+    "rsi_followup_gate_27",
+    "rsi_followup_gate_28",
+    "rsi_followup_gate_29",
+    "rsi_followup_gate_30"
+  ],
+  "regression_ids": [
+    "gp4_reg_atk_hard_01",
+    "gp4_reg_atk_hard_02",
+    "gp4_reg_atk_hard_03",
+    "gp4_reg_atk_hard_04",
+    "gp4_reg_atk_hard_05",
+    "gp4_reg_atk_hard_06"
+  ],
+  "gate_seeds": [
+    26201,
+    26202
+  ],
+  "external_seeds": [
+    26211,
+    26212,
+    26213,
+    26214
+  ],
+  "opponent": "RuleGreedy",
+  "colors": [
+    "X",
+    "O"
+  ],
+  "game_radius": 2,
+  "puzzle_candidates": "historical board_candidates; gate objectives hidden; regression objectives preserved",
+  "model": {
+    "provider": "https://api.deepseek.com",
+    "settings": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      },
+      "max_tokens": 1200
+    },
+    "environment": {
+      "GOMOKU_MODEL": "deepseek-flash",
+      "GOMOKU_REFLECT_MODEL": "deepseek-flash",
+      "GOMOKU_JSON_SCHEMA": "0",
+      "GOMOKU_MAX_CONCURRENCY": "1",
+      "GOMOKU_A_CONTEXT_REPLAY": "0",
+      "GOMOKU_A_EVIDENCE_BOUND": "0",
+      "GOMOKU_A_PERCEPTION": "0",
+      "GOMOKU_A_LOOKAHEAD": "0",
+      "GOMOKU_A_ADAPTIVE": "0"
+    },
+    "chess": {
+      "temperature": 0.0,
+      "client_attempts": 3,
+      "timeout_seconds": 90,
+      "transport_stream_fallback": true
+    },
+    "proposal_and_repair": {
+      "temperature": 0.2,
+      "wire_attempts_per_call": 1,
+      "timeout_seconds": 90,
+      "stream": false
+    }
+  },
+  "skill_mode": "dynamic",
+  "cards_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "native_proof": true,
+  "memory_enabled": false,
+  "parent_policy": null,
+  "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+  "decision_family": "bounded urgent-defense shortlist expansion",
+  "gate": {
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3,
+    "exact_weight": 0.75,
+    "acceptable_weight": 0.25,
+    "min_composite_delta": "1/100",
+    "inclusive": true,
+    "require_no_parent_exact_regression_lost": true
+  },
+  "requests": {
+    "phase_attempt_caps": {
+      "gate": 2900,
+      "external": 1600
+    },
+    "phase_token_reservation_caps": {
+      "gate": 32000000,
+      "external": 20000000
+    },
+    "per_attempt_output_tokens": 1200,
+    "reservation_rule": "UTF-8 bytes of full request body plus 256 protocol allowance plus 1200 completion tokens; includes failed attempts and retry reservations",
+    "max_proposals_per_generation": 1,
+    "max_format_only_repairs_per_generation": 1,
+    "max_slot_attempts": 2,
+    "concurrent_jobs": 16
+  },
+  "inputs_sha256": {
+    "puzzle_inputs.json": "0c8259889b04245fec60a384228c9c4b821b804c7141a27f88385028523f500f",
+    "development_evidence.json": "6a6d0f411a524cf3c2af931b5c6524457a2fb76a778f773635e44cdda0eaa509",
+    "source_audit.json": "7c200818af425e00bd8d1f5bb0406c98f73b330d0b7185b2f10c56b30b48239c",
+    "defense_policy.py": "059bb67b1cc5cd66048c0c17b011491c8cb7674c0b986264a836caaf1ecef9f0",
+    "run_followup.py": "d726428f7a11e895a8be527b2e1077d652cf0915088d4ec79a8a193e3568ae64",
+    "freeze_protocol.py": "654483322b5ee81246226a42680fbdcc8e5e774cf3287ab73fca021e8ed7769a",
+    "../rsi-start-comparison/run_comparison.py": "17a2e466b9cf0d2baea2ed960df37c7feefeaef7efa5f9b56ce2fc28802aa2ba"
+  },
+  "runtime_manifest_sha256": "9b85aa47a748e378c6bbdb7a7587a00ac3b6b10debe5a0923df358e7ccffc9b7",
+  "proposer_projection_sha256": "1c157929a6cf88ed39760b2d63f03eec9b47ecbc900ba1dddb25153a45fc5852"
+}

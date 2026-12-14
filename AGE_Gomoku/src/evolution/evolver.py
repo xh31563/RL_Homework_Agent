@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import difflib
+import json
 from typing import Any, Dict, List, Optional
 
 from src.common.schemas import SkillDoc
@@ -20,6 +21,11 @@ _CATEGORY_TO_SKILL: Dict[str, str] = {
     "counter_attack_vs_defense": "vcf_probe",
     "midgame_tempo": "tempo_control",
     "opening": "opening_center",
+    "diagonal_pressure": "diagonal_awareness",
+    "urgent_defense": "urgent_defense",
+    "double_three": "fork_attack",
+    "tempo_counterplay": "tempo_control",
+    "forcing_four": "vcf_probe",
 }
 
 _EXACT_TAG_TO_SKILL: Dict[str, str] = {
@@ -83,12 +89,53 @@ def compute_unified_diff(old_text: str, new_text: str, label: str = "skill.md") 
     return "\n".join(diff_lines)
 
 
+def describe_development_miss(row: Dict[str, Any], target_id: Optional[str] = None) -> Dict[str, Any]:
+    """Extract observed evidence without attributing every miss to a Skill."""
+    category = row.get("category")
+    active = list(row.get("active_skills") or [])
+    relevant = target_id or _CATEGORY_TO_SKILL.get(category)
+    original = row.get("model_selected_move")
+    final = row.get("final_move") or row.get("predicted_move")
+    forcing_guard = row.get("forcing_guard_move")
+    safety_retry = bool(row.get("safety_retried"))
+    if row.get("fast_path") or row.get("decision_path") == "fast_path":
+        diagnosis = "fast_path"
+    elif forcing_guard or safety_retry:
+        diagnosis = "guard_intervention"
+    elif relevant and relevant not in active:
+        diagnosis = "relevant_skill_not_loaded"
+    elif original and active and original == final:
+        diagnosis = "model_miss_with_skill_loaded"
+    else:
+        diagnosis = "insufficient_trace"
+    return {
+        "puzzle_id": row["puzzle_id"],
+        "category": category,
+        "objective": row.get("objective"),
+        "description": row.get("description"),
+        "moves": row.get("moves"),
+        "side_to_move": row.get("side_to_move"),
+        "best_moves": row.get("best_moves"),
+        "active_skills": active,
+        "relevant_skill": relevant,
+        "model_proposed_moves": row.get("model_proposed_moves") or row.get("proposed_moves"),
+        "simulation_table": row.get("simulation_table"),
+        "model_selected_move": original,
+        "final_move": final,
+        "forcing_guard_move": forcing_guard,
+        "safety_retried": safety_retry,
+        "safety_reason": row.get("safety_reason"),
+        "diagnosis": diagnosis,
+    }
+
+
 class SkillEvolver:
     """Proposes targeted, hypothesis-driven edits to one Skill markdown document at a time."""
 
-    def __init__(self, llm_client: Optional[Any], skill_library: Any) -> None:
+    def __init__(self, llm_client: Optional[Any], skill_library: Any, target_id: Optional[str] = None) -> None:
         self.llm_client = llm_client
         self.skill_library = skill_library
+        self.target_id = target_id
 
     def _select_target_skill(
         self,
@@ -102,6 +149,9 @@ class SkillEvolver:
             raise ValueError("SkillLibrary contains no loaded skills to evolve.")
         skill_map = {s.skill_id: s for s in skills}
 
+        if self.target_id is not None:
+            return skill_map[self.target_id]
+
         # Tally votes per skill_id from failed puzzles and memory threat tags
         votes: Dict[str, int] = {s.skill_id: 0 for s in skills}
         for fp in failed_puzzles:
@@ -109,6 +159,10 @@ class SkillEvolver:
             mapped = _CATEGORY_TO_SKILL.get(cat)
             if mapped and mapped in votes:
                 votes[mapped] += 3
+            elif fp.get("diagnosis") == "model_miss_with_skill_loaded":
+                for skill_id in fp["active_skills"]:
+                    if skill_id in votes:
+                        votes[skill_id] += 1
 
         for item in failure_summary.get("top_threat_tags", []):
             tag = str(item.get("tag", "")).strip().lower()
@@ -190,88 +244,112 @@ class SkillEvolver:
     ) -> Dict[str, Any]:
         """Propose a targeted edit to a single Skill `.md` file.
 
-        Returns a proposal dict containing:
-            `skill_id`, `old_version`, `new_version`, `hypothesis`, `new_content`, `diff_summary`, `mode`.
+        Real proposals replace one exact span of a single Skill body. An explicit
+        skip or invalid response carries evidence without producing a candidate.
         """
-        target = self._select_target_skill(failure_summary, failed_puzzles, rejected_history)
-
         use_mock = self.llm_client is None or bool(getattr(self.llm_client, "mock_mode", False))
         if use_mock:
+            target = self._select_target_skill(failure_summary, failed_puzzles, rejected_history)
             return self._mock_propose(target, failure_summary, failed_puzzles, generation)
 
-        # Build concise reflection prompt for the LLM reflect model
-        skills_overview = "\n".join(
-            f"- `{s.skill_id}` (v{s.version}, priority={s.priority}, triggers={s.triggers}): {s.title}"
-            for s in self.skill_library.list_skills()
-        )
-        failed_preview = "\n".join(
-            f"- {fp.get('puzzle_id')} [{fp.get('category')}]: predicted={fp.get('predicted_move')}, "
-            f"best={fp.get('best_moves')}, desc={fp.get('description', '')}"
-            for fp in failed_puzzles[:8]
-        ) or "(No failed puzzles)"
+        actionable = [
+            evidence for evidence in (describe_development_miss(row, self.target_id) for row in failed_puzzles)
+            if evidence["diagnosis"] == "model_miss_with_skill_loaded"
+        ]
+        lessons = {
+            f"memory:{item['case_id']}": item
+            for item in failure_summary.get("recent_lessons", [])
+            if item.get("case_id") and (item.get("failure_reason") or item.get("lesson_rule"))
+        }
+        if not actionable and not lessons:
+            return {"mode": "no_proposal", "proposal_reason": "No actionable development miss or documented memory lesson."}
 
-        rej_preview = ""
-        if rejected_history:
-            rej_lines = [
-                f"- Gen {r.get('generation')} ({r.get('skill_id')}): delta={r.get('delta')}, "
-                f"hypothesis={r.get('hypothesis', '')[:120]}"
-                for r in rejected_history[-4:]
-            ]
-            rej_preview = "\nPreviously REJECTED edits (do NOT repeat these):\n" + "\n".join(rej_lines)
-
+        # Choose a card supported by the observed development misses where possible.
+        target = self._select_target_skill({} if actionable else failure_summary, actionable)
+        examples = {
+            row["puzzle_id"]: row for row in actionable if target.skill_id in row["active_skills"]
+        }
+        examples = dict(list(examples.items())[:6])
+        allowed_ids = list(examples) + list(lessons)
         system_prompt = (
-            "You are a Gomoku Agent Harness Skill Engineer running a Gated Recursive Self-Improvement (RSI) loop.\n"
-            "Given failure statistics from episodic memory and missed tactical puzzles, propose ONE focused, "
-            "concise improvement to ONE Skill markdown document. Do NOT bloat the skill (>40 lines); keep rules "
-            "actionable, concrete, and directly tied to observed errors. Return strictly valid JSON."
+            "Propose one testable, general Gomoku rule change to the specified Skill body. "
+            "Cite the development or memory evidence that supports the change. "
+            "Copy a fragment from one existing Markdown line verbatim and supply a single-line replacement. "
+            "Do not reproduce case IDs or answer coordinates in the rule, or edit card metadata. "
+            "Return exactly one JSON object."
         )
         user_prompt = (
-            f"Generation: {generation}\n"
-            f"Available Skills:\n{skills_overview}\n\n"
-            f"Recommended Target Skill: `{target.skill_id}`\n"
-            f"Current Content of `{target.skill_id}`:\n```markdown\n{target.content}\n```\n\n"
-            f"Episodic Failure Summary:\n{failure_summary.get('summary_text', str(failure_summary))}\n\n"
-            f"Sample Failed Puzzles:\n{failed_preview}\n"
-            f"{rej_preview}\n\n"
-            "Return JSON with keys: skill_id, hypothesis, new_content (full updated markdown body without YAML frontmatter)."
+            f"Generation: {generation}\nTarget Skill: {target.skill_id}\n"
+            f"Current Skill body:\n{target.content}\n\n"
+            f"Development evidence by ID:\n{json.dumps(examples, ensure_ascii=False)}\n\n"
+            f"Recent memory lessons by ID:\n{json.dumps(lessons, ensure_ascii=False)}\n\n"
+            "Use exactly these five JSON keys at the top level, with no wrapper or additional fields:\n"
+            '{"skill_id":"<target ID>","evidence_ids":["<supporting ID>"],'
+            '"hypothesis":"<reason>","old_fragment":"<verbatim text>","new_fragment":"<replacement>"}'
         )
+        fields = ("skill_id", "evidence_ids", "hypothesis", "old_fragment", "new_fragment")
         schema = {
             "type": "object",
             "properties": {
-                "skill_id": {"type": "string", "enum": [s.skill_id for s in self.skill_library.list_skills()]},
+                "skill_id": {"type": "string", "enum": [target.skill_id]},
+                "evidence_ids": {"type": "array", "items": {"type": "string", "enum": allowed_ids}},
                 "hypothesis": {"type": "string"},
-                "new_content": {"type": "string"},
+                "old_fragment": {"type": "string"},
+                "new_fragment": {"type": "string"},
             },
-            "required": ["skill_id", "hypothesis", "new_content"],
+            "required": list(fields),
             "additionalProperties": False,
         }
-
+        data, usage = self.llm_client.chat_json(
+            system_prompt=system_prompt, user_prompt=user_prompt, schema=schema,
+            use_reflect_model=True, temperature=0.2,
+        )
+        proposal = {
+            "skill_id": target.skill_id,
+            "old_version": target.version,
+            "proposal_model": usage.get("model") or getattr(self.llm_client, "reflect_model", None)
+            or getattr(self.llm_client, "model", None),
+            "proposal_token_usage": usage,
+            "available_evidence_ids": allowed_ids,
+        }
         try:
-            data, _usage = self.llm_client.chat_json(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                schema=schema,
-                use_reflect_model=True,
-                temperature=0.2,
-            )
-            chosen_id = str(data.get("skill_id", target.skill_id)).strip()
-            chosen_doc = self.skill_library.get(chosen_id) or target
-            new_content = str(data.get("new_content", "")).strip()
-            hypothesis = str(data.get("hypothesis", "")).strip()
-            if not new_content or new_content == chosen_doc.content.strip():
-                return self._mock_propose(chosen_doc, failure_summary, failed_puzzles, generation)
-            diff_text = compute_unified_diff(chosen_doc.content, new_content, f"{chosen_doc.skill_id}.md")
-            return {
-                "skill_id": chosen_doc.skill_id,
-                "old_version": chosen_doc.version,
-                "new_version": _bump_version(chosen_doc.version),
-                "hypothesis": hypothesis or f"LLM-guided refinement for {chosen_doc.skill_id}.",
-                "new_content": new_content,
-                "diff_summary": diff_text,
-                "mode": "llm_reflect",
-            }
-        except Exception:
-            return self._mock_propose(target, failure_summary, failed_puzzles, generation)
+            if not isinstance(data, dict):
+                raise ValueError(f"Expected a JSON object, received {type(data).__name__}.")
+            if set(data) != set(fields):
+                missing = sorted(set(fields) - set(data))
+                unexpected = sorted(set(data) - set(fields))
+                raise ValueError(f"Invalid patch fields: missing={missing}, unexpected={unexpected}.")
+            if data["skill_id"] != target.skill_id:
+                raise ValueError("Patch targeted a different Skill.")
+            evidence_ids = data["evidence_ids"]
+            if not isinstance(evidence_ids, list) or not evidence_ids or any(
+                not isinstance(item, str) or item not in allowed_ids for item in evidence_ids
+            ):
+                raise ValueError("Patch cited missing or unknown evidence IDs.")
+            old = data["old_fragment"]
+            new = data["new_fragment"]
+            hypothesis = data["hypothesis"]
+            if any(not isinstance(value, str) or not value.strip() for value in (old, new, hypothesis)):
+                raise ValueError("Both patch fragments and the hypothesis must be non-empty text.")
+            if any(fragment.splitlines() != [fragment] for fragment in (old, new)):
+                raise ValueError("An RSI patch must stay within one Markdown line.")
+            start = target.content.find(old)
+            if start < 0 or target.content.find(old, start + 1) != -1:
+                raise ValueError("The old fragment must match the Skill body exactly once.")
+            new_content = target.content.replace(old, new, 1).strip()
+            if not new_content or new_content == target.content.strip():
+                raise ValueError("The patch made no effective change.")
+        except ValueError as exc:
+            return {**proposal, "mode": "invalid_proposal", "proposal_reason": str(exc)}
+        return {
+            **proposal,
+            "mode": "llm_reflect",
+            "evidence_ids": evidence_ids,
+            "hypothesis": hypothesis.strip(),
+            "new_version": _bump_version(target.version),
+            "new_content": new_content,
+            "diff_summary": compute_unified_diff(target.content, new_content, f"{target.skill_id}.md"),
+        }
 
     def apply_proposal(self, proposal: Dict[str, Any]) -> SkillDoc:
         """Persist a proposed Skill mutation into the SkillLibrary."""

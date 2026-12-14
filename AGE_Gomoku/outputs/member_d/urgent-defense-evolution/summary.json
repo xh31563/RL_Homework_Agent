@@ -1,0 +1,262 @@
+{
+  "protocol_sha256": "3a617e8acfd61bdb4d22f13d13e14b95d5cdb02debe9190776d3b3df3f09ec65",
+  "real_generations_attempted": 3,
+  "valid_generations": 3,
+  "accepted_count": 1,
+  "rejected_count": 2,
+  "start_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+  "final_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+  "final_policy": {
+    "reply_preparations": 3,
+    "max_refutation_plies": 7,
+    "focus_limit": 4
+  },
+  "M5": "candidate version available; formal Exp 2 pending",
+  "puzzles_completed": 216,
+  "games_completed": {
+    "gate": 24,
+    "external": 16
+  },
+  "external_paired_points": {
+    "start": 5.0,
+    "final": 3.5
+  },
+  "external_paired_seeds": 4,
+  "verified_plies": 2221,
+  "policy_changes": 0,
+  "puzzle_policy_changes": 0,
+  "puzzle_policy_status_counts": {
+    "outside_defense": 60,
+    "unrefuted_shortlist": 80,
+    "existing_guard": 9
+  },
+  "game_policy_status_counts": {
+    "outside_defense": 427,
+    "unrefuted_shortlist": 159,
+    "no_unrefuted_expansion": 21,
+    "existing_guard": 29
+  },
+  "usage": {
+    "proposal": {
+      "prompt_tokens": 6531,
+      "completion_tokens": 276,
+      "api_calls": 3
+    },
+    "puzzle_traces": {
+      "prompt_tokens": 911588,
+      "completion_tokens": 49440,
+      "api_calls": 438
+    },
+    "gate_games": {
+      "prompt_tokens": 2416152,
+      "completion_tokens": 135213,
+      "api_calls": 1159
+    },
+    "external_games": {
+      "prompt_tokens": 1497892,
+      "completion_tokens": 84396,
+      "api_calls": 723
+    }
+  },
+  "usage_total": {
+    "prompt_tokens": 4832163,
+    "completion_tokens": 269325,
+    "api_calls": 2323,
+    "total_tokens": 5101488
+  },
+  "proposal_calls": [
+    {
+      "generation": 1,
+      "stage": "proposal",
+      "usage": {
+        "prompt_tokens": 2161,
+        "completion_tokens": 92,
+        "total_tokens": 2253,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2161
+      }
+    },
+    {
+      "generation": 2,
+      "stage": "proposal",
+      "usage": {
+        "prompt_tokens": 2185,
+        "completion_tokens": 92,
+        "total_tokens": 2277,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2185
+      }
+    },
+    {
+      "generation": 3,
+      "stage": "proposal",
+      "usage": {
+        "prompt_tokens": 2185,
+        "completion_tokens": 92,
+        "total_tokens": 2277,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2185
+      }
+    }
+  ],
+  "request_budget": {
+    "totals": {
+      "gate": {
+        "attempts": 1659,
+        "token_reservations": 12541242
+      },
+      "external": {
+        "attempts": 724,
+        "token_reservations": 5431864
+      }
+    },
+    "provider_blocker": null,
+    "closed_phases": []
+  },
+  "missing": [],
+  "failure_records": [
+    {
+      "game_id": "gen03_parent_g04_W",
+      "type": "LLMRequestError",
+      "reason": "LLM API returned HTTP 522",
+      "file": "failure_01.json"
+    }
+  ],
+  "generations": [
+    {
+      "generation": 1,
+      "status": "accepted",
+      "failed_stage": null,
+      "reason": "",
+      "parent_sha256": "54cf04d83b3a4598c00f68a08ff70d44cde0a10b34dd5453c140a48054ab368b",
+      "candidate_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "next_parent_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "arms": {
+        "parent": {
+          "holdout_completed": 30,
+          "exact_hits": 25,
+          "acceptable_hits": 25,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 1.5,
+          "composite_score": 0.6958333333333333,
+          "composite_fraction": "167/240"
+        },
+        "candidate": {
+          "holdout_completed": 30,
+          "exact_hits": 24,
+          "acceptable_hits": 24,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 3.0,
+          "composite_score": 0.785,
+          "composite_fraction": "157/200"
+        }
+      },
+      "candidate_policy": {
+        "reply_preparations": 3,
+        "max_refutation_plies": 7,
+        "focus_limit": 4
+      },
+      "diff": "--- parent_policy\n+++ candidate_policy\n@@ -1 +1,5 @@\n-null\n+{\n+  \"reply_preparations\": 3,\n+  \"max_refutation_plies\": 7,\n+  \"focus_limit\": 4\n+}",
+      "regressions_lost": [],
+      "delta": 0.08916666666666667,
+      "delta_fraction": "107/1200"
+    },
+    {
+      "generation": 2,
+      "status": "rejected",
+      "failed_stage": null,
+      "reason": "Composite gain -19/150 is below 1/100.",
+      "parent_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "candidate_sha256": "083395a07c8468373b0f59762c5cbba8ec3ca7d8a9753fd73c2e450395ee5e7c",
+      "next_parent_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "arms": {
+        "parent": {
+          "holdout_completed": 30,
+          "exact_hits": 25,
+          "acceptable_hits": 25,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 3.0,
+          "composite_score": 0.8083333333333333,
+          "composite_fraction": "97/120"
+        },
+        "candidate": {
+          "holdout_completed": 30,
+          "exact_hits": 26,
+          "acceptable_hits": 26,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 1.0,
+          "composite_score": 0.6816666666666666,
+          "composite_fraction": "409/600"
+        }
+      },
+      "candidate_policy": {
+        "reply_preparations": 3,
+        "max_refutation_plies": 7,
+        "focus_limit": 5
+      },
+      "diff": "--- parent_policy\n+++ candidate_policy\n@@ -1,5 +1,5 @@\n {\n   \"reply_preparations\": 3,\n   \"max_refutation_plies\": 7,\n-  \"focus_limit\": 4\n+  \"focus_limit\": 5\n }",
+      "regressions_lost": [],
+      "delta": -0.12666666666666668,
+      "delta_fraction": "-19/150"
+    },
+    {
+      "generation": 3,
+      "status": "rejected",
+      "failed_stage": null,
+      "reason": "Composite gain -59/600 is below 1/100.",
+      "parent_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "candidate_sha256": "3e3cf62da36f8bda23a304ebe9ffa9e90fcf62450e37ea90a86f6dc222a0a94a",
+      "next_parent_sha256": "2709334a3c750ebe6b23b84283b9fd435e1dc7493658d6db706ae0a8e45e83b1",
+      "arms": {
+        "parent": {
+          "holdout_completed": 30,
+          "exact_hits": 26,
+          "acceptable_hits": 26,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 3.0,
+          "composite_score": 0.8316666666666667,
+          "composite_fraction": "499/600"
+        },
+        "candidate": {
+          "holdout_completed": 30,
+          "exact_hits": 25,
+          "acceptable_hits": 25,
+          "regression_completed": 6,
+          "key_exact_hits": 6,
+          "games_completed": 4,
+          "points": 2.0,
+          "composite_score": 0.7333333333333333,
+          "composite_fraction": "11/15"
+        }
+      },
+      "candidate_policy": {
+        "reply_preparations": 3,
+        "max_refutation_plies": 7,
+        "focus_limit": 6
+      },
+      "diff": "--- parent_policy\n+++ candidate_policy\n@@ -1,5 +1,5 @@\n {\n   \"reply_preparations\": 3,\n   \"max_refutation_plies\": 7,\n-  \"focus_limit\": 4\n+  \"focus_limit\": 6\n }",
+      "regressions_lost": [],
+      "delta": -0.09833333333333333,
+      "delta_fraction": "-59/600"
+    }
+  ]
+}

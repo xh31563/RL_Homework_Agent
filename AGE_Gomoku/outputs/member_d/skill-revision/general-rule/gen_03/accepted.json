@@ -1,0 +1,103 @@
+{
+  "generation": 3,
+  "timestamp_utc": "2026-12-12T03:37:56.542569+00:00",
+  "evidence_dir": "source-record:general-rule/gen_03",
+  "baseline_evidence_dir": "source-record:general-rule/gen_02",
+  "parent_skill_sha256": "696fdf3f4181af49a61418d66dbf743d3fea86e1c16ef985d6d3117ab54ba2e8",
+  "score_before": 0.8929,
+  "metrics_before": {
+    "composite_score": 0.8929,
+    "puzzle_accuracy": 0.8929,
+    "puzzle_acceptable_accuracy": 0.8929,
+    "puzzle_exact_hits": 25,
+    "puzzle_total": 28,
+    "failed_count": 3,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 90109,
+      "completion_tokens": 6091,
+      "total_tokens": 96200,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 20725,
+      "completion_tokens": 1199,
+      "total_tokens": 21924,
+      "api_calls": 12
+    }
+  },
+  "score_after": 0.9286,
+  "delta": 0.0357,
+  "development_token_usage": {
+    "prompt_tokens": 54199,
+    "completion_tokens": 3419,
+    "total_tokens": 57618,
+    "api_calls": 33
+  },
+  "skill_id": "general_decision",
+  "old_version": "1.1",
+  "proposal_model": "deepseek-flash",
+  "proposal_token_usage": {
+    "prompt_tokens": 5698,
+    "completion_tokens": 265,
+    "total_tokens": 5963,
+    "token_usage_estimated": false
+  },
+  "available_evidence_ids": [
+    "gp4_diagonal_pressure_02",
+    "gp4_diagonal_pressure_04",
+    "gp4_double_three_02",
+    "gp4_tempo_counterplay_01",
+    "gp4_tempo_counterplay_02",
+    "gp4_tempo_counterplay_04"
+  ],
+  "mode": "llm_reflect",
+  "evidence_ids": [
+    "gp4_diagonal_pressure_02",
+    "gp4_double_three_02",
+    "gp4_tempo_counterplay_01",
+    "gp4_tempo_counterplay_02",
+    "gp4_tempo_counterplay_04"
+  ],
+  "hypothesis": "When the objective requires creating an open three or fork, the model repeatedly selects a move that only creates a rush four (or a non-threat) despite a legal move with creates_open_three or creates_fork true being available; the current rule's 'highest score_after_my_move' tiebreak lets a rush-four's inflated immediate score override the objective-matching threat, so the rule should require the objective-matching threat flag to take precedence over score_after_my_move.",
+  "new_version": "1.2",
+  "diff_summary": "--- a/general_decision.md\n+++ b/general_decision.md\n@@ -1 +1 @@\n-Compare the available legal moves using the board evidence and choose the move that best serves the current objective; when the objective calls for an open three or fork, prefer a legal move whose simulation shows creates_open_three or creates_fork true with the highest score_after_my_move over a move that only creates a rush four.\n+Compare the available legal moves using the board evidence and choose the move that best serves the current objective; when the objective calls for an open three or fork, prefer any legal move whose simulation shows creates_open_three or creates_fork true over a move that only creates a rush four, using score_after_my_move only to rank among moves that match the objective's threat type.",
+  "candidate_skill_sha256": "d00e62f7658ca2d0a284579263a042fcd9d3a9233cb9819838e17f68884f00f2",
+  "candidate_card_version": "1.2",
+  "metrics_after": {
+    "composite_score": 0.9286,
+    "puzzle_accuracy": 0.9286,
+    "puzzle_acceptable_accuracy": 0.9286,
+    "puzzle_exact_hits": 26,
+    "puzzle_total": 28,
+    "failed_count": 2,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 90067,
+      "completion_tokens": 5511,
+      "total_tokens": 95578,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 20742,
+      "completion_tokens": 1147,
+      "total_tokens": 21889,
+      "api_calls": 12
+    }
+  },
+  "holdout_exact_gain": 1,
+  "regression_lost_ids": [],
+  "gate_reasons": [],
+  "paired_puzzles_file": "paired_puzzles.json",
+  "status": "accepted",
+  "failure_analysis": "",
+  "archive_path": "source-record:general-rule/accepted.json"
+}

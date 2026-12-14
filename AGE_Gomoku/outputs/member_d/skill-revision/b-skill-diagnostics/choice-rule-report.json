@@ -1,0 +1,112 @@
+{
+  "status": "dev_gate_failed",
+  "proposal_budget": 1,
+  "selection": "most frequently loaded card across unguarded dev misses with a correct model-proposed move",
+  "dev_gate": "net exact gain >=1 and zero lost previously solved dev puzzles",
+  "validation_gate": "net exact gain >=1 holdout, no lost regression puzzle; compare freshly measured parent and candidate",
+  "evaluation": {
+    "benchmark": "v4",
+    "mock": false,
+    "model": "deepseek-flash",
+    "skill_mode": "dynamic",
+    "fixed_target_id": null,
+    "reflect_model": "deepseek-flash",
+    "use_json_schema": false,
+    "forcing_proof": true,
+    "puzzle_candidates": "board_candidates",
+    "opponent": "greedy",
+    "mcts_searches": 200,
+    "pair_seeds": [],
+    "validation_games": 0,
+    "arena_candidate_radius": 2,
+    "puzzle_weight": 0.7,
+    "game_weight": 0.3,
+    "gate": {
+      "metric": "exact_hit_gain",
+      "min_exact_gain": 1,
+      "min_improvement": 1e-06,
+      "veto_regression": true
+    }
+  },
+  "request_options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 1200
+  },
+  "memory": {
+    "enabled": false,
+    "cases": 0,
+    "sha256": "6a1bee57207ee822e64290e51b89fa72c39596952930cbccdee8676a5d177ee0"
+  },
+  "votes": {
+    "urgent_defense": 1,
+    "diagonal_awareness": 2,
+    "tempo_control": 1
+  },
+  "target": "diagonal_awareness",
+  "development_ids": [
+    "gp4_double_three_02",
+    "gp4_tempo_counterplay_01"
+  ],
+  "dev_source_sha256": "b985ee37a7f35c84d1b598e7db2b626a4175d3f03fcea1a0564fd0a8282450bc",
+  "parent_sha256": "0364aff899e5193184450295ca8514071184d15e022e2c2f28353ce84028ed6e",
+  "puzzles_sha256": "5b0a2c5ed4f92d3b1e980b753412eaad803edf561f59b1ca7f46046ed9841826",
+  "runner_sha256": "c3fb0433d461611f02ed3402de9bb25e0604aa4380d6cde9609a55078812fabe",
+  "tracked_diff_sha256": "9166dbd30fe1d7d427581f456fefb10e06857af001d785b747e304f9bac80499",
+  "code_commit": "b1a0e39046c42c7208739546be1995a995921e6f",
+  "evaluations": {
+    "dev": {
+      "parent": {
+        "total": 16,
+        "exact_hits": 14,
+        "acceptable_hits": 14,
+        "token_usage": {
+          "prompt_tokens": 67951,
+          "completion_tokens": 3728,
+          "total_tokens": 71679,
+          "api_calls": 33
+        }
+      },
+      "candidate": {
+        "total": 16,
+        "exact_hits": 14,
+        "acceptable_hits": 14,
+        "token_usage": {
+          "prompt_tokens": 68295,
+          "completion_tokens": 3866,
+          "total_tokens": 72161,
+          "api_calls": 33
+        }
+      }
+    }
+  },
+  "proposal": {
+    "skill_id": "diagonal_awareness",
+    "old_version": "2.0",
+    "proposal_model": "deepseek-flash",
+    "proposal_token_usage": {
+      "prompt_tokens": 2648,
+      "completion_tokens": 222,
+      "total_tokens": 2870,
+      "token_usage_estimated": false
+    },
+    "available_evidence_ids": [
+      "gp4_double_three_02",
+      "gp4_tempo_counterplay_01"
+    ],
+    "mode": "llm_reflect",
+    "evidence_ids": [
+      "gp4_double_three_02",
+      "gp4_tempo_counterplay_01"
+    ],
+    "hypothesis": "Both development misses show the model choosing a move that creates a fork or open three but leaves the opponent a strong reply, because the card's scan discipline checks diagonal shapes but never requires simulating the opponent's best reply before ranking candidates. Adding a mandatory opponent-reply simulation step (checking for opponent consecutive-four wins and remaining fork points) before scoring would have flagged the losing replies in both cases.",
+    "new_version": "2.1",
+    "new_content": "## 战术目标\n大模型在阅读文本棋盘时最容易漏看「主/副对角线（`\\` 与 `/`）」以及「隔空一格的跳棋型」。本技能强制对四条轴线做盲区复核。\n\n## 四向扫描纪律\n1. **斜线优先复核**：先沿着左下-右上（`/`，坐标满足 `x+y` 相等）与左上-右下（`\\`，坐标满足 `x-y` 相等）逐条核对双方连子与间隔，切勿只盯着横向和纵向。\n2. **识别跳四绝杀**：隔空形态 `O O _ O O`、`O O O _ O`、`O _ O O O` 与连冲四等价，中间空位就是立刻成五的生死点，任何时候不可遗漏。\n3. **拆解跳活三**：形态 `_ O _ O O _` 或 `_ O O _ O _` 的真正急所通常是**中间的空格**；填补断点可直接将跳三腰斩，而仅挡外端仍会留下冲四先手。\n4. **结合射线视图校验**：结合系统提供的四向射线视图与威胁清单交叉确认，一旦发现斜线或跳型威胁，立即按紧急防守优先级处理。\n5. **先模拟对手最佳应手**：任何候选落子前，先沿四条轴线推演对手最强回应，确认其不会形成连续冲四胜或残留活三叉点；未通过此检查的候选一律降级，再进入评分排序。每条活三还要能再走一步形成有两个成五点的活四。横竖活三、堵住对手的斜线、只形成冲四，都不满足这个目标。先排除对方限定步数内的连续冲四胜法，再用局面评分比较合格候选。",
+    "diff_summary": "--- a/diagonal_awareness.md\n+++ b/diagonal_awareness.md\n@@ -6,4 +6,4 @@\n 2. **识别跳四绝杀**：隔空形态 `O O _ O O`、`O O O _ O`、`O _ O O O` 与连冲四等价，中间空位就是立刻成五的生死点，任何时候不可遗漏。\n 3. **拆解跳活三**：形态 `_ O _ O O _` 或 `_ O O _ O _` 的真正急所通常是**中间的空格**；填补断点可直接将跳三腰斩，而仅挡外端仍会留下冲四先手。\n 4. **结合射线视图校验**：结合系统提供的四向射线视图与威胁清单交叉确认，一旦发现斜线或跳型威胁，立即按紧急防守优先级处理。\n-5. **验证进攻轴线**：需要造单条斜向活三时，先数落子后通过该点的活三轴线，确认恰好一条且方向为斜线。每条活三还要能再走一步形成有两个成五点的活四。横竖活三、堵住对手的斜线、只形成冲四，都不满足这个目标。先排除对方限定步数内的连续冲四胜法，再用局面评分比较合格候选。\n+5. **先模拟对手最佳应手**：任何候选落子前，先沿四条轴线推演对手最强回应，确认其不会形成连续冲四胜或残留活三叉点；未通过此检查的候选一律降级，再进入评分排序。每条活三还要能再走一步形成有两个成五点的活四。横竖活三、堵住对手的斜线、只形成冲四，都不满足这个目标。先排除对方限定步数内的连续冲四胜法，再用局面评分比较合格候选。"
+  },
+  "candidate_sha256": "ed1d1fbc2f3219b0e5284ff40bb3861ec23fdb0eff3e2cb01022559ba44253b2"
+}

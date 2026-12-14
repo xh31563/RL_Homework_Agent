@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -197,7 +198,7 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
             "failed_puzzles": [] if correct else rows, "results": rows,
         }
 
-    def _loop(self, evaluator, validation_games=0, validation_id="holdout"):
+    def _loop(self, evaluator, validation_games=0, validation_id="holdout", extra_holdout=(), **gate):
         def engine_factory(library, memory):
             self.assertNotEqual(library.library_dir, self.library.library_dir)
             self.assertTrue(callable(memory.retrieve))
@@ -209,7 +210,7 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
             engine_factory=engine_factory,
             skill_library=self.library,
             memory_store=self.memory,
-            puzzles=[self._puzzle(validation_id)],
+            puzzles=[self._puzzle(pid) for pid in (validation_id, *extra_holdout)],
             development_puzzles=[self._puzzle("dev")],
             regression_puzzles=[self._puzzle("regression")],
             evolver=self.evolver,
@@ -217,6 +218,7 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
             puzzle_evaluator=evaluator,
             validation_games=validation_games,
             candidate_radius=1,
+            **gate,
         )
 
     def test_promotes_the_bytes_evaluated_in_the_sandbox(self) -> None:
@@ -295,6 +297,150 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
         self.assertTrue(Path(report["history_path"]).is_file())
         self.assertEqual(self.card.read_bytes(), self.original_card)
 
+    def _development_trace(self, puzzles, *, loaded=True):
+        report = self._result(puzzles, False)
+        for row in report["results"]:
+            row.update(
+                active_skills=["diagonal_awareness"] if loaded else [],
+                model_proposed_moves=["G7", "H7"], model_selected_move="H7", final_move="H7",
+                best_moves=["G7"], simulation_table={"G7": {"notes": "Blocks the diagonal"}},
+            )
+        return report
+
+    def test_general_rule_loaded_miss_can_promote_a_single_line_patch(self):
+        seed = SkillLibrary(str(ROOT / "src/evolution/general_rule"))
+        self.library.restore(seed.snapshot())
+        target = "general_decision"
+        self.evolver.target_id = target
+        self.evolver.llm_client.mock_mode = False
+        original = seed.get(target).content
+        payload = {
+            "skill_id": target, "evidence_ids": ["dev"], "hypothesis": "Compare opponent replies",
+            "old_fragment": original, "new_fragment": "Compare the strongest reply to each legal candidate.",
+        }
+
+        def evaluate(library, puzzles):
+            if puzzles[0].puzzle_id == "dev":
+                result = self._development_trace(puzzles)
+                result["results"][0]["active_skills"] = [target]
+                return result
+            return self._result(puzzles, library.get(target).content == payload["new_fragment"])
+
+        with patch.object(self.evolver.llm_client, "chat_json", return_value=(payload, {})):
+            report = self._loop(evaluate, min_exact_gain=1, veto_regression=True).run(1)
+        self.assertEqual(report["accepted_count"], 1)
+        self.assertEqual(self.library.get(target).content, payload["new_fragment"])
+        self.assertEqual(seed.get(target).content, original)
+
+    def test_structured_patch_is_validated_before_evaluation(self) -> None:
+        self.evolver.llm_client.mock_mode = False
+        patch_payload = {
+            "skill_id": "diagonal_awareness", "evidence_ids": ["dev"], "hypothesis": "Verify diagonal gaps",
+            "old_fragment": "Check all diagonals.", "new_fragment": "Verify gaps on both diagonals.",
+        }
+        for change, error in (
+            ({"extra": "unused"}, "missing=[], unexpected=['extra']"),
+            ({"skill_id": "other"}, "different Skill"),
+            ({"evidence_ids": ["holdout"]}, "unknown evidence"),
+            ({"old_fragment": "l"}, "exactly once"),
+            ({"new_fragment": "Check all diagonals."}, "no effective change"),
+            ({"new_fragment": "Check both diagonals.\nCheck verticals too."}, "one Markdown line"),
+        ):
+            with self.subTest(change=change):
+                evaluated = []
+
+                def evaluate(library, puzzles):
+                    evaluated.append((library.library_dir.parent.name, puzzles[0].puzzle_id))
+                    return self._development_trace(puzzles)
+
+                with patch.object(self.evolver.llm_client, "chat_json", return_value=(
+                    {**patch_payload, **change}, {"total_tokens": 52},
+                )) as reflect:
+                    report = self._loop(evaluate).run(1)
+                attempt, = report["generations"]
+                prompt = reflect.call_args.kwargs["user_prompt"]
+                self.assertIn("Blocks the diagonal", prompt)
+                self.assertIn('"model_selected_move": "H7"', prompt)
+                self.assertNotIn("holdout", prompt)
+                self.assertNotIn("regression", prompt)
+                self.assertEqual(attempt["failed_stage"], "propose")
+                self.assertIn(error, attempt["failure_analysis"])
+                self.assertEqual(attempt["proposal_token_usage"]["total_tokens"], 52)
+                self.assertEqual(evaluated, [("baseline", "holdout"), ("baseline", "regression"), ("baseline", "dev")])
+                self.assertEqual(self.card.read_bytes(), self.original_card)
+
+    def test_unloaded_cards_are_diagnosed_without_a_reflection_call(self) -> None:
+        self.evolver.llm_client.mock_mode = False
+
+        def evaluate(_library, puzzles):
+            return self._development_trace(puzzles, loaded=False)
+
+        with patch.object(self.evolver.llm_client, "chat_json") as reflect:
+            report = self._loop(evaluate).run(1)
+        reflect.assert_not_called()
+        attempt, = report["generations"]
+        self.assertEqual(report["skipped_count"], 1)
+        self.assertEqual(attempt["status"], "skipped")
+        file = Path(attempt["evidence_dir"]) / "development_diagnosis.json"
+        self.assertEqual(json.loads(file.read_text())["misses"][0]["diagnosis"], "relevant_skill_not_loaded")
+        self.assertEqual(self.card.read_bytes(), self.original_card)
+
+    def test_regression_veto_blocks_a_real_patch_with_positive_holdout_gain(self) -> None:
+        self.evolver.llm_client.mock_mode = False
+
+        def evaluate(library, puzzles):
+            pid = puzzles[0].puzzle_id
+            if pid == "dev":
+                return self._development_trace(puzzles)
+            candidate = library.get("diagonal_awareness").version == "1.1"
+            return self._result(puzzles, candidate if pid == "holdout" else not candidate)
+
+        payload = {
+            "skill_id": "diagonal_awareness", "evidence_ids": ["dev"], "hypothesis": "Verify diagonal gaps",
+            "old_fragment": "Check all diagonals.", "new_fragment": "Verify gaps on both diagonals.",
+        }
+        with patch.object(self.evolver.llm_client, "chat_json", return_value=(payload, {})):
+            report = self._loop(evaluate, min_exact_gain=1, veto_regression=True).run(2)
+        first, second = report["generations"]
+        self.assertEqual(first["status"], "rejected")
+        self.assertEqual(first["holdout_exact_gain"], 1)
+        self.assertEqual(first["regression_lost_ids"], ["regression"])
+        self.assertEqual(second["parent_skill_sha256"], first["parent_skill_sha256"])
+        pairs = json.loads((Path(first["evidence_dir"]) / first["paired_puzzles_file"]).read_text())
+        self.assertEqual(pairs["holdout"]["improved_ids"], ["holdout"])
+        self.assertEqual(pairs["regression"]["regressed_ids"], ["regression"])
+        self.assertEqual(self.card.read_bytes(), self.original_card)
+
+    def test_second_real_patch_starts_from_the_validated_first_patch(self) -> None:
+        self.evolver.llm_client.mock_mode = False
+
+        def evaluate(library, puzzles):
+            if puzzles[0].puzzle_id == "dev":
+                return self._development_trace(puzzles)
+            version = library.get("diagonal_awareness").version
+            report = self._result(puzzles, False)
+            for row in report["results"]:
+                pid = row["puzzle_id"]
+                row["exact_hit"] = pid == "regression" or (pid == "holdout" and version != "1.0") or version == "1.2"
+            hits = sum(row["exact_hit"] for row in report["results"])
+            report.update(exact_hits=hits, accuracy=hits / len(puzzles))
+            return report
+
+        first_text = "Verify gaps on both diagonals."
+        patches = [
+            ({"skill_id": "diagonal_awareness", "evidence_ids": ["dev"], "hypothesis": "Verify gaps",
+              "old_fragment": old, "new_fragment": new}, {})
+            for old, new in (("Check all diagonals.", first_text), (first_text, "Check diagonal gaps before attacking."))
+        ]
+        with patch.object(self.evolver.llm_client, "chat_json", side_effect=patches) as reflect:
+            report = self._loop(evaluate, extra_holdout=("second_holdout",), min_exact_gain=1, veto_regression=True).run(2)
+        first, second = report["generations"]
+        self.assertEqual(report["accepted_count"], 2)
+        self.assertEqual(first["candidate_skill_sha256"], second["parent_skill_sha256"])
+        self.assertEqual((first["candidate_card_version"], second["candidate_card_version"]), ("1.1", "1.2"))
+        self.assertIn(first_text, reflect.call_args_list[1].kwargs["user_prompt"])
+        self.assertEqual(self.card.read_bytes(), (Path(second["evidence_dir"]) / "skills" / self.card.name).read_bytes())
+
     def test_validation_games_use_frozen_memory_and_archive_losses(self) -> None:
         def evaluate(_library, puzzles):
             return self._result(puzzles, correct=True)
@@ -317,6 +463,47 @@ class TestRSIEvolutionIsolation(unittest.TestCase):
         self.assertEqual(len(evidence["records"]), 2)
         self.assertEqual(len(self.memory.cases), 1)
         self.assertEqual(self.memory_path.read_bytes(), self.original_memory)
+
+    def test_paired_gate_keeps_parent_and_archives_missing_or_duplicate_games(self) -> None:
+        black_win = ["H8", "H9", "I8", "I9", "J8", "J9", "K8", "K9", "L8"]
+
+        def evaluate(library, puzzles):
+            mutated = "RSI Refinement" in library.get("diagonal_awareness").content
+            return self._result(puzzles, mutated or puzzles[0].puzzle_id == "regression")
+
+        for fault, role in (("timeout", "parent"), ("duplicate", "candidate"), ("unfinished", "candidate")):
+            with self.subTest(fault=fault, role=role):
+                calls = []
+
+                def match(black, white, *, game_id, **_):
+                    calls.append(game_id)
+                    replay = black_win
+                    if game_id == f"gen01_{role}_g02_W":
+                        if fault == "timeout":
+                            raise TimeoutError("fixture timeout")
+                        if fault == "duplicate":
+                            game_id = f"gen01_{role}_g01_B"
+                        else:
+                            replay = black_win[:-1]
+                    return GameRecord(game_id, "black", "white", 1, len(replay), moves=replay)
+
+                with patch("src.arena.evaluator.run_match", side_effect=match):
+                    report = self._loop(
+                        evaluate, validation_games=4, min_composite_gain=Fraction(1, 100),
+                        evaluation_config={"pair_seeds": [26, 27]},
+                    ).run(2)
+                first, second = report["generations"]
+                self.assertEqual(first["status"], "incomplete")
+                self.assertEqual(first["failed_stage"], "validate_pair")
+                self.assertIn(role, first["evaluation_errors"])
+                self.assertEqual(second["parent_skill_sha256"], first["parent_skill_sha256"])
+                self.assertEqual(second["status"], "accepted")
+                directory = first["baseline_evidence_dir" if role == "parent" else "evidence_dir"]
+                evidence = json.loads((Path(directory) / "games.json").read_text())
+                self.assertIn(f"gen01_{role}_g02_W", evidence["missing_game_ids"])
+                self.assertEqual(len(set(calls)), len(calls))
+                self.assertEqual(len(calls), 14 if fault == "timeout" else 16)
+                self.library.restore({"diagonal_awareness.md": self.original_card.decode()})
 
     def test_split_overlap_is_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "puzzle IDs must be distinct"):
@@ -442,7 +629,8 @@ class TestMemberDCLI(unittest.TestCase):
                 self.assertEqual(run.main(["--mode", "ablation", *args]), 0)
             with patch.object(run, "RSIEvolutionLoop") as rsi:
                 rsi.return_value.run.return_value = rsi_report
-                self.assertEqual(run.main(["--mode", "rsi", *args]), 0)
+                gate = ["--rsi-min-exact-gain", "1", "--rsi-veto-regression"]
+                self.assertEqual(run.main(["--mode", "rsi", *args, *gate]), 0)
 
                 for config in (ablation.call_args.kwargs, rsi.call_args.kwargs):
                     self.assertEqual(len(config["puzzles"]), 28)
@@ -451,6 +639,8 @@ class TestMemberDCLI(unittest.TestCase):
 
                 self.assertEqual(len(rsi.call_args.kwargs["development_puzzles"]), 16)
                 self.assertEqual(len(rsi.call_args.kwargs["regression_puzzles"]), 6)
+                self.assertEqual(rsi.call_args.kwargs["min_exact_gain"], 1)
+                self.assertTrue(rsi.call_args.kwargs["veto_regression"])
                 chosen = ablation.call_args.kwargs["puzzles"][-1].puzzle_id
                 selection = ["--puzzle-id", chosen, "--max-puzzles", "1"]
                 self.assertEqual(run.main(["--mode", "rsi", *args, *selection]), 0)

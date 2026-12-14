@@ -1,0 +1,194 @@
+====================================================================
+AGE-Gomoku 完整对局日志 (15x15 无禁手五子棋)
+对局编号 (Game ID): exp2_M4_random_26051_X
+黑方 (X): AGE-Gomoku(live,skills=dynamic)
+白方 (O): RandomAdjacent(seed=26051)
+记录时间 (UTC): 2026-12-13T13:36:36.902953+00:00
+====================================================================
+
+第 1 手　黑 H8
+  [Harness] FastPath=opening_center
+  [Rationale] Fast-path opening at board center H8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 2 手　白 H10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 3 手　黑 G9
+  [Harness] Skills=opening_center,urgent_defense | Proposed=H9,G9,I9
+  [Rationale] G9 and I9 both score 2112 after my move with no opponent win or unstoppable threat, but G9 is the stronger central diagonal extension toward H10, building a flexible connected shape while limiting White's H10 stone. H9 is clearly unsafe (score collapses to -2237 after opponent's G9 reply). G9 chosen over I9 for better central/diagonal alignment.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . . . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 4 手　白 J9
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 5 手　黑 F10
+  [Harness] Skills=opening_center,fork_attack | Proposed=I7,F10,J6
+  [Rationale] F10 creates an open three and has the best objective score_delta (-1224) among candidates, with the highest post-reply score (877) after opponent's best reply I7. I7 and J6 both collapse to negative post-reply scores (-799, -819) with worse deltas. No immediate wins or opponent threats exist, so F10 is the safest strong central extension.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . X . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 6 手　白 K10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . X . O . . O . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 7 手　黑 I7
+  [Harness] Skills=vcf_probe,diagonal_awareness | MemoryHits=mem_043a7f91-300d-4861-98d6-9bf26e5b0d44_t14_765c4818 | Proposed=E11,I7,D12
+  [Rationale] I7 creates an unstoppable open four on the F10-G9-H8-I7 diagonal with open ends at E11 and J6, forcing a win. Verified shortest forced win line: I7, J6, E11. Simulation confirms creates_unstoppable_open_four with no opponent immediate wins or unstoppable replies, and highest score_after_my_move (42532).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . X . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . X . O . . O . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 8 手　白 E10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . X . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . O X . O . . O . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 9 手　黑 E11
+  [Harness] FastPath=immediate_win
+  [Rationale] Fast-path: immediate 5-in-a-row win at E11.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . X . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . O X . O . . O . . . .
+11 . . . . X . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+====================================================================
+终局　黑胜 (Black X Wins) | 总手数: 9
+统计: API Calls=6, Prompt Tokens=11518, Completion Tokens=676, Avg Latency=2529.3ms
+--------------------------------------------------------------------
+关键框架影响回合 (Most Influential Framework Turn): 第 7 手 (X I7)
+  - D4 Memory retrieved 1 historical blunder case(s)
+  - Multi-ply verification changed draft E11 -> I7
+  - Dynamic Skills routed: vcf_probe, diagonal_awareness
+  说明: I7 creates an unstoppable open four on the F10-G9-H8-I7 diagonal with open ends at E11 and J6, forcing a win. Verified shortest forced win line: I7, J6, E11. Simulation confirms creates_unstoppable_open_four with no opponent immediate wins or unstoppable replies, and highest score_after_my_move (42532).
+====================================================================

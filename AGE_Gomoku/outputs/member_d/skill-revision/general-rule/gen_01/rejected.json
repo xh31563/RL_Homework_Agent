@@ -1,0 +1,103 @@
+{
+  "generation": 1,
+  "timestamp_utc": "2026-12-12T03:34:21.008980+00:00",
+  "evidence_dir": "source-record:general-rule/gen_01",
+  "baseline_evidence_dir": "source-record:general-rule/baseline",
+  "parent_skill_sha256": "4eb22dc3888e5a87a983acaf8a317b7829b099fada32bcfccb580745efb0e0c8",
+  "score_before": 0.8571,
+  "metrics_before": {
+    "composite_score": 0.8571,
+    "puzzle_accuracy": 0.8571,
+    "puzzle_acceptable_accuracy": 0.8571,
+    "puzzle_exact_hits": 24,
+    "puzzle_total": 28,
+    "failed_count": 4,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 88231,
+      "completion_tokens": 5417,
+      "total_tokens": 93648,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 20425,
+      "completion_tokens": 1190,
+      "total_tokens": 21615,
+      "api_calls": 12
+    }
+  },
+  "score_after": 0.8571,
+  "delta": 0.0,
+  "development_token_usage": {
+    "prompt_tokens": 53452,
+    "completion_tokens": 3318,
+    "total_tokens": 56770,
+    "api_calls": 33
+  },
+  "skill_id": "general_decision",
+  "old_version": "1.0",
+  "proposal_model": "deepseek-flash",
+  "proposal_token_usage": {
+    "prompt_tokens": 5678,
+    "completion_tokens": 192,
+    "total_tokens": 5870,
+    "token_usage_estimated": false
+  },
+  "available_evidence_ids": [
+    "gp4_diagonal_pressure_01",
+    "gp4_diagonal_pressure_02",
+    "gp4_double_three_02",
+    "gp4_tempo_counterplay_01",
+    "gp4_tempo_counterplay_02",
+    "gp4_tempo_counterplay_04"
+  ],
+  "mode": "llm_reflect",
+  "evidence_ids": [
+    "gp4_double_three_02",
+    "gp4_tempo_counterplay_01",
+    "gp4_diagonal_pressure_01"
+  ],
+  "hypothesis": "When a legal move creates a multi-direction fork (two open threes in different directions), prefer it over moves that only create a single open three or a rush four, since fork moves maximize simultaneous threats and are the objective in double_three and tempo_counterplay puzzles.",
+  "new_version": "1.1",
+  "diff_summary": "--- a/general_decision.md\n+++ b/general_decision.md\n@@ -1 +1 @@\n-Compare the available legal moves using the board evidence and choose the move that best serves the current objective.\n+Compare the available legal moves using the board evidence; when a legal move creates a multi-direction fork (open threes in two or more directions), prefer it over moves that create only a single open three or a rush four, then choose the move that best serves the current objective.",
+  "candidate_skill_sha256": "d698e0a7fd086225f5b49c2aa9dc3be12332eaeea229ac3fe6cb494307561af6",
+  "candidate_card_version": "1.1",
+  "metrics_after": {
+    "composite_score": 0.8571,
+    "puzzle_accuracy": 0.8571,
+    "puzzle_acceptable_accuracy": 0.8571,
+    "puzzle_exact_hits": 24,
+    "puzzle_total": 28,
+    "failed_count": 4,
+    "regression_total": 6,
+    "regression_exact_hits": 6,
+    "regression_acceptable_hits": 6,
+    "game_score_rate": null,
+    "game_summary": null,
+    "holdout_token_usage": {
+      "prompt_tokens": 89327,
+      "completion_tokens": 5407,
+      "total_tokens": 94734,
+      "api_calls": 56
+    },
+    "regression_token_usage": {
+      "prompt_tokens": 20734,
+      "completion_tokens": 1255,
+      "total_tokens": 21989,
+      "api_calls": 12
+    }
+  },
+  "holdout_exact_gain": 0,
+  "regression_lost_ids": [],
+  "gate_reasons": [
+    "Holdout exact gain +0 is below 1."
+  ],
+  "paired_puzzles_file": "paired_puzzles.json",
+  "status": "rejected",
+  "failure_analysis": "Holdout exact gain +0 is below 1.",
+  "archive_path": "source-record:general-rule/rejected.json"
+}
