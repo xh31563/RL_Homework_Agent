@@ -8,6 +8,8 @@ reduces LLM 2D spatial/diagonal hallucination by combining:
 """
 from __future__ import annotations
 
+import os
+
 from typing import List, Optional, Set, Tuple
 
 from src.common.board_utils import FastBoard, label, xy
@@ -110,6 +112,80 @@ def _extract_ray_views(
     return "\n".join(blocks)
 
 
+
+def _recent_board(fb: FastBoard) -> str:
+    """A: fixed-width cells, age 1=newest, 3=third newest."""
+    recent = {pt: age for age, pt in enumerate(reversed(fb.moves[-3:]), 1)}
+    rows = ["   " + "".join(f" {chr(65+x)} " for x in range(fb.size))]
+    for y in range(fb.size):
+        cells = []
+        for x in range(fb.size):
+            sym = _SYMBOLS[fb.board[x][y]]
+            age = recent.get((x, y))
+            if age == 1 and sym != ".":
+                cells.append(f"[{sym}]")
+            elif age and sym != ".":
+                cells.append(f"{sym}{age} ")
+            else:
+                cells.append(f" {sym} ")
+        rows.append(f"{y+1:2d} " + "".join(cells))
+    history = ", ".join(
+        f"{age}:{label(pt)}={_SYMBOLS[fb.board[pt[0]][pt[1]]]}"
+        for pt, age in recent.items()
+    ) or "None"
+    return "\n".join(rows) + "\nRecent moves ([X]/[O]=newest; X2/O2=previous; X3/O3=third newest): " + history
+
+
+def _compact_ray_views(fb: FastBoard, threats: ThreatSummary, budget: int = 6) -> str:
+    """A: prioritize both sides' threats; compact rays retain exact coordinates."""
+    if not fb.moves:
+        return _extract_ray_views(fb, threats)
+    tags = {}
+    ordered = []
+    def add(pt, tag):
+        if pt not in tags:
+            tags[pt] = []
+            ordered.append(pt)
+        if tag not in tags[pt]:
+            tags[pt].append(tag)
+    groups = [
+        ("win", threats.my_win_moves, threats.opp_win_moves),
+        ("open4", threats.my_open_fours, threats.opp_open_fours),
+        ("fork", threats.my_fork_points, threats.opp_fork_points),
+        ("rush4", threats.my_rush_fours, threats.opp_rush_fours),
+        ("open3", threats.my_open_threes, threats.opp_open_threes),
+    ]
+    add(fb.moves[-1], "last_move")
+    # Alternate sides within each urgency level before additional
+    # same-side points. All tags are retained even for duplicate anchors.
+    for kind, own, opp in groups:
+        for k in range(max(len(own), len(opp))):
+            for side, moves in (("my", own), ("opp", opp)):
+                if k < len(moves):
+                    add(xy(moves[k]), f"{side}_{kind}")
+    for age, pt in enumerate(reversed(fb.moves[-3:]), 1):
+        add(pt, f"recent{age}")
+    chosen = ordered[:budget]
+    lines = ["Compact rays: start coordinate + 9 cells, offsets -4..+4; "
+             "center=anchor, #=outside, X=black, O=white, .=empty.",
+             "Directions H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1)."]
+    for ax, ay in chosen:
+        lines.append(f"[Anchor {label((ax,ay))} ({','.join(tags[(ax,ay)])})]")
+        for name, dx, dy in (("H",1,0),("V",0,1),("D",1,1),("A",1,-1)):
+            cells = []
+            start = None
+            for k in range(-4, 5):
+                x,y = ax+k*dx,ay+k*dy
+                inside = 0<=x<fb.size and 0<=y<fb.size
+                if inside and start is None:
+                    start = label((x,y))
+                cells.append(_SYMBOLS[fb.board[x][y]] if inside else "#")
+            lines.append(f"  {name} {start}: {''.join(cells)}")
+    omitted = len(ordered)-len(chosen)
+    lines.append(f"Ray anchors shown={len(chosen)}; omitted={omitted}. Consult the separate threat summary for other points.")
+    return "\n".join(lines)
+
+
 def _local_stone_density(fb: FastBoard, pt: Tuple[int, int]) -> int:
     """Count existing stones within Chebyshev distance 1 of `pt`."""
     x, y = pt
@@ -185,6 +261,7 @@ def build_board_context(
     allowed_options: Optional[List[str]] = None,
     radius: int = 2,
     max_focus: int = 20,
+    enhanced_perception: Optional[bool] = None,
 ) -> BoardContext:
     """Build a structured `BoardContext` from a `FastBoard` or `Option2/ChessBoard`.
 
@@ -193,8 +270,11 @@ def build_board_context(
     """
     fb = board if isinstance(board, FastBoard) else FastBoard.from_chessboard(board)
     threats = scan_threats(fb, side=fb.now_playing)
-    board_ascii = fb.to_ascii(highlight_last=True)
-    ray_views = _extract_ray_views(fb, threats)
+    enhanced = (os.getenv("GOMOKU_A_PERCEPTION", "0").strip().lower()
+                in {"1", "true", "yes", "on"}
+                if enhanced_perception is None else bool(enhanced_perception))
+    board_ascii = _recent_board(fb) if enhanced else fb.to_ascii(highlight_last=True)
+    ray_views = _compact_ray_views(fb, threats) if enhanced else _extract_ray_views(fb, threats)
 
     if allowed_options is not None:
         legal_cands: List[str] = []
