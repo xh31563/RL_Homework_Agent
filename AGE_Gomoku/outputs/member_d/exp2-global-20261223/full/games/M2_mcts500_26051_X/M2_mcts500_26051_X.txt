@@ -1,0 +1,231 @@
+====================================================================
+AGE-Gomoku 完整对局日志 (15x15 无禁手五子棋)
+对局编号 (Game ID): M2_mcts500_26051_X
+黑方 (X): M2
+白方 (O): Option1-MCTS-500
+记录时间 (UTC): 2026-12-23T09:57:43.129102+00:00
+====================================================================
+
+第 1 手　黑 H8
+  [Harness] FastPath=opening_center
+  [Rationale] Fast-path opening at board center H8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 2 手　白 G7
+  [Rationale] Selected by Option1-MCTS-500.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 3 手　黑 G8
+  [Harness] Proposed=G8,H7,F7,G6,F8
+  [Rationale] G8 has the highest worst-case 3-ply value (1575 after opponent's best reply F8) and the strongest extended continuation value (2092), while creating a connected central shape with H8 and contesting O's G7 influence. H7 ties on 3-ply but has a weaker extended value (1629); F8 allows a stronger opponent reply (2111) and lower extended value (908); F7 and G6 are clearly inferior.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . . . X X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 4 手　白 F9
+  [Rationale] Selected by Option1-MCTS-500.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . . . X X . . . . . . .
+ 9 . . . . . O . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 5 手　黑 G9
+  [Harness] Proposed=E8,I8,G9,F8,J8
+  [Rationale] G9 has the best worst-case profile: no opponent reply wins or creates unstoppable threats, and its score_delta is strongly positive (+3548) with all sampled replies leaving X ahead (5650-11070). E8 collapses to -147 after F8, while I8/F8/J8 show negative extended-continuation values. G9 also connects centrally and pressures the F9 white stone without conceding the horizontal initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . . . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 6 手　白 E8
+  [Rationale] Selected by Option1-MCTS-500.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 7 手　黑 F10
+  [Harness] Proposed=F10,I8,E11,I7,J6
+  [Rationale] F10 has the best verified 3-ply profile: highest score_after_my_move (6709), strong score_delta (+2762), and no opponent immediate win, unstoppable open-four, or fork in any checked reply. Its worst reply (I7) still leaves a positive followup (E11, 3683), and it creates an open-three while keeping central initiative; I8 and I7 have weaker worst-case continuations, E11 is refuted by F10, and J6 is clearly inferior.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O . . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . X . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 8 手　白 H7
+  [Rationale] Selected by Option1-MCTS-500.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O O . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . X . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 9 手　黑 E11
+  [Harness] Proposed=E11,I7,D12,J6,I8
+  [Rationale] E11 creates an unstoppable open four (two win points), verified forced win in 3 plies with score 100000 regardless of opponent reply; I7 is equivalent but E11 has the higher post-move score and cleanest continuation.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . O O . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . X . . . . . . . . .
+11 . . . . X . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 10 手　白 F7
+  [Rationale] Selected by Option1-MCTS-500.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . O O O . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . X . . . . . . . . .
+11 . . . . X . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 11 手　黑 D12
+  [Harness] FastPath=immediate_win
+  [Rationale] Fast-path: immediate 5-in-a-row win at D12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . O O O . . . . . . .
+ 8 . . . . O . X X . . . . . . .
+ 9 . . . . . O X . . . . . . . .
+10 . . . . . X . . . . . . . . .
+11 . . . . X . . . . . . . . . .
+12 . . . X . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+====================================================================
+终局　黑胜 (Black X Wins) | 总手数: 11
+统计: API Calls=8, Prompt Tokens=42932, Completion Tokens=990, Avg Latency=1948.1ms
+--------------------------------------------------------------------
+关键框架影响回合 (Most Influential Framework Turn): 第 5 手 (X G9)
+  - Multi-ply verification changed draft E8 -> G9
+  说明: G9 has the best worst-case profile: no opponent reply wins or creates unstoppable threats, and its score_delta is strongly positive (+3548) with all sampled replies leaving X ahead (5650-11070). E8 collapses to -147 after F8, while I8/F8/J8 show negative extended-continuation values. G9 also connects centrally and pressures the F9 white stone without conceding the horizontal initiative.
+====================================================================

@@ -1,0 +1,4424 @@
+{
+  "game_id": "M2_mcts200_26051_O",
+  "black_agent": "Option1-MCTS-200",
+  "white_agent": "M2",
+  "winner": -1,
+  "total_moves": 10,
+  "moves": [
+    "H8",
+    "G7",
+    "I8",
+    "H7",
+    "G9",
+    "I7",
+    "G10",
+    "F7",
+    "H9",
+    "E7"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "side": "X",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . . . . . . . . . .\n 8 . . . . . . . X . . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": null,
+      "fast_path": null,
+      "phase": "opening",
+      "heuristic_score": 0.0,
+      "threats_summary": {},
+      "ray_views": "",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "H8",
+      "rationale": "Selected by Option1-MCTS-200.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    },
+    {
+      "turn": 2,
+      "side": "O",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . . X . . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "H8",
+      "fast_path": null,
+      "phase": "opening",
+      "heuristic_score": -14.0,
+      "threats_summary": {
+        "my_win_moves": [],
+        "opp_win_moves": [],
+        "my_open_fours": [],
+        "opp_open_fours": [],
+        "my_rush_fours": [],
+        "opp_rush_fours": [],
+        "my_open_threes": [],
+        "opp_open_threes": [],
+        "my_fork_points": [],
+        "opp_fork_points": [],
+        "phase": "opening",
+        "heuristic_score": -14.0
+      },
+      "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor H8 (last_move,recent1)]\n  H D8: ....X....\n  V H4: ....X....\n  D D4: ....X....\n  A D12: ....X....\nRay anchors shown=1; omitted=0. Consult the separate threat summary for other points.",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [
+        "H9",
+        "G8",
+        "I8",
+        "H7",
+        "G7"
+      ],
+      "simulation_table": {
+        "H9": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -14.0,
+          "score_after_my_move": -1.0,
+          "score_after_opp_reply": -19.0,
+          "score_delta": -5.0,
+          "my_best_followup": "I7",
+          "score_after_followup": -19.0,
+          "notes": "strongest opponent reply: G9; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "G9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "E11",
+                  "score": -1143.0
+                },
+                {
+                  "move": "F10",
+                  "score": -21.0
+                },
+                {
+                  "move": "I7",
+                  "score": -19.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "H10",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G10",
+              "score_after_followup": 2096.0,
+              "checked_followups": [
+                {
+                  "move": "G10",
+                  "score": 2096.0
+                },
+                {
+                  "move": "H11",
+                  "score": -2.0
+                },
+                {
+                  "move": "I10",
+                  "score": 2096.0
+                }
+              ],
+              "bounded_value": 2096.0
+            },
+            {
+              "opponent_reply": "I9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G7",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "F6",
+                  "score": -1141.0
+                },
+                {
+                  "move": "G7",
+                  "score": -19.0
+                },
+                {
+                  "move": "J10",
+                  "score": -21.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I8",
+              "score_after_followup": 2079.0,
+              "checked_followups": [
+                {
+                  "move": "E8",
+                  "score": -1141.0
+                },
+                {
+                  "move": "F8",
+                  "score": -20.0
+                },
+                {
+                  "move": "I8",
+                  "score": 2079.0
+                }
+              ],
+              "bounded_value": 2079.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "G9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "H10",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2096.0,
+                "sampled_followup": "G10"
+              },
+              {
+                "reply": "I9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "G7"
+              },
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2079.0,
+                "sampled_followup": "I8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2290.0,
+                "line": [
+                  "H9",
+                  "G9",
+                  "F10",
+                  "G10"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 2058.0,
+                "line": [
+                  "H9",
+                  "G9",
+                  "F10",
+                  "F9",
+                  "E9"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 2058.0,
+            "line": [
+              "H9",
+              "G9",
+              "F10",
+              "F9",
+              "E9"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "G8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -14.0,
+          "score_after_my_move": -1.0,
+          "score_after_opp_reply": -19.0,
+          "score_delta": -5.0,
+          "my_best_followup": "I9",
+          "score_after_followup": -19.0,
+          "notes": "strongest opponent reply: G7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 2096.0,
+              "checked_followups": [
+                {
+                  "move": "E8",
+                  "score": -2.0
+                },
+                {
+                  "move": "F7",
+                  "score": 2096.0
+                },
+                {
+                  "move": "F9",
+                  "score": 2096.0
+                }
+              ],
+              "bounded_value": 2096.0
+            },
+            {
+              "opponent_reply": "G7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I9",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "E5",
+                  "score": -1143.0
+                },
+                {
+                  "move": "F6",
+                  "score": -21.0
+                },
+                {
+                  "move": "I9",
+                  "score": -19.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "G9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "E11",
+                  "score": -1143.0
+                },
+                {
+                  "move": "F10",
+                  "score": -21.0
+                },
+                {
+                  "move": "I7",
+                  "score": -19.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "H7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H9",
+              "score_after_followup": 2079.0,
+              "checked_followups": [
+                {
+                  "move": "H5",
+                  "score": -1141.0
+                },
+                {
+                  "move": "H6",
+                  "score": -20.0
+                },
+                {
+                  "move": "H9",
+                  "score": 2079.0
+                }
+              ],
+              "bounded_value": 2079.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "F8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2096.0,
+                "sampled_followup": "F7"
+              },
+              {
+                "reply": "G7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "I9"
+              },
+              {
+                "reply": "G9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "H7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2079.0,
+                "sampled_followup": "H9"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2290.0,
+                "line": [
+                  "G8",
+                  "G7",
+                  "F6",
+                  "F7"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -40.0,
+                "line": [
+                  "G8",
+                  "H7",
+                  "H5",
+                  "H9",
+                  "H10"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": -40.0,
+            "line": [
+              "G8",
+              "H7",
+              "H5",
+              "H9",
+              "H10"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "I8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -14.0,
+          "score_after_my_move": -1.0,
+          "score_after_opp_reply": -20.0,
+          "score_delta": -6.0,
+          "my_best_followup": "F8",
+          "score_after_followup": -20.0,
+          "notes": "strongest opponent reply: G8; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G9",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -1141.0
+                },
+                {
+                  "move": "G9",
+                  "score": -19.0
+                },
+                {
+                  "move": "J6",
+                  "score": -21.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "I9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G7",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "F6",
+                  "score": -1141.0
+                },
+                {
+                  "move": "G7",
+                  "score": -19.0
+                },
+                {
+                  "move": "J10",
+                  "score": -21.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "J8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 2096.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 2096.0
+                },
+                {
+                  "move": "J9",
+                  "score": 2096.0
+                },
+                {
+                  "move": "K8",
+                  "score": -2.0
+                }
+              ],
+              "bounded_value": 2096.0
+            },
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": -20.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": -20.0
+                },
+                {
+                  "move": "G7",
+                  "score": -20.0
+                },
+                {
+                  "move": "G9",
+                  "score": -20.0
+                }
+              ],
+              "bounded_value": -20.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "G9"
+              },
+              {
+                "reply": "I9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "G7"
+              },
+              {
+                "reply": "J8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2096.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -20.0,
+                "sampled_followup": "F8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2290.0,
+                "line": [
+                  "I8",
+                  "I7",
+                  "G9",
+                  "H9"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -40.0,
+                "line": [
+                  "I8",
+                  "G8",
+                  "F8",
+                  "F7",
+                  "E6"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": -40.0,
+            "line": [
+              "I8",
+              "G8",
+              "F8",
+              "F7",
+              "E6"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "H7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -14.0,
+          "score_after_my_move": -1.0,
+          "score_after_opp_reply": -19.0,
+          "score_delta": -5.0,
+          "my_best_followup": "I9",
+          "score_after_followup": -19.0,
+          "notes": "strongest opponent reply: G7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "G7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I9",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "E5",
+                  "score": -1143.0
+                },
+                {
+                  "move": "F6",
+                  "score": -21.0
+                },
+                {
+                  "move": "I9",
+                  "score": -19.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "H6",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G6",
+              "score_after_followup": 2096.0,
+              "checked_followups": [
+                {
+                  "move": "G6",
+                  "score": 2096.0
+                },
+                {
+                  "move": "H5",
+                  "score": -2.0
+                },
+                {
+                  "move": "I6",
+                  "score": 2096.0
+                }
+              ],
+              "bounded_value": 2096.0
+            },
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G9",
+              "score_after_followup": -19.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -1141.0
+                },
+                {
+                  "move": "G9",
+                  "score": -19.0
+                },
+                {
+                  "move": "J6",
+                  "score": -21.0
+                }
+              ],
+              "bounded_value": -19.0
+            },
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I8",
+              "score_after_followup": 2079.0,
+              "checked_followups": [
+                {
+                  "move": "E8",
+                  "score": -1141.0
+                },
+                {
+                  "move": "F8",
+                  "score": -20.0
+                },
+                {
+                  "move": "I8",
+                  "score": 2079.0
+                }
+              ],
+              "bounded_value": 2079.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "G7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "I9"
+              },
+              {
+                "reply": "H6",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2096.0,
+                "sampled_followup": "G6"
+              },
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -19.0,
+                "sampled_followup": "G9"
+              },
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2079.0,
+                "sampled_followup": "I8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2290.0,
+                "line": [
+                  "H7",
+                  "G7",
+                  "F6",
+                  "G6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -40.0,
+                "line": [
+                  "H7",
+                  "G8",
+                  "E8",
+                  "I8",
+                  "J8"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": -40.0,
+            "line": [
+              "H7",
+              "G8",
+              "E8",
+              "I8",
+              "J8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "G7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -14.0,
+          "score_after_my_move": -2.0,
+          "score_after_opp_reply": 2077.0,
+          "score_delta": 2091.0,
+          "my_best_followup": "F8",
+          "score_after_followup": 2077.0,
+          "notes": "strongest opponent reply: G8; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": 2077.0,
+              "checked_followups": [
+                {
+                  "move": "E8",
+                  "score": -1142.0
+                },
+                {
+                  "move": "F8",
+                  "score": 2077.0
+                },
+                {
+                  "move": "I8",
+                  "score": -20.0
+                }
+              ],
+              "bounded_value": 2077.0
+            },
+            {
+              "opponent_reply": "H7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H6",
+              "score_after_followup": 2077.0,
+              "checked_followups": [
+                {
+                  "move": "H5",
+                  "score": -1142.0
+                },
+                {
+                  "move": "H6",
+                  "score": 2077.0
+                },
+                {
+                  "move": "H9",
+                  "score": -20.0
+                }
+              ],
+              "bounded_value": 2077.0
+            },
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": 2097.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 2097.0
+                },
+                {
+                  "move": "E7",
+                  "score": -3.0
+                },
+                {
+                  "move": "F6",
+                  "score": 15.0
+                }
+              ],
+              "bounded_value": 2097.0
+            },
+            {
+              "opponent_reply": "G6",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H6",
+              "score_after_followup": 2097.0,
+              "checked_followups": [
+                {
+                  "move": "H6",
+                  "score": 2097.0
+                },
+                {
+                  "move": "F6",
+                  "score": 15.0
+                },
+                {
+                  "move": "G5",
+                  "score": -3.0
+                }
+              ],
+              "bounded_value": 2097.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2077.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "H7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2077.0,
+                "sampled_followup": "H6"
+              },
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2097.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "G6",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2097.0,
+                "sampled_followup": "H6"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -1695.0,
+                "line": [
+                  "G7",
+                  "H7",
+                  "H6",
+                  "F8"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 36.0,
+                "line": [
+                  "G7",
+                  "G6",
+                  "H6",
+                  "F8",
+                  "G8"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 36.0,
+            "line": [
+              "G7",
+              "G6",
+              "H6",
+              "F8",
+              "G8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        }
+      },
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "G7",
+      "rationale": "G7 has the best objective evidence: score_delta +2091, and every checked opponent reply (G8, H7, F7, G6) leaves White with a strong followup scoring ~2077-2097, with no opponent wins, unstoppable threats, or forks. Its extended continuation value (+36) is also the only positive one among the candidates, whereas H9/G8/I8/H7 all show negative worst-case branches around -19 to -40.",
+      "api_calls": 2,
+      "prompt_tokens": 9384,
+      "completion_tokens": 202,
+      "latency_ms": 3195,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [
+        "H9",
+        "G8",
+        "I8"
+      ],
+      "model_selected_move": "G7",
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [
+        "H9",
+        "G8",
+        "I8"
+      ],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {
+        "candidate_limit": 5,
+        "depth": 3,
+        "opponent_reply_limit": 4,
+        "my_followup_limit": 3,
+        "actual_candidates": 5,
+        "extra_node_cap_per_candidate": 112,
+        "requested_total_plies": 12
+      },
+      "tool_records": {}
+    },
+    {
+      "turn": 3,
+      "side": "X",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "G7",
+      "fast_path": null,
+      "phase": "opening",
+      "heuristic_score": 0.0,
+      "threats_summary": {},
+      "ray_views": "",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "I8",
+      "rationale": "Selected by Option1-MCTS-200.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 350,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    },
+    {
+      "turn": 4,
+      "side": "O",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O O . . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "I8",
+      "fast_path": null,
+      "phase": "opening",
+      "heuristic_score": -2273.0,
+      "threats_summary": {
+        "my_win_moves": [],
+        "opp_win_moves": [],
+        "my_open_fours": [],
+        "opp_open_fours": [],
+        "my_rush_fours": [],
+        "opp_rush_fours": [],
+        "my_open_threes": [],
+        "opp_open_threes": [
+          "F8",
+          "G8",
+          "J8",
+          "K8"
+        ],
+        "my_fork_points": [],
+        "opp_fork_points": [],
+        "phase": "opening",
+        "heuristic_score": -2273.0
+      },
+      "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor I8 (last_move,recent1)]\n  H E8: ...XX....\n  V I4: ....X....\n  D E4: ....X....\n  A E12: ....X....\n[Anchor F8 (opp_open3)]\n  H B8: ......XX.\n  V F4: .........\n  D B4: .........\n  A B12: .....O...\n[Anchor G8 (opp_open3)]\n  H C8: .....XX..\n  V G4: ...O.....\n  D C4: .........\n  A C12: .........\n[Anchor J8 (opp_open3)]\n  H F8: ..XX.....\n  V J4: .........\n  D F4: .........\n  A F12: .........\n[Anchor K8 (opp_open3)]\n  H G8: .XX......\n  V K4: .........\n  D G4: .........\n  A G12: .........\n[Anchor G7 (recent2)]\n  H C7: ....O....\n  V G3: ....O....\n  D C3: ....OX...\n  A C11: ....O....\nRay anchors shown=6; omitted=1. Consult the separate threat summary for other points.",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [
+        "F8",
+        "J8",
+        "H7",
+        "G8",
+        "K8"
+      ],
+      "simulation_table": {
+        "F8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E9",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2273.0,
+          "score_after_my_move": 957.0,
+          "score_after_opp_reply": -1.0,
+          "score_delta": 2272.0,
+          "my_best_followup": "J8",
+          "score_after_followup": -1.0,
+          "notes": "strongest opponent reply: E9; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "J8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2236.0,
+              "checked_followups": [
+                {
+                  "move": "K8",
+                  "score": 2058.0
+                },
+                {
+                  "move": "G8",
+                  "score": 2236.0
+                },
+                {
+                  "move": "L8",
+                  "score": 1157.0
+                }
+              ],
+              "bounded_value": 2236.0
+            },
+            {
+              "opponent_reply": "K8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2255.0,
+              "checked_followups": [
+                {
+                  "move": "J8",
+                  "score": 2078.0
+                },
+                {
+                  "move": "G8",
+                  "score": 2255.0
+                },
+                {
+                  "move": "L8",
+                  "score": 1176.0
+                }
+              ],
+              "bounded_value": 2255.0
+            },
+            {
+              "opponent_reply": "D10",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H6",
+              "score_after_followup": 1739.0,
+              "checked_followups": [
+                {
+                  "move": "H6",
+                  "score": 1739.0
+                },
+                {
+                  "move": "I5",
+                  "score": 1719.0
+                },
+                {
+                  "move": "J8",
+                  "score": 1041.0
+                }
+              ],
+              "bounded_value": 1739.0
+            },
+            {
+              "opponent_reply": "E9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J8",
+              "score_after_followup": -1.0,
+              "checked_followups": [
+                {
+                  "move": "J8",
+                  "score": -1.0
+                },
+                {
+                  "move": "K8",
+                  "score": -2.0
+                },
+                {
+                  "move": "E8",
+                  "score": -64.0
+                }
+              ],
+              "bounded_value": -1.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "J8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2236.0,
+                "sampled_followup": "G8"
+              },
+              {
+                "reply": "K8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2255.0,
+                "sampled_followup": "G8"
+              },
+              {
+                "reply": "D10",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 1739.0,
+                "sampled_followup": "H6"
+              },
+              {
+                "reply": "E9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -1.0,
+                "sampled_followup": "J8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2231.0,
+                "line": [
+                  "F8",
+                  "D10",
+                  "H6",
+                  "I5"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 2039.0,
+                "line": [
+                  "F8",
+                  "D10",
+                  "H6",
+                  "I5",
+                  "I7"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 2039.0,
+            "line": [
+              "F8",
+              "D10",
+              "H6",
+              "I5",
+              "I7"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "J8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2273.0,
+          "score_after_my_move": -21.0,
+          "score_after_opp_reply": -737.0,
+          "score_delta": 1536.0,
+          "my_best_followup": "G9",
+          "score_after_followup": -737.0,
+          "notes": "strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H9",
+              "score_after_followup": -37.0,
+              "checked_followups": [
+                {
+                  "move": "G10",
+                  "score": -119.0
+                },
+                {
+                  "move": "H9",
+                  "score": -37.0
+                },
+                {
+                  "move": "K6",
+                  "score": -41.0
+                }
+              ],
+              "bounded_value": -37.0
+            },
+            {
+              "opponent_reply": "J9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H7",
+              "score_after_followup": 2061.0,
+              "checked_followups": [
+                {
+                  "move": "G6",
+                  "score": 939.0
+                },
+                {
+                  "move": "H7",
+                  "score": 2061.0
+                },
+                {
+                  "move": "K10",
+                  "score": -41.0
+                }
+              ],
+              "bounded_value": 2061.0
+            },
+            {
+              "opponent_reply": "K8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "K7",
+              "score_after_followup": 2076.0,
+              "checked_followups": [
+                {
+                  "move": "K7",
+                  "score": 2076.0
+                },
+                {
+                  "move": "K9",
+                  "score": 2076.0
+                },
+                {
+                  "move": "L8",
+                  "score": -22.0
+                }
+              ],
+              "bounded_value": 2076.0
+            },
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G9",
+              "score_after_followup": -737.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -3419.0
+                },
+                {
+                  "move": "G9",
+                  "score": -737.0
+                },
+                {
+                  "move": "I5",
+                  "score": -1859.0
+                }
+              ],
+              "bounded_value": -737.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -37.0,
+                "sampled_followup": "H9"
+              },
+              {
+                "reply": "J9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2061.0,
+                "sampled_followup": "H7"
+              },
+              {
+                "reply": "K8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2076.0,
+                "sampled_followup": "K7"
+              },
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -737.0,
+                "sampled_followup": "G9"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -7426.0,
+                "line": [
+                  "J8",
+                  "I7",
+                  "G9",
+                  "I6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 981.0,
+                "line": [
+                  "J8",
+                  "J7",
+                  "G10",
+                  "K6",
+                  "L5"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 981.0,
+            "line": [
+              "J8",
+              "J7",
+              "G10",
+              "K6",
+              "L5"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "H7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2273.0,
+          "score_after_my_move": -162.0,
+          "score_after_opp_reply": 2217.0,
+          "score_delta": 4490.0,
+          "my_best_followup": "F8",
+          "score_after_followup": 2217.0,
+          "notes": "strongest opponent reply: G8; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 3155.0,
+              "checked_followups": [
+                {
+                  "move": "G8",
+                  "score": 3155.0
+                },
+                {
+                  "move": "E8",
+                  "score": 617.0
+                },
+                {
+                  "move": "J8",
+                  "score": 1178.0
+                }
+              ],
+              "bounded_value": 3155.0
+            },
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": 2217.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 2217.0
+                },
+                {
+                  "move": "J8",
+                  "score": 1159.0
+                },
+                {
+                  "move": "E8",
+                  "score": -17642.0
+                },
+                {
+                  "move": "K8",
+                  "score": -17642.0
+                }
+              ],
+              "bounded_value": 2217.0
+            },
+            {
+              "opponent_reply": "J8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2237.0,
+              "checked_followups": [
+                {
+                  "move": "G8",
+                  "score": 2237.0
+                },
+                {
+                  "move": "K8",
+                  "score": 1159.0
+                },
+                {
+                  "move": "F8",
+                  "score": -16582.0
+                },
+                {
+                  "move": "L8",
+                  "score": -17642.0
+                }
+              ],
+              "bounded_value": 2237.0
+            },
+            {
+              "opponent_reply": "K8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2256.0,
+              "checked_followups": [
+                {
+                  "move": "J8",
+                  "score": 2079.0
+                },
+                {
+                  "move": "G8",
+                  "score": 2256.0
+                },
+                {
+                  "move": "L8",
+                  "score": 617.0
+                }
+              ],
+              "bounded_value": 2256.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 14,
+            "reply_evidence": [
+              {
+                "reply": "F8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 3155.0,
+                "sampled_followup": "G8"
+              },
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2217.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "J8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2237.0,
+                "sampled_followup": "G8"
+              },
+              {
+                "reply": "K8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2256.0,
+                "sampled_followup": "G8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -3363.0,
+                "line": [
+                  "H7",
+                  "G8",
+                  "F8",
+                  "J8"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 3098.0,
+                "line": [
+                  "H7",
+                  "G8",
+                  "F8",
+                  "J8",
+                  "K8"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 3098.0,
+            "line": [
+              "H7",
+              "G8",
+              "F8",
+              "J8",
+              "K8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "G8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G10",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2273.0,
+          "score_after_my_move": 2078.0,
+          "score_after_opp_reply": 1176.0,
+          "score_delta": 3449.0,
+          "my_best_followup": "G6",
+          "score_after_followup": 1176.0,
+          "notes": "strongest opponent reply: G10; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "G5",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G9",
+              "score_after_followup": 2858.0,
+              "checked_followups": [
+                {
+                  "move": "G9",
+                  "score": 2858.0
+                },
+                {
+                  "move": "G10",
+                  "score": 2839.0
+                },
+                {
+                  "move": "G6",
+                  "score": 857.0
+                }
+              ],
+              "bounded_value": 2858.0
+            },
+            {
+              "opponent_reply": "G6",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "H7",
+              "score_after_followup": 3156.0,
+              "checked_followups": [
+                {
+                  "move": "F5",
+                  "score": -4.0
+                },
+                {
+                  "move": "H7",
+                  "score": 3156.0
+                },
+                {
+                  "move": "J9",
+                  "score": -2.0
+                }
+              ],
+              "bounded_value": 3156.0
+            },
+            {
+              "opponent_reply": "G9",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 1540.0,
+              "checked_followups": [
+                {
+                  "move": "E11",
+                  "score": -1144.0
+                },
+                {
+                  "move": "F10",
+                  "score": -22.0
+                },
+                {
+                  "move": "I7",
+                  "score": 1540.0
+                }
+              ],
+              "bounded_value": 1540.0
+            },
+            {
+              "opponent_reply": "G10",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G6",
+              "score_after_followup": 1176.0,
+              "checked_followups": [
+                {
+                  "move": "G5",
+                  "score": 1157.0
+                },
+                {
+                  "move": "G6",
+                  "score": 1176.0
+                },
+                {
+                  "move": "F11",
+                  "score": 1036.0
+                }
+              ],
+              "bounded_value": 1176.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "G5",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2858.0,
+                "sampled_followup": "G9"
+              },
+              {
+                "reply": "G6",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 3156.0,
+                "sampled_followup": "H7"
+              },
+              {
+                "reply": "G9",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 1540.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "G10",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 1176.0,
+                "sampled_followup": "G6"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -2291.0,
+                "line": [
+                  "G8",
+                  "G9",
+                  "F10",
+                  "F9"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 2060.0,
+                "line": [
+                  "G8",
+                  "G9",
+                  "F10",
+                  "G10",
+                  "H9"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 2060.0,
+            "line": [
+              "G8",
+              "G9",
+              "F10",
+              "G10",
+              "H9"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "K8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "G8",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -2273.0,
+          "score_after_my_move": -1142.0,
+          "score_after_opp_reply": 2057.0,
+          "score_delta": 4330.0,
+          "my_best_followup": "F8",
+          "score_after_followup": 2057.0,
+          "notes": "strongest opponent reply: G8; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2077.0,
+              "checked_followups": [
+                {
+                  "move": "G8",
+                  "score": 2077.0
+                },
+                {
+                  "move": "E8",
+                  "score": -923.0
+                },
+                {
+                  "move": "J8",
+                  "score": -904.0
+                }
+              ],
+              "bounded_value": 2077.0
+            },
+            {
+              "opponent_reply": "G8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": 2057.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 2057.0
+                },
+                {
+                  "move": "E8",
+                  "score": -942.0
+                },
+                {
+                  "move": "J8",
+                  "score": -923.0
+                }
+              ],
+              "bounded_value": 2057.0
+            },
+            {
+              "opponent_reply": "J8",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 2197.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 2058.0
+                },
+                {
+                  "move": "G8",
+                  "score": 2059.0
+                },
+                {
+                  "move": "J7",
+                  "score": 2197.0
+                }
+              ],
+              "bounded_value": 2197.0
+            },
+            {
+              "opponent_reply": "K7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "G8",
+              "score_after_followup": 2079.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 2078.0
+                },
+                {
+                  "move": "G8",
+                  "score": 2079.0
+                },
+                {
+                  "move": "J7",
+                  "score": 957.0
+                }
+              ],
+              "bounded_value": 2079.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 12,
+            "reply_evidence": [
+              {
+                "reply": "F8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2077.0,
+                "sampled_followup": "G8"
+              },
+              {
+                "reply": "G8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2057.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "J8",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2197.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "K7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2079.0,
+                "sampled_followup": "G8"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -1694.0,
+                "line": [
+                  "K8",
+                  "F8",
+                  "G8",
+                  "G6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 2076.0,
+                "line": [
+                  "K8",
+                  "G8",
+                  "F8",
+                  "E9",
+                  "F9"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": 2076.0,
+            "line": [
+              "K8",
+              "G8",
+              "F8",
+              "E9",
+              "F9"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        }
+      },
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "H7",
+      "rationale": "H7 is the strongest reviewed candidate: it has the highest score_delta (4490) and best worst-case continuation (score_after_opp_reply 2217, extended value 3098), while no opponent reply creates an immediate win, unstoppable open four, or fork. It also supports White's G7 stone and lets White answer Black's G8/F8/J8/K8 extensions with the opposite block, whereas F8 and J8 allow stronger Black counters (E9/I7) and G8/K8 score lower.",
+      "api_calls": 2,
+      "prompt_tokens": 11034,
+      "completion_tokens": 239,
+      "latency_ms": 3439,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [
+        "F8",
+        "J8",
+        "H7"
+      ],
+      "model_selected_move": "H7",
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [
+        "F8",
+        "J8",
+        "H7"
+      ],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {
+        "candidate_limit": 5,
+        "depth": 3,
+        "opponent_reply_limit": 4,
+        "my_followup_limit": 3,
+        "actual_candidates": 5,
+        "extra_node_cap_per_candidate": 112,
+        "requested_total_plies": 12
+      },
+      "tool_records": {}
+    },
+    {
+      "turn": 5,
+      "side": "X",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O O . . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "H7",
+      "fast_path": null,
+      "phase": "midgame",
+      "heuristic_score": 0.0,
+      "threats_summary": {},
+      "ray_views": "",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "G9",
+      "rationale": "Selected by Option1-MCTS-200.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 309,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    },
+    {
+      "turn": 6,
+      "side": "O",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O O O . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "G9",
+      "fast_path": null,
+      "phase": "opening",
+      "heuristic_score": -1312.0,
+      "threats_summary": {
+        "my_win_moves": [],
+        "opp_win_moves": [],
+        "my_open_fours": [],
+        "opp_open_fours": [],
+        "my_rush_fours": [],
+        "opp_rush_fours": [],
+        "my_open_threes": [
+          "E7",
+          "F7",
+          "I7",
+          "J7"
+        ],
+        "opp_open_threes": [
+          "E11",
+          "F8",
+          "F10",
+          "G8",
+          "I7",
+          "J6",
+          "J8",
+          "K8"
+        ],
+        "my_fork_points": [],
+        "opp_fork_points": [],
+        "phase": "opening",
+        "heuristic_score": -1312.0
+      },
+      "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor G9 (last_move,recent1)]\n  H C9: ....X....\n  V G5: ..O.X....\n  D C5: ....X....\n  A C13: ....XX...\n[Anchor E7 (my_open3)]\n  H A7: ......OO.\n  V E3: .........\n  D A3: ......X..\n  A A11: .........\n[Anchor E11 (opp_open3)]\n  H A11: .........\n  V E7: .........\n  D A7: .........\n  A A15: ......XX.\n[Anchor F7 (my_open3)]\n  H B7: .....OO..\n  V F3: .........\n  D B3: .........\n  A B11: .........\n[Anchor F8 (opp_open3)]\n  H B8: ......XX.\n  V F4: .........\n  D B4: .....X...\n  A B12: .....O...\n[Anchor I7 (my_open3,opp_open3)]\n  H E7: ..OO.....\n  V I3: .....X...\n  D E3: .........\n  A E11: ..XX.....\nRay anchors shown=6; omitted=8. Consult the separate threat summary for other points.",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [
+        "I7",
+        "F8",
+        "J7",
+        "E7",
+        "F7"
+      ],
+      "simulation_table": {
+        "I7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1312.0,
+          "score_after_my_move": 5598.0,
+          "score_after_opp_reply": 2558.0,
+          "score_delta": 3870.0,
+          "my_best_followup": "F7",
+          "score_after_followup": 2558.0,
+          "notes": "creates open-3 threat; strongest opponent reply: J7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 3696.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 3696.0
+                },
+                {
+                  "move": "K7",
+                  "score": 3677.0
+                },
+                {
+                  "move": "F8",
+                  "score": 1817.0
+                }
+              ],
+              "bounded_value": 3696.0
+            },
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 2558.0,
+              "checked_followups": [
+                {
+                  "move": "E7",
+                  "score": 2539.0
+                },
+                {
+                  "move": "F7",
+                  "score": 2558.0
+                },
+                {
+                  "move": "F8",
+                  "score": -441.0
+                }
+              ],
+              "bounded_value": 2558.0
+            },
+            {
+              "opponent_reply": "E7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 37577.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 37577.0
+                },
+                {
+                  "move": "F8",
+                  "score": 3818.0
+                },
+                {
+                  "move": "F7",
+                  "score": -1923.0
+                },
+                {
+                  "move": "K7",
+                  "score": -1522.0
+                }
+              ],
+              "bounded_value": 37577.0
+            },
+            {
+              "opponent_reply": "K7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 43197.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 43197.0
+                },
+                {
+                  "move": "E7",
+                  "score": 4098.0
+                },
+                {
+                  "move": "J7",
+                  "score": 3697.0
+                }
+              ],
+              "bounded_value": 43197.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 13,
+            "reply_evidence": [
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 3696.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2558.0,
+                "sampled_followup": "F7"
+              },
+              {
+                "reply": "E7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 37577.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "K7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 43197.0,
+                "sampled_followup": "F7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -3392.0,
+                "line": [
+                  "I7",
+                  "J7",
+                  "E7",
+                  "F7"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -143.0,
+                "line": [
+                  "I7",
+                  "J7",
+                  "E7",
+                  "F7",
+                  "G8"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -9110.0,
+                "line": [
+                  "I7",
+                  "J7",
+                  "E7",
+                  "F7",
+                  "G8",
+                  "H9"
+                ]
+              }
+            ],
+            "completed_total_plies": 6,
+            "max_visited_ply": 7,
+            "budget_exhausted": true,
+            "value": -9110.0,
+            "line": [
+              "I7",
+              "J7",
+              "E7",
+              "F7",
+              "G8",
+              "H9"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "F8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1312.0,
+          "score_after_my_move": -242.0,
+          "score_after_opp_reply": -1180.0,
+          "score_delta": 132.0,
+          "my_best_followup": "F10",
+          "score_after_followup": -1180.0,
+          "notes": "strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "E11",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 7920.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": 4400.0
+                },
+                {
+                  "move": "D12",
+                  "score": 536.0
+                },
+                {
+                  "move": "I7",
+                  "score": 7920.0
+                }
+              ],
+              "bounded_value": 7920.0
+            },
+            {
+              "opponent_reply": "F10",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 7900.0,
+              "checked_followups": [
+                {
+                  "move": "E11",
+                  "score": 1078.0
+                },
+                {
+                  "move": "I7",
+                  "score": 7900.0
+                },
+                {
+                  "move": "D12",
+                  "score": -17724.0
+                },
+                {
+                  "move": "J6",
+                  "score": -17720.0
+                }
+              ],
+              "bounded_value": 7900.0
+            },
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F10",
+              "score_after_followup": -1180.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -1180.0
+                },
+                {
+                  "move": "J6",
+                  "score": -2220.0
+                },
+                {
+                  "move": "E11",
+                  "score": -21022.0
+                },
+                {
+                  "move": "K5",
+                  "score": -21022.0
+                }
+              ],
+              "bounded_value": -1180.0
+            },
+            {
+              "opponent_reply": "J6",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 8818.0,
+              "checked_followups": [
+                {
+                  "move": "I7",
+                  "score": 8818.0
+                },
+                {
+                  "move": "F10",
+                  "score": 3498.0
+                },
+                {
+                  "move": "K5",
+                  "score": 536.0
+                }
+              ],
+              "bounded_value": 8818.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 14,
+            "reply_evidence": [
+              {
+                "reply": "E11",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 7920.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "F10",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 7900.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -1180.0,
+                "sampled_followup": "F10"
+              },
+              {
+                "reply": "J6",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 8818.0,
+                "sampled_followup": "I7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -6758.0,
+                "line": [
+                  "F8",
+                  "I7",
+                  "F10",
+                  "J6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -300.0,
+                "line": [
+                  "F8",
+                  "I7",
+                  "F10",
+                  "J6",
+                  "K5"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": -300.0,
+            "line": [
+              "F8",
+              "I7",
+              "F10",
+              "J6",
+              "K5"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1312.0,
+          "score_after_my_move": -21.0,
+          "score_after_opp_reply": -2221.0,
+          "score_delta": -909.0,
+          "my_best_followup": "J6",
+          "score_after_followup": -2221.0,
+          "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J6",
+              "score_after_followup": -2221.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -4319.0
+                },
+                {
+                  "move": "J6",
+                  "score": -2221.0
+                },
+                {
+                  "move": "E11",
+                  "score": -23121.0
+                },
+                {
+                  "move": "K5",
+                  "score": -23121.0
+                }
+              ],
+              "bounded_value": -2221.0
+            },
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 3696.0,
+              "checked_followups": [
+                {
+                  "move": "I7",
+                  "score": 3696.0
+                },
+                {
+                  "move": "K7",
+                  "score": 3076.0
+                },
+                {
+                  "move": "E11",
+                  "score": -2544.0
+                }
+              ],
+              "bounded_value": 3696.0
+            },
+            {
+              "opponent_reply": "K7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 4558.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 4558.0
+                },
+                {
+                  "move": "I7",
+                  "score": 3697.0
+                },
+                {
+                  "move": "E7",
+                  "score": -541.0
+                }
+              ],
+              "bounded_value": 4558.0
+            },
+            {
+              "opponent_reply": "E11",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 42719.0,
+              "checked_followups": [
+                {
+                  "move": "I7",
+                  "score": 42719.0
+                },
+                {
+                  "move": "F10",
+                  "score": 1101.0
+                },
+                {
+                  "move": "F7",
+                  "score": 3440.0
+                },
+                {
+                  "move": "K7",
+                  "score": 2479.0
+                },
+                {
+                  "move": "D12",
+                  "score": -363.0
+                }
+              ],
+              "bounded_value": 42719.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 15,
+            "reply_evidence": [
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -2221.0,
+                "sampled_followup": "J6"
+              },
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 3696.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "K7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 4558.0,
+                "sampled_followup": "F7"
+              },
+              {
+                "reply": "E11",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 42719.0,
+                "sampled_followup": "I7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -7799.0,
+                "line": [
+                  "J7",
+                  "I7",
+                  "J6",
+                  "F10"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -1341.0,
+                "line": [
+                  "J7",
+                  "I7",
+                  "J6",
+                  "F10",
+                  "E11"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -9170.0,
+                "line": [
+                  "J7",
+                  "I7",
+                  "J6",
+                  "F10",
+                  "E11",
+                  "G8"
+                ]
+              }
+            ],
+            "completed_total_plies": 6,
+            "max_visited_ply": 7,
+            "budget_exhausted": true,
+            "value": -9170.0,
+            "line": [
+              "J7",
+              "I7",
+              "J6",
+              "F10",
+              "E11",
+              "G8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "E7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1312.0,
+          "score_after_my_move": -22.0,
+          "score_after_opp_reply": -1265.0,
+          "score_delta": 47.0,
+          "my_best_followup": "F8",
+          "score_after_followup": -1265.0,
+          "notes": "creates open-3 threat; strongest opponent reply: F7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": -1265.0,
+              "checked_followups": [
+                {
+                  "move": "E11",
+                  "score": -3385.0
+                },
+                {
+                  "move": "F8",
+                  "score": -1265.0
+                },
+                {
+                  "move": "F10",
+                  "score": -2263.0
+                }
+              ],
+              "bounded_value": -1265.0
+            },
+            {
+              "opponent_reply": "D7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 5679.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 2576.0
+                },
+                {
+                  "move": "I7",
+                  "score": 5679.0
+                },
+                {
+                  "move": "J7",
+                  "score": -540.0
+                }
+              ],
+              "bounded_value": 5679.0
+            },
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "D7",
+              "score_after_followup": -263.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -3480.0
+                },
+                {
+                  "move": "J6",
+                  "score": -3480.0
+                },
+                {
+                  "move": "D7",
+                  "score": -263.0
+                },
+                {
+                  "move": "F7",
+                  "score": -763.0
+                },
+                {
+                  "move": "E11",
+                  "score": -22282.0
+                },
+                {
+                  "move": "K5",
+                  "score": -22282.0
+                }
+              ],
+              "bounded_value": -263.0
+            },
+            {
+              "opponent_reply": "E11",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 40957.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 40957.0
+                },
+                {
+                  "move": "F10",
+                  "score": 1100.0
+                },
+                {
+                  "move": "D7",
+                  "score": 2477.0
+                },
+                {
+                  "move": "I7",
+                  "score": 5200.0
+                },
+                {
+                  "move": "D12",
+                  "score": -364.0
+                }
+              ],
+              "bounded_value": 40957.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 17,
+            "reply_evidence": [
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -1265.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "D7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 5679.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -263.0,
+                "sampled_followup": "D7"
+              },
+              {
+                "reply": "E11",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 40957.0,
+                "sampled_followup": "F7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -9058.0,
+                "line": [
+                  "E7",
+                  "I7",
+                  "F10",
+                  "J6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -2600.0,
+                "line": [
+                  "E7",
+                  "I7",
+                  "F10",
+                  "J6",
+                  "K5"
+                ]
+              }
+            ],
+            "completed_total_plies": 5,
+            "max_visited_ply": 6,
+            "budget_exhausted": true,
+            "value": -2600.0,
+            "line": [
+              "E7",
+              "I7",
+              "F10",
+              "J6",
+              "K5"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "F7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": true,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "I7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": -1312.0,
+          "score_after_my_move": 4477.0,
+          "score_after_opp_reply": -763.0,
+          "score_delta": 549.0,
+          "my_best_followup": "E7",
+          "score_after_followup": -763.0,
+          "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "E7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F8",
+              "score_after_followup": 635.0,
+              "checked_followups": [
+                {
+                  "move": "F8",
+                  "score": 635.0
+                },
+                {
+                  "move": "I7",
+                  "score": -1923.0
+                },
+                {
+                  "move": "J7",
+                  "score": -1942.0
+                }
+              ],
+              "bounded_value": 635.0
+            },
+            {
+              "opponent_reply": "I7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "E7",
+              "score_after_followup": -763.0,
+              "checked_followups": [
+                {
+                  "move": "F10",
+                  "score": -2421.0
+                },
+                {
+                  "move": "J6",
+                  "score": -3461.0
+                },
+                {
+                  "move": "D7",
+                  "score": -782.0
+                },
+                {
+                  "move": "E7",
+                  "score": -763.0
+                },
+                {
+                  "move": "E11",
+                  "score": -22263.0
+                },
+                {
+                  "move": "K5",
+                  "score": -22263.0
+                }
+              ],
+              "bounded_value": -763.0
+            },
+            {
+              "opponent_reply": "D7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "I7",
+              "score_after_followup": 43198.0,
+              "checked_followups": [
+                {
+                  "move": "I7",
+                  "score": 43198.0
+                },
+                {
+                  "move": "E7",
+                  "score": 2576.0
+                },
+                {
+                  "move": "J7",
+                  "score": 2979.0
+                }
+              ],
+              "bounded_value": 43198.0
+            },
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "E7",
+              "score_after_followup": 42056.0,
+              "checked_followups": [
+                {
+                  "move": "E7",
+                  "score": 42056.0
+                },
+                {
+                  "move": "D7",
+                  "score": 2957.0
+                },
+                {
+                  "move": "I7",
+                  "score": 2558.0
+                }
+              ],
+              "bounded_value": 42056.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 15,
+            "reply_evidence": [
+              {
+                "reply": "E7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 635.0,
+                "sampled_followup": "F8"
+              },
+              {
+                "reply": "I7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": -763.0,
+                "sampled_followup": "E7"
+              },
+              {
+                "reply": "D7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 43198.0,
+                "sampled_followup": "I7"
+              },
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 42056.0,
+                "sampled_followup": "E7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -7999.0,
+                "line": [
+                  "F7",
+                  "I7",
+                  "F10",
+                  "J6"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -1541.0,
+                "line": [
+                  "F7",
+                  "I7",
+                  "F10",
+                  "J6",
+                  "K5"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -5201.0,
+                "line": [
+                  "F7",
+                  "E7",
+                  "F8",
+                  "I7",
+                  "F10",
+                  "J6"
+                ]
+              }
+            ],
+            "completed_total_plies": 6,
+            "max_visited_ply": 7,
+            "budget_exhausted": true,
+            "value": -5201.0,
+            "line": [
+              "F7",
+              "E7",
+              "F8",
+              "I7",
+              "F10",
+              "J6"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        }
+      },
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "I7",
+      "rationale": "I7 has the highest score_delta (+3870) and score_after_my_move (+5598), creating an open-three while blocking Black's key diagonal/central shape. No opponent reply wins or creates an unstoppable threat; even the strongest reply J7 leaves White positive at +2558 with F7 follow-up. F7 is second (+549 delta) but weaker after I7, while F8/J7/E7 have lower or negative deltas.",
+      "api_calls": 2,
+      "prompt_tokens": 11615,
+      "completion_tokens": 215,
+      "latency_ms": 3377,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [
+        "I7",
+        "F8",
+        "J7"
+      ],
+      "model_selected_move": "I7",
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [
+        "I7",
+        "F8",
+        "J7"
+      ],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {
+        "candidate_limit": 5,
+        "depth": 3,
+        "opponent_reply_limit": 4,
+        "my_followup_limit": 3,
+        "actual_candidates": 5,
+        "extra_node_cap_per_candidate": 112,
+        "requested_total_plies": 12
+      },
+      "tool_records": {}
+    },
+    {
+      "turn": 7,
+      "side": "X",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O O O . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X . . . . . . . .\n10 . . . . . . X . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "I7",
+      "fast_path": null,
+      "phase": "midgame",
+      "heuristic_score": 0.0,
+      "threats_summary": {},
+      "ray_views": "",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "G10",
+      "rationale": "Selected by Option1-MCTS-200.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 281,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    },
+    {
+      "turn": 8,
+      "side": "O",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . O O O O . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X . . . . . . . .\n10 . . . . . . X . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "G10",
+      "fast_path": null,
+      "phase": "attack",
+      "heuristic_score": 17049.0,
+      "threats_summary": {
+        "my_win_moves": [],
+        "opp_win_moves": [],
+        "my_open_fours": [
+          "F7",
+          "J7"
+        ],
+        "opp_open_fours": [],
+        "my_rush_fours": [
+          "E7",
+          "K7"
+        ],
+        "opp_rush_fours": [],
+        "my_open_threes": [],
+        "opp_open_threes": [
+          "F8",
+          "F11",
+          "G8",
+          "G11",
+          "G12",
+          "H9",
+          "J7",
+          "J8",
+          "K8"
+        ],
+        "my_fork_points": [],
+        "opp_fork_points": [],
+        "phase": "attack",
+        "heuristic_score": 17049.0
+      },
+      "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor G10 (last_move,recent1)]\n  H C10: ....X....\n  V G6: .O.XX....\n  D C6: ....X....\n  A C14: ....X.X..\n[Anchor F7 (my_open4)]\n  H B7: .....OOO.\n  V F3: .........\n  D B3: .........\n  A B11: .........\n[Anchor J7 (my_open4,opp_open3)]\n  H F7: .OOO.....\n  V J3: .........\n  D F3: .........\n  A F11: .X.X.....\n[Anchor E7 (my_rush4)]\n  H A7: ......OOO\n  V E3: .........\n  D A3: ......X..\n  A A11: .........\n[Anchor K7 (my_rush4)]\n  H G7: OOO......\n  V K3: .........\n  D G3: .........\n  A G11: .........\n[Anchor F8 (opp_open3)]\n  H B8: ......XX.\n  V F4: .........\n  D B4: .....X...\n  A B12: .....O...\nRay anchors shown=6; omitted=9. Consult the separate threat summary for other points.",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [
+        "F7",
+        "J7",
+        "F8",
+        "E7",
+        "K7"
+      ],
+      "simulation_table": {
+        "F7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": true,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "E7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 17049.0,
+          "score_after_my_move": 42478.0,
+          "score_after_opp_reply": 100000.0,
+          "score_delta": 82951.0,
+          "my_best_followup": "J7",
+          "score_after_followup": 100000.0,
+          "notes": "creates unstoppable open-4 (2+ win points); strongest opponent reply: E7; checked 2 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "E7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 100000.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 100000.0
+                }
+              ],
+              "bounded_value": 100000.0
+            },
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "E7",
+              "score_after_followup": 100000.0,
+              "checked_followups": [
+                {
+                  "move": "E7",
+                  "score": 100000.0
+                }
+              ],
+              "bounded_value": 100000.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 2,
+            "followup_nodes": 2,
+            "reply_evidence": [
+              {
+                "reply": "E7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [
+                  "J7"
+                ],
+                "opp_next_win_points": [],
+                "sampled_value": 100000.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [
+                  "E7"
+                ],
+                "opp_next_win_points": [],
+                "sampled_value": 100000.0,
+                "sampled_followup": "E7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": true,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 5,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": 100000.0,
+                "line": [
+                  "F7",
+                  "E7",
+                  "J7"
+                ]
+              }
+            ],
+            "completed_total_plies": 4,
+            "max_visited_ply": 3,
+            "budget_exhausted": false,
+            "value": 100000.0,
+            "line": [
+              "F7",
+              "E7",
+              "J7"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "J7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": true,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 17049.0,
+          "score_after_my_move": 42478.0,
+          "score_after_opp_reply": 100000.0,
+          "score_delta": 82951.0,
+          "my_best_followup": "K7",
+          "score_after_followup": 100000.0,
+          "notes": "creates unstoppable open-4 (2+ win points); strongest opponent reply: F7; checked 2 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "K7",
+              "score_after_followup": 100000.0,
+              "checked_followups": [
+                {
+                  "move": "K7",
+                  "score": 100000.0
+                }
+              ],
+              "bounded_value": 100000.0
+            },
+            {
+              "opponent_reply": "K7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 100000.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 100000.0
+                }
+              ],
+              "bounded_value": 100000.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 2,
+            "followup_nodes": 2,
+            "reply_evidence": [
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [
+                  "K7"
+                ],
+                "opp_next_win_points": [],
+                "sampled_value": 100000.0,
+                "sampled_followup": "K7"
+              },
+              {
+                "reply": "K7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [
+                  "F7"
+                ],
+                "opp_next_win_points": [],
+                "sampled_value": 100000.0,
+                "sampled_followup": "F7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": true,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 5,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": 100000.0,
+                "line": [
+                  "J7",
+                  "F7",
+                  "K7"
+                ]
+              }
+            ],
+            "completed_total_plies": 4,
+            "max_visited_ply": 3,
+            "budget_exhausted": false,
+            "value": 100000.0,
+            "line": [
+              "J7",
+              "F7",
+              "K7"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "F8": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": false,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 17049.0,
+          "score_after_my_move": 6559.0,
+          "score_after_opp_reply": 4157.0,
+          "score_delta": -12892.0,
+          "my_best_followup": "F7",
+          "score_after_followup": 4157.0,
+          "notes": "strongest opponent reply: J7; checked 4 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 5777.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 5777.0
+                },
+                {
+                  "move": "K7",
+                  "score": 4638.0
+                },
+                {
+                  "move": "D10",
+                  "score": 836.0
+                }
+              ],
+              "bounded_value": 5777.0
+            },
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 4157.0,
+              "checked_followups": [
+                {
+                  "move": "H9",
+                  "score": 663.0
+                },
+                {
+                  "move": "E7",
+                  "score": 3098.0
+                },
+                {
+                  "move": "F7",
+                  "score": 4157.0
+                },
+                {
+                  "move": "F11",
+                  "score": 239.0
+                },
+                {
+                  "move": "K6",
+                  "score": -241.0
+                }
+              ],
+              "bounded_value": 4157.0
+            },
+            {
+              "opponent_reply": "E7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 45278.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 45278.0
+                },
+                {
+                  "move": "F7",
+                  "score": 5716.0
+                },
+                {
+                  "move": "K7",
+                  "score": 5059.0
+                }
+              ],
+              "bounded_value": 45278.0
+            },
+            {
+              "opponent_reply": "K7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 45216.0,
+              "checked_followups": [
+                {
+                  "move": "F7",
+                  "score": 45216.0
+                },
+                {
+                  "move": "E7",
+                  "score": 5077.0
+                },
+                {
+                  "move": "J7",
+                  "score": 5778.0
+                }
+              ],
+              "bounded_value": 45216.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 4,
+            "followup_nodes": 14,
+            "reply_evidence": [
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 5777.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 4157.0,
+                "sampled_followup": "F7"
+              },
+              {
+                "reply": "E7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 45278.0,
+                "sampled_followup": "J7"
+              },
+              {
+                "reply": "K7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 45216.0,
+                "sampled_followup": "F7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -188.0,
+                "line": [
+                  "F8",
+                  "J7",
+                  "H9",
+                  "F7"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 5600.0,
+                "line": [
+                  "F8",
+                  "J7",
+                  "H9",
+                  "F7",
+                  "E9"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -2186.0,
+                "line": [
+                  "F8",
+                  "F7",
+                  "K7",
+                  "J7",
+                  "H9",
+                  "G11"
+                ]
+              }
+            ],
+            "completed_total_plies": 6,
+            "max_visited_ply": 7,
+            "budget_exhausted": true,
+            "value": -2186.0,
+            "line": [
+              "F8",
+              "F7",
+              "K7",
+              "J7",
+              "H9",
+              "G11"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "E7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "F7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 17049.0,
+          "score_after_my_move": 4959.0,
+          "score_after_opp_reply": 2557.0,
+          "score_delta": -14492.0,
+          "my_best_followup": "J7",
+          "score_after_followup": 2557.0,
+          "notes": "creates forcing rush-4; strongest opponent reply: F7; checked 1 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "F7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "J7",
+              "score_after_followup": 2557.0,
+              "checked_followups": [
+                {
+                  "move": "J7",
+                  "score": 2557.0
+                },
+                {
+                  "move": "K7",
+                  "score": 2538.0
+                },
+                {
+                  "move": "F8",
+                  "score": -424.0
+                }
+              ],
+              "bounded_value": 2557.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 1,
+            "followup_nodes": 3,
+            "reply_evidence": [
+              {
+                "reply": "F7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 2557.0,
+                "sampled_followup": "J7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -3373.0,
+                "line": [
+                  "E7",
+                  "F7",
+                  "J7",
+                  "K7"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": 2116.0,
+                "line": [
+                  "E7",
+                  "F7",
+                  "J7",
+                  "K7",
+                  "G8"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -2133.0,
+                "line": [
+                  "E7",
+                  "F7",
+                  "J7",
+                  "K7",
+                  "F8",
+                  "G11"
+                ]
+              },
+              {
+                "total_plies": 7,
+                "value": 2294.0,
+                "line": [
+                  "E7",
+                  "F7",
+                  "J7",
+                  "K7",
+                  "F8",
+                  "G11",
+                  "G8"
+                ]
+              },
+              {
+                "total_plies": 8,
+                "value": -3273.0,
+                "line": [
+                  "E7",
+                  "F7",
+                  "J7",
+                  "K7",
+                  "F8",
+                  "G11",
+                  "G12",
+                  "K8"
+                ]
+              }
+            ],
+            "completed_total_plies": 8,
+            "max_visited_ply": 9,
+            "budget_exhausted": true,
+            "value": -3273.0,
+            "line": [
+              "E7",
+              "F7",
+              "J7",
+              "K7",
+              "F8",
+              "G11",
+              "G12",
+              "K8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        },
+        "K7": {
+          "legal": true,
+          "immediate_win": false,
+          "creates_unstoppable_open_four": false,
+          "creates_rush_four": true,
+          "creates_open_three": false,
+          "creates_fork": false,
+          "opp_immediate_wins": [],
+          "opp_open_four_threats": [],
+          "opp_best_reply": "J7",
+          "opp_reply_wins": false,
+          "opp_reply_creates_unstoppable": false,
+          "opp_reply_creates_fork": false,
+          "score_before": 17049.0,
+          "score_after_my_move": 4959.0,
+          "score_after_opp_reply": 439.0,
+          "score_delta": -16610.0,
+          "my_best_followup": "F7",
+          "score_after_followup": 439.0,
+          "notes": "creates forcing rush-4; strongest opponent reply: J7; checked 1 opponent replies (bounded search, not exhaustive).",
+          "reply_branches": [
+            {
+              "opponent_reply": "J7",
+              "opponent_wins": false,
+              "opponent_unstoppable": false,
+              "my_best_followup": "F7",
+              "score_after_followup": 439.0,
+              "checked_followups": [
+                {
+                  "move": "H9",
+                  "score": -2557.0
+                },
+                {
+                  "move": "E7",
+                  "score": 420.0
+                },
+                {
+                  "move": "F7",
+                  "score": 439.0
+                },
+                {
+                  "move": "F11",
+                  "score": -3461.0
+                },
+                {
+                  "move": "K6",
+                  "score": -1363.0
+                }
+              ],
+              "bounded_value": 439.0
+            }
+          ],
+          "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof",
+          "a_lookahead": {
+            "depth": 3,
+            "reply_nodes": 1,
+            "followup_nodes": 5,
+            "reply_evidence": [
+              {
+                "reply": "J7",
+                "wins_now": false,
+                "creates_double_win": false,
+                "my_next_win_points": [],
+                "opp_next_win_points": [],
+                "sampled_value": 439.0,
+                "sampled_followup": "F7"
+              }
+            ],
+            "dangerous_replies": [],
+            "forced_win_in_3": false,
+            "search_scope": "bounded tactical sample; not exhaustive"
+          },
+          "extended_continuation": {
+            "requested_total_plies": 12,
+            "extra_node_cap": 112,
+            "extra_nodes_used": 112,
+            "completed_iterations": [
+              {
+                "total_plies": 4,
+                "value": -6007.0,
+                "line": [
+                  "K7",
+                  "J7",
+                  "H9",
+                  "E7"
+                ]
+              },
+              {
+                "total_plies": 5,
+                "value": -177.0,
+                "line": [
+                  "K7",
+                  "J7",
+                  "H9",
+                  "E7",
+                  "F8"
+                ]
+              },
+              {
+                "total_plies": 6,
+                "value": -2186.0,
+                "line": [
+                  "K7",
+                  "J7",
+                  "H9",
+                  "F7",
+                  "F8",
+                  "G11"
+                ]
+              },
+              {
+                "total_plies": 7,
+                "value": 2259.0,
+                "line": [
+                  "K7",
+                  "J7",
+                  "H9",
+                  "F7",
+                  "F8",
+                  "G11",
+                  "G8"
+                ]
+              }
+            ],
+            "completed_total_plies": 7,
+            "max_visited_ply": 8,
+            "budget_exhausted": true,
+            "value": 2259.0,
+            "line": [
+              "K7",
+              "J7",
+              "H9",
+              "F7",
+              "F8",
+              "G11",
+              "G8"
+            ],
+            "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"
+          }
+        }
+      },
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "F7",
+      "rationale": "F7 creates an unstoppable open four (O at E7/F7/G7/H7 with both ends open), forcing a win in 3 plies regardless of Black's reply; simulation confirms forced_win_in_3 with score 100000 and no opponent immediate wins or unstoppable counters. J7 is equivalent but F7 is chosen as the first verified forcing line.",
+      "api_calls": 2,
+      "prompt_tokens": 9122,
+      "completion_tokens": 171,
+      "latency_ms": 2483,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [
+        "F7",
+        "J7",
+        "F8"
+      ],
+      "model_selected_move": "F7",
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [
+        "F7",
+        "J7",
+        "F8"
+      ],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {
+        "candidate_limit": 5,
+        "depth": 3,
+        "opponent_reply_limit": 4,
+        "my_followup_limit": 3,
+        "actual_candidates": 5,
+        "extra_node_cap_per_candidate": 112,
+        "requested_total_plies": 12
+      },
+      "tool_records": {}
+    },
+    {
+      "turn": 9,
+      "side": "X",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . O O O O . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X X . . . . . . .\n10 . . . . . . X . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "F7",
+      "fast_path": null,
+      "phase": "midgame",
+      "heuristic_score": 0.0,
+      "threats_summary": {},
+      "ray_views": "",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "H9",
+      "rationale": "Selected by Option1-MCTS-200.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 204,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    },
+    {
+      "turn": 10,
+      "side": "O",
+      "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . O O O O O . . . . . .\n 8 . . . . . . . X X . . . . . .\n 9 . . . . . . X X . . . . . . .\n10 . . . . . . X . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .",
+      "last_opponent_move": "H9",
+      "fast_path": "immediate_win",
+      "phase": "attack",
+      "heuristic_score": 82000.0,
+      "threats_summary": {
+        "my_win_moves": [
+          "E7",
+          "J7"
+        ],
+        "opp_win_moves": [],
+        "my_open_fours": [],
+        "opp_open_fours": [
+          "F11",
+          "J7"
+        ],
+        "my_rush_fours": [
+          "D7",
+          "K7"
+        ],
+        "opp_rush_fours": [
+          "E12",
+          "K6"
+        ],
+        "my_open_threes": [],
+        "opp_open_threes": [
+          "E9",
+          "F8",
+          "F9",
+          "G8",
+          "G11",
+          "G12",
+          "I9",
+          "J8",
+          "J9",
+          "K8"
+        ],
+        "my_fork_points": [],
+        "opp_fork_points": [],
+        "phase": "attack",
+        "heuristic_score": 82000.0
+      },
+      "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor H9 (last_move,recent1)]\n  H D9: ...XX....\n  V H5: ..OXX....\n  D D5: ..O.X....\n  A D13: ...XXX...\n[Anchor E7 (my_win)]\n  H A7: .....OOOO\n  V E3: .........\n  D A3: ......X..\n  A A11: .........\n[Anchor J7 (my_win,opp_open4)]\n  H F7: OOOO.....\n  V J3: .........\n  D F3: .........\n  A F11: .XXX.....\n[Anchor F11 (opp_open4)]\n  H B11: .........\n  V F7: O........\n  D B7: .........\n  A B15: .....XXX.\n[Anchor D7 (my_rush4)]\n  H A7: #.....OOO\n  V D3: .........\n  D A4: #......X.\n  A A10: #........\n[Anchor E12 (opp_rush4)]\n  H A12: .........\n  V E8: ........#\n  D A8: ........#\n  A B15: #.....XXX\nRay anchors shown=6; omitted=14. Consult the separate threat summary for other points.",
+      "active_skills": [],
+      "memory_hits": [],
+      "memory_warnings": [],
+      "proposed_moves": [],
+      "simulation_table": {},
+      "safety_retried": false,
+      "safety_reason": null,
+      "final_move": "E7",
+      "rationale": "Fast-path: immediate 5-in-a-row win at E7.",
+      "api_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_ms": 0,
+      "skill_routing_reason": "",
+      "model_proposed_moves": [],
+      "model_selected_move": null,
+      "token_usage_estimated": false,
+      "forcing_proofs": {},
+      "forcing_guard_move": null,
+      "skill_candidate_checks": [],
+      "skill_checked_candidates": [],
+      "baseline_candidates": [],
+      "memory_added_candidates": [],
+      "memory_plan_evidence": [],
+      "simulation_budget": {},
+      "tool_records": {}
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-12-23T09:56:30.230206+00:00",
+    "candidate_radius": 2,
+    "highlight_turn": {
+      "turn": 2,
+      "side": "O",
+      "move": "G7",
+      "impact_score": 41,
+      "reasons": [
+        "Multi-ply verification changed draft H9 -> G7"
+      ],
+      "rationale": "G7 has the best objective evidence: score_delta +2091, and every checked opponent reply (G8, H7, F7, G6) leaves White with a strong followup scoring ~2077-2097, with no opponent wins, unstoppable threats, or forks. Its extended continuation value (+36) is also the only positive one among the candidates, whereas H9/G8/I8/H7 all show negative worst-case branches around -19 to -40."
+    },
+    "log_path": "games/M2_mcts200_26051_O/M2_mcts200_26051_O.txt",
+    "our_side": "O",
+    "seed": 26051,
+    "opponent": "mcts200",
+    "group": "M2"
+  }
+}

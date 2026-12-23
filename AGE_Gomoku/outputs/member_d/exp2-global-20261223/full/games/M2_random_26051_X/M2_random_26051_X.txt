@@ -1,0 +1,231 @@
+====================================================================
+AGE-Gomoku 完整对局日志 (15x15 无禁手五子棋)
+对局编号 (Game ID): M2_random_26051_X
+黑方 (X): M2
+白方 (O): RandomAdjacent(seed=26051)
+记录时间 (UTC): 2026-12-23T09:41:40.888700+00:00
+====================================================================
+
+第 1 手　黑 H8
+  [Harness] FastPath=opening_center
+  [Rationale] Fast-path opening at board center H8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 2 手　白 H10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 3 手　黑 G9
+  [Harness] Proposed=H9,G9,I9,G10,H11
+  [Rationale] G9 has the highest score_after_my_move (2112) and score_delta (2129), with no opponent immediate wins, unstoppable threats, or forks in any reply branch. Its worst-case reply (F10) still leaves a strong followup at G10 (2131), and the extended line remains positive (2148). H9 and G10 allow much stronger opponent replies (G9) with lower resulting values, while I9 and H11 show weaker extended continuations.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . . . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 4 手　白 J9
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 5 手　黑 I8
+  [Harness] Proposed=I9,H9,I8,E11,F10
+  [Rationale] I8 has the strongest verified continuation: score_delta +6230, no opponent immediate wins or unstoppable replies, and a robust follow-up G8 after White's best reply F10. It also links Black's central G9/H8 cluster while limiting White's J9-H10 diagonal, outperforming I9 (+5690), F10 (+3882), E11 (+27), and H9 (-852).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . . . O . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 6 手　白 L10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X . . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . . . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 7 手　黑 J8
+  [Harness] Proposed=J8,K8,I9,E11,F8
+  [Rationale] J8 has the highest score_delta (3730) and best post-reply value (6894) among reviewed candidates, creating an open-three while no opponent immediate win or unstoppable threat exists. K8 and F8 are weaker after their best replies, and I9/E11 lack forcing open-three pressure.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X X . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . . . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 8 手　白 F10
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X X . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . O . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 9 手　黑 G8
+  [Harness] Proposed=G8,K8,F8,L8,E10
+  [Rationale] G8 completes an open four (E8-F8-G8-H8 with both ends open), an unstoppable win next turn; simulation confirms forced win in 3 (score 100000) with no opponent immediate win or unstoppable reply. G8 is preferred over K8 as it connects toward the H8/I8/J8 cluster and has the higher post-move score (45793 vs 43693).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . X X X X . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . O . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 10 手　白 K12
+  [Rationale] Uniform random choice from legal adjacent vacancies (Option 2 baseline).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . X X X X . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . O . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . O . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 11 手　黑 F8
+  [Harness] FastPath=immediate_win
+  [Rationale] Fast-path: immediate 5-in-a-row win at F8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . X X X X X . . . . .
+ 9 . . . . . . X . . O . . . . .
+10 . . . . . O . O . . . O . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . O . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+====================================================================
+终局　黑胜 (Black X Wins) | 总手数: 11
+统计: API Calls=8, Prompt Tokens=41215, Completion Tokens=818, Avg Latency=2785.4ms
+--------------------------------------------------------------------
+关键框架影响回合 (Most Influential Framework Turn): 第 3 手 (X G9)
+  - Multi-ply verification changed draft H9 -> G9
+  说明: G9 has the highest score_after_my_move (2112) and score_delta (2129), with no opponent immediate wins, unstoppable threats, or forks in any reply branch. Its worst-case reply (F10) still leaves a strong followup at G10 (2131), and the extended line remains positive (2148). H9 and G10 allow much stronger opponent replies (G9) with lower resulting values, while I9 and H11 show weaker extended continuations.
+====================================================================
