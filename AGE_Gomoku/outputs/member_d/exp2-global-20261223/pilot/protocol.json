@@ -1,0 +1,211 @@
+{
+  "mock": false,
+  "runtime": {
+    "provider": "https://api.deepseek.com",
+    "settings": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "response_format": {
+        "type": "json_object"
+      },
+      "max_tokens": 1200
+    },
+    "environment": {
+      "GOMOKU_MODEL": "deepseek-flash",
+      "GOMOKU_REFLECT_MODEL": "deepseek-flash",
+      "GOMOKU_JSON_SCHEMA": "0",
+      "GOMOKU_MAX_CONCURRENCY": "1",
+      "GOMOKU_A_CONTEXT_REPLAY": "1",
+      "GOMOKU_A_EVIDENCE_BOUND": "1",
+      "GOMOKU_A_PERCEPTION": "1",
+      "GOMOKU_A_LOOKAHEAD": "1",
+      "GOMOKU_A_ADAPTIVE": "1"
+    },
+    "chess": {
+      "temperature": 0.0,
+      "client_attempts": 3,
+      "timeout_seconds": 90,
+      "transport_stream_fallback": true
+    },
+    "proposal_and_repair": {
+      "temperature": 0.2,
+      "wire_attempts_per_call": 1,
+      "timeout_seconds": 90,
+      "stream": false
+    }
+  },
+  "groups": {
+    "M0": {
+      "entry": "Course Option2",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": false,
+        "GOMOKU_A_EVIDENCE_BOUND": false,
+        "GOMOKU_A_PERCEPTION": false,
+        "GOMOKU_A_LOOKAHEAD": false,
+        "GOMOKU_A_ADAPTIVE": false
+      },
+      "skills": false,
+      "forcing_proof": false,
+      "memory": null,
+      "rsi": false
+    },
+    "M1": {
+      "entry": "Course Option3",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": false,
+        "GOMOKU_A_EVIDENCE_BOUND": false,
+        "GOMOKU_A_PERCEPTION": false,
+        "GOMOKU_A_LOOKAHEAD": false,
+        "GOMOKU_A_ADAPTIVE": false
+      },
+      "skills": false,
+      "forcing_proof": false,
+      "memory": null,
+      "rsi": false
+    },
+    "M2": {
+      "entry": "GomokuHarnessEngine",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": true,
+        "GOMOKU_A_EVIDENCE_BOUND": true,
+        "GOMOKU_A_PERCEPTION": true,
+        "GOMOKU_A_LOOKAHEAD": true,
+        "GOMOKU_A_ADAPTIVE": true
+      },
+      "skills": false,
+      "forcing_proof": false,
+      "memory": null,
+      "candidate_preservation": true,
+      "continuation_nodes": 112,
+      "continuation_max_plies": 12,
+      "candidate_analyzer": null,
+      "rsi": false
+    },
+    "M3": {
+      "entry": "GomokuHarnessEngine",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": true,
+        "GOMOKU_A_EVIDENCE_BOUND": true,
+        "GOMOKU_A_PERCEPTION": true,
+        "GOMOKU_A_LOOKAHEAD": true,
+        "GOMOKU_A_ADAPTIVE": true
+      },
+      "skills": "dynamic",
+      "forcing_proof": true,
+      "memory": null,
+      "candidate_preservation": true,
+      "continuation_nodes": 112,
+      "continuation_max_plies": 12,
+      "candidate_analyzer": null,
+      "rsi": false
+    },
+    "M4": {
+      "entry": "GomokuHarnessEngine",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": true,
+        "GOMOKU_A_EVIDENCE_BOUND": true,
+        "GOMOKU_A_PERCEPTION": true,
+        "GOMOKU_A_LOOKAHEAD": true,
+        "GOMOKU_A_ADAPTIVE": true
+      },
+      "skills": "dynamic",
+      "forcing_proof": true,
+      "memory": {
+        "implementation": "CombinedMemoryStore",
+        "local_plans": 59,
+        "whole_games": 15,
+        "legacy_cases": 0,
+        "writes": false
+      },
+      "candidate_preservation": true,
+      "continuation_nodes": 112,
+      "continuation_max_plies": 12,
+      "candidate_analyzer": null,
+      "rsi": false
+    },
+    "M5": {
+      "entry": "GomokuHarnessEngine",
+      "a_enhancements": {
+        "GOMOKU_A_CONTEXT_REPLAY": true,
+        "GOMOKU_A_EVIDENCE_BOUND": true,
+        "GOMOKU_A_PERCEPTION": true,
+        "GOMOKU_A_LOOKAHEAD": true,
+        "GOMOKU_A_ADAPTIVE": true
+      },
+      "skills": "dynamic",
+      "forcing_proof": true,
+      "memory": {
+        "implementation": "CombinedMemoryStore",
+        "local_plans": 59,
+        "whole_games": 15,
+        "legacy_cases": 0,
+        "writes": false
+      },
+      "candidate_preservation": true,
+      "continuation_nodes": 112,
+      "continuation_max_plies": 12,
+      "candidate_analyzer": null,
+      "rsi": true
+    }
+  },
+  "puzzle_objective": false,
+  "puzzle_ids": [
+    "gc26_ext_diagonal_pressure_11"
+  ],
+  "opponents": [],
+  "seeds": [
+    26051
+  ],
+  "colors": [
+    "X",
+    "O"
+  ],
+  "puzzle_radius": 1,
+  "game_radius": 2,
+  "head": "835c4f42679b93ff6fb13fa8f7d982f55686823f",
+  "source_sha256": {
+    "AGE_Gomoku/src/arena/course_ablation.py": "b6173e0b01495fac33b72e16e0ac6ac917ca01ba8325163624ab57913e3d6a5a",
+    "AGE_Gomoku/src/arena/evaluator.py": "7662a6ebd64435bdd69261b12b9de960221ccf5725588161d70917f0e84c88d7",
+    "AGE_Gomoku/src/core/continuations.py": "5f07bf94c03f03887adf72ec9093e9032aaf119f3a603be6866b2bd84f3b6cc2",
+    "AGE_Gomoku/src/core/tools.py": "82d5cfde7ba573888b119996c081a98db2b9f0e6e699353d7a03fd23eb5c01a3",
+    "AGE_Gomoku/src/core/__init__.py": "1671a191fca11e98d4cbd88e9ff600893bba8c1f4d305d43c1285b02a73dc6e3",
+    "AGE_Gomoku/src/core/engine.py": "6b025f455662be46f098a6084ec494909f73aca59755e5026f18499f58dc77c4",
+    "AGE_Gomoku/src/core/llm_client.py": "729c92ab3e3c3271d5d8aa05f2070ff1d083eeba7fdc76f7a615bd5ece88bb10",
+    "AGE_Gomoku/src/core/forcing.py": "ee95c8819e132125fa88140a9b74431e22be4235d3368047efe362055c021100",
+    "AGE_Gomoku/src/core/perception.py": "e281b5de278e4154940abdb74a62ebc3d0d2879c8c6a66aa7138cc3041e7fc1c",
+    "AGE_Gomoku/src/evolution/policy_runtime.py": "78a029f91ff3f7cc9f05956b5a3393e9bcbffb60ac78e1b91170fa45ca3fcd78",
+    "AGE_Gomoku/src/evolution/defense_policy.py": "059bb67b1cc5cd66048c0c17b011491c8cb7674c0b986264a836caaf1ecef9f0",
+    "AGE_Gomoku/src/memory/store.py": "a4b46371c98c71f2fcf44a85c4f4c25547b7fce4113b2e1f30b69ee14638e494",
+    "AGE_Gomoku/src/memory/lessons.py": "eb3cfdcce41336223a4a456e36271af488deeb849ce4f0f5c12424ec015ea8f2",
+    "AGE_Gomoku/src/memory/blunder_critic.py": "65acd826de50b58932a088e83f8c9b0a1ef09fd441ecada2bed8ddd0053f7799",
+    "AGE_Gomoku/src/memory/rendering.py": "633b9b08466dfcc330e7b65d954be1a388194f0c7c96d71990888a6e7f93b4c7",
+    "AGE_Gomoku/src/memory/symmetry_d4.py": "f4fd780df2a5ed1da7da71e4c26591e8c5b2c69868d9c51342a586aa1b5d786f",
+    "AGE_Gomoku/src/memory/__init__.py": "67748d859919b0d448c0b28522cca29d02a0e8707e0aa2d175035fa660e67e7b",
+    "AGE_Gomoku/src/memory/plans.py": "557adcd3ff0e01019817780c2f052bdf9aadff6077b1c8b52d6db72f2090c343",
+    "AGE_Gomoku/src/memory/episodes.py": "22fc6c6e97e1aa292f84c2066d40f8f2f66d81bfff8925842ca7ddb600be3938",
+    "AGE_Gomoku/src/memory/validation.py": "d2d55d4ec03dc1ee41f4cae98862b7778162b302b994e7e442efb6f1b5492f8e",
+    "AGE_Gomoku/src/skills/__init__.py": "5a333d9d604068d130b5b02f9e49d314a46ffbda9b70b3847050c75aca34bf24",
+    "AGE_Gomoku/src/skills/loader.py": "1999d0fde465d89be4a2d098c030fa59f131ba7050a3a6d278e31ef782f40527",
+    "AGE_Gomoku/src/skills/router.py": "917ea7b8eaa2e2c4b3b3a836bb765a37c73d7d8c15906a64e0621519d79cbfc3",
+    "RL26Fall_final_project/Option2/llm_agent.py": "40252ed107b29f4a4d09d2b9303dc6308a2287f90c8cb522584e9f3339f4cc5f",
+    "RL26Fall_final_project/Option2/game.py": "021c621cf7c1da32c4adfe10ff54fcd5052c59a2aae307c0d8fd33112dd6663c",
+    "RL26Fall_final_project/Option3/harness.py": "804ad7759c47d16e3368e8401bcd0afe9cf9bdff362dcc6b003550f411fdaccd",
+    "RL26Fall_final_project/Option1/MCTS/ChessBoard.py": "fd0dea732a01aad38c6b27e853c88fd5f617ff2c2d9fbfc2801a2760f014c617",
+    "RL26Fall_final_project/Option1/MCTS/Agent.py": "895fa06335d263f6d5cdaad2017ebc422e53ee5a16c720a5168d36b91e648e38",
+    "RL26Fall_final_project/Option1/MCTS/Node.py": "fcd268adbb1ccccfd545b0b05d139c3e794d78aa05aa487cba81a6602b4fc69a",
+    "RL26Fall_final_project/Option1/MCTS/__main__.py": "8d36d12a60e2864800486210d1db95b91ea35f2eeb41d3229cc9fcc92b5863ae"
+  },
+  "inputs_sha256": {
+    "pilot-puzzle.json": "9c38779a3e0df4be236968e354c8c9c7b6046e06b7de64d78b9deb6f3ae8b96e",
+    "training_v015.json": "3c713d55ef24987e8eeae04489870886f949c500e652e31118ea385a8db6fc8e",
+    "whole_training15.json": "728053e92536eb82dbbdc330b597a4d531f3e12bd0285d05013d868015c4e4a9",
+    "version_lock.json": "68bfbce753dfe8cc80935e5452dc7e0f5cf8fce5ccdab7f71dd1888bc6c562ee",
+    "diagonal_awareness.md": "60ba436322a3f52c540ba2c60b048ec73ff473cb99ae1182f1da34ffec9c6919",
+    "fork_attack.md": "216fce2486747de93beedbc3ab5ee204e227f3efa6aef3f99112bb74cff7fc32",
+    "opening_center.md": "128fb4fde9fa50e7ddeafe9f2f722e2f5db5b364611ee211db388b34b3914cfb",
+    "tempo_control.md": "ae0c0c6a4ba55da27af9d4578718ee58b6062d3b3983745bf8c7b212c2d9a99c",
+    "urgent_defense.md": "a0bf61b1d756ceab2caa4d38c1a879ec58bae10fc0d16c777de65b943c0131bd",
+    "vcf_probe.md": "fe5e5283b439512e3ca5133f1e4cc40ba9866452fc46a46438c35292f06b9010"
+  }
+}
