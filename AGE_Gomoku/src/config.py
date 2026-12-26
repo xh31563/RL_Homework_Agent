@@ -297,7 +297,12 @@ class RuntimeConfig:
             local_plies=_int_opt("local_plies", "GOMOKU_LOCAL_PLIES", 12, minimum=4),
         )
 
-    def build_llm_client(self, *, mock_handler: Optional[Any] = None) -> LLMClient:
+    def build_llm_client(
+        self,
+        *,
+        mock_handler: Optional[Any] = None,
+        request_semaphore: Optional[Any] = None,
+    ) -> LLMClient:
         """Instantiate an `LLMClient` bound to this `RuntimeConfig`."""
         return LLMClient(
             base_url=self.base_url or None,
@@ -308,8 +313,13 @@ class RuntimeConfig:
             max_retries=self.max_retries,
             timeout=self.timeout,
             mock_mode=self.mock_mode,
+            retry_backoff_base=1.0 if self.mock_mode else 2.0,
             mock_handler=mock_handler,
             max_concurrency=self.max_concurrency,
+            disable_thinking=self.disable_thinking,
+            max_tokens=self.max_tokens,
+            use_json_object_fallback=(not self.use_json_schema),
+            request_semaphore=request_semaphore,
         )
 
     def to_public_dict(self) -> Dict[str, Any]:

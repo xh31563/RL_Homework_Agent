@@ -2,18 +2,28 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass, replace
 import hashlib
+from http.client import IncompleteRead, RemoteDisconnected
+from io import BytesIO
 import json
 from pathlib import Path
+import socket
 import sys
 import tempfile
+import time
+from types import SimpleNamespace
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.error import HTTPError, URLError
+from urllib.request import Request
 
-from src.arena.course_ablation import CourseAgent
+from src.arena.course_ablation import CourseAgent, _course_functions, _with_globals
 from src.arena.opponents import BaselineOption3HarnessOpponent
 from src.common.board_utils import FastBoard, label
+from src.common.schemas import TurnTrace
 from src.config import RuntimeConfig, build_subprocess_env
+from src.core import llm_client
 from src.core.engine import GomokuHarnessEngine
 from src.evolution.defense_policy import DefenseEngine, DefensePolicy
 from src.evolution.proof_policy import ProofPolicy, ProofPolicyEngine
@@ -21,7 +31,9 @@ from src.memory.episodes import CombinedMemoryStore, LocalSummaryStore, WholeGam
 from src.memory.store import EpisodicMemoryStore
 from src.skills.loader import SkillLibrary
 from src.skills.router import SkillRouter
-from src.tools.analysis import LocalCandidateAnalyzer, RapfiCandidateAnalyzer
+from src.tools.analysis import LocalCandidateAnalyzer, RapfiCandidateAnalyzer, position_id
+from src.tools.evidence import decision_view
+from src.tools.game_evidence_policy import preferred as preferred_rapfi_candidate
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = PROJECT_ROOT.parent
@@ -49,6 +61,186 @@ def _sha256_json(payload: Any) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _enrich_rapfi_evidence(
+    board: FastBoard,
+    table: Dict[str, Any],
+    base_guidance: str,
+) -> Tuple[Dict[str, Any], str]:
+    """Attach single-perspective decision_view summary and highest-priority finite-search cue."""
+    if not table or not all(isinstance(v, dict) and "external_search" in v for v in table.values()):
+        return table, base_guidance
+    packet = {
+        "position_id": position_id(board),
+        "side": board.now_playing,
+        "candidates": table,
+    }
+    dv = decision_view(packet)
+    best = preferred_rapfi_candidate(dv)
+    enriched: Dict[str, Any] = {}
+    for mv, facts in table.items():
+        row = dict(facts)
+        row["decision_summary"] = dv["candidates"][mv]
+        enriched[mv] = row
+    guidance = (
+        f"{base_guidance} "
+        f"Highest-priority supplied Rapfi candidate (verified terminal facts first, then finite-search estimate): {best}. "
+        "When no verified forced win or direct rule fact contradicts it, treat the deeper engine estimate as the default over local heuristic impressions."
+    )
+    return enriched, guidance
+
+
+class LayeredRapfiCandidateAnalyzer:
+    """Wrapper enriching `RapfiCandidateAnalyzer` with single-perspective `decision_view` and priority cue."""
+
+    def __init__(self, inner: RapfiCandidateAnalyzer) -> None:
+        self.inner = inner
+        self.guidance: str = RapfiCandidateAnalyzer.guidance
+        self.last_budget: Dict[str, Any] = {}
+        self.last_records: Dict[str, Any] = {}
+
+    def __call__(self, board: FastBoard, candidates: List[str]) -> Dict[str, Any]:
+        raw_table = self.inner(board, candidates)
+        self.last_budget = dict(self.inner.last_budget)
+        self.last_records = dict(self.inner.last_records)
+        enriched, self.guidance = _enrich_rapfi_evidence(
+            board,
+            raw_table,
+            RapfiCandidateAnalyzer.guidance,
+        )
+        return enriched
+
+
+class UnifiedCourseAgent(CourseAgent):
+    """RuntimeConfig-bound Course Option2/Option3 runner preserving unmodified course prompt and 3-strike rules."""
+
+    def __init__(
+        self,
+        *,
+        harness: bool,
+        runtime_cfg: RuntimeConfig,
+        request_semaphore: Optional[Any] = None,
+    ) -> None:
+        super().__init__(harness=harness, mock=runtime_cfg.mock_mode)
+        self.runtime_cfg = runtime_cfg
+        self.request_semaphore = request_semaphore
+
+    def choose_move(self, board: Any, options: List[str]) -> Tuple[str, TurnTrace]:
+        original_ask, original_harness = _course_functions()
+        trace = TurnTrace(turn=len(board.moves) + 1, side="X" if board.now_playing == 1 else "O")
+        self.last_trace = trace
+        drafts: List[str] = []
+        cfg = self.runtime_cfg
+
+        def send(request: Request, timeout: int) -> BytesIO:
+            trace.api_calls += 1
+            if self.mock:
+                trace.token_usage_estimated = True
+                return BytesIO(
+                    json.dumps({
+                        "choices": [{"message": {"content": json.dumps({"move": options[0]})}}],
+                    }).encode("utf-8")
+                )
+
+            base_payload = json.loads((request.data or b"{}").decode("utf-8"))
+            use_thinking = bool(cfg.disable_thinking)
+            use_json_obj = not bool(cfg.use_json_schema)
+            max_attempts = max(1, int(cfg.max_retries))
+            eff_timeout = max(1, int(cfg.timeout or timeout))
+            headers = dict(request.header_items())
+
+            for attempt in range(max_attempts):
+                payload = dict(base_payload)
+                if cfg.max_tokens:
+                    payload["max_tokens"] = int(cfg.max_tokens)
+                if use_thinking:
+                    payload["thinking"] = {"type": "disabled"}
+                if use_json_obj and "response_format" not in payload:
+                    payload["response_format"] = {"type": "json_object"}
+
+                out_req = Request(
+                    request.full_url,
+                    data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                    headers=headers,
+                    method="POST",
+                )
+                slot_ctx = self.request_semaphore if self.request_semaphore is not None else nullcontext()
+                try:
+                    with slot_ctx:
+                        with llm_client.urlopen(out_req, timeout=eff_timeout) as response:
+                            raw = response.read()
+                    usage = json.loads(raw).get("usage") or {}
+                    trace.prompt_tokens += int(usage.get("prompt_tokens", 0))
+                    trace.completion_tokens += int(usage.get("completion_tokens", 0))
+                    return BytesIO(raw)
+                except HTTPError as exc:
+                    if exc.code == 400 and use_thinking:
+                        use_thinking = False
+                        continue
+                    if exc.code == 400 and use_json_obj:
+                        use_json_obj = False
+                        continue
+                    if exc.code in (408, 429, 500, 502, 503, 504) and attempt + 1 < max_attempts:
+                        time.sleep(min(30.0, 2.0 * (2 ** attempt)))
+                        continue
+                    raise
+                except (
+                    URLError,
+                    TimeoutError,
+                    socket.timeout,
+                    OSError,
+                    IncompleteRead,
+                    RemoteDisconnected,
+                ):
+                    if attempt + 1 < max_attempts:
+                        time.sleep(min(30.0, 2.0 * (2 ** attempt)))
+                        continue
+                    raise
+            raise RuntimeError("CourseAgent transport retries exhausted.")
+
+        if self.mock:
+            environ = {
+                "GOMOKU_BASE_URL": "https://offline.invalid",
+                "GOMOKU_MODEL": "mock",
+                "GOMOKU_JSON_SCHEMA": "0",
+            }
+        else:
+            environ = {
+                "GOMOKU_BASE_URL": cfg.base_url,
+                "GOMOKU_MODEL": cfg.model,
+                "GOMOKU_API_KEY": cfg.api_key,
+                "GOMOKU_JSON_SCHEMA": "1" if cfg.use_json_schema else "0",
+            }
+        ask = _with_globals(original_ask, urlopen=send, os=SimpleNamespace(environ=environ))
+
+        def record_ask(position: Any, candidates: List[str], feedback: str = "") -> str:
+            choice = ask(position, candidates, feedback)
+            drafts.append(choice)
+            return choice
+
+        if self.harness:
+            simulate = original_harness.__globals__["simulate"]
+
+            def record_simulate(position: Any, move: str) -> Any:
+                result = simulate(position, move)
+                trace.simulation_table[move] = result
+                return result
+
+            choose = _with_globals(
+                original_harness,
+                ask_model=record_ask,
+                simulate=record_simulate,
+                print=lambda *args, **kwargs: None,
+            )
+        else:
+            choose = record_ask
+
+        t0 = time.perf_counter()
+        trace.final_move = trace.model_selected_move = choose(board, options)
+        trace.model_proposed_moves = trace.proposed_moves = drafts[:1]
+        trace.latency_ms = int((time.perf_counter() - t0) * 1000)
+        return trace.final_move, trace
+
+
 class MCPCandidateAnalyzer:
     """Adapter bridging `GomokuHarnessEngine(candidate_analyzer=...)` to stdio `src.tools.mcp_server`."""
 
@@ -62,6 +254,11 @@ class MCPCandidateAnalyzer:
         self.server_args: List[str] = list(server_args or ["--backend", "local"])
         self.cwd: Path = Path(cwd or PROJECT_ROOT).resolve()
         self.timeout_seconds: int = max(5, int(timeout_seconds))
+        self.guidance: str = (
+            RapfiCandidateAnalyzer.guidance
+            if "rapfi" in self.server_args
+            else LocalCandidateAnalyzer.guidance
+        )
         self.last_budget: Dict[str, Any] = {}
         self.last_records: Dict[str, Any] = {}
 
@@ -97,10 +294,13 @@ class MCPCandidateAnalyzer:
         moves = [label(pt) for pt in board.moves]
         resp = asyncio.run(self._call_stdio(moves, list(candidates)))
         packet = resp["packet"]
+        base_guidance = str(packet.get("guidance") or self.guidance)
+        raw_table = dict(packet["candidates"])
+        enriched, self.guidance = _enrich_rapfi_evidence(board, raw_table, base_guidance)
         self.last_budget = {
             **dict(packet.get("budget") or {}),
             "transport": "mcp_stdio",
-            "server_args": list(self.server_args),
+            "mcp_backend": "rapfi" if "rapfi" in self.server_args else "local",
         }
         self.last_records = {
             "mcp_analyze_candidates": {
@@ -110,7 +310,7 @@ class MCPCandidateAnalyzer:
                 "candidates": list(candidates),
             }
         }
-        return dict(packet["candidates"])
+        return enriched
 
 
 @dataclass(frozen=True)
@@ -585,16 +785,18 @@ def _build_external_analyzer(
             }
         from benchmarks.memory.gomocup_external import Rapfi
 
-        analyzer = RapfiCandidateAnalyzer(
-            Rapfi(bin_path, cfg_path),
-            nodes=runtime_cfg.tool_nodes,
-            depth=runtime_cfg.tool_depth,
-            timeout=runtime_cfg.tool_timeout,
+        analyzer = LayeredRapfiCandidateAnalyzer(
+            RapfiCandidateAnalyzer(
+                Rapfi(bin_path, cfg_path),
+                nodes=runtime_cfg.tool_nodes,
+                depth=runtime_cfg.tool_depth,
+                timeout=runtime_cfg.tool_timeout,
+            )
         )
         return analyzer, {
             "mode": "rapfi-direct",
             "enabled": True,
-            "implementation": "RapfiCandidateAnalyzer",
+            "implementation": "LayeredRapfiCandidateAnalyzer",
             "binary_sha256": _sha256_file(bin_path),
             "config_sha256": _sha256_file(cfg_path),
             "nodes": runtime_cfg.tool_nodes,
@@ -609,13 +811,18 @@ def build_unified_agent(
     runtime_cfg: RuntimeConfig,
     *,
     mock_handler: Optional[Any] = None,
+    request_semaphore: Optional[Any] = None,
 ) -> Tuple[Any, Dict[str, Any]]:
     """Construct `(agent_instance, effective_manifest)` from an `AgentSpec` and `RuntimeConfig`."""
     kind = spec.agent_kind.strip().lower()
     tag = spec.preset or kind
 
     if kind in ("course-option2", "course-option3"):
-        agent = CourseAgent(harness=(kind == "course-option3"), mock=runtime_cfg.mock_mode)
+        agent = UnifiedCourseAgent(
+            harness=(kind == "course-option3"),
+            runtime_cfg=runtime_cfg,
+            request_semaphore=request_semaphore,
+        )
         manifest = {
             "preset": spec.preset,
             "agent_kind": kind,
@@ -636,7 +843,10 @@ def build_unified_agent(
         }
         return agent, manifest
 
-    client = runtime_cfg.build_llm_client(mock_handler=mock_handler)
+    client = runtime_cfg.build_llm_client(
+        mock_handler=mock_handler,
+        request_semaphore=request_semaphore,
+    )
 
     if kind == "option3-adapter":
         agent = BaselineOption3HarnessOpponent(llm_client=client, name=f"{tag}_Option3Adapter")

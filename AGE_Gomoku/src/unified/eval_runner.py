@@ -1,13 +1,16 @@
 """Unified Evaluation Runner for Static Puzzle Suites and Paired Full-Game Arena."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
 import subprocess
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+import sys
+import threading
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from benchmarks.puzzles.puzzle_runner import evaluate_puzzles
 from benchmarks.puzzles.skill_experiment import BENCHMARKS, select_puzzles
@@ -153,32 +156,46 @@ def _play_single_paired_game(
             turns_list.append(trace)
             board_snapshots.append((ply, color_cn, move, ascii_after, trace))
     except LLMRequestError as exc:
+        our_turns = [
+            t for t in turns_list if t.side == side and t.fast_path != "opening_prefix"
+        ]
         row.update(
             completed=False,
             outcome="incomplete",
             failure_actor="transport",
             failure_reason=f"{type(exc).__name__}: {exc}",
             moves=len(moves_list),
+            api_calls=sum(t.api_calls for t in our_turns),
+            prompt_tokens=sum(t.prompt_tokens for t in our_turns),
+            completion_tokens=sum(t.completion_tokens for t in our_turns),
+            latency_ms=sum(t.latency_ms for t in our_turns),
         )
         game_dir.mkdir(parents=True, exist_ok=True)
         _write_json(game_dir / "result.json", row)
+        return row, our_turns
+    except (LLMResponseError, ValueError, RuntimeError) as exc:
+        err_msg = str(exc)
+        is_transport = (
+            "模型服务返回 HTTP" in err_msg
+            or "无法连接模型服务" in err_msg
+            or "transport retries exhausted" in err_msg.lower()
+        )
         our_turns = [
             t for t in turns_list if t.side == side and t.fast_path != "opening_prefix"
         ]
-        return row, our_turns
-    except (LLMResponseError, ValueError, RuntimeError) as exc:
         row.update(
             completed=False,
             outcome="incomplete",
-            failure_actor=current_actor,
+            failure_actor="transport" if is_transport else current_actor,
             failure_reason=f"{type(exc).__name__}: {exc}",
             moves=len(moves_list),
+            api_calls=sum(t.api_calls for t in our_turns),
+            prompt_tokens=sum(t.prompt_tokens for t in our_turns),
+            completion_tokens=sum(t.completion_tokens for t in our_turns),
+            latency_ms=sum(t.latency_ms for t in our_turns),
         )
         game_dir.mkdir(parents=True, exist_ok=True)
         _write_json(game_dir / "result.json", row)
-        our_turns = [
-            t for t in turns_list if t.side == side and t.fast_path != "opening_prefix"
-        ]
         return row, our_turns
 
     board.is_ended()
@@ -245,53 +262,83 @@ def _play_single_paired_game(
 
 
 def _evaluate_arm_puzzles(
-    agent: Any,
+    agent_builder: Callable[[], Any],
     puzzles: Sequence[PuzzleCase],
     *,
     use_objective: bool,
     candidate_radius: int,
+    workers: int = 1,
 ) -> Tuple[Dict[str, Any], List[TurnTrace]]:
-    traces: List[Optional[TurnTrace]] = []
     effective_puzzles = [
         p if use_objective else replace(p, objective="")
         for p in puzzles
     ]
 
-    def _choose_wrapper(board: Any, options: List[str]) -> Any:
-        traces.append(None)
-        if use_objective and hasattr(agent, "choose_move_for_objective"):
-            # Handled inside puzzle_runner when passing agent directly; wrapper used when no objective
-            pass
-        res = agent.choose_move(board, options)
-        if isinstance(res, tuple) and len(res) >= 2 and isinstance(res[1], TurnTrace):
-            traces[-1] = res[1]
-        elif getattr(agent, "last_trace", None) is not None:
-            traces[-1] = agent.last_trace
-        return res
+    def _run_one_puzzle(idx_puzzle: Tuple[int, PuzzleCase]) -> Tuple[int, Dict[str, Any], Optional[TurnTrace]]:
+        idx, puzzle = idx_puzzle
+        local_agent = agent_builder()
+        holder: List[Optional[TurnTrace]] = [None]
 
-    target_callable = agent if use_objective else _choose_wrapper
-    report = evaluate_puzzles(
-        target_callable,
-        puzzles=effective_puzzles,
-        max_workers=1,
-        use_objective=use_objective,
-        candidate_radius=candidate_radius,
-    )
+        def _choose_wrapper(board: Any, options: List[str]) -> Any:
+            res = local_agent.choose_move(board, options)
+            if isinstance(res, tuple) and len(res) >= 2 and isinstance(res[1], TurnTrace):
+                holder[0] = res[1]
+            elif getattr(local_agent, "last_trace", None) is not None:
+                holder[0] = local_agent.last_trace
+            return res
 
-    collected_traces: List[TurnTrace] = []
-    for idx, row in enumerate(report["results"]):
-        puzzle = effective_puzzles[idx]
+        target_callable = local_agent if use_objective else _choose_wrapper
+        sub_rep = evaluate_puzzles(
+            target_callable,
+            puzzles=[puzzle],
+            max_workers=1,
+            use_objective=use_objective,
+            candidate_radius=candidate_radius,
+        )
+        row = dict(sub_rep["results"][0])
+        if use_objective and holder[0] is None and getattr(local_agent, "last_trace", None) is not None:
+            holder[0] = local_agent.last_trace
         is_scored = bool(puzzle.best_moves or puzzle.acceptable_moves)
         row["scored"] = is_scored
         if not is_scored and row.get("outcome") != "error":
             row["outcome"] = "unscored_quiet"
-        tr = traces[idx] if idx < len(traces) else None
+        tr = holder[0]
         if tr is not None:
-            collected_traces.append(tr)
             row["memory_hits"] = list(tr.memory_hits)
             row["memory_added_candidates"] = list(tr.memory_added_candidates)
             row["policy_trace"] = getattr(tr, "policy_trace", None)
+        return idx, row, tr
 
+    indexed_items = list(enumerate(effective_puzzles))
+    eff_workers = max(1, min(int(workers), len(indexed_items) or 1))
+    ordered_outputs: List[Tuple[int, Dict[str, Any], Optional[TurnTrace]]] = []
+    if eff_workers <= 1:
+        for item in indexed_items:
+            ordered_outputs.append(_run_one_puzzle(item))
+    else:
+        with ThreadPoolExecutor(max_workers=eff_workers) as pool:
+            futures = [pool.submit(_run_one_puzzle, item) for item in indexed_items]
+            for fut in as_completed(futures):
+                ordered_outputs.append(fut.result())
+        ordered_outputs.sort(key=lambda x: x[0])
+
+    results_rows = [row for _, row, _ in ordered_outputs]
+    collected_traces = [tr for _, _, tr in ordered_outputs if tr is not None]
+    completed_rows = [r for r in results_rows if r.get("outcome") != "error"]
+    exact_hits = sum(1 for r in completed_rows if r.get("exact_hit"))
+    acceptable_hits = sum(1 for r in completed_rows if r.get("acceptable_hit"))
+    report = {
+        "total": len(results_rows),
+        "completed": len(completed_rows),
+        "failed": len(results_rows) - len(completed_rows),
+        "exact_hits": exact_hits,
+        "acceptable_hits": acceptable_hits,
+        "accuracy": (exact_hits / len(results_rows)) if results_rows else 0.0,
+        "acceptable_rate": (acceptable_hits / len(results_rows)) if results_rows else 0.0,
+        "effective_candidate_radius": candidate_radius,
+        "use_puzzle_objective": use_objective,
+        "results": results_rows,
+    }
     return report, collected_traces
 
 
@@ -360,6 +407,9 @@ def run_unified_evaluation(
     opening_mode: str = "empty",
     max_moves: int = 225,
     experiment_id: Optional[str] = None,
+    workers: int = 1,
+    verbose_progress: bool = False,
+    resume_completed_arms: bool = False,
 ) -> Dict[str, Any]:
     """Execute unified puzzle + paired full-game evaluation and emit Result Schema v2 artifacts."""
     if not arm_specs:
@@ -368,10 +418,15 @@ def run_unified_evaluation(
         raise ValueError("num_games_per_opponent must be 0 or a positive even integer.")
     if puzzle_candidate_radius < 1 or arena_candidate_radius < 1:
         raise ValueError("Candidate radii must be positive integers.")
+    if workers < 1:
+        raise ValueError("workers must be >= 1.")
     if opening_mode not in ("empty", "balanced_prefixes"):
         raise ValueError("opening_mode must be 'empty' or 'balanced_prefixes'.")
 
     canonical_opponents = [resolve_opponent_id(o) for o in opponents] if num_games_per_opponent > 0 else []
+    # Fail-fast preflight check of opponent dependencies (e.g., numpy for CourseMCTS, Rapfi binary) before running puzzles
+    for opp_id in canonical_opponents:
+        build_unified_opponent(opp_id, seed=int(seeds[0]) if seeds else 26, runtime_cfg=runtime_cfg)
 
     puzzles: List[PuzzleCase] = []
     puzzle_sha256: Optional[str] = None
@@ -422,18 +477,72 @@ def run_unified_evaluation(
     arm_game_rows: Dict[str, List[Dict[str, Any]]] = {}
     all_games_index: List[Dict[str, Any]] = []
 
+    shared_semaphore = threading.BoundedSemaphore(max(1, int(runtime_cfg.max_concurrency)))
+    resumed_arms: List[str] = []
+
     for arm_name, spec in arm_specs.items():
+        cached_arm_file = out_dir / f"{arm_name}_arm_summary.json"
+        cached_puz_file = out_dir / f"{arm_name}_puzzles.json"
+        if resume_completed_arms and cached_arm_file.is_file():
+            cached_arm = json.loads(cached_arm_file.read_text(encoding="utf-8"))
+            p_ok = (not puzzles) or (
+                cached_puz_file.is_file()
+                and cached_arm.get("puzzles", {}).get("failed", 1) == 0
+                and cached_arm.get("puzzles", {}).get("planned") == len(puzzles)
+            )
+            a_ok = (
+                cached_arm.get("arena", {}).get("planned_games") == len(match_plan)
+                and cached_arm.get("arena", {}).get("incomplete_by_actor", {}).get("transport", 0) == 0
+            )
+            cached_g_rows: List[Dict[str, Any]] = []
+            if a_ok:
+                for slot_idx, (opp_id, seed_val, side, _, _) in enumerate(match_plan):
+                    gid = f"{arm_name}_{opp_id}_s{seed_val}_p{slot_idx // 2 + 1}_{side}"
+                    res_path = out_dir / "games" / gid / "result.json"
+                    if not res_path.is_file():
+                        a_ok = False
+                        break
+                    cached_g_rows.append(json.loads(res_path.read_text(encoding="utf-8")))
+            if p_ok and a_ok:
+                arms_payload[arm_name] = cached_arm
+                arm_puzzle_rows[arm_name] = (
+                    list(json.loads(cached_puz_file.read_text(encoding="utf-8"))["results"])
+                    if puzzles
+                    else []
+                )
+                arm_game_rows[arm_name] = cached_g_rows
+                all_games_index.extend(cached_g_rows)
+                resumed_arms.append(arm_name)
+                if verbose_progress:
+                    print(
+                        f"[unified-eval] Resumed clean arm {arm_name} from checkpoint (transport=0).",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                continue
+
         effective_spec = spec.with_overrides(candidate_radius=arena_candidate_radius)
-        agent, agent_manifest = build_unified_agent(effective_spec, runtime_cfg)
+        _, agent_manifest = build_unified_agent(
+            effective_spec,
+            runtime_cfg,
+            request_semaphore=shared_semaphore,
+        )
+        if verbose_progress:
+            print(f"[unified-eval] Starting arm {arm_name} (puzzles={len(puzzles)}, games={len(match_plan)}, workers={workers})...", file=sys.stderr, flush=True)
 
         p_rows: List[Dict[str, Any]] = []
         p_traces: List[TurnTrace] = []
         if puzzles:
             p_report, p_traces = _evaluate_arm_puzzles(
-                agent,
+                lambda _spec=effective_spec: build_unified_agent(
+                    _spec,
+                    runtime_cfg,
+                    request_semaphore=shared_semaphore,
+                )[0],
                 puzzles,
                 use_objective=use_puzzle_objective,
                 candidate_radius=puzzle_candidate_radius,
+                workers=workers,
             )
             _write_json(out_dir / f"{arm_name}_puzzles.json", p_report)
             p_rows = list(p_report["results"])
@@ -448,6 +557,13 @@ def run_unified_evaluation(
                 exact_hits=sum(1 for r in scored_rows if r.get("exact_hit")),
                 acceptable_hits=sum(1 for r in scored_rows if r.get("acceptable_hit")),
             )
+            if verbose_progress:
+                print(
+                    f"[unified-eval] Arm {arm_name} puzzles done: "
+                    f"{puzzle_metrics['exact_hits']}/{puzzle_metrics['scored']} exact ({puzzle_metrics['completed']}/{puzzle_metrics['planned']} completed)",
+                    file=sys.stderr,
+                    flush=True,
+                )
         else:
             puzzle_metrics = build_puzzle_metrics(
                 planned=0,
@@ -460,23 +576,30 @@ def run_unified_evaluation(
             )
         arm_puzzle_rows[arm_name] = p_rows
 
-        g_rows: List[Dict[str, Any]] = []
-        g_traces: List[TurnTrace] = []
-        for slot_idx, (opp_id, seed_val, side, op_id, op_moves) in enumerate(match_plan):
-            # Re-instantiate stateful agents cleanly per game
-            game_agent, _ = build_unified_agent(effective_spec, runtime_cfg)
+        def _run_game_slot(
+            slot_item: Tuple[int, Tuple[str, int, str, str, Tuple[str, ...]]],
+            _arm_name: str = arm_name,
+            _spec: AgentSpec = effective_spec,
+        ) -> Tuple[int, Dict[str, Any], List[TurnTrace]]:
+            slot_idx, (opp_id, seed_val, side, op_id, op_moves) = slot_item
+            game_agent, _ = build_unified_agent(
+                _spec,
+                runtime_cfg,
+                request_semaphore=shared_semaphore,
+            )
             opp_agent, _ = build_unified_opponent(
                 opp_id,
                 seed=seed_val,
                 runtime_cfg=runtime_cfg,
+                request_semaphore=shared_semaphore,
             )
-            gid = f"{arm_name}_{opp_id}_s{seed_val}_p{slot_idx // 2 + 1}_{side}"
+            gid = f"{_arm_name}_{opp_id}_s{seed_val}_p{slot_idx // 2 + 1}_{side}"
             g_dir = out_dir / "games" / gid
             g_row, our_turns = _play_single_paired_game(
                 agent=game_agent,
                 opponent=opp_agent,
                 game_id=gid,
-                arm_name=arm_name,
+                arm_name=_arm_name,
                 opponent_id=opp_id,
                 seed=seed_val,
                 side=side,
@@ -487,9 +610,32 @@ def run_unified_evaluation(
                 game_dir=g_dir,
                 run_dir=out_dir,
             )
-            g_rows.append(g_row)
-            all_games_index.append(g_row)
-            g_traces.extend(our_turns)
+            if verbose_progress:
+                print(
+                    f"[unified-eval]   Game {gid}: {g_row.get('outcome')} ({g_row.get('moves')} plies)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            return slot_idx, g_row, our_turns
+
+        indexed_slots = list(enumerate(match_plan))
+        eff_game_workers = max(1, min(int(workers), len(indexed_slots) or 1))
+        slot_outputs: List[Tuple[int, Dict[str, Any], List[TurnTrace]]] = []
+        if eff_game_workers <= 1:
+            for s_item in indexed_slots:
+                slot_outputs.append(_run_game_slot(s_item))
+        else:
+            with ThreadPoolExecutor(max_workers=eff_game_workers) as pool:
+                futures = [pool.submit(_run_game_slot, s_item) for s_item in indexed_slots]
+                for fut in as_completed(futures):
+                    slot_outputs.append(fut.result())
+            slot_outputs.sort(key=lambda x: x[0])
+
+        g_rows = [gr for _, gr, _ in slot_outputs]
+        g_traces: List[TurnTrace] = []
+        for _, gr, tr_list in slot_outputs:
+            all_games_index.append(gr)
+            g_traces.extend(tr_list)
 
         arm_game_rows[arm_name] = g_rows
         arena_metrics = build_arena_metrics_from_games(g_rows)
@@ -565,6 +711,14 @@ def run_unified_evaluation(
             "arena": arena_metrics,
             "telemetry": telemetry,
         }
+        _write_json(out_dir / f"{arm_name}_arm_summary.json", arms_payload[arm_name])
+        if verbose_progress:
+            print(
+                f"[unified-eval] Arm {arm_name} finished: arena points={arena_metrics['points']}/{arena_metrics['planned_games']}, "
+                f"tokens={telemetry['total_tokens']:,}",
+                file=sys.stderr,
+                flush=True,
+            )
 
     arm_names = list(arm_specs.keys())
     paired_comparisons = [
@@ -601,6 +755,7 @@ def run_unified_evaluation(
         "seeds": [int(s) for s in seeds],
         "swap_sides": True,
         "max_moves": int(max_moves),
+        "resumed_clean_arms": resumed_arms,
         "runtime": runtime_cfg.to_public_dict(),
     }
 

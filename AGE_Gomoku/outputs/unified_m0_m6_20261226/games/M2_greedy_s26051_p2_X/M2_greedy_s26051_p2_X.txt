@@ -1,0 +1,4404 @@
+====================================================================
+AGE-Gomoku 完整对局日志 (15x15 无禁手五子棋)
+对局编号 (Game ID): M2_greedy_s26051_p2_X
+黑方 (X): M2
+白方 (O): RuleGreedy(seed=26051)
+记录时间 (UTC): 2026-12-26T14:54:48.806578+00:00
+====================================================================
+
+第 1 手　黑 H8
+  [Harness] FastPath=opening_center
+  [Rationale] Fast-path opening at board center H8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 2 手　白 H9
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 3 手　黑 I8
+  [Harness] Proposed=G8,I8,H10,G9,I9
+  [Rationale] I8 has the strongest extended continuation value (2091 vs 29 for G8, 1197 for H10, 30 for G9, 1592 for I9) and no dangerous opponent replies. It symmetrically flanks O's H9 while connecting diagonally with X's H8, and its worst-case reply G8 still leaves a solid followup at I10. G8's extended line collapses to 29 after I8, making I8 the more robust central development.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 4 手　白 G8
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 5 手　黑 H7
+  [Harness] Proposed=G9,H7,I9,E6,F7
+  [Rationale] H7 has the best worst-case profile: score_delta 4491, no opponent immediate wins/unstoppable/fork replies, and its strongest reply F7 still leaves a positive follow-up (I10, 2252). Extended continuation also favors H7 (3132) over G9 (1191), I9 (2091), E6 (-10), and F7 (1090), while building central connected influence near I8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 6 手　白 I10
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 7 手　黑 F7
+  [Harness] Proposed=F7,J11,E6,K12,F5
+  [Rationale] F7 is the only reviewed move that blocks White's open-three at F7 without leaving an immediate unstoppable open-four; score_delta is +9931 and opponent's best reply J11 is not winning. J11 allows G6 and drops to -90, while E6/K12/F5 all allow White to form an unstoppable open-four (-81000).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 8 手　白 J11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 9 手　黑 K12
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at K12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . . . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 10 手　白 J9
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X . X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 11 手　黑 G7
+  [Harness] Proposed=G9,J8,H11,E7,G7
+  [Rationale] G7 creates an open-three and yields the best objective profile: score_after_my_move 6609, score_delta 6522, and no opponent immediate win, unstoppable open-four, or fork reply. Its worst branch (I7) still leaves Black at 4705 with E7 as a strong follow-up, while E7's worst branch (G7) drops to -229. G9/J8/H11 are more defensive and score lower.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X X X . . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 12 手　白 I7
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . X X X O . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 13 手　黑 E7
+  [Harness] Proposed=E7,D7,I9,E5,F6
+  [Rationale] E7 is the strongest forcing rush-four: it extends the G7-H7-I7 horizontal shape, has the highest score_delta (8123) and best bounded value (7720 after D7 reply, with F6 followup), and its extended continuation stays positive (5239). D7 is a weaker mirror (6642, continuation -413), while I9/E5/F6 are only open-three moves that let White seize the key I9/J10 counterplay and score lower.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . X X X X O . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 14 手　白 D7
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O . O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 15 手　黑 I9
+  [Harness] Proposed=I9,J10,G9,E5,F6
+  [Rationale] I9 has the highest score_delta (3708) and best post-reply value (2484) among reviewed moves, while blocking White's key I9 open-three/fork point and extending Black's diagonal E5-F6-G7-H8 shape. No opponent immediate wins or unstoppable threats appear in any reply branch; J10 and G9 score lower, and E5/F6 allow White to take I9 first.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . . . O . . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 16 手　白 J10
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X . . . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . . . O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 17 手　黑 J8
+  [Harness] Proposed=J8,J12,E5,F6,J7
+  [Rationale] J8 is the strongest defense: it blocks White's vertical open-three at J7-J9-J11 and the horizontal O-O-O-X shape, with the best score_delta (+12907) and no opponent unstoppable/fork replies. J12 allows J8 and collapses (-46372), while E5/F6 leave White's open-four threats at J8/J12 alive and J7 loses outright to J12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X . . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . . . O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 18 手　白 H10
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X . . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . . O O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 19 手　黑 G10
+  [Harness] Proposed=G10,K10,F10,E5,F6
+  [Rationale] G10 blocks White's open-four threat on the G10-K10 line and yields the best verified continuation: score improves from -10320 to -2309, and after White's strongest reply K10 the position remains stable (-2584) with no unstoppable threat. K10 allows White G10 and a worse extended line (-7614), while F10 loses to K10 creating an unstoppable open four. E5/F6 are forcing rush-fours but leave both G10 and K10 open-four threats and score worse in extended play.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X . . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 20 手　白 K8
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 21 手　黑 F6
+  [Harness] Proposed=H11,L7,E5,F6,G12
+  [Rationale] F6 is the strongest reviewed move: it creates a forcing rush-four (score_after_my_move 4026, delta +12765), and after White's only counter E5, Black can play H11 to block the open-four threat while keeping a positive score (2927). H11 and L7 are pure defense with negative follow-ups, E5 is weaker than F6, and G12 allows White L7 to create an unstoppable open-four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 22 手　白 E5
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . . . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 23 手　黑 H11
+  [Harness] Proposed=H11,L7,G12,J12,J13
+  [Rationale] H11 is the only reviewed move that neutralizes one open-four threat while keeping the position recoverable: score_after_my_move rises to +2927 and worst sampled reply K10 still leaves +412, with no opponent immediate win or unstoppable open-four. L7 leaves -2008 after K10 and loses to H11/G12 lines; G12, J12, and J13 allow an immediate unstoppable open-four at H11 or L7.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . . . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . X . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 24 手　白 F9
+  [Rationale] Block opponent tactical fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O . . . . .
+11 . . . . . . . X . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 25 手　黑 K10
+  [Harness] Proposed=J12,K10,L10,J13,L7
+  [Rationale] K10 has the best worst-case profile: score_delta +968, opponent's strongest reply J12 leaves a positive score (1466) with followup J13, and extended 6-ply value is +938 versus negative values for J12, J13, and L7. L10 is close but slightly worse (+967, 1465, -220 at 6 plies). K10 also blocks White's horizontal OOO at G10-J10 while preserving the J-file counter-threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X . O . . . . .
+12 . . . . . . . . . . X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 26 手　白 J12
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X . O . . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 27 手　黑 J13
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at J13.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X . O . . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . . X . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 28 手　白 I11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O . . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . . X . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 29 手　黑 K13
+  [Harness] Proposed=G9,K13,I12,K14,F8
+  [Rationale] K13 is the strongest reviewed candidate: it blocks White's open-four point while creating Black's own open-three, with the best score_delta (+13684) and no opponent immediate win or unstoppable reply. G9 also defends but scores lower and allows K13; I12/K14 are forcing rush-fours but leave White's open-four threats unresolved, and F8 allows K13 creating an unstoppable open-four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O . . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . . X X . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 30 手　白 K11
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . . X X . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 31 手　黑 I13
+  [Harness] Proposed=I12,K14,I13,F8,G9
+  [Rationale] I13 creates an open-three with the highest score_delta (+9808) and no opponent immediate win or unstoppable reply; it also blocks key opponent fork/open-three points around H12-I13. Follow-ups like L13/H13/L11 yield strong forcing continuations, outperforming the rush-four lines I12/K14 whose extended continuations turn negative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . . X X X . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 32 手　白 H13
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O . . . .
+12 . . . . . . . . . O X . . . .
+13 . . . . . . . O X X X . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 33 手　黑 I12
+  [Harness] Proposed=I12,K14,L13,M13,F8
+  [Rationale] I12 is the strongest forcing rush-four: highest score_delta (8001), no opponent immediate win or unstoppable reply, and the best extended continuation value (887) among reviewed candidates. It keeps initiative and sets up L11 as the key follow-up, while K14/M13 lines degrade after opponent replies.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O . . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 34 手　白 K14
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O . . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X . . . .
+14 . . . . . . . . . . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 35 手　黑 L11
+  [Harness] Proposed=L13,M13,L11,F8,G9
+  [Rationale] L11 is the strongest reviewed candidate: it creates an open-three threat with the best score_after_my_move (7844) and score_delta (5759), and no opponent reply wins or creates an unstoppable threat. L13/M13 are forcing rush-fours but allow M13/L13 replies and show weaker extended-continuation values; F8/G9 are lower-scoring and allow L7 counterplay. L11 also blocks White's L11 rush-four and preserves strong follow-ups such as L13/M10.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X . . . .
+14 . . . . . . . . . . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 36 手　白 I14
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X . . . .
+14 . . . . . . . . O . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 37 手　黑 L13
+  [Harness] Proposed=L13,M10,M13,N9,F8
+  [Rationale] L13 has the highest bounded 3-ply value (6814) and score_delta (7115), creating a forcing rush-four while White has no immediate win or unstoppable reply. M10/M13/N9 are similar but score lower, and F8 is non-forcing and allows White's L7/M6 counter-threats.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X X . . .
+14 . . . . . . . . O . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 38 手　白 M13
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X . . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 39 手　黑 L12
+  [Harness] Proposed=M10,N9,L12,F8,G9
+  [Rationale] L12 creates an open three with the highest immediate score gain (+4802) and no opponent immediate win or unstoppable reply. M10/N9 are forcing rush-fours but the extended lines show White can counter with L12 and the position degrades; L12 also blocks White's key L12 rush-four and connects the L13-M13 cluster, giving the best balanced attack/defense.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O . O . . . .
+15 . . . . . . . . . . . . . . .
+
+第 40 手　白 L14
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O . O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 41 手　黑 J14
+  [Harness] Proposed=J14,L9,L10,M10,N9
+  [Rationale] J14 is the only reviewed move that removes White's open-four creation point while creating Black's own open-three; simulation shows no opponent immediate win, unstoppable, or fork after it, and score rises from -3326 to +2674. Rush-four alternatives L9/L10/M10/N9 leave J14 as an opponent open-four threat and their extended lines turn negative, so J14 is the safest and strongest choice.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X . . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 42 手　白 M11
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . . . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 43 手　黑 M10
+  [Harness] Proposed=L9,L10,N9,M10,F8
+  [Rationale] M10 has the highest bounded value (4988 after N9 reply) and best score_delta (5160), with L10 as a strong followup (4988). L10 is close (4968) but M10 slightly edges it and keeps the forcing rush-four initiative without allowing any opponent immediate win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . . .
+10 . . . . . . X O O O X . X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 44 手　白 N9
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . O .
+10 . . . . . . X O O O X . X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 45 手　黑 L10
+  [Harness] Proposed=L9,L10,M12,F8,G9
+  [Rationale] L10 is the strongest reviewed forcing move: it creates a rush-four, and after White's forced L9 block the best followup K9 leaves a positive score (+1345), the highest 3-ply bounded value among reviewed candidates. L9 drops to -927 after L10, M12/F8/G9 are non-forcing and allow White counterplay, and no opponent immediate win or unstoppable reply is present.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . . . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 46 手　白 L9
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O . O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 47 手　黑 K9
+  [Harness] Proposed=K9,N10,O10,F8,G9
+  [Rationale] K9 is the opponent's critical fork point and must be blocked; simulation shows the largest score gain (+4488, from -4459 to +1345) and no opponent immediate win or unstoppable threat after it. N10/O10 are only rush-four diversions that leave K9 available and score lower after the forced reply, while F8/G9 allow K9 and lose badly.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . . . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 48 手　白 L7
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . . . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 49 手　黑 M6
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at M6.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O . O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 50 手　白 G9
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . . O X X X O . . . .
+ 9 . . . . . O O O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 51 手　黑 F8
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at F8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . . . O O O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 52 手　白 E9
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . . O O O O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 53 手　黑 D9
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at D9.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O . . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 54 手　白 F5
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X . .
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 55 手　黑 O10
+  [Harness] Proposed=N10,O10,C9,C10,D8
+  [Rationale] O10 is a forcing rush-four with the highest score_delta (6489) and best post-reply value (7310 after N10, followup D8). It keeps initiative, creates no opponent immediate win or unstoppable threat, and its extended continuation value (5941) is stronger than N10's (2853). C9/C10/D8 are only open-three moves that allow White's G5 counter and lower continuation values.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X . X
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 56 手　白 N10
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . . X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X O X
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 57 手　黑 E8
+  [Harness] Proposed=C9,C10,G5,D8,E8
+  [Rationale] E8 has the highest post-move score (7867) and score_delta (5999), creating an open-three with no opponent immediate win or unstoppable reply. Its worst reply G6 still leaves a strong 5943 position with C10 follow-up, and extended continuation stays near neutral (16) versus negative for C9/C10/G5/D8. G5 is tempting but its extended line drops to -998, while E8 preserves the best initiative and fork potential.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X . . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . X X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X O X
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 58 手　白 G6
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . X X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . . . . . X O O O X X X O X
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 59 手　黑 C10
+  [Harness] Proposed=B11,C10,C9,D8,G5
+  [Rationale] C10 is a forcing rush-four with the highest bounded score_delta (5844) and best 3-ply value (6682), and its extended continuation value (2505) is far stronger than B11's (446). After the forced B11 block, D8 remains a strong follow-up, keeping initiative without allowing any opponent immediate win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . X X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . . . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 60 手　白 B11
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . X X O X X X O . . . .
+ 9 . . . X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 61 手　黑 C9
+  [Harness] Proposed=C9,G5,D8,G11,H4
+  [Rationale] C9 has the strongest objective evidence: it creates an open-three with no opponent immediate win or unstoppable reply, and its worst-case reply branch (G5) still leaves a strong follow-up at D8. It also contests White's C5/C8 area, while G5 and H4 allow deeper negative continuations and D8/G11 show weaker worst-case values.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . . X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 62 手　白 D8
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . . O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 63 手　黑 C8
+  [Harness] Proposed=C7,C8,C11,C12,G11
+  [Rationale] C8 has the best worst-case profile: after the strongest reply C7, Black retains a positive score (2505) with follow-up F10, whereas C7 collapses to -1918 after C8 and C11/C12/G11 also turn negative after their best replies. C8 also creates an open three, contests White's C7/C8 threat points, and avoids any opponent immediate win or unstoppable reply.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . . O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 64 手　白 C7
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . . . X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 65 手　黑 F10
+  [Harness] Proposed=B6,F10,C11,C12,A5
+  [Rationale] F10 blocks White's open-four creation point while scoring best overall: score_delta +10408, score_after_my_move +2505, and no opponent reply creates an unstoppable threat or fork. B6 leaves White's F10 reply as a double-win threat (opp_next_win_points B6/G11), and A5 allows F10 to form an unstoppable open four. C11/C12 are forcing rush-fours but leave both B6 and F10 open-four threats and yield lower continuation values.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . . X X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 66 手　白 E10
+  [Rationale] Block opponent tactical fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . . . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 67 手　黑 C12
+  [Harness] Proposed=C11,G11,H12,C12,A5
+  [Rationale] C12 has the highest post-move score (1845) and score_delta (5185), with no opponent immediate win or unstoppable reply; after the forced C11 block, G11/H12 follow-ups retain a positive score (~1045), better than C11's negative continuation and G11/H12's weaker extended lines.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O . . . . . X O O O X O . .
+12 . . X . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 68 手　白 C11
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . . X O O O X O . .
+12 . . X . . . . . X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 69 手　黑 H12
+  [Harness] Proposed=G11,H12,F11,A5,B6
+  [Rationale] H12 has the best objective evidence: highest score_delta (+981), best post-reply score (-3118 vs -4018 for G11), and best extended continuation value (-1900 vs -2498/-3132). It creates a forcing rush-four, and after White's strongest reply G11, my followup G12 keeps the initiative. F11/A5/B6 are purely defensive with much worse deltas and allow White's H12 attack.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . . X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 70 手　白 G11
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . . X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 71 手　黑 B8
+  [Harness] Proposed=F11,G12,B8,A5,B6
+  [Rationale] B8 has the highest score_delta (+1924) and best post-reply value (-2979), blocking White's open-3 while preserving the F11/G12 defensive pairing. F11 and G12 leave worse post-reply positions (-3957/-3978), and A5/B6 are weaker.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O . . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 72 手　白 G5
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O O . . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 73 手　黑 H5
+  [Harness] Proposed=D5,H5,E11,A5,B6
+  [Rationale] H5 blocks White's open-three/open-four threat and yields the best simulated outcome (score_delta +9511, score_after_opp_reply -3254 vs -3955 for D5). It also avoids the immediate unstoppable open-four replies that E11, A5, and B6 allow, while preserving Black's B6/D5 counterplay.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . O O O X . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 74 手　白 D5
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . O O O O X . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 75 手　黑 C5
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at C5.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . X O O O O X . . . . . . .
+ 6 . . . . . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 76 手　白 D6
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . X O O O O X . . . . . . .
+ 6 . . . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 77 手　黑 D4
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at D4.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . X . . . . . . . . . . .
+ 5 . . X O O O O X . . . . . . .
+ 6 . . . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 78 手　白 B6
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . X . . . . . . . . . . .
+ 5 . . X O O O O X . . . . . . .
+ 6 . O . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 79 手　黑 A5
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at A5.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . X . . . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 80 手　白 F4
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 81 手　黑 G3
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at G3.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O . . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 82 手　白 H6
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 83 手　黑 E3
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at E3.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . . .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 84 手　白 N8
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . . .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 85 手　黑 N7
+  [Harness] Proposed=N7,N11,F2,G1,F11
+  [Rationale] N7 blocks White's most dangerous open-four creation point and yields the best simulated outcome (score_delta +8546, score_after_opp_reply 1115), while N11 is slightly worse and F2/G1/F11 allow White to retain or exploit open-four threats. N7 also preserves the N11 follow-up against White's strongest reply N12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O . .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 86 手　白 N11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O O .
+12 . . X . . . . X X O X X . . .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 87 手　黑 N12
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at N12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O O .
+12 . . X . . . . X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 88 手　白 G12
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . . O X O O O X O O .
+12 . . X . . . O X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 89 手　黑 F11
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at F11.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X . X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 90 手　白 F3
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 91 手　黑 F2
+  [Harness] Proposed=F2,G1,M12,O12,F1
+  [Rationale] F2 is the strongest forcing rush-four: it blocks White's F1/F2 threat line, yields the highest bounded value (7905 after G1 reply) and best score_delta (+6713), with M12 as the follow-up. G1 allows F2/F1 counterplay and scores much lower; M12/O12 are equivalent but leave the F-file threat unresolved; F1 is non-forcing.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 92 手　白 G1
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X . X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 93 手　黑 M12
+  [Harness] Proposed=M12,O12,D10,E11,H4
+  [Rationale] M12 is the strongest forcing rush-four: score jumps 2328→7905 and holds 7083 after White's best reply O12, with follow-up N13. It outranks O12 (which drops to 3452 after M12) and the open-three moves D10/E11/H4, whose extended lines fall to negative values. M12 keeps initiative and avoids any opponent immediate win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X X X .
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 94 手　白 O12
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X . O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X X X O
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 95 手　黑 D10
+  [Harness] Proposed=N13,O14,D10,E11,H4
+  [Rationale] D10 creates an open-three with the best balanced continuation: after the strongest reply E11, my followup N13 still scores 4279, and against N13/O14 replies D10+E11 yields huge 45k+ values. It avoids the negative extended-continuation values seen for N13/O14/E11/H4 and keeps central initiative without allowing any opponent immediate win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O . . X O X O O O X O O .
+12 . . X . . . O X X O X X X X O
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 96 手　白 E11
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O . O X O X O O O X O O .
+12 . . X . . . O X X O X X X X O
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . .
+15 . . . . . . . . . . . . . . .
+
+第 97 手　黑 O14
+  [Harness] Proposed=N13,O14,E12,A11,D11
+  [Rationale] O14 is a forcing rush-four with the highest bounded value (1543) and best extended continuation (2330) among reviewed moves. It forces White to answer N13, after which D11 is the strong followup, keeping initiative while no opponent immediate win or unstoppable threat exists.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O . O X O X O O O X O O .
+12 . . X . . . O X X O X X X X O
+13 . . . . . . . O X X X X O . .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 98 手　白 N13
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O . O X O X O O O X O O .
+12 . . X . . . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 99 手　黑 E12
+  [Harness] Proposed=A11,D11,E12,E13,H4
+  [Rationale] E12 has the best objective profile: score_delta +3648, no opponent immediate wins or unstoppable/fork replies, and the strongest reply D11 still leaves a positive follow-up (A11, +2350). It also covers the E-file junction and preserves the best extended continuation value (+3347 at 5 plies), outperforming D11, H4, A11, and E13.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O . O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 100 手　白 D11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 . O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 101 手　黑 A11
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at A11.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X . O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 102 手　白 E4
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O . O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 103 手　黑 C6
+  [Harness] Proposed=C6,G2,C14,D13,B7
+  [Rationale] C6 blocks White's open-four creation point while preserving Black's central structure; simulation shows score_delta +6703 and no opponent unstoppable reply, whereas G2 allows C6 and B7 allows G2 creating an unstoppable open four. C14/D13 rush-fours leave both C6 and G2 open and score worse after continuation.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . . X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 104 手　白 D3
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . . . . X . . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 105 手　黑 C2
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at C2.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . X . . X . . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 106 手　白 G2
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O . . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 107 手　黑 H1
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at H1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X . X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 108 手　白 D12
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . . . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 109 手　黑 D13
+  [Harness] Proposed=C3,C4,H4,C14,D13
+  [Rationale] D13 is a forcing rush-four with the highest bounded 3-ply value (6281) and score_delta (4319), and its extended continuation (-682) is better than C3 (-1822) and C14 (-2938). It forces White's reply at C14, after which C4 remains a strong follow-up, keeping initiative without allowing any opponent immediate win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . . . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 110 手　白 C14
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . . X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 111 手　黑 C4
+  [Harness] Proposed=C3,C4,H4,I5,K4
+  [Rationale] C4 is the strongest reviewed forcing move: it creates a rush-four, forces White's only reply C3, and yields the best bounded continuation value (2165 vs 1025 for C3). It also preserves the H4/I5 follow-up threats, while H4/I5/K4 allow White to answer and reduce the initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . . O X O X . . . . . . . .
+ 4 . . X X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 112 手　白 C3
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . . . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 113 手　黑 H4
+  [Harness] Proposed=H4,I5,K4,L5,B10
+  [Rationale] H4 has the highest score_delta (4464) and score_after_my_move (3025), creating an open three with no opponent immediate wins, open-four threats, or forks. It also preserves the strongest follow-up (I5) and forces White to respond, while I5 and L5 allow H4/K4 counters that sharply reduce the position.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . . . . . .
+ 5 X . X O O O O X . . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 114 手　白 I5
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . . . . . .
+ 5 X . X O O O O X O . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 115 手　黑 K4
+  [Harness] Proposed=H2,H3,K4,L5,B10
+  [Rationale] K4 creates an open-three with the best verified score profile: score_delta +3245, no opponent immediate wins or unstoppable replies, and strong followups (L5/H3) across all five checked replies. H3's rush-four is answered by H2 and its extended line turns negative, while K4 preserves initiative and sets up a decisive L5 followup.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . . . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 116 手　白 L5
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . . X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 117 手　黑 L6
+  [Harness] Proposed=H2,H3,I4,L6,L8
+  [Rationale] L6 has the best objective profile: no opponent immediate wins or unstoppable replies, strong score_delta (+5685), and robust followups across all checked replies (H2/H3/K7/M5), with best bounded value 4382 after K7. H3 is forcing but its extended line drops to 1303 and H2's continuation collapses; I4 and L8 allow weaker outcomes. L6 also preempts White's L6 rush-four threat while building central initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X . . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 118 手　白 E13
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X . . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 119 手　黑 H3
+  [Harness] Proposed=B10,F14,H2,H3,K7
+  [Rationale] H3 is a forcing rush-four that also blocks White's H2 rush-four. Simulation shows the best score_delta (+10403) and the strongest 8-ply continuation (-176 vs -438 for F14, -4970 for H2, -5925 for K7, -41674 for B10). After White's forced H2 block, Black retains initiative with M5/K7 followups, whereas B10 and F14 allow White to seize the tempo.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O . . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 120 手　白 H2
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O . . . . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 121 手　黑 F14
+  [Harness] Proposed=B10,F14,K7,M5,A9
+  [Rationale] F14 blocks White's open-four creation point while leaving B10 as the only remaining threat, and simulation shows the best score_delta (+8848) with no opponent unstoppable/fork replies; B10 allows F14 and collapses to -42513, while K7/M5 ignore both open-four threats and A9 loses immediately to F14.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X . O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O . . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 122 手　白 F12
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O . . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 123 手　黑 D14
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at D14.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . . X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 124 手　白 B10
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 . . X X O O O O X O X O . O .
+10 . O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 125 手　黑 A9
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at A9.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . . O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 . O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 126 手　白 K7
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . O O . X .
+ 8 . X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 . O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 127 手　黑 A8
+  [Harness] Proposed=J7,M7,A7,A8,A10
+  [Rationale] A8 has the highest immediate score gain (7187 vs 1626/2688 for M7/A7) and the best score_delta (5945). It creates an open-three while no opponent immediate win or unstoppable open-four exists after it; opponent's best reply A10 still leaves X with a strong follow-up (A6) and positive score. J7/M7 only block rush-fours without building a threat, and A7/A10 are weaker open-three variants.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 . O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 128 手　白 A10
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O . O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 129 手　黑 J7
+  [Harness] Proposed=A6,A7,J7,M7,I4
+  [Rationale] J7 is the strongest reviewed candidate: it blocks White's rush-four at J7 and, per simulation, leaves no opponent immediate win, open-four, or fork. Its worst-case bounded value (~5696 after B12/B13) and extended continuation value (~6076) exceed A6/A7 (~1400-1600) and M7 (~4533, with a negative 6-ply line). I4 creates an open three but allows J4/M7 counterplay and a negative extended line (-8090). J7 preserves initiative with follow-ups like J6/A6.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . . X X . .
+ 7 . . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 130 手　白 K6
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O . . O . . .
+ 6 . O X O . X O O . . O X X . .
+ 7 . . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 131 手　黑 J5
+  [Harness] Proposed=A6,A7,I6,J5,J6
+  [Rationale] J5 has the best overall profile: highest score_delta (6004), no opponent immediate wins or unstoppable replies, and strong followups across all branches (e.g., L3 after J4, J6/I6 after I6/J6). It also directly occupies a key opponent rush-four point, while A6/A7 only force a local exchange and I6/J6 allow opponent J5 with weaker continuation values.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . . X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 . O X O . X O O . . O X X . .
+ 7 . . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 132 手　白 J4
+  [Rationale] Block opponent tactical fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 . O X O . X O O . . O X X . .
+ 7 . . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 133 手　黑 A6
+  [Harness] Proposed=I6,A6,L3,A7,I3
+  [Rationale] A6 is a forcing rush-four with the best verified continuation: score_delta +5742, opponent's only meaningful reply A7 is non-winning and creates no unstoppable threat, and my followup L3 scores 2833. Extended line remains best among reviewed candidates (-2345 at 9 plies). I6 is close but its extended value is worse (-4313), while L3 allows I6/J6 counterplay and I3 is non-forcing.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O . . O X X . .
+ 7 . . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 134 手　白 A7
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O . . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 135 手　黑 I6
+  [Harness] Proposed=I6,L3,M2,I3,J6
+  [Rationale] I6 is the only candidate with a positive score_delta (+1402) and the highest post-reply value (-2348 vs -7196 for L3, -7216 for M2, -1926 for I3, -2208 for J6). It creates a forcing rush-four while simultaneously blocking White's rush-four at I6, and no opponent reply produces an immediate win, unstoppable open four, or fork. I3 and J6 are non-forcing and leave White's I6/J6 threats intact; L3 and M2 allow White to seize I6 and collapse the position.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . . . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 136 手　白 L3
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . . O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 137 手　黑 K3
+  [Harness] Proposed=I3,K3,K5,L2,B12
+  [Rationale] K3 has the best objective profile: highest 3-ply score_delta (+2682), best worst-case reply value (-1450 vs -2310/-2950/-3446/-3428), and no opponent immediate wins, unstoppable open fours, or forks in any checked branch. It also preserves the strongest follow-up structure (K5/I3) and the best extended-continuation value among reviewed candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X . . X O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 138 手　白 I3
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X . O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 139 手　黑 K5
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at K5.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . . . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X X O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 140 手　白 K2
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . . O . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X X O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 141 手　黑 J2
+  [Harness] Proposed=I2,J2,L8,B12,B13
+  [Rationale] J2 has the best objective evidence: highest score_delta (+2166), best post-reply score (-2167), and best 6-ply continuation value (-6285 vs -7245/-7306/-8151/-8372). It blocks the opponent's J-file/diagonal rush-four threat while preserving the I2 response, and no opponent reply creates an immediate win, unstoppable open four, or fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . . . .
+ 5 X . X O O O O X O X X O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 142 手　白 M4
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . O . .
+ 5 X . X O O O O X O X X O . . .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 143 手　黑 N5
+  [Harness] Proposed=N5,J1,L4,N3,O2
+  [Rationale] N5 is the only reviewed move that removes White's open-four creation point; all alternatives (L4, N3, O2) allow N5 and an unstoppable open four (score -81000). N5 yields the best score delta (+4003) and best bounded continuation, with follow-up O2/N3 handling White's rush-four threats.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . .
+ 3 . . O O X O X X O . X O . . .
+ 4 . . X X O O . X . O X . O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 144 手　白 N3
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . .
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X . O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 145 手　黑 O2
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at O2.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X . O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 146 手　白 L4
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O . . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 147 手　黑 L8
+  [Harness] Proposed=L1,L2,B12,B13,L8
+  [Rationale] L8 has the best objective profile: highest score_delta (2011), best 3-ply value (-1276), and best extended continuation (-1857 vs -6281/-6300 for L1/L2/B13). It also directly blocks White's open-three at L8 while preserving the L1/L2 rush-four defense as a follow-up; no opponent immediate win or unstoppable threat is created.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O . . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 148 手　白 L2
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . . . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 149 手　黑 L1
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at L1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . . X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 150 手　白 B12
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . . . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 151 手　黑 B13
+  [Harness] Proposed=B13,B9,B14,B7,E6
+  [Rationale] B13 is the only reviewed move that removes White's open-four creation threat; B7 and E6 allow B13 and lose to an unstoppable open four. B13 yields the best simulated value (-213 after best reply, -194 extended) versus B9 (-980/-193) and B14 (-198/-239), and no opponent reply creates a win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X . X O . . O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 152 手　白 G13
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X . X O . O O X X X X O O .
+14 . . O X . X . . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 153 手　黑 G14
+  [Harness] Proposed=G14,H14,G15,I15,E6
+  [Rationale] G14 is the strongest defensive block: it neutralizes White's vertical G-file rush-four and horizontal G14 threat, with the best 3-ply score (-250) and no opponent immediate win or unstoppable reply. H14 is close (-212) but G14 better contains the key connecting point; G15/I15 allow White to retain stronger threats, and E6 is too slow.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X . X O . O O X X X X O O .
+14 . . O X . X X . O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 154 手　白 H14
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X . X O . O O X X X X O O .
+14 . . O X . X X O O X O O . . X
+15 . . . . . . . . . . . . . . .
+
+第 155 手　黑 I15
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at I15.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X . X O . O O X X X X O O .
+14 . . O X . X X O O X O O . . X
+15 . . . . . . . . X . . . . . .
+
+第 156 手　白 C13
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . . O X . X X O O X O O . . X
+15 . . . . . . . . X . . . . . .
+
+第 157 手　黑 B14
+  [Harness] Proposed=A15,B14,B9,B7,E6
+  [Rationale] B14 has the best simulated outcome: score_delta +939, score_after_opp_reply -269, and no opponent immediate win, unstoppable open four, or fork in any checked branch. It directly neutralizes one of White's two rush-four threats while preserving the A15 block as the follow-up; A15 is slightly worse (-289 after reply), and B9/B7/E6 allow White to keep the initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O . . X
+15 . . . . . . . . X . . . . . .
+
+第 158 手　白 M14
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O . O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 159 手　黑 B7
+  [Harness] Proposed=J6,E6,G4,B9,B7
+  [Rationale] B7 has the best objective profile: score_delta +149, no opponent immediate wins or unstoppable/fork replies, and strong followups (A4 after B5/B4, E2 after E6). B9 is safer but lower delta (+114) and weaker followups; G4's high branch scores are offset by a poor extended continuation (-214) and weaker baseline; J6/E6 show lower deltas and weaker continuations.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O . O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 160 手　白 M3
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O . X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 161 手　黑 G4
+  [Harness] Proposed=J6,G4,B9,E6,I4
+  [Rationale] G4 has the best objective profile: no immediate/forced opponent threats, strong score_delta (+863), and the best extended-continuation value (-192 vs -210/-224/-261/-277). It also preserves favorable followups such as E2/I1/J1 while contesting White's central-left development.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O . . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 162 手　白 M2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X . . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 163 手　黑 M1
+  [Harness] Proposed=M1,M5,J6,E6,B9
+  [Rationale] M1 directly blocks White's vertical rush-four threat on the M-file and yields the strongest simulated swing (score_delta +1777, score_after_my_move +1244 vs -1236 baseline). No opponent immediate wins or unstoppable threats arise after M1, and the best reply J1 still leaves Black a positive follow-up (K1, +541). M5 is the weaker block (delta +994, post-reply -242), while J6/E6/B9 allow White to take M1 and then M5, leaving Black only marginally negative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . . X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 164 手　白 K1
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X .
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 165 手　黑 O5
+  [Harness] Proposed=N4,O5,J6,E6,B9
+  [Rationale] O5 has the highest 3-ply score_after_opp_reply (3021 vs -223 to -260 for others) and score_delta (4277), with no opponent immediate wins, unstoppable threats, or forks in any reply branch. It neutralizes the O5 rush-four while leaving strong followups (O4/M7) and the best extended-continuation value (-344 vs -320/-372/-377).
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X . .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 166 手　白 N6
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . .
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 167 手　黑 O4
+  [Harness] Proposed=O3,O4,J6,E6,B9
+  [Rationale] O4 has the highest post-move score (3059) and best worst-case continuation (-342 at 6 plies, vs -361 for O3), with no opponent immediate wins or unstoppable threats. O3 and O4 are the only reviewed moves creating open-three pressure; O4 edges O3 on both immediate and extended evaluation, while J6/E6/B9 are passive and allow O3 with worse outcomes.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O .
+ 4 . . X X O O X X . O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 168 手　白 O3
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X . O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X . X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 169 手　黑 B9
+  [Harness] Proposed=J6,E6,B9,N4,M5
+  [Rationale] B9 has the best worst-case 3-ply value (-207 vs -239/-259/-259/-259) and the largest score_delta (+114), with no opponent immediate wins, unstoppable threats, or forks. Its extended continuation also holds up best (-189), while M5's apparent +883 delta is an artifact of a weak sampled reply and its deeper line drops to -279.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O . X O O O . X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X . O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 170 手　白 I2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O O X O O O . X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X . O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 171 手　黑 I4
+  [Harness] Proposed=I1,I4,J6,E6,J3
+  [Rationale] I4 has the highest immediate score improvement (-1149 to -168, delta 984) and best worst-case reply value (-165 after J3, with J6 followup). It blocks the opponent's I4 rush-four threat while preserving the I1 defense option; no opponent immediate wins or unstoppable threats arise. I1 is close but slightly worse (-207 after move, -204 worst reply), and J6/E6/J3 leave the I4 threat unaddressed and score lower.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O O X O O O . X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 172 手　白 N2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O . X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 173 手　黑 M5
+  [Harness] Proposed=J3,J6,E6,N4,M5
+  [Rationale] M5 has the highest score_delta (904) and strongest bounded continuation: after the best reply N4, M7 scores 662, and other replies allow even larger gains (O7 1140, O8 1122). No opponent immediate wins or unstoppable threats are created, and M5 preserves the best forcing potential on the right side.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X . .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 174 手　白 N1
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O . X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 175 手　黑 M7
+  [Harness] Proposed=N4,J3,M7,J6,E6
+  [Rationale] M7 has the highest score_delta (1384) and score_after_my_move (701), with no opponent immediate wins, unstoppable threats, or forks in any reply branch. Its best followups (O8/O7) yield strongly positive values, and it preserves initiative in the right-side cluster better than N4, J3, J6, or E6.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X . O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 176 手　白 M8
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X . O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 177 手　黑 J6
+  [Harness] Proposed=M9,J6,N4,J3,E6
+  [Rationale] J6 has the best worst-case profile: score_delta 79, strongest reply J3 still leaves -141, and its 5-ply continuation (-211) is better than M9 (-178) and N4 (-158) while avoiding the weaker J3/E6 lines. No immediate wins or unstoppable threats exist, so J6 is the most robust central initiative move.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . . O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 178 手　白 B3
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O . O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 179 手　黑 F13
+  [Harness] Proposed=E6,J3,N4,M9,F13
+  [Rationale] F13 has the highest score_delta (80) and best post-reply value (-79), with no opponent immediate wins, unstoppable threats, or forks. Its branches show strong upside (960/980) if White misplays, while the worst reply G15 still leaves a manageable -79 and a clear H15 follow-up. E6 and J3 have slightly lower deltas and worse worst-case continuations; N4 and M9 are weaker overall.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . . X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 180 手　白 B4
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X . X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 181 手　黑 B5
+  [Harness] Proposed=B2,B5,E6,J3,N4
+  [Rationale] B5 blocks one of White's two rush/jump-4 threats (B2/B5) while preserving the strongest objective continuation: score_after_my_move -43 and score_after_opp_reply +739, with no opponent immediate wins, open-four threats, or forks. B2 leaves a much worse post-reply score (-119) and a weaker extended line, while E6/J3/N4 allow White to take B2 and retain the B5 threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X . . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 182 手　白 D2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O . O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 183 手　黑 M9
+  [Harness] Proposed=E6,J3,N4,M9,E2
+  [Rationale] M9 has the best objective profile: highest score_delta (+78), no opponent immediate wins or unstoppable/fork replies, and the strongest bounded continuation value (-41 vs -56/-58/-59/-80). It also creates a forcing edge threat where opponent replies like O9/O11 allow a large positive followup (O8), while the best defense O8 still leaves a playable -5 position.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . . X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 184 手　白 B2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X . X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 185 手　黑 E14
+  [Harness] Proposed=E6,J3,N4,E2,E14
+  [Rationale] E14 has the highest objective score_delta (112) and best post-reply evaluation (53), with no opponent immediate wins, unstoppable threats, or forks. It also shows strong forcing continuations (e.g., 1096 after most replies) and the best extended-continuation value (68), outperforming E6, J3, N4, and E2.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O .
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 186 手　白 O6
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O . X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 187 手　黑 N4
+  [Harness] Proposed=N4,J3,E6,O11,E2
+  [Rationale] N4 has the highest post-reply score (34.0) and score_delta (39.0), with no opponent immediate wins, unstoppable threats, or forks in any checked branch. Its worst reply J3 still leaves a positive follow-up (I1, 34.0), and it outperforms J3 (23.0 after N4), E6 (21.0), O11 (13.0), and E2 (37.0 but weaker extended continuation). N4 is the strongest reviewed initiative move.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 . O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 188 手　白 A4
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O . X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 189 手　黑 J3
+  [Harness] Proposed=E6,J3,O11,E2,A3
+  [Rationale] J3 has the highest score_delta (43) and best extended continuation value (57 vs 55 for E2, 41 for E6, 13 for O11, -1 for A3), with no opponent immediate wins, unstoppable threats, or forks in any reply branch. Its worst-case reply (E2) still leaves a solid 75, and it preserves the strongest follow-up structure.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O .
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 190 手　白 O9
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O . X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 191 手　黑 E2
+  [Harness] Proposed=E6,O11,O8,E2,O7
+  [Rationale] E2 has the highest score_delta (42) and best post-reply value (93), with no opponent immediate wins, unstoppable threats, or forks in any branch. Its extended continuation value (74) is also the strongest among candidates, while E6 drops to 60 after the E2 reply and the O-file moves are weaker.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . . X . . . . . .
+
+第 192 手　白 H15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . . O X . . . . . .
+
+第 193 手　黑 G15
+  [Harness] Proposed=E6,O11,G15,J15,N14
+  [Rationale] G15 has the best objective profile: highest score_delta (23), highest post-reply score (72), and strongest extended continuation value (34) among reviewed moves. It also contests White's H15 while linking toward Black's I15, and no opponent reply creates a win, unstoppable threat, or fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O . X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . X O X . . . . . .
+
+第 194 手　白 E6
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . . X O X . . . . . .
+
+第 195 手　黑 F15
+  [Harness] Proposed=O11,F1,A3,I1,F15
+  [Rationale] F15 has the strongest objective evidence: highest score_after_my_move (69) and score_delta (58), with no opponent immediate wins, open-four threats, unstoppable replies, or forks. Its worst reply J15 still leaves a positive follow-up (K15, 50), and the extended line remains positive (12), unlike O11's negative continuation. F1 and I1 are secondary; A3 is clearly inferior.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . . X X O X . . . . . .
+
+第 196 手　白 E15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . . O X X O X . . . . . .
+
+第 197 手　黑 D15
+  [Harness] Proposed=O11,D15,J15,A12,N14
+  [Rationale] D15 has the strongest objective profile: score_delta 56, no opponent immediate wins or unstoppable/fork replies, and the best extended continuation value (101 at 6 plies vs 35 for O11, 51 for J15, 12 for N14). A12 ties D15 on 3-ply delta but its extended line is weaker and it sits on the edge; D15 builds the bottom-left connection toward A14/A13/A12 while limiting White's C15/B15 development.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O .
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 198 手　白 O8
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . . O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 199 手　黑 J1
+  [Harness] Proposed=O7,O11,N14,O13,J1
+  [Rationale] J1 has the best objective profile: highest score_delta (22), no opponent immediate wins or unstoppable/fork replies, and the strongest extended continuation value (44 at 6 plies vs 28 for N14, 11 for O13, 6 for O11, -3 for O7). It also preserves a forcing bottom-row initiative with followups I1/F1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X .
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 200 手　白 O7
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X . X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 201 手　黑 I1
+  [Harness] Proposed=O11,I1,N14,O13,J15
+  [Rationale] I1 has the best objective profile: highest score_after_my_move (48) and score_delta (59), no opponent immediate wins or unstoppable/fork replies, and its worst-case reply branch (F1) still leaves a strong 47 with followup E1. Extended continuation also stays positive (30), unlike O11/O13/N14/J15 which all degrade into negative lines. O11 and J15 are flexible but allow stronger counterplay; I1 is the safest and most valuable reviewed choice.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O .
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 202 手　白 O11
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . . X O X X O X . . . . . .
+
+第 203 手　黑 C15
+  [Harness] Proposed=O13,N14,J15,A12,C15
+  [Rationale] C15 has the highest post-move score (46) and best worst-case reply value (65), with no opponent immediate wins, unstoppable threats, or forks. It also preserves the strongest extended continuation (81 at 5 plies), outperforming A12 (29 at 6 plies) and the weaker O13/N14/J15 lines.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . . X X O X X O X . . . . . .
+
+第 204 手　白 B15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . O X X O X X O X . . . . . .
+
+第 205 手　黑 J15
+  [Harness] Proposed=A12,J15,N14,A3,O13
+  [Rationale] J15 has the best worst-case profile: score_delta +20, no opponent immediate wins/unstoppable/fork replies, and a solid followup (N15) after the strongest reply K15. A12 and O13 collapse against A3/N14 respectively, while N14 and A3 show weaker deltas and followups.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . O X X O X X O X X . . . . .
+
+第 206 手　白 K15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O . X
+15 . O X X O X X O X X O . . . .
+
+第 207 手　黑 N14
+  [Harness] Proposed=L15,N14,O13,A12,F1
+  [Rationale] N14 has the best worst-case profile among the reviewed moves: score_delta +19, no opponent immediate wins or unstoppable/fork replies, and a strong followup (N15) after the strongest reply M15. O13 and A12 collapse after N14/A3 respectively, L15 drops to 13 after M15, and F1's high score is an edge-line artifact with weaker long-term continuation.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O . . . .
+
+第 208 手　白 L15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O .
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O . . .
+
+第 209 手　黑 O13
+  [Harness] Proposed=M15,N15,O13,A12,F1
+  [Rationale] O13 has the highest immediate post-move score (29.0) and preserves the best worst-case branch value (10.0 after M15, matching M15/N15), while creating strong follow-up pressure: after O15 or N15 replies, Black can reach 66 or 46. It also avoids the severe A12/F1 downside branches and keeps the central-right initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O . . .
+
+第 210 手　白 M15
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O . .
+
+第 211 手　黑 N15
+  [Harness] Proposed=N15,O15,A12,F1,A3
+  [Rationale] N15 blocks White's rush-four threat while extending Black's own row-15 shape; simulation gives the best score_delta (+956) and highest post-reply value (29) among reviewed candidates, with no opponent immediate wins or unstoppable threats.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 212 手　白 F1
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . O O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 213 手　黑 E1
+  [Harness] Proposed=E1,A3,A12,D1,C1
+  [Rationale] E1 has the best objective profile: highest score_after_my_move (9.0), best worst-case reply value (8.0 after D1), and strongest extended continuation (-24.0 vs -12.0 for D1/C1 and -47/-64 for A3/A12). No candidate creates immediate threats or allows opponent wins, so E1's superior central row-1 structure and follow-up C1 make it the safest and strongest choice.
+   A B C D E F G H I J K L M N O
+ 1 . . . . X O O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 . O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 214 手　白 A3
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . X O O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 215 手　黑 D1
+  [Harness] Proposed=D1,A12,A2,C1,A13
+  [Rationale] D1 has the best objective profile: highest score_delta (38), best score_after_my_move (-8), and best worst-case reply value (-27 after C1), with no opponent immediate wins, unstoppable threats, or forks. C1 is close but leaves a worse worst-case (-29) and lower immediate gain; A2/A12/A13 are clearly inferior.
+   A B C D E F G H I J K L M N O
+ 1 . . . X X O O X X X O X X O .
+ 2 . O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 216 手　白 A2
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 . O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 217 手　黑 A12
+  [Harness] Proposed=C1,A12,B1,A13,A14
+  [Rationale] A12 has the best worst-case profile: after the strongest reply A13, my followup A1 yields 796, and the extended 5-ply line stays near -5, far better than C1 (-25) or B1 (-61). No candidate creates immediate threats, so maximizing the post-reply score and avoiding the B1/C1 mutual-block trap favors A12.
+   A B C D E F G H I J K L M N O
+ 1 . . . X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 218 手　白 C1
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X .
+
+第 219 手　黑 O15
+  [Harness] Proposed=B1,A13,O1,A14,O15
+  [Rationale] O15 has the best worst-case simulation profile: score_delta +71, score_after_opp_reply +9 (only candidate not negative), and no opponent immediate wins, unstoppable threats, or forks. A13/A14 score better on some branches but their strongest reply A13/A14 leaves negative values (-6/-9), while O15's worst branch remains positive.
+   A B C D E F G H I J K L M N O
+ 1 . . O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 . X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X X
+
+第 220 手　白 A13
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 . X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X X
+
+第 221 手　黑 A14
+  [Harness] Proposed=A14,A15,B1,O1,A1
+  [Rationale] A14 has the best objective profile: score_delta +18 (highest), score_after_my_move +9, and no opponent immediate wins, unstoppable threats, or forks in any branch. Its worst reply (B1) still leaves a playable -10 with A15 follow-up, whereas A15, B1, O1, and A1 all have score_delta 0 or negative and worse worst-case branches.
+   A B C D E F G H I J K L M N O
+ 1 . . O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 X X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X X
+
+第 222 手　白 B1
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . O O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 X X O X X X X O O X O O O X X
+15 . O X X O X X O X X O O O X X
+
+第 223 手　黑 A15
+  [Harness] Proposed=A1,A15,O1
+  [Rationale] All three candidates converge to the same bounded value (-46.0) with no immediate wins, forks, or unstoppable threats for either side, and the 12-ply continuation is identical regardless of choice. A15 is preferred because it has the best immediate positional score after my move (-10.0 vs -28.0 for O1 and -46.0 for A1), extending the left-edge black structure near A14/A13 while leaving O1 as the followup; no opponent reply creates a win or unstoppable threat.
+   A B C D E F G H I J K L M N O
+ 1 . O O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 X X O X X X X O O X O O O X X
+15 X O X X O X X O X X O O O X X
+
+第 224 手　白 A1
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 O O O X X O O X X X O X X O .
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 X X O X X X X O O X O O O X X
+15 X O X X O X X O X X O O O X X
+
+第 225 手　黑 O1
+  [Harness] FastPath=single_legal_option
+  [Rationale] Fast-path: only one legal option O1.
+   A B C D E F G H I J K L M N O
+ 1 O O O X X O O X X X O X X O X
+ 2 O O X O X X O O O X O O O O X
+ 3 O O O O X O X X O X X O O O O
+ 4 O O X X O O X X X O X O O X X
+ 5 X X X O O O O X O X X O X X X
+ 6 X O X O O X O O X X O X X O O
+ 7 O X O O X X X X O X O O X X O
+ 8 X X X O X X O X X X O X O O O
+ 9 X X X X O O O O X O X O X O O
+10 O O X X O X X O O O X X X O X
+11 X O O O O X O X O O O X O O O
+12 X O X O X O O X X O X X X X O
+13 O X O X O X O O X X X X O O X
+14 X X O X X X X O O X O O O X X
+15 X O X X O X X O X X O O O X X
+
+====================================================================
+终局　和棋 (Draw) | 总手数: 225
+统计: API Calls=180, Prompt Tokens=2098124, Completion Tokens=45371, Avg Latency=2835.6ms
+--------------------------------------------------------------------
+关键框架影响回合 (Most Influential Framework Turn): 第 3 手 (X I8)
+  - Multi-ply verification changed draft G8 -> I8
+  说明: I8 has the strongest extended continuation value (2091 vs 29 for G8, 1197 for H10, 30 for G9, 1592 for I9) and no dangerous opponent replies. It symmetrically flanks O's H9 while connecting diagonally with X's H8, and its worst-case reply G8 still leaves a solid followup at I10. G8's extended line collapses to 29 after I8, making I8 the more robust central development.
+====================================================================

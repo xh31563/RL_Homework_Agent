@@ -9,6 +9,7 @@
 - 成员 A 独立基准与报告：[benchmarks/member_a/](benchmarks/member_a/README.md) · [docs/member_a/A_EXPERIMENT_REPORT.md](docs/member_a/A_EXPERIMENT_REPORT.md)
 - 成员 B 战术提示卡与评测：[src/skills/library_tactical_v3/](src/skills/library_tactical_v3/) · [Gomocup 48 题带目标评测](reports/gomocup_2026/README.md) · [扩展 32 题无目标提示盲测](reports/gomocup_2026/no_objective_extension/README.md)
 - 成员 C 双层记忆与工具链：[Memory 机制说明](../docs/Memory机制说明.md) · [精简证据包](../docs/results/README.md) · [工具 Python/CLI/MCP 接口](src/tools/README.md) · [工具实验入口](benchmarks/tool_planning/README.md)
+- 全组整合七组全局消融：[outputs/unified_m0_m6_20261226/README.md](outputs/unified_m0_m6_20261226/README.md)（同基准 `M0..M6` 含真实 `Rapfi-MCP`）
 - 成员 D 竞技场、自演化与棋谱：[成员 D 最终交接报告](outputs/final_report/member_d/README.md) · [整合六组全局消融](outputs/member_d/exp2-global-20261223/README.md) · [170 盘离线棋谱索引](outputs/member_d/replays/对局索引.md)
 
 ---

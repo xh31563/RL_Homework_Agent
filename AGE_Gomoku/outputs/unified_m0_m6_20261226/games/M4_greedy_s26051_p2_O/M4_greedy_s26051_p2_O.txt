@@ -1,0 +1,1110 @@
+====================================================================
+AGE-Gomoku 完整对局日志 (15x15 无禁手五子棋)
+对局编号 (Game ID): M4_greedy_s26051_p2_O
+黑方 (X): RuleGreedy(seed=26051)
+白方 (O): M4
+记录时间 (UTC): 2026-12-26T15:24:20.780691+00:00
+====================================================================
+
+第 1 手　黑 H8
+  [Rationale] Opening center star point.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . . . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 2 手　白 I9
+  [Harness] Skills=opening_center,urgent_defense | Proposed=G8,H7,I9,H9,I8
+  [Rationale] I9 has the best objective evidence: score_delta +2091, no opponent immediate wins or unstoppable/fork replies, and all sampled opponent replies leave White with strong followups (H10/J8 scoring ~2077-2097). It also diagonally blocks Black's H8 while preserving central multi-directional flexibility, outperforming G8/H7/H9/I8 whose best lines fall to about -19 to -20.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X . . . . . . .
+ 9 . . . . . . . . O . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 3 手　黑 I8
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X . . . . . .
+ 9 . . . . . . . . O . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 4 手　白 J8
+  [Harness] Skills=urgent_defense,diagonal_awareness | MemoryHits=episode_train_01_memory | Proposed=G8,J8,H9,F8,K8
+  [Rationale] J8 blocks Black's open three at the right end while giving the best objective profile: score_after_my_move +2077, score_delta +4369, and no opponent immediate win, unstoppable open four, or fork in any checked reply. Its worst reply H10 still leaves White at +2096 with follow-up H9, whereas G8's worst reply H7 drops to -738 and F8/K8 are clearly weaker. H9 leaves the open three unblocked and allows G8/J8 counterplay.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . . O . . . . . .
+10 . . . . . . . . . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 5 手　黑 H10
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . . . . . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . . O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 6 手　白 H7
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_01_memory | Proposed=H9,H7,H11,J9,I7
+  [Rationale] H7 blocks Black's vertical open-three at the lower end while preserving White's central connection to J8. Simulation shows the best worst-case reply value among reviewed candidates: after H7, opponent's strongest reply G8 still leaves White a positive follow-up (G7, +1177), and all checked replies avoid immediate wins, unstoppable open fours, or forks. H9 allows G9 to swing the position strongly negative (-2260), H11 allows H9 to leave -522, and J9/I7 allow H9 to neutralize White's initiative. H7 gives the best balance of urgent defense and retained counterplay.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O . . . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . . O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 7 手　黑 H9
+  [Rationale] Highest combined offensive/defensive tactical score.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O . . . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 8 手　白 J7
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=sol61_train_09_memory_t11_1,episode_train_15_memory | Proposed=H11,H12,G10,J7,F11
+  [Rationale] J7 has the best objective simulation profile: score_delta +4910, score_after_my_move +2180, and no opponent immediate win, unstoppable open four, or fork in any checked reply. It also handles H11/H12 threats via follow-ups (H12/H11) and preserves a strong J5 continuation, outperforming H11, H12, G10, and F11.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O . O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . . . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 9 手　黑 H11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O . O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . . . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 10 手　白 H12
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at H12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O . O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 11 手　黑 I7
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . . . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 12 手　白 J6
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_03_memory | Proposed=J6,F10,G9,J5,J9
+  [Rationale] J6 is the only reviewed move that both blocks Black's key J6 fork/open-three point and creates White's own open three on the J-file. Simulation gives the highest 3-ply score_after_my_move (7761) and score_delta (5986), with no opponent immediate win, unstoppable open four, or fork in any checked reply. J5/J9 create open threes but leave J6 to Black and score lower; F10/G9 are purely defensive and allow Black J6 with much smaller gains.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O . . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 13 手　黑 J9
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . . . . . . .
+ 6 . . . . . . . . . O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 14 手　白 J5
+  [Harness] Skills=vcf_probe,diagonal_awareness | MemoryHits=episode_train_06_memory | Proposed=J4,J5,G12,I10,K8
+  [Rationale] J5 is a forcing rush-four on the J-file with the highest bounded score delta (+10222) and no opponent immediate win or unstoppable reply; after Black's forced J4 block, White retains strong follow-up I6 (score 9274) and can still address Black's open-three points, whereas J4 scores lower and G12/I10/K8 allow Black to seize the J-file initiative.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . . . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . . O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 15 手　黑 J4
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . . O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 16 手　白 I6
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=sol61_train_05_memory_t23_3,sol61_train_11_memory_t17_3,episode_train_03_memory | Proposed=G8,I6,K4,I10,G6
+  [Rationale] I6 creates a diagonal open three with the strongest bounded 3-ply profile: score_after_my_move 9274, worst reply G8 still leaves 3034 with followup I10, and no opponent immediate win, unstoppable open four, or fork appears in any checked branch. G8 is also strong but its worst branch (I6) drops to 1399 and its 6-ply continuation is worse (-5674 vs -310). K4, I10, and G6 leave lower worst-case values or no open-three pressure.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . . X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 17 手　黑 G8
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . X X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X . . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 18 手　白 I10
+  [Harness] Skills=urgent_defense,diagonal_awareness | MemoryHits=episode_train_13_memory | Proposed=I10,G4,K8,K4,L3
+  [Rationale] I10 blocks Black's key fork point and yields the strongest verified defensive swing (score_delta +5190, score_after_opp_reply 2235). After Black's best reply F8, White can answer E8 and keep the position stable; no opponent immediate win or unstoppable threat remains. K8/G4 create open threes but leave Black's fork and rush-four threats unresolved, while K4/L3 are only forcing rush-fours with weaker long-term continuation.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . . X X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X O . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 19 手　黑 F8
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . . X X X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X O . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 20 手　白 E8
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at E8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . . X O X . . . . .
+10 . . . . . . . X O . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 21 手　黑 G9
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . . X O . . . . . .
+11 . . . . . . . X . . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 22 手　白 I11
+  [Harness] Skills=urgent_defense,diagonal_awareness | MemoryHits=episode_train_02_memory | Proposed=E7,I11,G6,K4,L3
+  [Rationale] I11 blocks Black's anti-diagonal open-three (G9-H10-I11) and yields the best bounded outcome: score_after_my_move 659, no opponent immediate win or unstoppable reply, and all sampled replies remain manageable (worst F10 -> 419, with E11 follow-up). E7 leaves Black's I11 open-four threat and a much worse continuation (-4957 after I11 reply); G6 allows E7/I11 unstoppable open-fours; K4/L3 are rush-fours that still leave both E7 and I11 open-four threats and score worse after the forced block.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . . X O . . . . . .
+11 . . . . . . . X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 23 手　黑 G10
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . X X O . . . . . .
+11 . . . . . . . X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 24 手　白 G11
+  [Harness] Skills=urgent_defense,diagonal_awareness | MemoryHits=episode_train_11_memory | Proposed=G7,G11,I12,I13,K4
+  [Rationale] G11 blocks Black's vertical open-four creation point on the G-file while preserving White's own threats. Simulation shows G11 scores +3224 after the move and avoids any opponent immediate win or unstoppable open-four reply; its worst reply F10 still leaves a manageable -5394, comparable to G7, while G11 keeps stronger follow-up options (e.g., G6/I13/K4) and better long-term structure than the rush-four-only I12/I13/K4 lines that leave G7/G11 open.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . . . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 25 手　黑 I13
+  [Rationale] Block opponent tactical fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X . . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 26 手　白 K4
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_02_memory | Proposed=K4,L3,G4,D6,E7
+  [Rationale] K4 is the strongest reviewed candidate: it creates a forcing rush-four, has the best bounded score after opponent's best reply (4425 vs 2145 for L3 and negative for G4/D6/E7), and no opponent immediate win or unstoppable reply is detected. L3 is similar but weaker after K4; G4's open three is refuted by F10, and D6/E7 allow F10 with strongly negative continuations.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . . . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 27 手　黑 L3
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . . X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 28 手　白 F10
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_13_memory | Proposed=E11,E12,F10,D6,E7
+  [Rationale] F10 has the best verified 3-ply profile: score_after_my_move rises to +24 and every checked opponent reply leaves a positive follow-up (worst branch E7→D6 = +904), with no opponent immediate wins, unstoppable open fours, or forks. By contrast E11/E12/D6/E7 allow F10 or F11 replies that collapse the position to strongly negative values. F10 also blocks Black's horizontal XXO rush-four line and preserves White's central counterattack.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . . O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 29 手　黑 G7
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . . . O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 30 手　白 G6
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at G6.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . O . O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 31 手　黑 H6
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . . O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 32 手　白 I5
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at I5.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . . O O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 33 手　黑 H5
+  [Rationale] Block opponent tactical fork.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . . . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 34 手　白 E9
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_01_memory | Proposed=D8,E9,D6,D10,E7
+  [Rationale] E9 is a forcing rush-four that also blocks Black's E9 threat. Simulation shows the best opponent reply D8 leaves White with a strong follow-up at E7 (score 8838), and no opponent immediate win, open-four, or fork is created. It has the best bounded continuation value among reviewed candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . . O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 35 手　黑 D8
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . . . X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 36 手　白 E7
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_02_memory | Proposed=E7,E6,E10,D6,E12
+  [Rationale] E7 is the strongest reviewed candidate: it blocks Black's D6-E7-F8-G9 diagonal rush-four while creating White's own vertical open-three, with the best bounded score after opponent reply (6054 vs -441/-423/-122/439 for alternatives). No opponent immediate win or unstoppable open-four reply is created, and E7 also covers the key E6/E10 continuation points.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . . . O X O O . . . . .
+ 7 . . . . O . X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 37 手　黑 E6
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O . X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 38 手　白 F7
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_01_memory | Proposed=E10,E11,D5,E12,F7
+  [Rationale] F7 has the highest bounded value (3614 after best reply F11, vs 1931/1911 for E10/E11 and 2716/1540 for D5/E12) and the largest score_delta (+2685). It creates no immediate win for Black, and after Black's strongest replies (E12/F11) White can answer with the complementary point, while weaker replies allow E10/E11 or D9 to reach ~7000. E10/E11 are only single rush-fours that let Black block at the paired point and leave White with a much lower continuation value.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . . O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 39 手　黑 F11
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . . . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 40 手　白 E12
+  [Harness] FastPath=single_forced_block
+  [Rationale] Fast-path: single forced block at E12.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . . O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . O . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 41 手　黑 D9
+  [Rationale] Best tactical move among open-3 / rush-4 candidates.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . O . . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 42 手　白 F12
+  [Harness] Skills=vcf_probe,diagonal_awareness | MemoryHits=episode_train_01_memory | Proposed=E10,E11,F12,F14,G3
+  [Rationale] F12 creates an open three with the best worst-case reply value (5948 after G12, vs 2570 for E10 and 1651 for E11), and no opponent reply creates an immediate win, unstoppable open four, or fork. E10/E11 are single rush-fours that let Black answer at the paired point and drop the score sharply; F12 keeps initiative and preserves E10/E11 as follow-up forcing moves.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . O O . O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 43 手　黑 G12
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . . O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 44 手　白 E10
+  [Harness] Skills=urgent_defense,diagonal_awareness | MemoryHits=episode_train_02_memory | Proposed=E10,E11,C8,H13,F14
+  [Rationale] E10 is the only reviewed move that both blocks Black's open-four creation point and creates a forcing rush-four for White. Simulation shows no opponent immediate win or unstoppable reply after E10 (best reply E11), with a large positive score_delta (+9123) and strong follow-up G13. E11 and F14 allow Black E10 to form an unstoppable open four; C8/H13 are passive and leave Black E10 as a strong threat.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O . . . . . .
+11 . . . . . X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 45 手　黑 E11
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O . . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . . . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 46 手　白 G13
+  [Harness] Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_07_memory | Proposed=F14,G3,D6,G13,H4
+  [Rationale] G13 creates an open three on the diagonal_up axis with the best verified score_delta (+4500) and no opponent immediate wins, unstoppable open fours, or forks in any checked reply branch. Even against the strongest reply J10, White retains a positive bounded value (+4185) and can follow with F14; unlike F14, G13 is not met by a strong G13 counter that collapses the position. D6 is purely defensive with much lower value, while G3/H4 allow Black to neutralize the attack cheaply.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O . . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 47 手　黑 J10
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O . . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 48 手　白 K7
+  [Harness] Skills=vcf_probe,diagonal_awareness | MemoryHits=episode_train_01_memory | Proposed=G3,H4,K7,E15,F14
+  [Rationale] K7 creates a diagonal open-three with the best objective profile: score_after_my_move 7205 and score_delta 7702, no opponent immediate wins or unstoppable/fork replies, and the strongest reply H4 still leaves a strong follow-up (L6, 7203). It also preserves more forcing branches than G3/H4 and outperforms the rush-four probes E15/F14, which only force a single reply and yield lower continuation values.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . . . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 49 手　黑 H4
+  [Rationale] Block opponent open four.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . . . . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 50 手　白 L6
+  [Harness] FastPath=adaptive_verified_forcing | Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_01_memory
+  [Rationale] Adaptive 0-call: reuse verified forcing proof: L6 M5 K6 M6 K5 K3 K8
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O . . . . .
+ 6 . . . . X . O X O O . O . . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 51 手　黑 M5
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O . . X . .
+ 6 . . . . X . O X O O . O . . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 52 手　白 K6
+  [Harness] FastPath=adaptive_verified_forcing | Skills=diagonal_awareness,urgent_defense | MemoryHits=episode_train_07_memory
+  [Rationale] Adaptive 0-call: reuse verified forcing proof: K6 M6 K5 K3 K8
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O . . X . .
+ 6 . . . . X . O X O O O O . . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 53 手　黑 M6
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O . . X . .
+ 6 . . . . X . O X O O O O X . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 54 手　白 K5
+  [Harness] FastPath=adaptive_verified_forcing | Skills=diagonal_awareness,vcf_probe | MemoryHits=episode_train_01_memory
+  [Rationale] Adaptive 0-call: reuse verified forcing proof: K5 K3 K8
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . . X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O O . X . .
+ 6 . . . . X . O X O O O O X . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 55 手　黑 K3
+  [Rationale] Mandatory block against opponent win-in-1.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . X X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O O . X . .
+ 6 . . . . X . O X O O O O X . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O . . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+第 56 手　白 K8
+  [Harness] FastPath=immediate_win
+  [Rationale] Fast-path: immediate 5-in-a-row win at K8.
+   A B C D E F G H I J K L M N O
+ 1 . . . . . . . . . . . . . . .
+ 2 . . . . . . . . . . . . . . .
+ 3 . . . . . . . . . . X X . . .
+ 4 . . . . . . . X . X O . . . .
+ 5 . . . . . . . X O O O . X . .
+ 6 . . . . X . O X O O O O X . .
+ 7 . . . . O O X O X O O . . . .
+ 8 . . . X O X X X X O O . . . .
+ 9 . . . X O . X X O X . . . . .
+10 . . . . O O X X O X . . . . .
+11 . . . . X X O X O . . . . . .
+12 . . . . O O X O . . . . . . .
+13 . . . . . . O . X . . . . . .
+14 . . . . . . . . . . . . . . .
+15 . . . . . . . . . . . . . . .
+
+====================================================================
+终局　白胜 (White O Wins) | 总手数: 56
+统计: API Calls=38, Prompt Tokens=615382, Completion Tokens=10271, Avg Latency=2514.7ms
+--------------------------------------------------------------------
+关键框架影响回合 (Most Influential Framework Turn): 第 14 手 (O J5)
+  - D4 Memory retrieved 1 historical blunder case(s)
+  - Multi-ply verification changed draft J4 -> J5
+  - Dynamic Skills routed: vcf_probe, diagonal_awareness
+  说明: J5 is a forcing rush-four on the J-file with the highest bounded score delta (+10222) and no opponent immediate win or unstoppable reply; after Black's forced J4 block, White retains strong follow-up I6 (score 9274) and can still address Black's open-three points, whereas J4 scores lower and G12/I10/K8 allow Black to seize the J-file initiative.
+====================================================================

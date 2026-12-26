@@ -1,0 +1,158 @@
+{
+  "agent_manifest": {
+    "preset": "M3",
+    "agent_kind": "harness",
+    "entry_class": "GomokuHarnessEngine",
+    "core_class": "GomokuHarnessEngine",
+    "a_enhancements": {
+      "context_replay": true,
+      "evidence_bound": true,
+      "perception": true,
+      "lookahead": true,
+      "adaptive": true
+    },
+    "candidate_radius": 2,
+    "sim_depth": 3,
+    "continuation_node_budget": 112,
+    "continuation_max_plies": 12,
+    "preserve_memory_candidates": true,
+    "fast_path": true,
+    "safety_gate": true,
+    "forcing_proof": true,
+    "skills": {
+      "enabled": true,
+      "mode": "dynamic",
+      "library_version": "v3",
+      "library_dir": "AGE_Gomoku/src/skills/library_tactical_v3",
+      "card_ids": [
+        "urgent_defense",
+        "vcf_probe",
+        "fork_attack",
+        "diagonal_awareness",
+        "opening_center",
+        "tempo_control"
+      ],
+      "library_sha256": "401745eea656dfa7df28c5755dcf134db3670c77390e2b430556dbceb57a5528",
+      "max_skills": 2,
+      "enable_skill_checks": true,
+      "allow_general_skill_checks": true
+    },
+    "memory": {
+      "mode": "none",
+      "enabled": false
+    },
+    "external_tool": {
+      "mode": "none",
+      "enabled": false
+    },
+    "rsi_policy": {
+      "enabled": false,
+      "kind": "none"
+    },
+    "spec": {
+      "preset": "M3",
+      "agent_kind": "harness",
+      "enable_fast_path": true,
+      "enable_tools": true,
+      "enable_safety_gate": true,
+      "a_context_replay": true,
+      "a_evidence_bound": true,
+      "a_perception": true,
+      "a_lookahead": true,
+      "a_adaptive": true,
+      "candidate_radius": 2,
+      "sim_depth": 3,
+      "continuation_node_budget": 112,
+      "continuation_max_plies": 12,
+      "skill_mode": "dynamic",
+      "skill_library_version": "v3",
+      "max_skills": 2,
+      "enable_skill_checks": true,
+      "allow_general_skill_checks": true,
+      "enable_forcing_proof": true,
+      "memory_mode": "none",
+      "local_plans_path": null,
+      "whole_games_path": null,
+      "legacy_cases_path": null,
+      "preserve_memory_candidates": true,
+      "external_tool_mode": "none",
+      "evidence_policy": "default",
+      "rsi_policy_kind": "none",
+      "rsi_policy_path": null
+    }
+  },
+  "puzzles": {
+    "planned": 30,
+    "completed": 30,
+    "scored": 30,
+    "failed": 0,
+    "legal_count": 30,
+    "exact_hits": 21,
+    "acceptable_hits": 21,
+    "exact_accuracy_completed": 0.7,
+    "exact_accuracy_planned": 0.7,
+    "acceptable_accuracy_completed": 0.7,
+    "near_optimal_100": null,
+    "within_50": null,
+    "within_200": null,
+    "median_regret": null,
+    "mean_regret": null
+  },
+  "arena": {
+    "planned_games": 10,
+    "completed_games": 8,
+    "incomplete_games": 2,
+    "incomplete_by_actor": {
+      "agent": 0,
+      "opponent": 2,
+      "transport": 0,
+      "unspecified": 0
+    },
+    "wins": 7,
+    "draws": 0,
+    "losses": 1,
+    "points": 7.0,
+    "win_rate_completed": 0.875,
+    "win_rate_planned": 0.7,
+    "score_rate_completed": 0.875,
+    "score_rate_planned": 0.7,
+    "as_black": {
+      "planned": 5,
+      "completed": 4,
+      "wins": 4,
+      "draws": 0,
+      "losses": 0,
+      "incomplete": 1,
+      "points": 4.0
+    },
+    "as_white": {
+      "planned": 5,
+      "completed": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "incomplete": 1,
+      "points": 3.0
+    },
+    "avg_moves_completed": 18.38
+  },
+  "telemetry": {
+    "logical_api_calls": 174,
+    "wire_api_calls": 174,
+    "prompt_tokens": 2518224,
+    "completion_tokens": 45178,
+    "total_tokens": 2563402,
+    "token_usage_estimated": false,
+    "total_latency_ms": 613502,
+    "avg_turn_latency_ms": 5577.29,
+    "fast_path_triggers": 23,
+    "forcing_guard_triggers": 0,
+    "safety_gate_retries": 0,
+    "skill_routed_decisions": 95,
+    "memory_hit_decisions": 0,
+    "memory_candidate_supplements": 0,
+    "external_tool_calls": 0,
+    "rsi_policy_inspections": 0,
+    "rsi_policy_overrides": 0
+  }
+}

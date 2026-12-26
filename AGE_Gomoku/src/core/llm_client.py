@@ -211,6 +211,10 @@ class LLMClient:
             Callable[[str, str, Optional[Dict[str, Any]], bool], Dict[str, Any]]
         ] = None,
         max_concurrency: Optional[int] = None,
+        disable_thinking: Optional[bool] = None,
+        max_tokens: Optional[int] = None,
+        use_json_object_fallback: bool = False,
+        request_semaphore: Optional[threading.BoundedSemaphore] = None,
     ) -> None:
         raw_base = base_url if base_url is not None else os.environ.get("GOMOKU_BASE_URL", "")
         self.base_url: str = raw_base.strip().rstrip("/")
@@ -247,7 +251,18 @@ class LLMClient:
             raise ValueError("GOMOKU_MAX_CONCURRENCY must be a positive integer") from exc
         if self.max_concurrency < 1:
             raise ValueError("GOMOKU_MAX_CONCURRENCY must be a positive integer")
-        self._request_slots = threading.BoundedSemaphore(self.max_concurrency)
+        self.disable_thinking: Optional[bool] = (
+            bool(disable_thinking) if disable_thinking is not None else None
+        )
+        self.max_tokens: Optional[int] = (
+            max(64, int(max_tokens)) if max_tokens is not None else None
+        )
+        self.use_json_object_fallback: bool = bool(use_json_object_fallback)
+        self._request_slots = (
+            request_semaphore
+            if request_semaphore is not None
+            else threading.BoundedSemaphore(self.max_concurrency)
+        )
         self._lock = threading.Lock()
         self._stats: Dict[str, Any] = {
             "calls": 0,
@@ -370,6 +385,10 @@ class LLMClient:
 
         endpoint = self.base_url + "/chat/completions"
         use_schema_this_call = bool(schema is not None and self.use_json_schema)
+        use_thinking_this_call = bool(self.disable_thinking)
+        use_json_obj_this_call = bool(
+            not use_schema_this_call and self.use_json_object_fallback
+        )
         retries_used = 0
         last_error: Optional[Exception] = None
 
@@ -379,6 +398,10 @@ class LLMClient:
                 "messages": messages,
                 "temperature": temperature,
             }
+            if self.max_tokens is not None:
+                payload["max_tokens"] = self.max_tokens
+            if use_thinking_this_call:
+                payload["thinking"] = {"type": "disabled"}
             if use_schema_this_call and schema is not None:
                 payload["response_format"] = {
                     "type": "json_schema",
@@ -387,6 +410,8 @@ class LLMClient:
                         "schema": schema,
                     },
                 }
+            elif use_json_obj_this_call:
+                payload["response_format"] = {"type": "json_object"}
 
             req = Request(
                 endpoint,
@@ -415,9 +440,17 @@ class LLMClient:
                 )
             except HTTPError as exc:
                 last_error = exc
-                # Some compatible backends reject json_schema with HTTP 400 -> disable & retry
+                # Some compatible backends reject json_schema / thinking / json_object with HTTP 400 -> strip & retry
                 if exc.code == 400 and use_schema_this_call:
                     use_schema_this_call = False
+                    retries_used += 1
+                    continue
+                if exc.code == 400 and use_thinking_this_call:
+                    use_thinking_this_call = False
+                    retries_used += 1
+                    continue
+                if exc.code == 400 and use_json_obj_this_call:
+                    use_json_obj_this_call = False
                     retries_used += 1
                     continue
                 if exc.code in _RETRYABLE_HTTP_CODES and attempt + 1 < self.max_retries:

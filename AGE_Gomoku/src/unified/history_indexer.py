@@ -1018,8 +1018,36 @@ def _adapt_member_d() -> List[Dict[str, Any]]:
     return records
 
 
+def _adapt_unified_team() -> List[Dict[str, Any]]:
+    """Load native Result Schema v2 unified team runs (`U01_*`) with source SHA-256 tracking."""
+    records: List[Dict[str, Any]] = []
+    u01_dir = PROJECT_ROOT / "outputs" / "unified_m0_m6_20261226"
+    u01_sum_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/unified_summary.json"
+    u01_pro_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/protocol.json"
+    u01_idx_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/games_index.json"
+    if (u01_dir / "unified_summary.json").is_file():
+        raw = json.loads((u01_dir / "unified_summary.json").read_text(encoding="utf-8"))
+        artifact_paths = [u01_sum_rel, u01_pro_rel, u01_idx_rel]
+        rec = dict(raw)
+        rec["source_kind"] = "historical_archive_adapter"
+        rec["member"] = "TEAM"
+        rec["title"] = "全组整合工作树 M0..M6 七组同基准全局消融（210 题次 + 70 对局槽位，含真实 Rapfi-MCP）"
+        rec["summary_note"] = (
+            "同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；"
+            "计划对局积分依次 0、0、6.5、7、8、7、8/10（M4 与 M6 对非课程原版四档对手均 8 胜 0 负 100% 完赛全胜，M6 比 M5 省 18.2% Token）。"
+        )
+        rec["original_artifact_paths"] = artifact_paths
+        rec["original_artifact_sha256"] = {
+            rel: _sha256_file(REPO_ROOT / rel)
+            for rel in artifact_paths
+        }
+        records.append(rec)
+    return records
+
+
 def collect_all_historical_experiments() -> List[Dict[str, Any]]:
     records = [
+        *_adapt_unified_team(),
         *_adapt_member_a(),
         *_adapt_member_b(),
         *_adapt_member_c(),
@@ -1046,7 +1074,7 @@ def _render_unified_markdown(records: Sequence[Mapping[str, Any]]) -> str:
         "",
         "为防止不同评测协议跨口径混算，下表严格按**任务类型、是否提供题面战术目标、开局协议与对手档位**分表呈现；原始冻结文件未做任何字节修改。",
         "",
-        f"- **收录实验总批次**：**{len(records)}** 项（成员 A：{by_member['A']} 项，成员 B：{by_member['B']} 项，成员 C：{by_member['C']} 项，成员 D：{by_member['D']} 项）",
+        f"- **收录实验总批次**：**{len(records)}** 项（全组整合：{by_member['TEAM']} 项，成员 A：{by_member['A']} 项，成员 B：{by_member['B']} 项，成员 C：{by_member['C']} 项，成员 D：{by_member['D']} 项）",
         f"- **校验源证据引用数**：**{total_artifacts}** 处（全部通过 SHA-256 完整性核对）",
         "",
         "---",
@@ -1275,7 +1303,7 @@ def verify_historical_index(output_dir: Optional[Path] = None) -> Dict[str, Any]
                 raise ValueError(f"Source artifact SHA-256 mismatch for {rel!r} in {eid}.")
             checked_artifacts += 1
 
-    if members != {"A", "B", "C", "D"}:
+    if not {"A", "B", "C", "D"}.issubset(members):
         raise ValueError(f"Expected all four members A/B/C/D covered, got {sorted(members)}.")
 
     return {

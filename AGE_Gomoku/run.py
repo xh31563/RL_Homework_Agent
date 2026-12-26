@@ -585,6 +585,10 @@ def _run_unified_eval(args: argparse.Namespace) -> int:
             seeds=[args.seed],
             arena_candidate_radius=args.candidate_radius,
             opening_mode=args.opening_mode,
+            experiment_id=getattr(args, "experiment_id", None),
+            workers=max(1, int(getattr(args, "workers", 1))),
+            verbose_progress=bool(args.verbose or not args.mock),
+            resume_completed_arms=bool(getattr(args, "resume_completed_arms", False)),
         )
     except ValueError as exc:
         raise ExperimentConfigError(str(exc)) from exc
@@ -969,6 +973,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         metavar="JSON_PATH",
         help="Wrap engine with Member D RSI DefenseEngine (defaults to urgent-defense-evolution/version_lock.json)",
+    )
+    parser.add_argument("--experiment-id", type=str, default=None, help="Explicit experiment ID for unified-eval")
+    parser.add_argument("--workers", type=int, default=1, help="Parallel puzzle/game worker threads in unified-eval (default: 1)")
+    parser.add_argument(
+        "--resume-completed-arms",
+        action="store_true",
+        help="Reuse already-completed zero-transport-error arms in --output-dir and only rerun interrupted arms",
     )
     puzzle_modes = "puzzle, skill-compare, ablation, unified-eval, and rsi"
     parser.add_argument(

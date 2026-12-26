@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import importlib.util
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from src.arena.course_ablation import CourseAgent
 from src.arena.opponents import (
     BaselineOption3HarnessOpponent,
     PurePythonMCTSOpponent,
@@ -14,6 +14,7 @@ from src.arena.opponents import (
 )
 from src.common.board_utils import FastBoard, label
 from src.config import RuntimeConfig
+from src.unified.agent_factory import UnifiedCourseAgent
 
 
 @dataclass(frozen=True)
@@ -226,6 +227,7 @@ def build_unified_opponent(
     mcts_searches: int = 200,
     runtime_cfg: Optional[RuntimeConfig] = None,
     llm_client: Optional[Any] = None,
+    request_semaphore: Optional[Any] = None,
 ) -> Tuple[Any, Dict[str, Any]]:
     """Instantiate `(opponent, opponent_manifest)` for any canonical or legacy opponent name."""
     canonical = resolve_opponent_id(kind)
@@ -242,6 +244,11 @@ def build_unified_opponent(
         opp = PurePythonMCTSOpponent(max_searches=mcts_searches, seed=seed)
         effective_budget = int(mcts_searches)
     elif canonical in ("course-mcts", "mcts200", "mcts500"):
+        if importlib.util.find_spec("numpy") is None:
+            raise ValueError(
+                f"Opponent {kind!r} (Course Option1 MCTS) requires numpy (`pip install numpy`), "
+                "or use `--opponent mcts-pure` for stdlib-only MCTS."
+            )
         from src.arena.course_mcts import CourseMCTSOpponent
 
         searches = (
@@ -250,10 +257,18 @@ def build_unified_opponent(
         opp = CourseMCTSOpponent(max_searches=searches, seed=seed)
         effective_budget = searches
     elif canonical == "option3-strict":
-        opp = CourseAgent(harness=True, mock=cfg.mock_mode)
+        opp = UnifiedCourseAgent(
+            harness=True,
+            runtime_cfg=cfg,
+            request_semaphore=request_semaphore,
+        )
         effective_budget = None
     elif canonical == "option3-adapter":
-        client = llm_client if llm_client is not None else cfg.build_llm_client()
+        client = (
+            llm_client
+            if llm_client is not None
+            else cfg.build_llm_client(request_semaphore=request_semaphore)
+        )
         opp = BaselineOption3HarnessOpponent(llm_client=client)
         effective_budget = None
     elif canonical == "rapfi":

@@ -211,13 +211,29 @@ class TestUnifiedFactoryOpponentsAndCLI(unittest.TestCase):
         self.assertEqual(manifests["M6"]["external_tool"]["implementation"], "LocalCandidateAnalyzer")
 
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
-    def test_mcp_candidate_analyzer_runs_over_stdio_without_pycache(self) -> None:
+    def test_mcp_candidate_analyzer_runs_over_stdio_and_integrates_into_call2(self) -> None:
         analyzer = MCPCandidateAnalyzer(["--backend", "local", "--local-nodes", "8", "--local-plies", "4"])
-        board = FastBoard.from_move_labels(["H8", "I8", "H9", "I9"])
-        table = analyzer(board, ["H10", "G8"])
-        self.assertIn("H10", table)
+        self.assertTrue(bool(analyzer.guidance))
+        board = FastBoard.from_move_labels(["H8", "I8", "H9", "I9", "H10", "G7"])
+        table = analyzer(board, ["H7", "G8"])
+        self.assertIn("H7", table)
         self.assertEqual(analyzer.last_budget["transport"], "mcp_stdio")
         self.assertIn("mcp_analyze_candidates", analyzer.last_records)
+
+        # Ensure full 2-call GomokuHarnessEngine review invokes analyzer.guidance without AttributeError
+        cfg = RuntimeConfig(mock_mode=True, local_nodes=8, local_plies=4)
+        spec_m6_mcp = UNIFIED_ABLATION_PRESETS["M6"].with_overrides(
+            external_tool_mode="mcp-local",
+            enable_fast_path=False,
+            enable_forcing_proof=False,
+        )
+        non_forcing_board = FastBoard.from_move_labels(["H8", "I8", "G9", "J10"])
+        agent, manifest = build_unified_agent(spec_m6_mcp, cfg)
+        self.assertEqual(manifest["external_tool"]["mode"], "mcp-local")
+        move, tr = agent.choose_move(non_forcing_board, ["H7", "H9", "G8", "I9"])
+        self.assertIn(move, ["H7", "H9", "G8", "I9"])
+        self.assertEqual(tr.api_calls, 2)
+        self.assertIn("mcp_analyze_candidates", tr.tool_records)
 
     def test_opponent_registry_disambiguates_mcts_and_option3_variants(self) -> None:
         cfg = RuntimeConfig(mock_mode=True)
@@ -310,14 +326,14 @@ class TestCatalogSchemaV2AndHistoryIndexer(unittest.TestCase):
         self.assertEqual(summary["experiments"], 25)
         self.assertEqual(summary["evidence_references_checked"], 27)
         self.assertEqual(summary["original_a_files_checked"], 43)
-        self.assertEqual(summary["team_experiments"], 12)
-        self.assertEqual(summary["total_experiments"], 37)
+        self.assertEqual(summary["team_experiments"], 13)
+        self.assertEqual(summary["total_experiments"], 38)
 
     def test_historical_index_verifies_all_four_members_and_sha256(self) -> None:
         verified = verify_historical_index()
         self.assertEqual(verified["status"], "verified")
-        self.assertEqual(verified["members_covered"], ["A", "B", "C", "D"])
-        self.assertGreaterEqual(verified["experiments_verified"], 38)
+        self.assertTrue({"A", "B", "C", "D"}.issubset(set(verified["members_covered"])))
+        self.assertGreaterEqual(verified["experiments_verified"], 39)
 
     def test_schema_v2_rejects_secrets_and_machine_paths_and_mcnemar_math(self) -> None:
         self.assertEqual(compute_mcnemar_exact_p(0, 0), 1.0)

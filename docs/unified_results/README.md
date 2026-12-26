@@ -4,8 +4,8 @@
 
 为防止不同评测协议跨口径混算，下表严格按**任务类型、是否提供题面战术目标、开局协议与对手档位**分表呈现；原始冻结文件未做任何字节修改。
 
-- **收录实验总批次**：**38** 项（成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
-- **校验源证据引用数**：**50** 处（全部通过 SHA-256 完整性核对）
+- **收录实验总批次**：**39** 项（全组整合：1 项，成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
+- **校验源证据引用数**：**53** 处（全部通过 SHA-256 完整性核对）
 
 ---
 
@@ -15,6 +15,13 @@
 
 | 实验 ID | 成员 | 题库 | 模型 | 组别 | 完成/计划 | 精确命中 | 完成准确率 | 逻辑调用 | 总 Token |
 | --- | :---: | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M0` | 30/30 | 2/30 | 6.7% | 62 | 78,166 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M1` | 30/30 | 1/30 | 3.3% | 137 | 177,049 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M2` | 30/30 | 17/30 | 56.7% | 320 | 3,890,814 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M3` | 30/30 | 21/30 | 70.0% | 174 | 2,563,402 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M4` | 30/30 | 21/30 | 70.0% | 194 | 3,164,890 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M5` | 30/30 | 20/30 | 66.7% | 189 | 3,064,817 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M6` | 30/30 | 20/30 | 66.7% | 254 | 2,507,283 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `none` | 32/32 | 17/32 | 53.1% | 64 | 99,041 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `all` | 32/32 | 22/32 | 68.8% | 64 | 174,984 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `dynamic` | 32/32 | 19/32 | 59.4% | 64 | 132,428 |
@@ -134,6 +141,13 @@
 
 | 实验 ID | 成员 | 对手组合 | 组别 | 完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) | 总 Token |
 | --- | :---: | --- | --- | ---: | :---: | ---: | ---: | ---: | ---: |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M0` | 0/10 | 0/0/0 | 0.0 | — | 0.0% | 78,166 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M1` | 1/10 | 0/0/1 | 0.0 | 0.0% | 0.0% | 177,049 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M2` | 8/10 | 6/1/1 | 6.5 | 81.2% | 65.0% | 3,890,814 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M3` | 8/10 | 7/0/1 | 7.0 | 87.5% | 70.0% | 2,563,402 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M4` | 8/10 | 8/0/0 | 8.0 | 100.0% | 80.0% | 3,164,890 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M5` | 8/10 | 7/0/1 | 7.0 | 87.5% | 70.0% | 3,064,817 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `random,greedy,mcts200,mcts500,option3-strict` | `M6` | 8/10 | 8/0/0 | 8.0 | 100.0% | 80.0% | 2,507,283 |
 | `A06_taar_arena_and_benchmarks` | A | `greedy` | `Baseline` | 4/4 | 2/0/2 | 2.0 | 50.0% | 50.0% | 1,939,768 |
 | `A06_taar_arena_and_benchmarks` | A | `greedy` | `TAAR` | 4/4 | 2/0/2 | 2.0 | 50.0% | 50.0% | 1,319,206 |
 | `D12_early_course_ablation_m0_m4` | D | `random,greedy,mcts200,mcts500,option3-strict` | `M0` | 0/10 | 0/0/0 | 0.0 | — | 0.0% | 17,209 |
@@ -193,6 +207,7 @@
 
 | 实验 ID | 成员 | 任务类型 | 核心实测结论摘要 | 原始证据文件数 |
 | --- | :---: | --- | --- | ---: |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `blind_tactical_puzzles, full_games` | 同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；计划对局积分依次 0、0、6.5、7、8、7、8/10（M4 与 M6 对非课程原版四档对手均 8 胜 0 负 100% 完赛全胜，M6 比 M5 省 18.2% Token）。 | 3 |
 | `A06_taar_arena_and_benchmarks` | A | `full_games` | Baseline 与 TAAR 各 4 盘均 2 胜 2 负；TAAR 逻辑调用下降 39.3%（206→125），总 Token 下降 32.0%（1,939,768→1,319,206）。 | 4 |
 | `B00_v4_tactical_v3_paired` | B | `objective_puzzles` | 44 道主评测题（共同完成 42 题）：none 30/44、all 39/42（缺 2 题）、dynamic 38/44。 | 1 |
 | `B01_v4_live_validation` | B | `objective_puzzles` | 44 道主评测题零缺漏：none 32/44、all 35/44、dynamic 35/44（另 6 道回归题三组均 6/6）。 | 1 |

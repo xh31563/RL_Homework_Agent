@@ -1,0 +1,65 @@
+{
+  "task_types": [
+    "blind_tactical_puzzles",
+    "full_games"
+  ],
+  "model": "deepseek-v4.1-flash-mb",
+  "reflect_model": "deepseek-v4.1-flash-mb",
+  "mock": false,
+  "temperature": 0.0,
+  "use_json_schema": false,
+  "thinking_disabled": true,
+  "puzzle_suite": "b30",
+  "puzzle_split": "holdout",
+  "puzzle_sha256": "3ac9038d06520c61c49fe18b0e9a30aa11f82acdcf12f9b0c4413a9706f3c250",
+  "use_puzzle_objective": false,
+  "puzzle_candidate_radius": 1,
+  "arena_candidate_radius": 2,
+  "opening_mode": "empty",
+  "opponents": [
+    "random",
+    "greedy",
+    "mcts200",
+    "mcts500",
+    "option3-strict"
+  ],
+  "num_games_per_opponent": 2,
+  "seeds": [
+    26051
+  ],
+  "swap_sides": true,
+  "max_moves": 225,
+  "resumed_clean_arms": [
+    "M0",
+    "M1",
+    "M2",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "runtime": {
+    "base_url": "https://llm-center.modelbest.co/v1",
+    "api_key_configured": true,
+    "model": "deepseek-v4.1-flash-mb",
+    "reflect_model": "deepseek-v4.1-flash-mb",
+    "use_json_schema": false,
+    "disable_thinking": true,
+    "max_tokens": 1600,
+    "timeout": 90,
+    "max_retries": 6,
+    "max_concurrency": 3,
+    "mock_mode": false,
+    "allow_custom_provider": false,
+    "a_enhancements": {
+      "GOMOKU_A_CONTEXT_REPLAY": false,
+      "GOMOKU_A_EVIDENCE_BOUND": false,
+      "GOMOKU_A_PERCEPTION": false,
+      "GOMOKU_A_LOOKAHEAD": false,
+      "GOMOKU_A_ADAPTIVE": false
+    },
+    "tool_backend": "mcp-rapfi",
+    "rapfi_configured": true,
+    "local_nodes": 112,
+    "local_plies": 12
+  }
+}

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGE-Gomoku Replay | M5_mcts500_s26051_p4_X | M5 vs Option1-MCTS-500</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-alt: #162033;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #a78bfa;
+    --wood-1: #e4b77d;
+    --wood-2: #d29c5a;
+    --line: #5b3b1e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(90deg, #0b1220, #16233b);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    color: #f8fafc;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-win-black { background: rgba(56,189,248,0.16); color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+  .badge-win-white { background: rgba(167,139,250,0.16); color: #c4b5fd; border-color: rgba(167,139,250,0.4); }
+  .badge-draw { background: rgba(148,163,184,0.16); color: #cbd5e1; border-color: rgba(148,163,184,0.4); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+  .badge-red { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
+  .badge-green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.4); }
+  .badge-skill { background: rgba(56,189,248,0.14); color: #bae6fd; border-color: rgba(56,189,248,0.35); margin: 2px 4px 2px 0; }
+  .match-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .match-meta strong { color: #f1f5f9; }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(440px, 600px) 1fr;
+    gap: 16px;
+    padding: 16px 20px 24px;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1024px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+  .board-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  canvas#board {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    background: var(--wood-1);
+    cursor: pointer;
+  }
+  .controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  button {
+    background: #273549;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover { background: #334155; border-color: var(--accent); }
+  button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  button.primary:hover { background: #0369a1; }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .turn-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .turn-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+  }
+  .sub-box {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+  }
+  .kv-item {
+    background: #0f172a;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .kv-item .k { font-size: 11px; color: var(--muted); }
+  .kv-item .v { font-size: 15px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .warn-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #fde68a;
+    font-size: 13px;
+  }
+  .danger-box {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #fecaca;
+    font-size: 13px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #273549;
+  }
+  th { color: var(--muted); font-weight: 600; background: rgba(15,23,42,0.55); }
+  tr.chosen-row { background: rgba(56,189,248,0.12); }
+  .rationale {
+    white-space: pre-wrap;
+    font-size: 13px;
+    color: #dbeafe;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 130px;
+    overflow-y: auto;
+    padding-top: 4px;
+  }
+  .move-chip {
+    font-size: 12px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .move-chip:hover { border-color: var(--accent); }
+  .move-chip.active { background: #0284c7; border-color: #7dd3fc; color: #fff; font-weight: 700; }
+  .chip-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>AGE-Gomoku Interactive Replay</h1>
+    <span class="badge badge-win-black">Black (X) Wins</span>
+  </div>
+  <div class="match-meta">
+    <span>Game: <strong>M5_mcts500_s26051_p4_X</strong></span>
+    <span>Black (X): <strong>M5</strong></span>
+    <span>White (O): <strong>Option1-MCTS-500</strong></span>
+    <span>Moves: <strong>13</strong></span>
+    <span id="hdr-telemetry"></span>
+  </div>
+</header>
+
+<div class="main-grid">
+  <div class="card board-wrap">
+    <canvas id="board" width="560" height="560"></canvas>
+    <div class="controls">
+      <div class="slider-row">
+        <span>Turn <strong id="step-label">0 / 0</strong></span>
+        <input id="step-slider" type="range" min="0" max="0" value="0" />
+      </div>
+      <div class="btn-row">
+        <button id="btn-first" title="First (Home)">|&lt;&lt;</button>
+        <button id="btn-prev" title="Previous (Left Arrow)">&lt; Prev</button>
+        <button id="btn-play" class="primary" title="Play/Pause (Space)">&#9654; Autoplay</button>
+        <button id="btn-next" title="Next (Right Arrow)">Next &gt;</button>
+        <button id="btn-last" title="Last (End)">&gt;&gt;|</button>
+        <button id="btn-speed">Speed: 1x</button>
+        <button id="btn-numbers" aria-pressed="true">Numbers: ON</button>
+        <button id="btn-before" aria-pressed="false">Before Move</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#111;border:1px solid #666"></i> Black (X)</span>
+        <span><i class="dot" style="background:#f8fafc;border:1px solid #999"></i> White (O)</span>
+        <span><i class="dot" style="background:#ef4444"></i> Last Move</span>
+        <span><i class="dot" style="background:#38bdf8"></i> Proposed Candidates</span>
+        <span><i class="dot" style="background:#22c55e"></i> Winning 5-in-a-row</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="card">
+      <div class="turn-header">
+        <div class="turn-title" id="turn-title">Initial Empty Board</div>
+        <div id="turn-badges"></div>
+      </div>
+
+      <div style="margin-top:10px" class="kv-grid">
+        <div class="kv-item"><div class="k">Phase</div><div class="v" id="kv-phase">-</div></div>
+        <div class="kv-item"><div class="k">Heuristic Score</div><div class="v" id="kv-score">-</div></div>
+        <div class="kv-item"><div class="k">API Calls / Latency</div><div class="v" id="kv-latency">-</div></div>
+        <div class="kv-item"><div class="k">Tokens (In / Out)</div><div class="v" id="kv-tokens">-</div></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Move Selection and Proof</div>
+        <div id="selection-box" class="sub-box"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Four Direction Sequences</div>
+        <pre id="rays-box" class="sub-box" style="white-space:pre-wrap; margin-bottom:0;"></pre>
+      </div>
+
+      <div id="comparison-box" class="sub-box" style="display:none; margin-top:10px;"></div>
+
+      <div id="safety-container" style="margin-top:10px; display:none;"></div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Active Skills (Dynamic Router)</div>
+        <div id="skills-box" class="sub-box" style="font-size:13px; color:var(--muted);">None</div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Symmetry-Aware Memory Warnings</div>
+        <div id="memory-box" class="sub-box" style="font-size:13px; color:var(--muted);">No matching historical blunder cases.</div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Proposed Moves &amp; Multi-Ply Simulation Comparison</div>
+        <div id="sim-box" class="sub-box" style="overflow-x:auto;"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="section-label">Model Rationale / Decision Notes</div>
+        <div id="rationale-box" class="sub-box rationale">-</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Clickable Move Timeline (Red dot = Safety Gate Retry | Amber dot = Memory Hit)</div>
+      <div id="timeline" class="timeline"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAME_DATA = {"game_id": "M5_mcts500_s26051_p4_X", "black_agent": "M5", "white_agent": "Option1-MCTS-500", "winner": 1, "total_moves": 13, "moves": ["H8", "G7", "G8", "F9", "G9", "E8", "I8", "J8", "I7", "H10", "F10", "I11", "E11"], "turns": [{"turn": 1, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . . . . . . . . . .\n 8 . . . . . . . X . . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": null, "fast_path": "opening_center", "phase": "opening", "heuristic_score": 0.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": [], "opp_rush_fours": [], "my_open_threes": [], "opp_open_threes": [], "my_fork_points": [], "opp_fork_points": [], "phase": "opening", "heuristic_score": 0.0}, "ray_views": "Empty 15x15 board; center H8 is the standard opening anchor.", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "H8", "rationale": "Fast-path opening at board center H8.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 0, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 2, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . . X . . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "H8", "fast_path": null, "phase": "opening", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "G7", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 684, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 3, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . X X . . . . . . .\n 9 . . . . . . . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "G7", "fast_path": null, "phase": "opening", "heuristic_score": 2.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": [], "opp_rush_fours": [], "my_open_threes": [], "opp_open_threes": [], "my_fork_points": [], "opp_fork_points": [], "phase": "opening", "heuristic_score": 2.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor G7 (last_move,recent1)]\n  H C7: ....O....\n  V G3: ....O....\n  D C3: ....OX...\n  A C11: ....O....\n[Anchor H8 (recent2)]\n  H D8: ....X....\n  V H4: ....X....\n  D D4: ...OX....\n  A D12: ....X....\nRay anchors shown=2; omitted=0. Consult the separate threat summary for other points.", "active_skills": ["opening_center", "urgent_defense"], "memory_hits": [], "memory_warnings": [], "proposed_moves": ["G8", "H7", "F7", "G6", "F8"], "simulation_table": {"G8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2.0, "score_after_my_move": 2113.0, "score_after_opp_reply": 1575.0, "score_delta": 1573.0, "my_best_followup": "H6", "score_after_followup": 1575.0, "notes": "strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": 2893.0, "checked_followups": [{"move": "I8", "score": 2893.0}, {"move": "J8", "score": 2874.0}, {"move": "F8", "score": 892.0}], "bounded_value": 2893.0}, {"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H6", "score_after_followup": 1575.0, "checked_followups": [{"move": "D10", "score": -1109.0}, {"move": "E9", "score": 13.0}, {"move": "H6", "score": 1575.0}], "bounded_value": 1575.0}, {"opponent_reply": "I8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 2130.0, "checked_followups": [{"move": "I7", "score": 2130.0}, {"move": "I9", "score": 50.0}, {"move": "J8", "score": 32.0}], "bounded_value": 2130.0}, {"opponent_reply": "J8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 2891.0, "checked_followups": [{"move": "E8", "score": 2872.0}, {"move": "F8", "score": 2891.0}, {"move": "I8", "score": 892.0}], "bounded_value": 2891.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2893.0, "sampled_followup": "I8"}, {"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1575.0, "sampled_followup": "H6"}, {"reply": "I8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2130.0, "sampled_followup": "I7"}, {"reply": "J8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2891.0, "sampled_followup": "F8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2256.0, "line": ["G8", "F8", "E9", "F9"]}, {"total_plies": 5, "value": 2092.0, "line": ["G8", "F8", "E9", "E8", "D8"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 2092.0, "line": ["G8", "F8", "E9", "E8", "D8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "d_defense_policy": {"parent_move": "G8", "refutations": {}, "expanded": [], "policy": {"reply_preparations": 3, "max_refutation_plies": 7, "focus_limit": 4}, "status": "outside_defense", "final_move": "G8", "elapsed_ns": 26083}}, "H7": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "H6", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2.0, "score_after_my_move": 2113.0, "score_after_opp_reply": 1575.0, "score_delta": 1573.0, "my_best_followup": "F8", "score_after_followup": 1575.0, "notes": "strongest opponent reply: H6; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "H5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H9", "score_after_followup": 2893.0, "checked_followups": [{"move": "H9", "score": 2893.0}, {"move": "H10", "score": 2874.0}, {"move": "H6", "score": 892.0}], "bounded_value": 2893.0}, {"opponent_reply": "H6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 1575.0, "checked_followups": [{"move": "E9", "score": -1107.0}, {"move": "F8", "score": 1575.0}, {"move": "I5", "score": 13.0}], "bounded_value": 1575.0}, {"opponent_reply": "H9", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G9", "score_after_followup": 2130.0, "checked_followups": [{"move": "G9", "score": 2130.0}, {"move": "H10", "score": 32.0}, {"move": "I9", "score": 50.0}], "bounded_value": 2130.0}, {"opponent_reply": "H10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H6", "score_after_followup": 2891.0, "checked_followups": [{"move": "H5", "score": 2872.0}, {"move": "H6", "score": 2891.0}, {"move": "H9", "score": 892.0}], "bounded_value": 2891.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "H5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2893.0, "sampled_followup": "H9"}, {"reply": "H6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1575.0, "sampled_followup": "F8"}, {"reply": "H9", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2130.0, "sampled_followup": "G9"}, {"reply": "H10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2891.0, "sampled_followup": "H6"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2256.0, "line": ["H7", "H6", "F8", "G8"]}, {"total_plies": 5, "value": 1629.0, "line": ["H7", "H9", "G9", "F10", "F9"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 1629.0, "line": ["H7", "H9", "G9", "F10", "F9"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "F7": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2.0, "score_after_my_move": 13.0, "score_after_opp_reply": 1555.0, "score_delta": 1553.0, "my_best_followup": "H6", "score_after_followup": 1555.0, "notes": "strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H6", "score_after_followup": 1555.0, "checked_followups": [{"move": "D10", "score": -1129.0}, {"move": "E9", "score": -7.0}, {"move": "H6", "score": 1555.0}], "bounded_value": 1555.0}, {"opponent_reply": "E7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E8", "score_after_followup": 3152.0, "checked_followups": [{"move": "E8", "score": 3152.0}, {"move": "D7", "score": 12.0}, {"move": "E6", "score": 2110.0}], "bounded_value": 3152.0}, {"opponent_reply": "F6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G6", "score_after_followup": 2094.0, "checked_followups": [{"move": "G6", "score": 2094.0}, {"move": "E6", "score": 2092.0}, {"move": "F5", "score": -6.0}], "bounded_value": 2094.0}, {"opponent_reply": "G8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G9", "score_after_followup": 2092.0, "checked_followups": [{"move": "G5", "score": -1128.0}, {"move": "G6", "score": 2091.0}, {"move": "G9", "score": 2092.0}], "bounded_value": 2092.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1555.0, "sampled_followup": "H6"}, {"reply": "E7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3152.0, "sampled_followup": "E8"}, {"reply": "F6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2094.0, "sampled_followup": "G6"}, {"reply": "G8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2092.0, "sampled_followup": "G9"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -1156.0, "line": ["F7", "F8", "E9", "E8"]}, {"total_plies": 5, "value": 2072.0, "line": ["F7", "F8", "E9", "E8", "D8"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 2072.0, "line": ["F7", "F8", "E9", "E8", "D8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "G6": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "H6", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2.0, "score_after_my_move": 13.0, "score_after_opp_reply": 1555.0, "score_delta": 1553.0, "my_best_followup": "F8", "score_after_followup": 1555.0, "notes": "strongest opponent reply: H6; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "H6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 1555.0, "checked_followups": [{"move": "E9", "score": -1127.0}, {"move": "F8", "score": 1555.0}, {"move": "I5", "score": -7.0}], "bounded_value": 1555.0}, {"opponent_reply": "F6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F7", "score_after_followup": 2094.0, "checked_followups": [{"move": "F7", "score": 2094.0}, {"move": "E6", "score": -6.0}, {"move": "F5", "score": 2092.0}], "bounded_value": 2094.0}, {"opponent_reply": "G5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H5", "score_after_followup": 3152.0, "checked_followups": [{"move": "H5", "score": 3152.0}, {"move": "F5", "score": 2110.0}, {"move": "G4", "score": 12.0}], "bounded_value": 3152.0}, {"opponent_reply": "G8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H7", "score_after_followup": 3151.0, "checked_followups": [{"move": "F8", "score": -6.0}, {"move": "G9", "score": 2092.0}, {"move": "H7", "score": 3151.0}], "bounded_value": 3151.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "H6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1555.0, "sampled_followup": "F8"}, {"reply": "F6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2094.0, "sampled_followup": "F7"}, {"reply": "G5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3152.0, "sampled_followup": "H5"}, {"reply": "G8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3151.0, "sampled_followup": "H7"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -36.0, "line": ["G6", "H6", "F8", "G8"]}, {"total_plies": 5, "value": 33.0, "line": ["G6", "F6", "F7", "E8", "F8"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 33.0, "line": ["G6", "F6", "F7", "E8", "F8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "F8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "E8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2.0, "score_after_my_move": 1574.0, "score_after_opp_reply": 2111.0, "score_delta": 2109.0, "my_best_followup": "E7", "score_after_followup": 2111.0, "notes": "strongest opponent reply: E8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E7", "score_after_followup": 2111.0, "checked_followups": [{"move": "D8", "score": 13.0}, {"move": "E7", "score": 2111.0}, {"move": "E9", "score": 31.0}], "bounded_value": 2111.0}, {"opponent_reply": "G8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G9", "score_after_followup": 3151.0, "checked_followups": [{"move": "G5", "score": -1127.0}, {"move": "G6", "score": -6.0}, {"move": "G9", "score": 3151.0}], "bounded_value": 3151.0}, {"opponent_reply": "I8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 2111.0, "checked_followups": [{"move": "I7", "score": 2111.0}, {"move": "I9", "score": 31.0}, {"move": "J8", "score": 13.0}], "bounded_value": 2111.0}, {"opponent_reply": "F7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G8", "score_after_followup": 5634.0, "checked_followups": [{"move": "E8", "score": 1134.0}, {"move": "G8", "score": 5634.0}, {"move": "I8", "score": 1136.0}], "bounded_value": 5634.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2111.0, "sampled_followup": "E7"}, {"reply": "G8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3151.0, "sampled_followup": "G9"}, {"reply": "I8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2111.0, "sampled_followup": "I7"}, {"reply": "F7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 5634.0, "sampled_followup": "G8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2515.0, "line": ["F8", "F7", "G8", "E8"]}, {"total_plies": 5, "value": 908.0, "line": ["F8", "I8", "I7", "G9", "G8"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 908.0, "line": ["F8", "I8", "I7", "G9", "G8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}}, "safety_retried": false, "safety_reason": null, "final_move": "G8", "rationale": "G8 scores highest after my move (2113) and after the strongest opponent reply F8 (1575), with no opponent immediate wins, unstoppable threats, or forks in any branch. It also has the best extended continuation value (2092) and keeps central multi-directional potential, while H7/F7/G6/F8 allow lower post-reply values or weaker continuations.", "api_calls": 2, "prompt_tokens": 24828, "completion_tokens": 447, "latency_ms": 4948, "skill_routing_reason": "mode=dynamic, phase=opening, moves=2 -> opening_center(155.5:opening+early_game+move_le_8), urgent_defense(15.0:priority)", "model_proposed_moves": ["G8", "H7", "F7"], "model_selected_move": "G8", "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": ["G8", "H7", "F7"], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {"candidate_limit": 5, "depth": 3, "opponent_reply_limit": 4, "my_followup_limit": 3, "actual_candidates": 5, "extra_node_cap_per_candidate": 112, "requested_total_plies": 12}, "tool_records": {}}, {"turn": 4, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . X X . . . . . . .\n 9 . . . . . O . . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "G8", "fast_path": null, "phase": "opening", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "F9", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 828, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 5, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . . . X X . . . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "F9", "fast_path": null, "phase": "opening", "heuristic_score": 2102.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": [], "opp_rush_fours": [], "my_open_threes": ["E8", "F8", "I8", "J8"], "opp_open_threes": [], "my_fork_points": [], "opp_fork_points": [], "phase": "opening", "heuristic_score": 2102.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor F9 (last_move,recent1)]\n  H B9: ....O....\n  V F5: ....O....\n  D B5: ....O....\n  A B13: ....OX...\n[Anchor E8 (my_open3)]\n  H A8: ......XX.\n  V E4: .........\n  D A4: .....O...\n  A A12: .........\n[Anchor F8 (my_open3)]\n  H B8: .....XX..\n  V F4: .....O...\n  D B4: .........\n  A B12: .....O...\n[Anchor I8 (my_open3)]\n  H E8: ..XX.....\n  V I4: .........\n  D E4: .........\n  A E12: .........\n[Anchor J8 (my_open3)]\n  H F8: .XX......\n  V J4: .........\n  D F4: .........\n  A F12: .........\n[Anchor G8 (recent2)]\n  H C8: ....XX...\n  V G4: ...OX....\n  D C4: ....X....\n  A C12: ...OX....\nRay anchors shown=6; omitted=1. Consult the separate threat summary for other points.", "active_skills": ["opening_center", "fork_attack"], "memory_hits": ["episode_train_04_memory"], "memory_warnings": [], "proposed_moves": ["E8", "F8", "I8", "J8", "G9"], "simulation_table": {"E8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2102.0, "score_after_my_move": 3393.0, "score_after_opp_reply": -147.0, "score_delta": -2249.0, "my_best_followup": "E9", "score_after_followup": -147.0, "notes": "creates open-3 threat; strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E9", "score_after_followup": -147.0, "checked_followups": [{"move": "D10", "score": -3367.0}, {"move": "E9", "score": -147.0}, {"move": "F6", "score": -3365.0}], "bounded_value": -147.0}, {"opponent_reply": "D8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": 7974.0, "checked_followups": [{"move": "F8", "score": 5991.0}, {"move": "I8", "score": 7974.0}, {"move": "J8", "score": 2875.0}], "bounded_value": 7974.0}, {"opponent_reply": "I8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "D8", "score_after_followup": 6488.0, "checked_followups": [{"move": "D8", "score": 6488.0}, {"move": "F8", "score": 5988.0}, {"move": "I7", "score": 2970.0}], "bounded_value": 6488.0}, {"opponent_reply": "J8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 45489.0, "checked_followups": [{"move": "F8", "score": 45489.0}, {"move": "D8", "score": 6909.0}, {"move": "I8", "score": 5972.0}], "bounded_value": 45489.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": -147.0, "sampled_followup": "E9"}, {"reply": "D8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 7974.0, "sampled_followup": "I8"}, {"reply": "I8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 6488.0, "sampled_followup": "D8"}, {"reply": "J8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45489.0, "sampled_followup": "F8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -9094.0, "line": ["E8", "F8", "E9", "F7"]}, {"total_plies": 5, "value": 926.0, "line": ["E8", "I8", "D8", "F8", "E9"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 926.0, "line": ["E8", "I8", "D8", "F8", "E9"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "F8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "E8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2102.0, "score_after_my_move": 7892.0, "score_after_opp_reply": 3734.0, "score_delta": 1632.0, "my_best_followup": "I8", "score_after_followup": 3734.0, "notes": "creates open-3 threat; strongest opponent reply: E8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": 3734.0, "checked_followups": [{"move": "I8", "score": 3734.0}, {"move": "J8", "score": 3715.0}, {"move": "C6", "score": -250.0}], "bounded_value": 3734.0}, {"opponent_reply": "I8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E8", "score_after_followup": 5988.0, "checked_followups": [{"move": "D8", "score": 5969.0}, {"move": "E8", "score": 5988.0}, {"move": "I7", "score": 2989.0}], "bounded_value": 5988.0}, {"opponent_reply": "D8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": 45493.0, "checked_followups": [{"move": "I8", "score": 45493.0}, {"move": "E8", "score": 5991.0}, {"move": "J8", "score": 6394.0}], "bounded_value": 45493.0}, {"opponent_reply": "J8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E8", "score_after_followup": 45489.0, "checked_followups": [{"move": "E8", "score": 45489.0}, {"move": "D8", "score": 6390.0}, {"move": "I8", "score": 5991.0}], "bounded_value": 45489.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3734.0, "sampled_followup": "I8"}, {"reply": "I8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 5988.0, "sampled_followup": "E8"}, {"reply": "D8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45493.0, "sampled_followup": "I8"}, {"reply": "J8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45489.0, "sampled_followup": "E8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2198.0, "line": ["F8", "E8", "I8", "J8"]}, {"total_plies": 5, "value": 51.0, "line": ["F8", "E8", "I8", "J8", "D7"]}, {"total_plies": 6, "value": -2217.0, "line": ["F8", "E8", "I8", "J8", "D7", "E7"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -2217.0, "line": ["F8", "E8", "I8", "J8", "D7", "E7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "I8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2102.0, "score_after_my_move": 7893.0, "score_after_opp_reply": 2595.0, "score_delta": 493.0, "my_best_followup": "J8", "score_after_followup": 2595.0, "notes": "creates open-3 threat; strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J8", "score_after_followup": 2595.0, "checked_followups": [{"move": "J8", "score": 2595.0}, {"move": "K8", "score": 2576.0}, {"move": "D10", "score": -2507.0}], "bounded_value": 2595.0}, {"opponent_reply": "J8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 5991.0, "checked_followups": [{"move": "E8", "score": 5972.0}, {"move": "F8", "score": 5991.0}, {"move": "J7", "score": 2990.0}], "bounded_value": 5991.0}, {"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J8", "score_after_followup": 43234.0, "checked_followups": [{"move": "J8", "score": 43234.0}, {"move": "F8", "score": 3734.0}, {"move": "K8", "score": 4135.0}], "bounded_value": 43234.0}, {"opponent_reply": "K8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 45492.0, "checked_followups": [{"move": "F8", "score": 45492.0}, {"move": "E8", "score": 6393.0}, {"move": "J8", "score": 5992.0}], "bounded_value": 45492.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2595.0, "sampled_followup": "J8"}, {"reply": "J8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 5991.0, "sampled_followup": "F8"}, {"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 43234.0, "sampled_followup": "J8"}, {"reply": "K8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45492.0, "sampled_followup": "F8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -3336.0, "line": ["I8", "F8", "J8", "K8"]}, {"total_plies": 5, "value": -2206.0, "line": ["I8", "F8", "J8", "K8", "E9"]}, {"total_plies": 6, "value": -11153.0, "line": ["I8", "F8", "J8", "K8", "E9", "F7"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -11153.0, "line": ["I8", "F8", "J8", "K8", "E9", "F7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "J8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2102.0, "score_after_my_move": 3394.0, "score_after_opp_reply": 3095.0, "score_delta": 993.0, "my_best_followup": "K8", "score_after_followup": 3095.0, "notes": "creates open-3 threat; strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "I8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 3189.0, "checked_followups": [{"move": "I7", "score": 3189.0}, {"move": "I9", "score": 2149.0}, {"move": "H7", "score": 2150.0}], "bounded_value": 3189.0}, {"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "K8", "score_after_followup": 3095.0, "checked_followups": [{"move": "I8", "score": 2595.0}, {"move": "K8", "score": 3095.0}, {"move": "D10", "score": -2526.0}], "bounded_value": 3095.0}, {"opponent_reply": "K8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 7973.0, "checked_followups": [{"move": "F8", "score": 7973.0}, {"move": "I8", "score": 5992.0}, {"move": "E8", "score": 2874.0}], "bounded_value": 7973.0}, {"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": 43234.0, "checked_followups": [{"move": "I8", "score": 43234.0}, {"move": "F8", "score": 3715.0}, {"move": "K8", "score": 4654.0}], "bounded_value": 43234.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "I8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3189.0, "sampled_followup": "I7"}, {"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3095.0, "sampled_followup": "K8"}, {"reply": "K8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 7973.0, "sampled_followup": "F8"}, {"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 43234.0, "sampled_followup": "I8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -3336.0, "line": ["J8", "F8", "I8", "K8"]}, {"total_plies": 5, "value": -2206.0, "line": ["J8", "F8", "I8", "K8", "E9"]}, {"total_plies": 6, "value": -11153.0, "line": ["J8", "F8", "I8", "K8", "E9", "F7"]}], "completed_total_plies": 6, "max_visited_ply": 6, "budget_exhausted": true, "value": -11153.0, "line": ["J8", "F8", "I8", "K8", "E9", "F7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}}, "G9": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 2102.0, "score_after_my_move": 3190.0, "score_after_opp_reply": 5650.0, "score_delta": 3548.0, "my_best_followup": "F10", "score_after_followup": 5650.0, "notes": "strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 6711.0, "checked_followups": [{"move": "E11", "score": 2209.0}, {"move": "F10", "score": 6709.0}, {"move": "I7", "score": 6711.0}], "bounded_value": 6711.0}, {"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 11070.0, "checked_followups": [{"move": "E8", "score": 4473.0}, {"move": "F8", "score": 11070.0}, {"move": "I7", "score": 5012.0}], "bounded_value": 11070.0}, {"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 5650.0, "checked_followups": [{"move": "E11", "score": 30.0}, {"move": "F10", "score": 5650.0}, {"move": "I7", "score": 4532.0}], "bounded_value": 5650.0}, {"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 10010.0, "checked_followups": [{"move": "E8", "score": 1173.0}, {"move": "F8", "score": 10010.0}, {"move": "I8", "score": 5673.0}], "bounded_value": 10010.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 6711.0, "sampled_followup": "I7"}, {"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 11070.0, "sampled_followup": "F8"}, {"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 5650.0, "sampled_followup": "F10"}, {"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 10010.0, "sampled_followup": "F8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2482.0, "line": ["G9", "F8", "F10", "I7"]}, {"total_plies": 5, "value": 2624.0, "line": ["G9", "F8", "F10", "I7", "E11"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 2624.0, "line": ["G9", "F8", "F10", "I7", "E11"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "d_defense_policy": {"parent_move": "G9", "refutations": {}, "expanded": [], "policy": {"reply_preparations": 3, "max_refutation_plies": 7, "focus_limit": 4}, "status": "outside_defense", "final_move": "G9", "elapsed_ns": 35625}}}, "safety_retried": false, "safety_reason": null, "final_move": "G9", "rationale": "G9 has the best worst-case branch value: after the strongest reply F8, my followup F10 still yields 5650, and all other replies give 6711-11070. It also has the highest score_delta (+3548) and no opponent immediate wins, unstoppable threats, or forks. F8 is the next best but its worst branch drops to 3734 and extended continuation turns negative; E8/I8/J8 have weaker worst-case replies.", "api_calls": 2, "prompt_tokens": 28614, "completion_tokens": 540, "latency_ms": 7120, "skill_routing_reason": "mode=dynamic, phase=opening, moves=4 -> opening_center(155.5:opening+early_game+move_le_8), fork_attack(78.8:attack+my_open_threes)", "model_proposed_moves": ["E8", "F8", "I8"], "model_selected_move": "G9", "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": ["E8", "F8", "I8"], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {"candidate_limit": 5, "depth": 3, "opponent_reply_limit": 4, "my_followup_limit": 3, "actual_candidates": 5, "extra_node_cap_per_candidate": 112, "requested_total_plies": 12}, "tool_records": {}}, {"turn": 6, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . O . X X . . . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "G9", "fast_path": null, "phase": "midgame", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "E8", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 1149, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 7, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . O . X X X . . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "E8", "fast_path": null, "phase": "attack", "heuristic_score": 921.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": [], "opp_rush_fours": [], "my_open_threes": ["E11", "F10", "I7", "I8", "J6", "J8"], "opp_open_threes": ["C6", "D7", "G10", "H11"], "my_fork_points": [], "opp_fork_points": [], "phase": "attack", "heuristic_score": 921.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor E8 (last_move,recent1)]\n  H A8: ....O.XX.\n  V E4: ....O....\n  D A4: ....OO...\n  A A12: ....O....\n[Anchor E11 (my_open3)]\n  H A11: .........\n  V E7: .O.......\n  D A7: .........\n  A A15: ......XX.\n[Anchor C6 (opp_open3)]\n  H A6: ##.......\n  V C2: .........\n  D A4: ##....OO.\n  A A8: ##.......\n[Anchor F10 (my_open3)]\n  H B10: .........\n  V F6: ...O.....\n  D B6: .........\n  A B14: .....XX..\n[Anchor D7 (opp_open3)]\n  H A7: #......O.\n  V D3: .........\n  D A4: #....OO..\n  A A10: #........\n[Anchor I7 (my_open3)]\n  H E7: ..O......\n  V I3: .........\n  D E3: .........\n  A E11: ..XX.....\nRay anchors shown=6; omitted=7. Consult the separate threat summary for other points.", "active_skills": ["diagonal_awareness", "urgent_defense"], "memory_hits": ["episode_train_01_memory"], "memory_warnings": [], "proposed_moves": ["E11", "F10", "I7", "I8", "J6"], "simulation_table": {"E11": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F10", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 921.0, "score_after_my_move": 2209.0, "score_after_opp_reply": -468.0, "score_delta": -1389.0, "my_best_followup": "I8", "score_after_followup": -468.0, "notes": "creates open-3 threat; strongest opponent reply: F10; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I8", "score_after_followup": -468.0, "checked_followups": [{"move": "I8", "score": -468.0}, {"move": "J8", "score": -487.0}, {"move": "C6", "score": -2292.0}], "bounded_value": -468.0}, {"opponent_reply": "D12", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 6793.0, "checked_followups": [{"move": "F10", "score": 4809.0}, {"move": "I7", "score": 6793.0}, {"move": "I8", "score": 2034.0}], "bounded_value": 6793.0}, {"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "D12", "score_after_followup": 4181.0, "checked_followups": [{"move": "D12", "score": 4181.0}, {"move": "F10", "score": 3683.0}, {"move": "I8", "score": 388.0}], "bounded_value": 4181.0}, {"opponent_reply": "C6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 44308.0, "checked_followups": [{"move": "F10", "score": 44308.0}, {"move": "D7", "score": 4451.0}, {"move": "D12", "score": 5826.0}, {"move": "I7", "score": 6792.0}, {"move": "B5", "score": 2987.0}, {"move": "G10", "score": 4411.0}], "bounded_value": 44308.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 15, "reply_evidence": [{"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": -468.0, "sampled_followup": "I8"}, {"reply": "D12", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 6793.0, "sampled_followup": "I7"}, {"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4181.0, "sampled_followup": "D12"}, {"reply": "C6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44308.0, "sampled_followup": "F10"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -11434.0, "line": ["E11", "F10", "I8", "F8"]}, {"total_plies": 5, "value": -2191.0, "line": ["E11", "F10", "I8", "J8", "D7"]}, {"total_plies": 6, "value": -11157.0, "line": ["E11", "F10", "I8", "J8", "D7", "F8"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -11157.0, "line": ["E11", "F10", "I8", "J8", "D7", "F8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "F10": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "I7", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 921.0, "score_after_my_move": 6709.0, "score_after_opp_reply": 3683.0, "score_delta": 2762.0, "my_best_followup": "E11", "score_after_followup": 3683.0, "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 3691.0, "checked_followups": [{"move": "I7", "score": 3691.0}, {"move": "J6", "score": 3671.0}, {"move": "I8", "score": 412.0}], "bounded_value": 3691.0}, {"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E11", "score_after_followup": 3683.0, "checked_followups": [{"move": "D12", "score": 3663.0}, {"move": "E11", "score": 3683.0}, {"move": "I8", "score": 408.0}], "bounded_value": 3683.0}, {"opponent_reply": "D12", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 44313.0, "checked_followups": [{"move": "I7", "score": 44313.0}, {"move": "E11", "score": 4809.0}, {"move": "J6", "score": 5213.0}], "bounded_value": 44313.0}, {"opponent_reply": "J6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E11", "score_after_followup": 44305.0, "checked_followups": [{"move": "E11", "score": 44305.0}, {"move": "D12", "score": 5205.0}, {"move": "I7", "score": 4809.0}], "bounded_value": 44305.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3691.0, "sampled_followup": "I7"}, {"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3683.0, "sampled_followup": "E11"}, {"reply": "D12", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44313.0, "sampled_followup": "I7"}, {"reply": "J6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44305.0, "sampled_followup": "E11"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2243.0, "line": ["F10", "I7", "E11", "D12"]}, {"total_plies": 5, "value": -412.0, "line": ["F10", "I7", "E11", "D12", "I8"]}, {"total_plies": 6, "value": -3282.0, "line": ["F10", "I7", "E11", "D12", "I8", "J8"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -3282.0, "line": ["F10", "I7", "E11", "D12", "I8", "J8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "I7": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F10", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 921.0, "score_after_my_move": 6711.0, "score_after_opp_reply": 3671.0, "score_delta": 2750.0, "my_best_followup": "J6", "score_after_followup": 3671.0, "notes": "creates open-3 threat; strongest opponent reply: F10; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J6", "score_after_followup": 3671.0, "checked_followups": [{"move": "J6", "score": 3671.0}, {"move": "K5", "score": 3651.0}, {"move": "I8", "score": 2492.0}], "bounded_value": 3671.0}, {"opponent_reply": "J6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 4809.0, "checked_followups": [{"move": "E11", "score": 4789.0}, {"move": "F10", "score": 4809.0}, {"move": "I8", "score": 3630.0}], "bounded_value": 4809.0}, {"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J6", "score_after_followup": 43191.0, "checked_followups": [{"move": "J6", "score": 43191.0}, {"move": "F10", "score": 3691.0}, {"move": "K5", "score": 4091.0}], "bounded_value": 43191.0}, {"opponent_reply": "K5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 44311.0, "checked_followups": [{"move": "F10", "score": 44311.0}, {"move": "E11", "score": 5211.0}, {"move": "J6", "score": 4811.0}], "bounded_value": 44311.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3671.0, "sampled_followup": "J6"}, {"reply": "J6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4809.0, "sampled_followup": "F10"}, {"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 43191.0, "sampled_followup": "J6"}, {"reply": "K5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44311.0, "sampled_followup": "F10"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2257.0, "line": ["I7", "F10", "J6", "K5"]}, {"total_plies": 5, "value": 1690.0, "line": ["I7", "J6", "F10", "E11", "I8"]}, {"total_plies": 6, "value": -8273.0, "line": ["I7", "F10", "J6", "K5", "J8", "F8"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -8273.0, "line": ["I7", "F10", "J6", "K5", "J8", "F8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "I8": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F8", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 921.0, "score_after_my_move": 2752.0, "score_after_opp_reply": 4676.0, "score_delta": 3755.0, "my_best_followup": "J8", "score_after_followup": 4676.0, "notes": "creates open-3 threat; strongest opponent reply: F8; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "J8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 7788.0, "checked_followups": [{"move": "E11", "score": 1188.0}, {"move": "F10", "score": 5688.0}, {"move": "I7", "score": 7788.0}], "bounded_value": 7788.0}, {"opponent_reply": "F8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J8", "score_after_followup": 4676.0, "checked_followups": [{"move": "J8", "score": 4676.0}, {"move": "K8", "score": 4657.0}, {"move": "E11", "score": 854.0}], "bounded_value": 4676.0}, {"opponent_reply": "K8", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 6489.0, "checked_followups": [{"move": "F8", "score": 6489.0}, {"move": "J8", "score": 5431.0}, {"move": "E11", "score": 2029.0}], "bounded_value": 6489.0}, {"opponent_reply": "C6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J8", "score_after_followup": 44935.0, "checked_followups": [{"move": "J8", "score": 44935.0}, {"move": "D7", "score": 4994.0}, {"move": "F8", "score": 6493.0}, {"move": "K8", "score": 5836.0}, {"move": "B5", "score": 3530.0}, {"move": "G10", "score": 5994.0}], "bounded_value": 44935.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 15, "reply_evidence": [{"reply": "J8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 7788.0, "sampled_followup": "I7"}, {"reply": "F8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4676.0, "sampled_followup": "J8"}, {"reply": "K8", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 6489.0, "sampled_followup": "F8"}, {"reply": "C6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44935.0, "sampled_followup": "J8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2462.0, "line": ["I8", "J8", "F10", "I7"]}, {"total_plies": 5, "value": 2644.0, "line": ["I8", "J8", "F10", "I7", "E11"]}, {"total_plies": 6, "value": -5075.0, "line": ["I8", "F8", "J8", "K8", "F10", "E11"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -5075.0, "line": ["I8", "F8", "J8", "K8", "F10", "E11"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["row"]}, "d_defense_policy": {"parent_move": "I8", "refutations": {}, "expanded": [], "policy": {"reply_preparations": 3, "max_refutation_plies": 7, "focus_limit": 4}, "status": "outside_defense", "final_move": "I8", "elapsed_ns": 6625}}, "J6": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "I7", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": 921.0, "score_after_my_move": 2211.0, "score_after_opp_reply": 1091.0, "score_delta": 170.0, "my_best_followup": "J8", "score_after_followup": 1091.0, "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J8", "score_after_followup": 1091.0, "checked_followups": [{"move": "I8", "score": -450.0}, {"move": "J8", "score": 1091.0}, {"move": "C6", "score": -1714.0}], "bounded_value": 1091.0}, {"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "K5", "score_after_followup": 4169.0, "checked_followups": [{"move": "I7", "score": 3671.0}, {"move": "K5", "score": 4169.0}, {"move": "I8", "score": 374.0}], "bounded_value": 4169.0}, {"opponent_reply": "K5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 6791.0, "checked_followups": [{"move": "F10", "score": 6791.0}, {"move": "I7", "score": 4811.0}, {"move": "E11", "score": 1691.0}], "bounded_value": 6791.0}, {"opponent_reply": "C6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 44312.0, "checked_followups": [{"move": "I7", "score": 44312.0}, {"move": "D7", "score": 4453.0}, {"move": "F10", "score": 6792.0}, {"move": "K5", "score": 5830.0}, {"move": "B5", "score": 2989.0}, {"move": "G10", "score": 4413.0}], "bounded_value": 44312.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 15, "reply_evidence": [{"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1091.0, "sampled_followup": "J8"}, {"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4169.0, "sampled_followup": "K5"}, {"reply": "K5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 6791.0, "sampled_followup": "F10"}, {"reply": "C6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44312.0, "sampled_followup": "I7"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -3575.0, "line": ["J6", "I7", "J8", "F8"]}, {"total_plies": 5, "value": 614.0, "line": ["J6", "I7", "J8", "F8", "F7"]}, {"total_plies": 6, "value": -5922.0, "line": ["J6", "F10", "K5", "I7", "I8", "J8"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -5922.0, "line": ["J6", "F10", "K5", "I7", "I8", "J8"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}}, "safety_retried": false, "safety_reason": null, "final_move": "I8", "rationale": "I8 creates a horizontal open three (G8-H8-I8) with strong score_delta (+3755) and no opponent immediate win, open-four, or fork reply. Its worst reply F8 still leaves a positive follow-up (J8, 4676), and it keeps central initiative better than the diagonal alternatives whose best replies drop the score sharply.", "api_calls": 2, "prompt_tokens": 31400, "completion_tokens": 718, "latency_ms": 7896, "skill_routing_reason": "mode=dynamic, phase=attack, moves=6 -> diagonal_awareness(126.0:diagonal+urgent_defense+opp_open_threes), urgent_defense(101.0:urgent_defense+opp_open_threes)", "model_proposed_moves": ["E11", "F10", "I7"], "model_selected_move": "I8", "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": ["check_diagonal_lines"], "skill_checked_candidates": ["E11", "F10", "I7", "J6"], "baseline_candidates": ["E11", "F10", "I7"], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {"candidate_limit": 5, "depth": 3, "opponent_reply_limit": 4, "my_followup_limit": 3, "actual_candidates": 5, "extra_node_cap_per_candidate": 112, "requested_total_plies": 12}, "tool_records": {}}, {"turn": 8, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . . . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "I8", "fast_path": null, "phase": "midgame", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "J8", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 631, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 9, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . X . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . . . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "J8", "fast_path": null, "phase": "attack", "heuristic_score": -100.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": [], "opp_rush_fours": [], "my_open_threes": ["E11", "F10", "I7", "J6"], "opp_open_threes": ["C6", "D7", "G10", "H11"], "my_fork_points": [], "opp_fork_points": [], "phase": "attack", "heuristic_score": -100.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor J8 (last_move,recent1)]\n  H F8: .XXXO....\n  V J4: ....O....\n  D F4: ....O....\n  A F12: ....O....\n[Anchor E11 (my_open3)]\n  H A11: .........\n  V E7: .O.......\n  D A7: .........\n  A A15: ......XX.\n[Anchor C6 (opp_open3)]\n  H A6: ##.......\n  V C2: .........\n  D A4: ##....OO.\n  A A8: ##.......\n[Anchor F10 (my_open3)]\n  H B10: .........\n  V F6: ...O.....\n  D B6: .........\n  A B14: .....XX..\n[Anchor D7 (opp_open3)]\n  H A7: #......O.\n  V D3: .........\n  D A4: #....OO..\n  A A10: #........\n[Anchor I7 (my_open3)]\n  H E7: ..O......\n  V I3: .....X...\n  D E3: .....O...\n  A E11: ..XX.....\nRay anchors shown=6; omitted=5. Consult the separate threat summary for other points.", "active_skills": ["diagonal_awareness", "urgent_defense"], "memory_hits": ["episode_train_01_memory"], "memory_warnings": [], "proposed_moves": ["E11", "F10", "I7", "J6", "C6"], "simulation_table": {"E11": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F10", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": -100.0, "score_after_my_move": 1188.0, "score_after_opp_reply": -1211.0, "score_delta": -1111.0, "my_best_followup": "F7", "score_after_followup": -1211.0, "notes": "creates open-3 threat; strongest opponent reply: F10; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F7", "score_after_followup": -1211.0, "checked_followups": [{"move": "C6", "score": -3313.0}, {"move": "D7", "score": -2191.0}, {"move": "F7", "score": -1211.0}], "bounded_value": -1211.0}, {"opponent_reply": "D12", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 7870.0, "checked_followups": [{"move": "F10", "score": 3788.0}, {"move": "I7", "score": 7870.0}, {"move": "J6", "score": 672.0}], "bounded_value": 7870.0}, {"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "D12", "score_after_followup": 3142.0, "checked_followups": [{"move": "D12", "score": 3142.0}, {"move": "F10", "score": 2644.0}, {"move": "C6", "score": -2475.0}], "bounded_value": 3142.0}, {"opponent_reply": "C6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 43287.0, "checked_followups": [{"move": "F10", "score": 43287.0}, {"move": "D7", "score": 3430.0}, {"move": "D12", "score": 4805.0}, {"move": "I7", "score": 7869.0}, {"move": "B5", "score": 1966.0}, {"move": "G10", "score": 4950.0}], "bounded_value": 43287.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 15, "reply_evidence": [{"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": -1211.0, "sampled_followup": "F7"}, {"reply": "D12", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 7870.0, "sampled_followup": "I7"}, {"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3142.0, "sampled_followup": "D12"}, {"reply": "C6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 43287.0, "sampled_followup": "F10"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -11157.0, "line": ["E11", "F10", "D7", "F8"]}, {"total_plies": 5, "value": -1230.0, "line": ["E11", "F10", "D7", "F7", "F8"]}, {"total_plies": 6, "value": -6747.0, "line": ["E11", "F10", "C6", "F8", "F11", "F7"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -6747.0, "line": ["E11", "F10", "C6", "F8", "F11", "F7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "F10": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "I7", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": -100.0, "score_after_my_move": 5688.0, "score_after_opp_reply": 2644.0, "score_delta": 2744.0, "my_best_followup": "E11", "score_after_followup": 2644.0, "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 4768.0, "checked_followups": [{"move": "I7", "score": 4768.0}, {"move": "J6", "score": 2650.0}, {"move": "C6", "score": -1313.0}], "bounded_value": 4768.0}, {"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E11", "score_after_followup": 2644.0, "checked_followups": [{"move": "D12", "score": 2624.0}, {"move": "E11", "score": 2644.0}, {"move": "C6", "score": -2455.0}], "bounded_value": 2644.0}, {"opponent_reply": "D12", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 45390.0, "checked_followups": [{"move": "I7", "score": 45390.0}, {"move": "E11", "score": 3788.0}, {"move": "J6", "score": 4192.0}], "bounded_value": 45390.0}, {"opponent_reply": "J6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "E11", "score_after_followup": 42164.0, "checked_followups": [{"move": "E11", "score": 42164.0}, {"move": "D12", "score": 3064.0}, {"move": "I7", "score": 4766.0}], "bounded_value": 42164.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4768.0, "sampled_followup": "I7"}, {"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2644.0, "sampled_followup": "E11"}, {"reply": "D12", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45390.0, "sampled_followup": "I7"}, {"reply": "J6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 42164.0, "sampled_followup": "E11"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -3282.0, "line": ["F10", "I7", "E11", "D12"]}, {"total_plies": 5, "value": -3273.0, "line": ["F10", "I7", "E11", "D12", "D7"]}, {"total_plies": 6, "value": -6420.0, "line": ["F10", "I7", "E11", "D12", "D7", "F7"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -6420.0, "line": ["F10", "I7", "E11", "D12", "D7", "F7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "I7": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F10", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": -100.0, "score_after_my_move": 7788.0, "score_after_opp_reply": 4748.0, "score_delta": 4848.0, "my_best_followup": "J6", "score_after_followup": 4748.0, "notes": "creates open-3 threat; strongest opponent reply: F10; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J6", "score_after_followup": 4748.0, "checked_followups": [{"move": "J6", "score": 4748.0}, {"move": "K5", "score": 4728.0}, {"move": "I5", "score": 930.0}], "bounded_value": 4748.0}, {"opponent_reply": "J6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 4766.0, "checked_followups": [{"move": "E11", "score": 4746.0}, {"move": "F10", "score": 4766.0}, {"move": "I5", "score": 948.0}], "bounded_value": 4766.0}, {"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "J6", "score_after_followup": 44268.0, "checked_followups": [{"move": "J6", "score": 44268.0}, {"move": "F10", "score": 4768.0}, {"move": "K5", "score": 5168.0}], "bounded_value": 44268.0}, {"opponent_reply": "K5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F10", "score_after_followup": 45388.0, "checked_followups": [{"move": "F10", "score": 45388.0}, {"move": "E11", "score": 6288.0}, {"move": "J6", "score": 5888.0}], "bounded_value": 45388.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4748.0, "sampled_followup": "J6"}, {"reply": "J6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4766.0, "sampled_followup": "F10"}, {"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 44268.0, "sampled_followup": "J6"}, {"reply": "K5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45388.0, "sampled_followup": "F10"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -1180.0, "line": ["I7", "F10", "J6", "K5"]}, {"total_plies": 5, "value": 4627.0, "line": ["I7", "J6", "F10", "E11", "I6"]}, {"total_plies": 6, "value": -2403.0, "line": ["I7", "J6", "F10", "E11", "I6", "I9"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -2403.0, "line": ["I7", "J6", "F10", "E11", "I6", "I9"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}, "d_defense_policy": {"parent_move": "I7", "refutations": {}, "expanded": [], "policy": {"reply_preparations": 3, "max_refutation_plies": 7, "focus_limit": 4}, "status": "outside_defense", "final_move": "I7", "elapsed_ns": 19584}}, "J6": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": true, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "I7", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": -100.0, "score_after_my_move": 1190.0, "score_after_opp_reply": -1211.0, "score_delta": -1111.0, "my_best_followup": "F7", "score_after_followup": -1211.0, "notes": "creates open-3 threat; strongest opponent reply: I7; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "I7", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F7", "score_after_followup": -1211.0, "checked_followups": [{"move": "C6", "score": -3313.0}, {"move": "D7", "score": -3311.0}, {"move": "F7", "score": -1211.0}], "bounded_value": -1211.0}, {"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 4748.0, "checked_followups": [{"move": "I7", "score": 4748.0}, {"move": "K5", "score": 3148.0}, {"move": "C6", "score": -2471.0}], "bounded_value": 4748.0}, {"opponent_reply": "K5", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 5888.0, "checked_followups": [{"move": "F10", "score": 5770.0}, {"move": "I7", "score": 5888.0}, {"move": "E11", "score": 670.0}], "bounded_value": 5888.0}, {"opponent_reply": "C6", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 45389.0, "checked_followups": [{"move": "I7", "score": 45389.0}, {"move": "D7", "score": 3432.0}, {"move": "F10", "score": 5771.0}, {"move": "K5", "score": 4809.0}, {"move": "B5", "score": 1968.0}, {"move": "G10", "score": 4952.0}], "bounded_value": 45389.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 15, "reply_evidence": [{"reply": "I7", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": -1211.0, "sampled_followup": "F7"}, {"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4748.0, "sampled_followup": "I7"}, {"reply": "K5", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 5888.0, "sampled_followup": "I7"}, {"reply": "C6", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 45389.0, "sampled_followup": "I7"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -6458.0, "line": ["J6", "I7", "D7", "F7"]}, {"total_plies": 5, "value": -171.0, "line": ["J6", "I7", "D7", "F7", "H7"]}, {"total_plies": 6, "value": -8269.0, "line": ["J6", "I7", "D7", "F7", "E7", "H7"]}], "completed_total_plies": 6, "max_visited_ply": 7, "budget_exhausted": true, "value": -8269.0, "line": ["J6", "I7", "D7", "F7", "E7", "H7"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": ["diagonal_up"], "opponent_consecutive_four_starts": []}}, "C6": {"legal": true, "immediate_win": false, "creates_unstoppable_open_four": false, "creates_rush_four": false, "creates_open_three": false, "creates_fork": false, "opp_immediate_wins": [], "opp_open_four_threats": [], "opp_best_reply": "F10", "opp_reply_wins": false, "opp_reply_creates_unstoppable": false, "opp_reply_creates_fork": false, "score_before": -100.0, "score_after_my_move": 1027.0, "score_after_opp_reply": 1047.0, "score_delta": 1147.0, "my_best_followup": "F8", "score_after_followup": 1047.0, "notes": "strongest opponent reply: F10; checked 4 opponent replies (bounded search, not exhaustive).", "reply_branches": [{"opponent_reply": "G10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "H11", "score_after_followup": 3169.0, "checked_followups": [{"move": "H11", "score": 3169.0}, {"move": "D7", "score": 1245.0}, {"move": "I12", "score": 1227.0}], "bounded_value": 3169.0}, {"opponent_reply": "H11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "G10", "score_after_followup": 4045.0, "checked_followups": [{"move": "G10", "score": 4045.0}, {"move": "D7", "score": 1263.0}, {"move": "I12", "score": 1245.0}], "bounded_value": 4045.0}, {"opponent_reply": "E11", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "I7", "score_after_followup": 2787.0, "checked_followups": [{"move": "I7", "score": 2787.0}, {"move": "J6", "score": 669.0}, {"move": "E9", "score": -11.0}], "bounded_value": 2787.0}, {"opponent_reply": "F10", "opponent_wins": false, "opponent_unstoppable": false, "my_best_followup": "F8", "score_after_followup": 1047.0, "checked_followups": [{"move": "F7", "score": -92.0}, {"move": "F8", "score": 1047.0}, {"move": "F11", "score": -32.0}], "bounded_value": 1047.0}], "verification_scope": "bounded_3ply_max4_replies_max3_followups_not_global_proof", "a_lookahead": {"depth": 3, "reply_nodes": 4, "followup_nodes": 12, "reply_evidence": [{"reply": "G10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 3169.0, "sampled_followup": "H11"}, {"reply": "H11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 4045.0, "sampled_followup": "G10"}, {"reply": "E11", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 2787.0, "sampled_followup": "I7"}, {"reply": "F10", "wins_now": false, "creates_double_win": false, "my_next_win_points": [], "opp_next_win_points": [], "sampled_value": 1047.0, "sampled_followup": "F8"}], "dangerous_replies": [], "forced_win_in_3": false, "search_scope": "bounded tactical sample; not exhaustive"}, "extended_continuation": {"requested_total_plies": 12, "extra_node_cap": 112, "extra_nodes_used": 112, "completed_iterations": [{"total_plies": 4, "value": -2317.0, "line": ["C6", "G10", "H11", "F10"]}, {"total_plies": 5, "value": 2811.0, "line": ["C6", "F10", "F8", "G10", "H11"]}], "completed_total_plies": 5, "max_visited_ply": 6, "budget_exhausted": true, "value": 2811.0, "line": ["C6", "F10", "F8", "G10", "H11"], "scope": "selective_tactical_minimax_not_all_legal_replies_no_global_proof"}, "skill_checks": {"open_three_axes": []}}}, "safety_retried": false, "safety_reason": null, "final_move": "I7", "rationale": "I7 is the strongest reviewed candidate: it creates a diagonal open three while connecting to the central X cluster, has the best post-move score (7788) and score_delta (+4848), and no opponent reply creates an immediate win, unstoppable open four, or fork. Its worst sampled reply F10 still leaves a positive follow-up value (4748 via J6), unlike E11/J6 which drop negative after F10. F10 is similar but weaker after I7, and C6 is defensive without creating an open three.", "api_calls": 2, "prompt_tokens": 31100, "completion_tokens": 614, "latency_ms": 7655, "skill_routing_reason": "mode=dynamic, phase=attack, moves=8 -> diagonal_awareness(126.0:diagonal+urgent_defense+opp_open_threes), urgent_defense(101.0:urgent_defense+opp_open_threes)", "model_proposed_moves": ["E11", "F10", "I7"], "model_selected_move": "I7", "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": ["check_diagonal_lines"], "skill_checked_candidates": ["E11", "F10", "I7", "J6"], "baseline_candidates": ["E11", "F10", "I7"], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {"candidate_limit": 5, "depth": 3, "opponent_reply_limit": 4, "my_followup_limit": 3, "actual_candidates": 5, "extra_node_cap_per_candidate": 112, "requested_total_plies": 12}, "tool_records": {}}, {"turn": 10, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . X . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . . . O . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "I7", "fast_path": null, "phase": "midgame", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "H10", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 633, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 11, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . X . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . X . O . . . . . . .\n11 . . . . . . . . . . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "H10", "fast_path": "adaptive_verified_forcing", "phase": "attack", "heuristic_score": 19256.0, "threats_summary": {"my_win_moves": [], "opp_win_moves": [], "my_open_fours": ["F10", "J6"], "opp_open_fours": [], "my_rush_fours": ["E11", "K5"], "opp_rush_fours": [], "my_open_threes": ["I5", "I6", "I9", "I10"], "opp_open_threes": ["C6", "D7", "G10", "G11", "H11", "I9", "K7"], "my_fork_points": [], "opp_fork_points": [], "phase": "attack", "heuristic_score": 19256.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor H10 (last_move,recent1)]\n  H D10: ....O....\n  V H6: ..X.O....\n  D D6: ...XO....\n  A D14: ....O.O..\n[Anchor F10 (my_open4)]\n  H B10: ......O..\n  V F6: ...O.....\n  D B6: .........\n  A B14: .....XXX.\n[Anchor J6 (my_open4)]\n  H F6: .........\n  V J2: ......O..\n  D F2: .........\n  A F10: .XXX.....\n[Anchor E11 (my_rush4)]\n  H A11: .........\n  V E7: .O.......\n  D A7: .........\n  A A15: ......XXX\n[Anchor K5 (my_rush4)]\n  H G5: .........\n  V K1: .........\n  D G1: .........\n  A G9: XXX......\n[Anchor I5 (my_open3)]\n  H E5: .........\n  V I1: ......XX.\n  D E1: .........\n  A E9: ..O......\nRay anchors shown=6; omitted=11. Consult the separate threat summary for other points.", "active_skills": ["vcf_probe", "diagonal_awareness"], "memory_hits": ["episode_train_06_memory"], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "F10", "rationale": "Adaptive 0-call: reuse verified forcing proof: F10 J6 E11", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 14, "skill_routing_reason": "mode=dynamic, phase=attack, moves=10 -> vcf_probe(205.5:attack+my_rush_fours+my_open_fours+vcf), diagonal_awareness(126.0:diagonal+urgent_defense+opp_open_threes)", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {"J6": ["J6", "K5", "F10"], "F10": ["F10", "J6", "E11"]}, "forcing_guard_move": null, "skill_candidate_checks": ["check_diagonal_lines"], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 12, "side": "O", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . X . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . X . O . . . . . . .\n11 . . . . . . . . O . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "F10", "fast_path": null, "phase": "midgame", "heuristic_score": 0.0, "threats_summary": {}, "ray_views": "", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "I11", "rationale": "Selected by Option1-MCTS-500.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 495, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}, {"turn": 13, "side": "X", "board_ascii": "   A B C D E F G H I J K L M N O\n 1 . . . . . . . . . . . . . . .\n 2 . . . . . . . . . . . . . . .\n 3 . . . . . . . . . . . . . . .\n 4 . . . . . . . . . . . . . . .\n 5 . . . . . . . . . . . . . . .\n 6 . . . . . . . . . . . . . . .\n 7 . . . . . . O . X . . . . . .\n 8 . . . . O . X X X O . . . . .\n 9 . . . . . O X . . . . . . . .\n10 . . . . . X . O . . . . . . .\n11 . . . . X . . . O . . . . . .\n12 . . . . . . . . . . . . . . .\n13 . . . . . . . . . . . . . . .\n14 . . . . . . . . . . . . . . .\n15 . . . . . . . . . . . . . . .", "last_opponent_move": "I11", "fast_path": "immediate_win", "phase": "attack", "heuristic_score": 82000.0, "threats_summary": {"my_win_moves": ["E11", "J6"], "opp_win_moves": [], "my_open_fours": [], "opp_open_fours": [], "my_rush_fours": ["D12", "K5"], "opp_rush_fours": [], "my_open_threes": ["I5", "I6", "I9"], "opp_open_threes": ["C6", "D7", "G10", "G11", "H11", "I9", "K7"], "my_fork_points": [], "opp_fork_points": [], "phase": "attack", "heuristic_score": 82000.0}, "ray_views": "Compact rays: start coordinate + 9 cells, offsets -4..+4; center=anchor, #=outside, X=black, O=white, .=empty.\nDirections H=(+1,0), V=(0,+1), D=(+1,+1), A=(+1,-1).\n[Anchor I11 (last_move,recent1)]\n  H E11: ....O....\n  V I7: XX..O....\n  D E7: ..XOO....\n  A E15: ....O....\n[Anchor E11 (my_win)]\n  H A11: ........O\n  V E7: .O.......\n  D A7: .........\n  A A15: .....XXXX\n[Anchor J6 (my_win)]\n  H F6: .........\n  V J2: ......O..\n  D F2: .........\n  A F10: XXXX.....\n[Anchor D12 (my_rush4)]\n  H A12: #........\n  V D8: ........#\n  D A9: #.......#\n  A A15: #.....XXX\n[Anchor K5 (my_rush4)]\n  H G5: .........\n  V K1: .........\n  D G1: .........\n  A G9: XXX......\n[Anchor I5 (my_open3)]\n  H E5: .........\n  V I1: ......XX.\n  D E1: .........\n  A E9: ..O......\nRay anchors shown=6; omitted=10. Consult the separate threat summary for other points.", "active_skills": [], "memory_hits": [], "memory_warnings": [], "proposed_moves": [], "simulation_table": {}, "safety_retried": false, "safety_reason": null, "final_move": "E11", "rationale": "Fast-path: immediate 5-in-a-row win at E11.", "api_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "latency_ms": 0, "skill_routing_reason": "", "model_proposed_moves": [], "model_selected_move": null, "token_usage_estimated": false, "forcing_proofs": {}, "forcing_guard_move": null, "skill_candidate_checks": [], "skill_checked_candidates": [], "baseline_candidates": [], "memory_added_candidates": [], "memory_plan_evidence": [], "simulation_budget": {}, "tool_records": {}}], "metadata": {"timestamp_utc": "2026-12-26T15:29:25.189175+00:00", "candidate_radius": 2, "highlight_turn": {"turn": 7, "side": "X", "move": "I8", "impact_score": 103, "reasons": ["D4 Memory retrieved 1 historical blunder case(s)", "Multi-ply verification changed draft E11 -> I8", "Dynamic Skills routed: diagonal_awareness, urgent_defense"], "rationale": "I8 creates a horizontal open three (G8-H8-I8) with strong score_delta (+3755) and no opponent immediate win, open-four, or fork reply. Its worst reply F8 still leaves a positive follow-up (J8, 4676), and it keeps central initiative better than the diagonal alternatives whose best replies drop the score sharply."}, "our_side": "X", "seed": 26051, "opponent": "mcts500", "arm": "M5", "opening_id": "empty", "log_path": "games/M5_mcts500_s26051_p4_X/M5_mcts500_s26051_p4_X.txt"}, "summary_stats": {"total_api_calls": 8, "total_prompt_tokens": 115942, "total_completion_tokens": 2319, "total_tokens": 118261, "avg_latency_ms": 2913.9, "safety_retries": 0, "memory_hits_turns": 4, "fast_path_turns": 3}};
+
+(function() {
+  const BOARD_SIZE = 15;
+  const moves = GAME_DATA.moves || [];
+  const turns = GAME_DATA.turns || [];
+  const traceByTurn = {};
+  for (const t of turns) {
+    if (t && typeof t.turn === "number") {
+      traceByTurn[t.turn] = t;
+    }
+  }
+
+  const stats = GAME_DATA.summary_stats || {};
+  document.getElementById("hdr-telemetry").innerHTML =
+    `API Calls: <strong>${stats.total_api_calls || 0}</strong> | ` +
+    `Tokens: <strong>${stats.total_tokens || 0}</strong> | ` +
+    `Safety Retries: <strong>${stats.safety_retries || 0}</strong>`;
+
+  const canvas = document.getElementById("board");
+  const ctx = canvas.getContext("2d");
+  const slider = document.getElementById("step-slider");
+  const stepLabel = document.getElementById("step-label");
+  slider.max = String(moves.length);
+
+  const linkedStep = /^#turn=([0-9]+)$/.exec(location.hash);
+  let currentStep = linkedStep ? Math.min(moves.length, Number(linkedStep[1])) : moves.length;
+  let showNumbers = true;
+  let beforeMove = false;
+  let playing = false;
+  let timer = null;
+  let speedIdx = 1;
+  const speeds = [1400, 800, 380];
+  const speedLabels = ["0.5x", "1x", "2x"];
+
+  function parseMove(label) {
+    if (!label || typeof label !== "string") return null;
+    const s = label.trim().toUpperCase();
+    const m = /^([A-O])([1-9]|1[0-5])$/.exec(s);
+    if (!m) return null;
+    return [m[1].charCodeAt(0) - 65, parseInt(m[2], 10) - 1];
+  }
+
+  function buildBoardAt(step) {
+    const grid = Array.from({length: BOARD_SIZE}, () => Array(BOARD_SIZE).fill(0));
+    const numGrid = Array.from({length: BOARD_SIZE}, () => Array(BOARD_SIZE).fill(0));
+    for (let i = 0; i < step && i < moves.length; i++) {
+      const p = parseMove(moves[i]);
+      if (!p) continue;
+      const color = (i % 2 === 0) ? 1 : -1;
+      grid[p[0]][p[1]] = color;
+      numGrid[p[0]][p[1]] = i + 1;
+    }
+    return { grid, numGrid };
+  }
+
+  function findWinningLine(grid) {
+    const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+    for (let x = 0; x < BOARD_SIZE; x++) {
+      for (let y = 0; y < BOARD_SIZE; y++) {
+        const c = grid[x][y];
+        if (!c) continue;
+        for (const [dx, dy] of dirs) {
+          const line = [[x, y]];
+          let nx = x + dx, ny = y + dy;
+          while (nx >= 0 && nx < BOARD_SIZE && ny >= 0 && ny < BOARD_SIZE && grid[nx][ny] === c) {
+            line.push([nx, ny]);
+            nx += dx; ny += dy;
+          }
+          if (line.length >= 5) return line;
+        }
+      }
+    }
+    return [];
+  }
+
+  function drawBoard(step) {
+    const W = canvas.width;
+    const pad = 34;
+    const cell = (W - pad * 2) / (BOARD_SIZE - 1);
+
+    const grad = ctx.createLinearGradient(0, 0, W, W);
+    grad.addColorStop(0, "#e7be84");
+    grad.addColorStop(1, "#cc9554");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, W);
+
+    // Grid lines
+    ctx.strokeStyle = "#5c3b1e";
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < BOARD_SIZE; i++) {
+      const pos = pad + i * cell;
+      ctx.beginPath(); ctx.moveTo(pad, pos); ctx.lineTo(W - pad, pos); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pos, pad); ctx.lineTo(pos, W - pad); ctx.stroke();
+    }
+
+    // Coordinates
+    ctx.fillStyle = "#3f2610";
+    ctx.font = "bold 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < BOARD_SIZE; i++) {
+      const ch = String.fromCharCode(65 + i);
+      const pos = pad + i * cell;
+      ctx.fillText(ch, pos, 14);
+      ctx.fillText(ch, pos, W - 14);
+      ctx.fillText(String(i + 1), 14, pos);
+      ctx.fillText(String(i + 1), W - 14, pos);
+    }
+
+    // Star points
+    const stars = [[3,3],[3,11],[11,3],[11,11],[7,7]];
+    ctx.fillStyle = "#3f2610";
+    for (const [sx, sy] of stars) {
+      ctx.beginPath();
+      ctx.arc(pad + sx * cell, pad + sy * cell, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const boardStep = beforeMove ? Math.max(0, step - 1) : step;
+    const { grid, numGrid } = buildBoardAt(boardStep);
+    const trace = step > 0 ? traceByTurn[step] : null;
+
+    // Proposed moves overlay (for current turn)
+    if (trace && Array.isArray(trace.proposed_moves)) {
+      trace.proposed_moves.forEach((mv, idx) => {
+        const p = parseMove(mv);
+        if (!p) return;
+        const cx = pad + p[0] * cell;
+        const cy = pad + p[1] * cell;
+        ctx.save();
+        ctx.strokeStyle = "#0284c7";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, cell * 0.44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#0c4a6e";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText("P" + (idx + 1), cx, cy - cell * 0.48);
+        ctx.restore();
+      });
+    }
+
+    // Draw stones
+    const r = cell * 0.42;
+    for (let x = 0; x < BOARD_SIZE; x++) {
+      for (let y = 0; y < BOARD_SIZE; y++) {
+        const c = grid[x][y];
+        if (!c) continue;
+        const cx = pad + x * cell;
+        const cy = pad + y * cell;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.4)";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 1.5;
+        ctx.shadowOffsetY = 2;
+        const sg = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+        if (c === 1) {
+          sg.addColorStop(0, "#4b5563");
+          sg.addColorStop(0.5, "#111827");
+          sg.addColorStop(1, "#000000");
+        } else {
+          sg.addColorStop(0, "#ffffff");
+          sg.addColorStop(0.7, "#e2e8f0");
+          sg.addColorStop(1, "#cbd5e1");
+        }
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (showNumbers) {
+          ctx.fillStyle = c === 1 ? "#f1f5f9" : "#1e293b";
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(numGrid[x][y]), cx, cy);
+        }
+      }
+    }
+
+    // Last move highlight
+    if (boardStep > 0 && moves[boardStep - 1]) {
+      const lp = parseMove(moves[boardStep - 1]);
+      if (lp) {
+        const cx = pad + lp[0] * cell;
+        const cy = pad + lp[1] * cell;
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // Winning line highlight
+    const winLine = findWinningLine(grid);
+    if (winLine.length >= 5) {
+      ctx.save();
+      ctx.strokeStyle = "#22c55e";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      const first = winLine[0];
+      const last = winLine[winLine.length - 1];
+      ctx.moveTo(pad + first[0] * cell, pad + first[1] * cell);
+      ctx.lineTo(pad + last[0] * cell, pad + last[1] * cell);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderSimulationTable(trace) {
+    const box = document.getElementById("sim-box");
+    const sim = trace ? trace.simulation_table : null;
+    const proposed = (trace && Array.isArray(trace.proposed_moves)) ? trace.proposed_moves : [];
+    const finalMove = trace ? trace.final_move : "";
+
+    if (!sim || (typeof sim === "object" && Object.keys(sim).length === 0)) {
+      if (proposed.length > 0) {
+        box.innerHTML = `Proposed: <strong>${proposed.map(escapeHtml).join(", ")}</strong> (No detailed simulation table recorded.)`;
+      } else {
+        box.innerHTML = `<span style="color:var(--muted)">No multi-ply simulation data for this turn.</span>`;
+      }
+      return;
+    }
+
+    let rows = [];
+    if (Array.isArray(sim)) {
+      rows = sim;
+    } else if (typeof sim === "object") {
+      for (const [mv, info] of Object.entries(sim)) {
+        if (info && typeof info === "object") {
+          rows.push(Object.assign({ move: mv }, info));
+        } else {
+          rows.push({ move: mv, summary: String(info) });
+        }
+      }
+    }
+
+    if (!rows.length) {
+      box.innerHTML = `<span style="color:var(--muted)">Empty simulation table.</span>`;
+      return;
+    }
+
+    // Collect column keys cleanly, prioritizing Member A's simulate_candidates fields + Option 3 + MCTS
+    const hasIllegal = rows.some(r => r.legal === false);
+    const priorityCols = [
+      "move",
+      "immediate_win",
+      "opp_immediate_wins",
+      "opp_best_reply",
+      "opp_reply_wins",
+      "score_after_opp_reply",
+      "score_delta",
+      "notes",
+      "opp_open_four_threats",
+      "creates_unstoppable_open_four",
+      "creates_fork",
+      "my_best_followup",
+      "score_after_followup",
+      "opp_win_replies",
+      "verdict",
+      "visits",
+      "win_rate",
+      "opp_open_fours",
+      "opp_open_threes",
+      "my_open_fours",
+      "my_open_threes",
+      "score_after_2ply",
+      "score",
+      "summary"
+    ];
+    const seen = new Set();
+    const cols = [];
+    for (const k of priorityCols) {
+      if (rows.some(r => k in r) && cols.length < 9) { cols.push(k); seen.add(k); }
+    }
+    for (const r of rows) {
+      for (const k of Object.keys(r)) {
+        if (k === "legal" && !hasIllegal) continue;
+        if (!seen.has(k) && cols.length < 9) { cols.push(k); seen.add(k); }
+      }
+    }
+
+    let htmlStr = "<table><thead><tr>" + cols.map(c => `<th>${escapeHtml(c)}</th>`).join("") + "</tr></thead><tbody>";
+    for (const r of rows) {
+      const isChosen = finalMove && String(r.move || "").toUpperCase() === finalMove.toUpperCase();
+      htmlStr += `<tr class="${isChosen ? 'chosen-row' : ''}">`;
+      for (const c of cols) {
+        let val = r[c];
+        if (Array.isArray(val)) val = val.join(", ") || "-";
+        else if (typeof val === "boolean") val = val ? "YES" : "no";
+        else if (val == null) val = "-";
+        else if (typeof val === "object") val = JSON.stringify(val);
+        htmlStr += `<td>${isChosen && c === "move" ? "<strong>" + escapeHtml(val) + " &#10003;</strong>" : escapeHtml(val)}</td>`;
+      }
+      htmlStr += "</tr>";
+    }
+    htmlStr += "</tbody></table>";
+    box.innerHTML = htmlStr;
+  }
+
+  function renderDecisionEvidence(trace, step) {
+    const selection = document.getElementById("selection-box");
+    const rays = document.getElementById("rays-box");
+    const comparison = document.getElementById("comparison-box");
+    rays.textContent = trace?.ray_views || "No direction sequence recorded.";
+    selection.textContent = "";
+    comparison.style.display = "none";
+
+    function line(parent, label, value) {
+      const row = document.createElement("div");
+      row.textContent = `${label}: ${value}`;
+      parent.appendChild(row);
+    }
+
+    if (step && moves[step - 1]) {
+      line(selection, "Final move", moves[step - 1]);
+    }
+    if (trace?.model_proposed_moves?.length) {
+      line(selection, "Model candidates", trace.model_proposed_moves.join(", "));
+    }
+    if (trace?.model_selected_move) {
+      line(selection, "Model choice before guards", trace.model_selected_move);
+    }
+    if (trace?.forcing_guard_move) {
+      line(selection, "Core forcing guard", trace.forcing_guard_move);
+    }
+    for (const [move, proof] of Object.entries(trace?.forcing_proofs || {})) {
+      line(selection, `Core proof for ${move}`, proof.join(" → "));
+    }
+    const policy = Object.values(trace?.simulation_table || {})
+      .find(row => row && row.d_proof_policy)?.d_proof_policy;
+    if (policy) {
+      line(selection, "D proof policy", policy.status);
+      if (policy.parent_move !== policy.final_move) {
+        line(selection, "Policy change", `${policy.parent_move} → ${policy.final_move}`);
+      }
+      for (const [move, proof] of Object.entries(policy.proofs || {})) {
+        line(selection, `Policy proof for ${move}`, proof.join(" → "));
+      }
+      if (policy.safety_veto) line(selection, "Policy safety veto", policy.safety_veto);
+    }
+    if (!selection.childElementCount) selection.textContent = "No move selected.";
+
+    const samePosition = GAME_DATA.metadata?.key_turn_comparison;
+    if (step && step === samePosition?.turn) {
+      comparison.textContent = "";
+      comparison.style.display = "block";
+      for (const row of samePosition.rows) {
+        line(comparison, row.arm, row.decision);
+      }
+    }
+  }
+
+  function renderSidePanel(step) {
+    stepLabel.textContent = `${step} / ${moves.length}`;
+    slider.value = String(step);
+
+    const titleEl = document.getElementById("turn-title");
+    const badgesEl = document.getElementById("turn-badges");
+    const safetyEl = document.getElementById("safety-container");
+    const skillsEl = document.getElementById("skills-box");
+    const memEl = document.getElementById("memory-box");
+    const ratEl = document.getElementById("rationale-box");
+
+    const trace = step ? traceByTurn[step] : null;
+    renderDecisionEvidence(trace, step);
+
+    if (step === 0) {
+      titleEl.textContent = "Start of Game (Empty 15×15 Board)";
+      badgesEl.innerHTML = "";
+      document.getElementById("kv-phase").textContent = "opening";
+      document.getElementById("kv-score").textContent = "0.0";
+      document.getElementById("kv-latency").textContent = "-";
+      document.getElementById("kv-tokens").textContent = "-";
+      safetyEl.style.display = "none";
+      skillsEl.textContent = "Waiting for Turn 1...";
+      memEl.textContent = "No turns played yet.";
+      renderSimulationTable(null);
+      ratEl.textContent = "Use Next / Autoplay or click any move in the timeline below.";
+      return;
+    }
+
+    const mv = moves[step - 1] || "?";
+    const sideStr = (step % 2 === 1) ? "Black (X)" : "White (O)";
+    const agentName = (step % 2 === 1) ? GAME_DATA.black_agent : GAME_DATA.white_agent;
+    titleEl.textContent = beforeMove
+      ? `Before turn ${step} — ${sideStr} to move (${agentName})`
+      : `Turn ${step} — ${sideStr} plays ${mv} (${agentName})`;
+
+    let bHtml = "";
+    if (trace && trace.fast_path) {
+      bHtml += `<span class="badge badge-green">Fast-Path: ${escapeHtml(trace.fast_path)}</span> `;
+    }
+    if (trace && trace.safety_retried) {
+      bHtml += `<span class="badge badge-red">Safety Gate Retried</span> `;
+    }
+    if (trace && trace.memory_hits && trace.memory_hits.length > 0) {
+      bHtml += `<span class="badge badge-amber">Memory Hit (${trace.memory_hits.length})</span>`;
+    }
+    if (trace && trace.forcing_guard_move) {
+      bHtml += '<span class="badge badge-green">Forcing Guard</span> ';
+    }
+    badgesEl.innerHTML = bHtml;
+
+    document.getElementById("kv-phase").textContent = trace ? (trace.phase || "midgame") : "opponent";
+    document.getElementById("kv-score").textContent = trace ? Number(trace.heuristic_score || 0).toFixed(1) : "-";
+    document.getElementById("kv-latency").textContent = trace ? `${trace.api_calls || 0} calls / ${trace.latency_ms || 0} ms` : "-";
+    document.getElementById("kv-tokens").textContent = trace ? `${trace.prompt_tokens || 0} / ${trace.completion_tokens || 0}` : "-";
+
+    if (trace && trace.safety_retried) {
+      safetyEl.style.display = "block";
+      safetyEl.innerHTML = `<div class="danger-box"><strong>Safety Gate Intervened:</strong> ${escapeHtml(trace.safety_reason || "Blocked unsafe move and forced verified correction.")}</div>`;
+    } else {
+      safetyEl.style.display = "none";
+      safetyEl.innerHTML = "";
+    }
+
+    if (trace && trace.active_skills && trace.active_skills.length > 0) {
+      skillsEl.innerHTML = trace.active_skills.map(s => `<span class="badge badge-skill">${escapeHtml(s)}</span>`).join("");
+      if (trace.skill_routing_reason) {
+        const why = document.createElement("div");
+        why.textContent = trace.skill_routing_reason;
+        skillsEl.appendChild(why);
+      }
+    } else {
+      skillsEl.innerHTML = `<span style="color:var(--muted)">None</span>`;
+    }
+
+    if (trace && ((trace.memory_warnings && trace.memory_warnings.length > 0) || (trace.memory_hits && trace.memory_hits.length > 0))) {
+      const warns = (trace.memory_warnings && trace.memory_warnings.length > 0) ? trace.memory_warnings : trace.memory_hits;
+      memEl.innerHTML = warns.map(w => `<div class="warn-box" style="margin-bottom:5px">${escapeHtml(w)}</div>`).join("");
+    } else {
+      memEl.innerHTML = `<span style="color:var(--muted)">No matching historical blunder cases.</span>`;
+    }
+
+    renderSimulationTable(trace);
+    ratEl.textContent = (trace && trace.rationale) ? trace.rationale : "(No textual rationale recorded for this move.)";
+  }
+
+  function buildTimeline() {
+    const tl = document.getElementById("timeline");
+    tl.innerHTML = "";
+    moves.forEach((mv, idx) => {
+      const step = idx + 1;
+      const trace = traceByTurn[step];
+      const chip = document.createElement("div");
+      chip.className = "move-chip" + (step === currentStep ? " active" : "");
+      chip.dataset.step = String(step);
+      const sideMark = (step % 2 === 1) ? "X" : "O";
+      let dots = "";
+      if (trace && trace.safety_retried) dots += `<i class="chip-dot" style="background:#ef4444" title="Safety Gate Retried"></i>`;
+      if (trace && trace.memory_hits && trace.memory_hits.length) dots += `<i class="chip-dot" style="background:#f59e0b" title="Memory Hit"></i>`;
+      chip.innerHTML = `<span>${step}.${sideMark} ${escapeHtml(mv)}</span>${dots}`;
+      chip.addEventListener("click", () => { stopPlay(); setStep(step); });
+      tl.appendChild(chip);
+    });
+  }
+
+  function highlightTimeline(step) {
+    const chips = document.querySelectorAll(".move-chip");
+    chips.forEach(c => {
+      c.classList.toggle("active", Number(c.dataset.step) === step);
+    });
+  }
+
+  function setStep(step) {
+    currentStep = Math.max(0, Math.min(moves.length, step));
+    drawBoard(currentStep);
+    renderSidePanel(currentStep);
+    highlightTimeline(currentStep);
+  }
+
+  function stopPlay() {
+    playing = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    document.getElementById("btn-play").innerHTML = "&#9654; Autoplay";
+  }
+
+  function togglePlay() {
+    if (playing) {
+      stopPlay();
+      return;
+    }
+    if (currentStep >= moves.length) setStep(0);
+    playing = true;
+    document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+    timer = setInterval(() => {
+      if (currentStep >= moves.length) {
+        stopPlay();
+      } else {
+        setStep(currentStep + 1);
+      }
+    }, speeds[speedIdx]);
+  }
+
+  document.getElementById("btn-first").addEventListener("click", () => { stopPlay(); setStep(0); });
+  document.getElementById("btn-prev").addEventListener("click", () => { stopPlay(); setStep(currentStep - 1); });
+  document.getElementById("btn-next").addEventListener("click", () => { stopPlay(); setStep(currentStep + 1); });
+  document.getElementById("btn-last").addEventListener("click", () => { stopPlay(); setStep(moves.length); });
+  document.getElementById("btn-play").addEventListener("click", togglePlay);
+  document.getElementById("btn-speed").addEventListener("click", (e) => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    e.target.textContent = "Speed: " + speedLabels[speedIdx];
+    if (playing) { stopPlay(); togglePlay(); }
+  });
+  document.getElementById("btn-numbers").addEventListener("click", (e) => {
+    showNumbers = !showNumbers;
+    e.currentTarget.textContent = "Numbers: " + (showNumbers ? "ON" : "OFF");
+    e.currentTarget.setAttribute("aria-pressed", String(showNumbers));
+    drawBoard(currentStep);
+  });
+  document.getElementById("btn-before").addEventListener("click", (e) => {
+    stopPlay();
+    beforeMove = !beforeMove;
+    e.currentTarget.setAttribute("aria-pressed", String(beforeMove));
+    setStep(currentStep);
+  });
+  slider.addEventListener("input", (e) => { stopPlay(); setStep(Number(e.target.value)); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { stopPlay(); setStep(currentStep - 1); }
+    else if (e.key === "ArrowRight") { stopPlay(); setStep(currentStep + 1); }
+    else if (e.key === "Home") { stopPlay(); setStep(0); }
+    else if (e.key === "End") { stopPlay(); setStep(moves.length); }
+    else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  });
+
+  buildTimeline();
+  setStep(currentStep);
+})();
+</script>
+</body>
+</html>
