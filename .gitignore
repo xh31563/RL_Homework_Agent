@@ -11,8 +11,21 @@ __pycache__/
 *.key
 
 # Keep original experiments locally; publish the reviewed docs/results export.
-# Existing tracked reports remain tracked.
-/AGE_Gomoku/reports/
+# Explicitly allow committed Member B public summary directories while ignoring all other local reports.
+/AGE_Gomoku/reports/*
+!/AGE_Gomoku/reports/gomocup_2026/
+/AGE_Gomoku/reports/gomocup_2026/*
+!/AGE_Gomoku/reports/gomocup_2026/README.md
+!/AGE_Gomoku/reports/gomocup_2026/per_puzzle.csv
+!/AGE_Gomoku/reports/gomocup_2026/summary.json
+!/AGE_Gomoku/reports/gomocup_2026/no_objective_extension/
+!/AGE_Gomoku/reports/gomocup_2026/no_objective_extension/**
+!/AGE_Gomoku/reports/v4_live_validation/
+/AGE_Gomoku/reports/v4_live_validation/*
+!/AGE_Gomoku/reports/v4_live_validation/paired_summary.json
+!/AGE_Gomoku/reports/v4_tactical_v3_full/
+/AGE_Gomoku/reports/v4_tactical_v3_full/*
+!/AGE_Gomoku/reports/v4_tactical_v3_full/dec09_paired_summary.json
 /agent-trajectories/
 
 # Runtime logs, provider caches and local lock files
