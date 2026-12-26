@@ -1,44 +1,80 @@
-# AGE Gomoku：运行代码
+# AGE Gomoku：核心工程与统一命令行入口
 
-整体结论见[全部实验总结](../docs/全部实验总结与结果分析-20261214.md)；先读[版本与代码说明](../docs/代码结构与版本说明-20261214.md)，再选[实验入口](benchmarks/tool_planning/README.md)。
+全仓架构与跨成员评测口径见[全仓统一架构与评测协议说明](../docs/全仓统一架构与评测协议说明-20261226.md)，四位成员全部历史实验的标准化对照见[全仓历史实验标准化总表](../docs/unified_results/README.md)。
 
-当前main提供原底座及可插拔工具接口；最新软核验和修改A实验通过独立入口调用，不等于默认核心已合并原始A。原始A位于[reference](reference/feature_a_core_3f089cc/README.md)，每批真实运行版本以本地冻结清单为准。
+## 当前代码集成状态
 
-最新A／A＋工具／A＋Skill／A＋Memory各30场景：9胜18负3未完成／23胜3负4未完成／7胜14负9未完成／8胜1和12负9未完成。共95终局，完整对局仍有初选和对手接口中断。自然题50分、指定战术30分和整局胜负分别统计，不能混为一个分数。
+当前主分支已在 `src/core/` 中完整合入成员 A 的五项推理增强与并发限流实现（含上下文重放、复核候选证据约束、增强射线锚点感知、三半步威胁推演与自适应调用预算）。为保护早期批次回归测试，直接实例化底层引擎时环境变量 `GOMOKU_A_*` 默认保持关闭；通过统一评测模式 `--mode unified-eval`（或 `--ablation-suite course`、`--a-enhancements all`）调用时，引擎通过构造参数显式开启五项增强，无需改写全局环境变量。原始分支快照仍只读保留在[reference/feature_a_core_3f089cc/](reference/feature_a_core_3f089cc/README.md)供哈希比对。
 
-- [工具Python/CLI/MCP](src/tools/README.md)
-- [Memory机制](../docs/Memory机制说明.md)
-- [证据包及旧Memory棋谱](../docs/results/README.md)
-- [待提交清单](../docs/核验与待提交清单-20261214.md)
+- 成员 A 独立基准与报告：[benchmarks/member_a/](benchmarks/member_a/README.md) · [docs/member_a/A_EXPERIMENT_REPORT.md](docs/member_a/A_EXPERIMENT_REPORT.md)
+- 成员 B 战术提示卡与评测：[src/skills/library_tactical_v3/](src/skills/library_tactical_v3/) · [Gomocup 48 题带目标评测](reports/gomocup_2026/README.md) · [扩展 32 题无目标提示盲测](reports/gomocup_2026/no_objective_extension/README.md)
+- 成员 C 双层记忆与工具链：[Memory 机制说明](../docs/Memory机制说明.md) · [精简证据包](../docs/results/README.md) · [工具 Python/CLI/MCP 接口](src/tools/README.md) · [工具实验入口](benchmarks/tool_planning/README.md)
+- 成员 D 竞技场、自演化与棋谱：[成员 D 最终交接报告](outputs/final_report/member_d/README.md) · [整合六组全局消融](outputs/member_d/exp2-global-20261223/README.md) · [170 盘离线棋谱索引](outputs/member_d/replays/对局索引.md)
 
-## 本地使用与验证
+---
+
+## 本地环境配置（`.env.local`）
+
+将目录下的 [.env.example](.env.example) 复制为 `.env.local`（已被 `.gitignore` 排除，切勿提交真实密钥）：
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 -m benchmarks.memory.export_review --verify
+cp .env.example .env.local
 ```
 
-新检出仓库可运行离线机制测试和精简证据校验；依赖完整本地归档的测试会跳过。本机完整看板启动方式为`python3 -m benchmarks.memory.serve_dashboard start --open`，需要被忽略的完整`reports/`目录；下载仓库的读者可改用[自包含离线棋谱页](../docs/results/replay.html)。
+`src/config.py` 在所有非 `--mock` 模式下统一解析 `.env.local` 与 `GOMOKU_*` 环境变量，支持通用 OpenAI 兼容网关、主模型与反思模型分离、HTTP 并发限流上限、成员 A 五项增强开关以及外部 Rapfi 引擎路径。
 
-## Memory接入
+---
 
-旧接口`EpisodicMemoryStore`保持可用，工作副本在[data/](data/README.md)。分支实验需显式构造`PlanMemoryStore(cases_path, plans_path)`并设置`sim_depth=3, preserve_memory_candidates=True`；加深预算用`continuation_node_budget`与`continuation_max_plies`。新四组实验的`LocalSummaryStore`、`WholeGameMemoryStore`、`CombinedMemoryStore`位于[src/memory/episodes.py](src/memory/episodes.py)。
+## `run.py` 统一命令行速查
 
-保留无记忆首次提议的全部3候选，最多补至5个；验证复用共同工具表。Memory只提供上下文与候选，不强制执行历史落点。更多字段、冲突处理与尚未修复的问题见机制说明。
+在 `AGE_Gomoku/` 目录中执行：
 
-下面保留原项目与队友模块的对接约定。它们描述集成接口，不代表本轮额外实现或新增实验收益。
+```bash
+# 1. 全离线零成本完整功能演示（对弈 + 文本棋谱 + HTML 复盘 + 败局反思 + 1 代门控演化）
+PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode demo-offline --output-dir /tmp/age_demo
 
-## 对接接口
+# 2. 推荐统一评测入口：运行 M0..M6 七组统一消融并导出 Result Schema v2
+PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode unified-eval --mock \
+  --configs M0,M1,M2,M3,M4,M5,M6 --benchmark b30 --max-puzzles 3 \
+  --opponent greedy --num-games 2 --seed 26051 --external-tool local \
+  --output-dir /tmp/age_unified_m0_m6
 
-- C 继续实现 `memory_store.retrieve(ctx: BoardContext) -> MemoryHint`。棋盘是 `board_matrix[x][y]`，落子历史为按时间排序的零起点 `(x, y)`，当前执子方为黑 `1`、白 `-1`。可用 `src.common.board_utils.label` 与 `xy` 在坐标和 `H8` 这类棋盘标记间转换。
-- `MemoryHint` 使用 `matched_case_ids`、`mapped_warnings`、`prompt_text`。引擎将记忆提示和战术卡分别加入候选提议。选择记忆案例时以当前棋盘视角重新映射落点。
-- `TurnTrace` 中 `memory_hits` 和 `memory_warnings` 来自 C。B 提供 `active_skills`、`skill_candidate_checks`、`skill_checked_candidates` 和 `model_selected_move`，方便联合区分记忆提示、战术检查和最终落子的影响。
+# 3. 战术题库无题面目标盲测三组对照（复现成员 B 无提示评测协议）
+PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode skill-compare --mock \
+  --benchmark gomocup --puzzle-split holdout --max-puzzles 3 \
+  --no-puzzle-objective --puzzle-radius 1 --skill-library v3 \
+  --output-dir /tmp/age_b_no_objective
 
-## 接入 B 当前分支
+# 4. 单场对弈（支持对手 random / greedy / mcts-pure / course-mcts / mcts200 / mcts500 / option3-strict / option3-adapter / rapfi）
+PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode live --mock \
+  --opponent course-mcts --mcts-searches 200 --side white \
+  --skill-library v3 --memory-mode combined --a-enhancements all --rsi-defense-policy \
+  --output-dir /tmp/age_live_integrated
 
-- 构建 `SkillRouter` 时传入指向 [当前 Skill 卡目录](src/skills/library_tactical_v3/) 的 `SkillLibrary`。斜线卡提供候选的有效活三轴线，攻守权衡卡列出对方仍可走的交叉点。两种核查都给出候选事实，最终依旧由引擎走正常的模型决策流程。
-- B 的独立 [v4 真实模型结果](reports/v4_live_validation/paired_summary.json) 固定关闭记忆。C 做记忆消融时固定同一 Skill 版本和路由，仅切换记忆，按同一盘面配对。独立回归题的账与主评测分开。
-- [v4 题库](benchmarks/puzzles/puzzles_v4.json) 每题含棋谱来源和原局编号。需要从开发棋局提炼记忆时用 `split=dev`，其余测试棋局及其对称变换留在评测侧，避免记忆库直接命中原题。
+# 5. 验证课程原始接口 Option2/game.py:play_game 100% 兼容
+PYTHONDONTWRITEBYTECODE=1 python3 run.py --compat-option2 --mock --seed 26
+```
 
+### 关键参数说明
+- `--benchmark`：支持 `v1`、`v2`、`v3`、`v4`、`gomocup`（48 题）、`b30`（30 题盲测子集）、`member-a-v1`（64 题）、`member-a-v2`（32 题），不再限制 `gomocup` 仅用于旧消融模式。
+- `--no-puzzle-objective` 与 `--puzzle-radius`：控制残局评测是否向模型传递题面战术目标文本，以及残局候选邻域半径（默认 `1`，独立于整盘对弈的 `--candidate-radius` 默认 `2`）。
+- `--skill-library {v1,v2,v3}` 与 `--memory-mode {default,legacy,combined,local-plans,whole-games,none}`：支持一键切换第三版战术提示卡库与成员 C 双层只读记忆库 `CombinedMemoryStore`。
+- `--ablation-suite {legacy,course}`：`--mode ablation` 默认保留 `legacy` 以兼容早期竞技场回归测试，指定 `course` 时运行整合版 `M0..M6` 统一评测。
 
-- [Gomocup 2026 B 基线交接](reports/gomocup_2026/README.md) 提供冻结的 48 题、逐题三组结果和复跑入口。C 做同题记忆消融时，固定 B 的 Skill 设置，只切换记忆，按 `puzzle_id` 配对。
+---
+
+## 离线测试与证据完整性验证
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.tool_planning.catalog verify
+PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.memory.export_review --verify
+PYTHONDONTWRITEBYTECODE=1 python3 -m src.unified.history_indexer --verify
+PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.member_a.evaluate --mode audit --output /tmp/age_a_v1_audit
+PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.member_a.evaluate_v2 --mode audit --output /tmp/age_a_v2_audit
+```
+
+模块对接接口说明：
+- **跨局记忆接口**：存储类实现 `retrieve(ctx: BoardContext) -> MemoryHint`（或 `retrieve_verified`）。推荐在无污染评测中使用 `src/memory/episodes.py` 中的 `CombinedMemoryStore` 加载 `docs/results/memories/training_v015.json` 与 `whole_training15.json`，并开启 `preserve_memory_candidates=True` 保留无记忆初选的全部候选。
+- **动态战术卡接口**：`SkillRouter` 加载 `src/skills/library_tactical_v3/`，除生成提示卡文本外，还在满足几何触发条件时输出 `check_diagonal_lines` 与 `check_counterplay` 候选核查事实。
+- **局内候选分析工具接口**：`GomokuHarnessEngine` 通过 `candidate_analyzer` 参数接入本地续算分析器、直连 Rapfi 分析器或通过标准输入输出通信的 `MCPCandidateAnalyzer`。

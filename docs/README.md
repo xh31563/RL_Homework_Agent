@@ -1,6 +1,11 @@
 # 方案、实验与工具文档导航
 
-当前以[全部实验总结](全部实验总结与结果分析-20261214.md)、[代码结构与版本](代码结构与版本说明-20261214.md)、[核验与待提交清单](核验与待提交清单-20261214.md)为主入口。[实验目录](experiment-catalog.json)固定25项阶段证据。以下逐轮记录描述当时状态，“尚未测”不表示后续没有完成。
+> **2026-12-26 全仓统一入口**：四位成员（A、B、C、D）代码整合说明、七组统一消融定义与评测口径边界见[全仓统一架构与评测协议说明](全仓统一架构与评测协议说明-20261226.md)；按任务类别分表汇总的全部 38 个历史批次标准化结果见[全仓历史实验标准化总表](unified_results/README.md)（机器可读索引：[unified_experiments_index.json](unified_results/unified_experiments_index.json)）。[实验目录](experiment-catalog.json)在原 25 项阶段证据基础上通过兼容扩展字段 `team_experiments` 收录了成员 A、B、D 的 12 项核心归档证据。
+> - 成员 A 报告入口：[成员 A 实验报告](../AGE_Gomoku/docs/member_a/A_EXPERIMENT_REPORT.md) · [交接说明](../AGE_Gomoku/docs/member_a/A_HANDOFF.md)
+> - 成员 B 报告入口：[Gomocup 2026 带目标 48 题评测](../AGE_Gomoku/reports/gomocup_2026/README.md) · [扩展 32 题无目标提示盲测](../AGE_Gomoku/reports/gomocup_2026/no_objective_extension/README.md)
+> - 成员 D 报告入口：[成员 D 小组交接与实验报告](../AGE_Gomoku/outputs/final_report/member_d/README.md) · [整合六组全局消融](../AGE_Gomoku/outputs/member_d/exp2-global-20261223/README.md) · [实验复核](../AGE_Gomoku/outputs/member_d/实验复核.md)
+
+记忆与工具迭代阶段以[全部实验总结](全部实验总结与结果分析-20261214.md)、[代码结构与版本](代码结构与版本说明-20261214.md)、[核验与待提交清单](核验与待提交清单-20261214.md)为主入口。以下逐轮记录描述当时状态，“尚未测”不表示后续没有完成。
 
 - [修改版A四组各30盘补充实验](修改版A四组各30盘补充实验-20261213.md)：全部120场景已尝试、95真实终局；A／A＋工具／A＋Skill／A＋Memory分别9／23／7／8胜。A沿用已审计基线，其他三组新补跑；[逐手棋谱](results/a-four-revised-30games-replay.html)及[审计JSON](a-four-revised-30games-results-20261213.json)。
 - [修改版A单组30盘复测](修改版A单组30盘复测-20261213.md)：9胜18负3未完成，含授权429恢复；旧版6胜17负7未完成，共同20终局2改善3退步。附[逐手棋谱](results/a-revised-30games-replay.html)。

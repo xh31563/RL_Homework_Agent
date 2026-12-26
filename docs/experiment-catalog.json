@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-26",
   "scope": "Current conversation memory/tool/A iterations plus explicitly labeled inherited B reports",
   "counting_rule": "scheduled decisions != network requests != independent positions; G90 references but does not rerun G30",
   "model_default": "deepseek-v4.1-flash-mb",
@@ -404,5 +404,233 @@
       }
     }
   ],
-  "reference_manifest": "AGE_Gomoku/reference/feature_a_core_3f089cc/manifest.json"
+  "reference_manifest": "AGE_Gomoku/reference/feature_a_core_3f089cc/manifest.json",
+  "team_experiments": [
+    {
+      "id": "A06",
+      "title": "成员A V1/V2独立基准审计与8盘TAAR效率对照",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "A",
+      "phase": "A_taar",
+      "model": "deepseek-chat",
+      "report": "AGE_Gomoku/docs/member_a/A_EXPERIMENT_REPORT.md",
+      "evidence": [
+        "AGE_Gomoku/docs/member_a/A_arena_summary.csv",
+        "AGE_Gomoku/benchmarks/member_a/cases_v1.json",
+        "AGE_Gomoku/benchmarks/member_a/cases_v2.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/docs/member_a/A_arena_summary.csv": "9db988a87ec3d266b4bff7e94c7e2f750986d6bec0c0283ece58654d505045b3",
+        "AGE_Gomoku/benchmarks/member_a/cases_v1.json": "84da9d9c379ce92c563632a88240a68e38d4c38eb3156bf3585760ac88e14137",
+        "AGE_Gomoku/benchmarks/member_a/cases_v2.json": "eb0700e4b3669221a9e0a54fae2b84e0af2666288721c994962cd939106338b6"
+      },
+      "summary": "V1(64题/192探针)与V2(32题/105探针)零事实误差；8盘对局两组均2胜2负，TAAR调用降39.3%、Token降32.0%。"
+    },
+    {
+      "id": "B00",
+      "title": "成员B v4主评测44题首轮v3卡三组配对",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "member": "B",
+      "phase": "B_skills",
+      "model": "deepseek-v4-flash",
+      "report": "AGE_Gomoku/README.md",
+      "evidence": [
+        "AGE_Gomoku/reports/v4_tactical_v3_full/dec09_paired_summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/reports/v4_tactical_v3_full/dec09_paired_summary.json": "7ec58453b64bec21039bedde33424f7501d66fe244fb4ed6d285fe95d03aa45f"
+      },
+      "summary": "44道主评测题（共同42题）：none 30/44、all 39/42（缺2题）、dynamic 38/44。"
+    },
+    {
+      "id": "B01",
+      "title": "成员B v4主评测44题+6回归题完整验证",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "member": "B",
+      "phase": "B_skills",
+      "model": "deepseek-v4-flash",
+      "report": "AGE_Gomoku/README.md",
+      "evidence": [
+        "AGE_Gomoku/reports/v4_live_validation/paired_summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/reports/v4_live_validation/paired_summary.json": "e8d6be7b86d075915058c4caa138e1f374c90079e251863d8036ab0b3e588f57"
+      },
+      "summary": "44道主评测题零缺漏：none 32/44、all 35/44、dynamic 35/44；6道回归题均6/6。"
+    },
+    {
+      "id": "B02",
+      "title": "成员B Gomocup 2026冻结48题带目标三组评测",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "member": "B",
+      "phase": "B_skills",
+      "model": "deepseek-v4-flash",
+      "report": "AGE_Gomoku/reports/gomocup_2026/README.md",
+      "evidence": [
+        "AGE_Gomoku/reports/gomocup_2026/summary.json",
+        "AGE_Gomoku/reports/gomocup_2026/per_puzzle.csv"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/reports/gomocup_2026/summary.json": "77d07fcac2e51126853b3de6c93df93f759f085063344ae6928e4cb3c1f5b352",
+        "AGE_Gomoku/reports/gomocup_2026/per_puzzle.csv": "a3aa6bc9cba2af20afff525770b13e832628c3e8ade6705aa5def7c735d9e382"
+      },
+      "summary": "48题全完成：none 34/48、all 42/48、dynamic 43/48（比all省23.2%输入Token）。"
+    },
+    {
+      "id": "B03",
+      "title": "成员B Gomocup 2026扩展32题无目标盲测三组配对",
+      "kind": "blind_tactical_puzzles",
+      "status": "completed",
+      "member": "B",
+      "phase": "B_skills",
+      "model": "deepseek-v4-flash",
+      "report": "AGE_Gomoku/reports/gomocup_2026/no_objective_extension/README.md",
+      "evidence": [
+        "AGE_Gomoku/reports/gomocup_2026/no_objective_extension/paired_summary.json",
+        "AGE_Gomoku/reports/gomocup_2026/no_objective_extension/per_puzzle.csv"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/reports/gomocup_2026/no_objective_extension/paired_summary.json": "cdc15554af8f58e2fef39cdaa70bff0be9f440a16552fe74da2fc73cbcf46d04",
+        "AGE_Gomoku/reports/gomocup_2026/no_objective_extension/per_puzzle.csv": "d398fe2d70f46a1b814acb03bc30668edde6bb17a97b729d4270755830cc60b3"
+      },
+      "summary": "无题目提示96题次零失败：none 17/32、all 22/32、dynamic 19/32（比all省24.3%输入Token）。"
+    },
+    {
+      "id": "D10",
+      "title": "成员D Exp1白方第42手同盘单步归因对照",
+      "kind": "blind_tactical_puzzles",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_ablation",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/final_report/member_d/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/course-ablation/exp1-white42.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/course-ablation/exp1-white42.json": "227cc38f4f469e182b1c050a271ff79ddf6237c3c45eb69395d6371bc86b1c35"
+      },
+      "summary": "同盘85候选：课程Option2/3选E5；M3/M4初选H3后由强制胜证明改走七步必胜首着F7。"
+    },
+    {
+      "id": "D11",
+      "title": "成员D早期v4_holdout 28题五组消融",
+      "kind": "objective_puzzles",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_ablation",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/final_report/member_d/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/v4_holdout/ablation_report.json",
+        "AGE_Gomoku/outputs/member_d/v4_holdout/paired_summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/v4_holdout/ablation_report.json": "6985511a56461e5a4466f17bfd78a77a0ef0914a8a9a3453cc0bc9031cf97ddd",
+        "AGE_Gomoku/outputs/member_d/v4_holdout/paired_summary.json": "274f84831371b10393e9955427d4e9e9d81e261d4169a4d0dba4654e4df0e349"
+      },
+      "summary": "M0..M4命中依次5、24、25、26、26/28；M4动态卡比M3全量卡省22.8%总Token。"
+    },
+    {
+      "id": "D12",
+      "title": "成员D早期课程基线批次与519条记忆M4/M5同批对照",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_ablation",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/final_report/member_d/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/course-ablation/exp2-puzzles.json",
+        "AGE_Gomoku/outputs/member_d/course-ablation/arena-results.json",
+        "AGE_Gomoku/outputs/member_d/skill-memory-rsi/summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/course-ablation/exp2-puzzles.json": "b6815acc1ec75b90e69530d1ca55fbf3666c7fba7caeef559aab4c83b1e66fe3",
+        "AGE_Gomoku/outputs/member_d/course-ablation/arena-results.json": "17c20ce2bf1e4b1cae8c7ec4f78a787370faf5fe00605e8ec450d2eda0257197",
+        "AGE_Gomoku/outputs/member_d/skill-memory-rsi/summary.json": "722c7a9e88905543ad7a822156a777edd3f21ec587f846e2223ec14ef99e94c0"
+      },
+      "summary": "早期M0..M4对两档课程MCTS完成12盘全胜；519条旧记忆M4/M5均18/30，对局6/10与7/10分。"
+    },
+    {
+      "id": "D13",
+      "title": "成员D Exp5门控RSI技能提示改写对比",
+      "kind": "rsi_evolution",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_rsi",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/member_d/实验复核.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/rsi-start-comparison/summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/rsi-start-comparison/summary.json": "b299acb667ffde4b4df87bd16e14d1d85145477124250f34c57a95a77de1463b"
+      },
+      "summary": "B原版卡库3代未过门控保持原版（新题24/30，对局4/6）；D通用规则门控后新题23→22/30，对局1/6→4/6。"
+    },
+    {
+      "id": "D14",
+      "title": "成员D Exp5门控RSI可执行证明搜索规则演化",
+      "kind": "rsi_evolution",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_rsi",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/member_d/实验复核.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/gated-proof-search/summary.json",
+        "AGE_Gomoku/outputs/member_d/gated-proof-search/fixed-proof-summary.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/gated-proof-search/summary.json": "83b439558390fd7bb2c7e2445dc652cabbb35c21f73aa155156122f13890c856",
+        "AGE_Gomoku/outputs/member_d/gated-proof-search/fixed-proof-summary.json": "f0219a5d5c8453c193c482529f03d8743412964c89670349ea1d0932757ae90b"
+      },
+      "summary": "ProofPolicy 5代（360题次+40盘）均未过+0.01门控；外部新种子同规则两次得分为5/8与6.5/8。"
+    },
+    {
+      "id": "D15",
+      "title": "成员D Exp5门控RSI急防候选扩展规则演化",
+      "kind": "rsi_evolution",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_rsi",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/member_d/实验复核.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/urgent-defense-evolution/summary.json",
+        "AGE_Gomoku/outputs/member_d/urgent-defense-evolution/version_lock.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/urgent-defense-evolution/summary.json": "bcab8cd219b4595de86308c37ce8496e067e288980014abf030ce48825675aad",
+        "AGE_Gomoku/outputs/member_d/urgent-defense-evolution/version_lock.json": "68bfbce753dfe8cc80935e5452dc7e0f5cf8fce5ccdab7f71dd1888bc6c562ee"
+      },
+      "summary": "DefensePolicy 3代（216题次+24盘）第1代综合分+0.089167晋升锁定；外部新种子积分5/8→3.5/8（改选0次）。"
+    },
+    {
+      "id": "D16",
+      "title": "成员D Exp2 2026-12-23整合工作树M0..M5全局分层消融",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "D",
+      "phase": "D_ablation",
+      "model": "deepseek-flash",
+      "report": "AGE_Gomoku/outputs/member_d/exp2-global-20261223/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full/summary.json",
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full/protocol.json",
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full-verification.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full/summary.json": "19291f1b8b17c02e82f709c8961525af83936b691468310df6c85431eefa465e",
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full/protocol.json": "0f951d22e25edf3e4ff56d1971e2abc6c8d6867f00eff039a9ef2a837cffea78",
+        "AGE_Gomoku/outputs/member_d/exp2-global-20261223/full-verification.json": "48f984912f0a96879934a98a361ca07b2fe6db00ca25d524a51e1de45d81ba4d"
+      },
+      "summary": "B30盲测180题次命中依次1、1、18、21、19、21/30；60计划局37完赛，计划积分依次1、0、7.5、7、8、8/10。"
+    }
+  ]
 }
