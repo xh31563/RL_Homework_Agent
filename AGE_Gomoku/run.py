@@ -43,30 +43,110 @@ from src.arena.opponents import (
     RandomAdjacentOpponent,
     RuleGreedyOpponent,
 )
+from src.config import ConfigError, RuntimeConfig, load_dotenv_local
 from src.evolution.evolver import SkillEvolver
 from src.evolution.rsi_loop import RSIEvolutionLoop
 from src.skills.loader import SkillLibrary
+from src.unified.agent_factory import SKILL_LIBRARY_DIRS, resolve_skill_library_dir
+from src.unified.opponents_registry import SUPPORTED_OPPONENT_NAMES, build_unified_opponent
 from src.viz.game_jsonl import write_game_jsonl
 from src.viz.html_replay import export_game_html
 
 __author__ = "Member D (Arena, RSI Evolution & Visualization)"
 
 
-def _build_opponent(kind: str, seed: int, mcts_searches: int, llm_client: Any) -> Any:
+def _build_opponent(
+    kind: str,
+    seed: int,
+    mcts_searches: int,
+    llm_client: Any,
+    runtime_cfg: Optional[RuntimeConfig] = None,
+) -> Any:
     k = kind.strip().lower()
     if k == "random":
         return RandomAdjacentOpponent(seed=seed)
     if k == "greedy":
         return RuleGreedyOpponent(seed=seed)
-    if k == "mcts":
+    if k in ("mcts", "mcts-pure"):
         return PurePythonMCTSOpponent(max_searches=mcts_searches, seed=seed)
-    if k == "course-mcts":
+    if k in ("course-mcts", "mcts200", "mcts500"):
         from src.arena.course_mcts import CourseMCTSOpponent
 
-        return CourseMCTSOpponent(max_searches=mcts_searches, seed=seed)
-    if k == "baseline":
+        searches = 200 if k == "mcts200" else 500 if k == "mcts500" else mcts_searches
+        return CourseMCTSOpponent(max_searches=searches, seed=seed)
+    if k in ("baseline", "option3-adapter"):
         return BaselineOption3HarnessOpponent(llm_client=llm_client)
-    raise ValueError(f"Unsupported opponent type: {kind!r}. Choose from random|greedy|mcts|course-mcts|baseline.")
+    if k in SUPPORTED_OPPONENT_NAMES:
+        opp, _ = build_unified_opponent(
+            k,
+            seed=seed,
+            mcts_searches=mcts_searches,
+            runtime_cfg=runtime_cfg,
+            llm_client=llm_client,
+        )
+        return opp
+    raise ValueError(
+        f"Unsupported opponent type: {kind!r}. Choose from {', '.join(SUPPORTED_OPPONENT_NAMES)}."
+    )
+
+
+def _resolve_a_flags_from_args(args: Optional[argparse.Namespace]) -> Dict[str, Optional[bool]]:
+    if args is None:
+        return {
+            "enable_context_replay": None,
+            "enable_evidence_bound": None,
+            "enable_adaptive_budget": None,
+            "enhanced_perception": None,
+            "enhanced_lookahead": None,
+        }
+    preset = getattr(args, "a_enhancements", "default")
+    base_val: Optional[bool] = True if preset == "all" else False if preset == "none" else None
+    return {
+        "enable_context_replay": True if getattr(args, "a_context_replay", False) else base_val,
+        "enable_evidence_bound": True if getattr(args, "a_evidence_bound", False) else base_val,
+        "enable_adaptive_budget": True if getattr(args, "a_adaptive", False) else base_val,
+        "enhanced_perception": True if getattr(args, "a_perception", False) else base_val,
+        "enhanced_lookahead": True if getattr(args, "a_lookahead", False) else base_val,
+    }
+
+
+def _resolve_effective_skill_dir(args: argparse.Namespace) -> Optional[str]:
+    if getattr(args, "skill_dir", None) is not None:
+        return args.skill_dir
+    lib_ver = getattr(args, "skill_library", None)
+    if lib_ver:
+        return str(resolve_skill_library_dir(lib_ver))
+    return None
+
+
+def _resolve_memory_store(args: argparse.Namespace, *, default_legacy: bool = True) -> Any:
+    from src.memory.episodes import CombinedMemoryStore, LocalSummaryStore, WholeGameMemoryStore
+    from src.memory.store import EpisodicMemoryStore
+    from src.unified.agent_factory import (
+        DEFAULT_LEGACY_CASES,
+        DEFAULT_LOCAL_PLANS,
+        DEFAULT_WHOLE_GAMES,
+        _empty_legacy_cases_file,
+    )
+
+    if getattr(args, "no_memory", False):
+        return None
+    mode = getattr(args, "memory_mode", "default")
+    if mode == "none":
+        return None
+    if mode == "combined":
+        return CombinedMemoryStore(
+            LocalSummaryStore(_empty_legacy_cases_file(), DEFAULT_LOCAL_PLANS),
+            WholeGameMemoryStore(DEFAULT_WHOLE_GAMES),
+        )
+    if mode == "local-plans":
+        return LocalSummaryStore(_empty_legacy_cases_file(), DEFAULT_LOCAL_PLANS)
+    if mode == "whole-games":
+        return WholeGameMemoryStore(DEFAULT_WHOLE_GAMES)
+    if mode == "legacy" or (mode == "default" and default_legacy):
+        mem_path = Path(args.memory_path) if args.memory_path else DEFAULT_LEGACY_CASES
+        return EpisodicMemoryStore(store_path=str(mem_path)) if mem_path.exists() else None
+    return None
 
 
 def _build_engine(
@@ -76,14 +156,25 @@ def _build_engine(
     memory_store: Optional[Any] = None,
     candidate_radius: int = 2,
     enable_memory: bool = True,
+    *,
+    a_flags: Optional[Dict[str, Optional[bool]]] = None,
+    candidate_analyzer: Optional[Any] = None,
+    rsi_defense_policy_path: Optional[str] = None,
 ) -> Any:
     from src.core.engine import GomokuHarnessEngine
     from src.core.llm_client import LLMClient
+    from src.evolution.defense_policy import DefenseEngine, DefensePolicy
     from src.skills.router import SkillRouter
 
     client = LLMClient(mock_mode=mock_mode)
     lib = skill_library if skill_library is not None else SkillLibrary()
     router = SkillRouter(library=lib, mode=skill_mode)
+    extra_a = a_flags or {}
+    use_combined = memory_store is not None and type(memory_store).__name__ in {
+        "CombinedMemoryStore",
+        "LocalSummaryStore",
+        "WholeGameMemoryStore",
+    }
     engine = GomokuHarnessEngine(
         llm_client=client,
         skill_router=router,
@@ -94,8 +185,21 @@ def _build_engine(
         enable_skills=(skill_mode != "none"),
         enable_memory=(enable_memory and memory_store is not None),
         candidate_radius=candidate_radius,
+        sim_depth=3 if use_combined else 2,
+        preserve_memory_candidates=use_combined,
+        continuation_node_budget=112 if use_combined else 0,
+        continuation_max_plies=12 if use_combined else 7,
+        candidate_analyzer=candidate_analyzer,
+        **extra_a,
     )
     setattr(engine, "name", f"AGE-Gomoku({'mock' if mock_mode else 'live'},skills={skill_mode})")
+    if rsi_defense_policy_path:
+        p_path = Path(rsi_defense_policy_path)
+        raw_pol = json.loads(p_path.read_bytes())
+        pol_dict = raw_pol["final"]["policy"] if "final" in raw_pol else raw_pol
+        wrapped = DefenseEngine(engine, DefensePolicy.from_dict(pol_dict))
+        setattr(wrapped, "name", f"{engine.name}+DefensePolicy")
+        return wrapped, client, lib
     return engine, client, lib
 
 
@@ -254,22 +358,54 @@ def _run_live_match(args: argparse.Namespace) -> int:
     """Run a live (or --mock) match against a selected Arena opponent."""
     from src.memory.blunder_critic import BlunderCritic
     from src.memory.store import EpisodicMemoryStore
+    from src.unified.agent_factory import DEFAULT_DEFENSE_POLICY
 
-    library = _load_skill_library(args.skill_dir)
+    runtime_cfg = RuntimeConfig.from_env(
+        ROOT / ".env.local",
+        mock_mode=args.mock,
+        require_live_credentials=not args.mock,
+        overrides={
+            k: v
+            for k, v in {
+                "rapfi_binary": args.rapfi_binary,
+                "rapfi_config": args.rapfi_config,
+            }.items()
+            if v
+        },
+    )
+    eff_skill_dir = _resolve_effective_skill_dir(args)
+    library = _load_skill_library(eff_skill_dir)
     out_dir = Path(args.output_dir or (ROOT / "outputs" / "live")).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
-    mem_store = EpisodicMemoryStore(store_path=str(mem_path))
+    if getattr(args, "memory_mode", "default") in ("default", "legacy") and not getattr(args, "no_memory", False):
+        mem_store: Any = EpisodicMemoryStore(store_path=str(mem_path))
+    else:
+        mem_store = _resolve_memory_store(args, default_legacy=True)
+
+    def_pol: Optional[str] = None
+    if getattr(args, "rsi_defense_policy", None):
+        def_pol = str(DEFAULT_DEFENSE_POLICY) if args.rsi_defense_policy == "default" else args.rsi_defense_policy
+
     engine, client, _lib = _build_engine(
         mock_mode=args.mock,
         skill_library=library,
         skill_mode=args.skill_mode,
         memory_store=mem_store,
         candidate_radius=args.candidate_radius,
+        a_flags=_resolve_a_flags_from_args(args),
+        rsi_defense_policy_path=def_pol,
     )
-    engine.enable_forcing_proof = args.forcing_proof
-    opponent = _build_opponent(args.opponent, seed=args.seed, mcts_searches=args.mcts_searches, llm_client=client)
+    core_eng = engine.engine if hasattr(engine, "engine") else engine
+    core_eng.enable_forcing_proof = args.forcing_proof
+    opponent = _build_opponent(
+        args.opponent,
+        seed=args.seed,
+        mcts_searches=args.mcts_searches,
+        llm_client=client,
+        runtime_cfg=runtime_cfg,
+    )
 
     is_black = args.side.lower() == "black"
     black_agent = engine if is_black else opponent
@@ -295,7 +431,7 @@ def _run_live_match(args: argparse.Namespace) -> int:
     print(f"Saved HTML replay: {replay_html}")
 
     our_side = 1 if is_black else -1
-    if record.winner == -our_side:
+    if record.winner == -our_side and isinstance(mem_store, EpisodicMemoryStore):
         critic = BlunderCritic(llm_client=None if args.mock else client)
         cases = critic.reflect_and_extract(record, losing_side=our_side)
         added = mem_store.add_cases(cases)
@@ -349,13 +485,129 @@ def _run_human_match(args: argparse.Namespace) -> int:
 
 
 def _run_puzzle_benchmark(args: argparse.Namespace) -> int:
-    return run_skill_experiment(args, ROOT, _build_engine)
+    if getattr(args, "skill_dir", None) is None and getattr(args, "skill_library", None):
+        args.skill_dir = str(resolve_skill_library_dir(args.skill_library))
+    a_flags = _resolve_a_flags_from_args(args)
+    has_a_override = any(v is not None for v in a_flags.values())
+
+    if not has_a_override:
+        return run_skill_experiment(args, ROOT, _build_engine)
+
+    def _custom_builder(**kwargs: Any) -> Any:
+        return _build_engine(**kwargs, a_flags=a_flags)
+
+    return run_skill_experiment(args, ROOT, _custom_builder)
+
+
+def _run_unified_eval(args: argparse.Namespace) -> int:
+    """Run unified M0..M6 evaluation and emit standard Result Schema v2 outputs."""
+    from src.unified.eval_runner import build_specs_from_names, run_unified_evaluation
+
+    raw_configs = [c.strip() for c in args.configs.split(",") if c.strip()]
+    if not raw_configs or len(set(raw_configs)) != len(raw_configs):
+        raise ExperimentConfigError("--configs must list distinct preset names (e.g. M0,M1,M2,M3,M4,M5,M6).")
+    if args.num_games < 0 or args.num_games % 2:
+        raise ExperimentConfigError("--num-games must be zero or a positive even number.")
+    if args.candidate_radius < 1 or args.puzzle_radius < 1:
+        raise ExperimentConfigError("Candidate radii must be positive integers.")
+
+    eff_skill_dir = _resolve_effective_skill_dir(args)
+    if eff_skill_dir is not None:
+        _load_skill_library(eff_skill_dir)
+
+    runtime_cfg = RuntimeConfig.from_env(
+        ROOT / ".env.local",
+        mock_mode=args.mock,
+        require_live_credentials=not args.mock,
+        overrides={
+            k: v
+            for k, v in {
+                "rapfi_binary": args.rapfi_binary,
+                "rapfi_config": args.rapfi_config,
+                "tool_backend": args.external_tool if args.external_tool != "none" else None,
+            }.items()
+            if v
+        },
+    )
+
+    ext_mode = args.external_tool
+    if ext_mode == "local":
+        ext_mode = "local-analyzer"
+    elif ext_mode == "rapfi":
+        ext_mode = "rapfi-direct"
+
+    rsi_pol_override = (
+        None
+        if getattr(args, "rsi_defense_policy", None) in (None, "default")
+        else args.rsi_defense_policy
+    )
+    mem_override = (
+        None
+        if getattr(args, "memory_mode", "default") == "default"
+        else args.memory_mode
+    )
+
+    try:
+        arm_specs = build_specs_from_names(
+            raw_configs,
+            external_tool_override=ext_mode if ext_mode != "none" else None,
+            skill_library_override=eff_skill_dir,
+            memory_mode_override=mem_override,
+            rsi_policy_path_override=rsi_pol_override,
+        )
+    except ValueError as exc:
+        raise ExperimentConfigError(str(exc)) from exc
+
+    opp_list = (
+        [o.strip() for o in args.opponents.split(",") if o.strip()]
+        if getattr(args, "opponents", None)
+        else [args.opponent]
+    )
+    use_obj = bool(getattr(args, "with_puzzle_objective", False)) and not bool(
+        getattr(args, "no_puzzle_objective", False)
+    )
+    out_dir = Path(args.output_dir or (ROOT / "outputs" / "unified_eval")).resolve()
+
+    try:
+        result_v2 = run_unified_evaluation(
+            arm_specs=arm_specs,
+            runtime_cfg=runtime_cfg,
+            output_dir=out_dir,
+            benchmark=args.benchmark,
+            puzzle_split=args.puzzle_split,
+            puzzle_ids=args.puzzle_id,
+            max_puzzles=args.max_puzzles,
+            run_puzzles=True,
+            use_puzzle_objective=use_obj,
+            puzzle_candidate_radius=args.puzzle_radius,
+            opponents=opp_list,
+            num_games_per_opponent=args.num_games,
+            seeds=[args.seed],
+            arena_candidate_radius=args.candidate_radius,
+            opening_mode=args.opening_mode,
+        )
+    except ValueError as exc:
+        raise ExperimentConfigError(str(exc)) from exc
+
+    print((out_dir / "unified_summary.md").read_text(encoding="utf-8"))
+    print(f"Saved Result Schema v2 JSON: {out_dir / 'unified_summary.json'}")
+    has_incomplete = any(
+        arm["puzzles"]["failed"] > 0 or arm["arena"]["incomplete_games"] > 0
+        for arm in result_v2["arms"].values()
+    )
+    return 1 if has_incomplete else 0
 
 
 def _run_ablation(args: argparse.Namespace) -> int:
-    """Run a paired, archived M0–M5 experiment."""
+    """Run a paired, archived M0–M5 experiment (or delegate to unified course ablation suite)."""
+    if getattr(args, "ablation_suite", "legacy") == "course":
+        return _run_unified_eval(args)
+
     from src.core.llm_client import LLMClient
     from src.memory.store import EpisodicMemoryStore
+
+    if not args.mock:
+        RuntimeConfig.from_env(ROOT / ".env.local", mock_mode=False, require_live_credentials=True)
 
     configs = [config.strip() for config in args.configs.split(",") if config.strip()]
     if not configs or len(set(configs)) != len(configs) or any(config not in ABLATION_CONFIGS for config in configs):
@@ -364,15 +616,19 @@ def _run_ablation(args: argparse.Namespace) -> int:
         raise ExperimentConfigError("--num-games must be zero or a positive even number.")
     if args.candidate_radius < 1:
         raise ExperimentConfigError("--candidate-radius must be positive.")
-    if args.benchmark == "gomocup" and args.puzzle_split not in ("all", "holdout"):
-        raise ExperimentConfigError("The frozen Gomocup suite supports all and holdout.")
+    if args.benchmark == "gomocup" and args.puzzle_split not in ("all", "holdout", "smoke"):
+        raise ExperimentConfigError("The frozen Gomocup suite supports all, holdout, and smoke.")
 
     benchmark_path = GOMOCUP_BENCHMARK if args.benchmark == "gomocup" else BENCHMARKS[args.benchmark]
     puzzles = select_puzzles(
         args.puzzle_split, puzzle_ids=args.puzzle_id, limit=args.max_puzzles,
         benchmark=args.benchmark, benchmark_path=benchmark_path,
     )
-    lib = _load_skill_library(args.skill_dir)
+    if getattr(args, "no_puzzle_objective", False):
+        from dataclasses import replace as _dc_replace
+
+        puzzles = [_dc_replace(p, objective="") for p in puzzles]
+    lib = _load_skill_library(_resolve_effective_skill_dir(args))
     out_dir = Path(args.output_dir or (ROOT / "outputs" / "ablation")).resolve()
     mem_path = Path(args.memory_path) if args.memory_path else ROOT / "data" / "memory_cases.json"
     mem_store = (
@@ -604,9 +860,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--mode",
-        choices=["demo-offline", "live", "human", "puzzle", "skill-compare", "ablation", "rsi"],
+        choices=[
+            "demo-offline",
+            "live",
+            "human",
+            "puzzle",
+            "skill-compare",
+            "ablation",
+            "rsi",
+            "unified-eval",
+        ],
         default="demo-offline",
-        help="Execution mode (default: demo-offline)",
+        help="Execution mode (default: demo-offline; unified-eval runs M0..M6 with Result Schema v2)",
     )
     parser.add_argument(
         "--compat-option2",
@@ -615,9 +880,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--opponent",
-        choices=["random", "greedy", "mcts", "course-mcts", "baseline"],
+        choices=list(SUPPORTED_OPPONENT_NAMES),
         default="greedy",
         help="Arena opponent type (default: greedy)",
+    )
+    parser.add_argument(
+        "--opponents",
+        type=str,
+        default=None,
+        help="Comma-separated opponent list for unified-eval / course ablation (defaults to --opponent)",
     )
     parser.add_argument(
         "--side",
@@ -631,26 +902,88 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="dynamic",
         help="Skill routing strategy (default: dynamic)",
     )
+    parser.add_argument(
+        "--skill-library",
+        choices=sorted(SKILL_LIBRARY_DIRS),
+        default=None,
+        help="Named Skill card library version (v1, v2, or v3; overridden by --skill-dir)",
+    )
     parser.add_argument("--mock", action="store_true", help="Use offline mock LLMClient (zero API calls)")
     parser.add_argument("--seed", type=int, default=26, help="Random seed for opponents (default: 26)")
     parser.add_argument("--mcts-searches", type=int, default=200, help="MCTS search budget (default: 200)")
-    parser.add_argument("--candidate-radius", type=int, default=2, help="Legal candidate radius (default: 2)")
-    parser.add_argument("--num-games", type=int, default=2, help="Ablation games per config (0, or an even number; default: 2)")
-    parser.add_argument("--configs", type=str, default="M0,M1,M2,M3,M4,M5", help="Ablation configs comma-separated")
-    puzzle_modes = "puzzle, skill-compare, ablation, and rsi"
+    parser.add_argument("--candidate-radius", type=int, default=2, help="Arena game legal candidate radius (default: 2)")
+    parser.add_argument("--puzzle-radius", type=int, default=1, help="Puzzle evaluation candidate radius (default: 1)")
+    parser.add_argument(
+        "--no-puzzle-objective",
+        action="store_true",
+        help="Do not pass puzzle tactical objective hints to the model during puzzle evaluation",
+    )
+    parser.add_argument(
+        "--with-puzzle-objective",
+        action="store_true",
+        help="Explicitly pass puzzle tactical objective hints in unified-eval / course ablation",
+    )
+    parser.add_argument("--num-games", type=int, default=2, help="Ablation games per config/opponent (0, or an even number; default: 2)")
+    parser.add_argument("--configs", type=str, default="M0,M1,M2,M3,M4,M5", help="Ablation configs comma-separated (supports M0..M6 in unified-eval)")
+    parser.add_argument(
+        "--ablation-suite",
+        choices=["legacy", "course"],
+        default="legacy",
+        help="Ablation matrix definition in --mode ablation (legacy preserves original evaluator; course runs integrated M0..M6)",
+    )
+    parser.add_argument(
+        "--opening-mode",
+        choices=["empty", "balanced_prefixes"],
+        default="empty",
+        help="Full-game opening protocol in unified-eval (empty or balanced_prefixes)",
+    )
+    parser.add_argument(
+        "--a-enhancements",
+        choices=["default", "all", "none"],
+        default="default",
+        help="Member A TAAR five-enhancement bundle preset",
+    )
+    parser.add_argument("--a-context-replay", action="store_true", help="Enable Member A context replay in Call 2")
+    parser.add_argument("--a-evidence-bound", action="store_true", help="Enable Member A evidence-bound review candidates")
+    parser.add_argument("--a-perception", action="store_true", help="Enable Member A enhanced perception rays/anchors")
+    parser.add_argument("--a-lookahead", action="store_true", help="Enable Member A enhanced tactical lookahead")
+    parser.add_argument("--a-adaptive", action="store_true", help="Enable Member A TAAR adaptive call budget")
+    parser.add_argument(
+        "--memory-mode",
+        choices=["default", "legacy", "combined", "local-plans", "whole-games", "none"],
+        default="default",
+        help="Memory store mode (combined loads Member C training_v015 + whole_training15)",
+    )
+    parser.add_argument(
+        "--external-tool",
+        choices=["none", "local", "local-analyzer", "rapfi", "rapfi-direct", "mcp-local", "mcp-rapfi"],
+        default="none",
+        help="Member C in-turn candidate analyzer backend for M6 / unified evaluation",
+    )
+    parser.add_argument("--rapfi-binary", type=str, default=None, help="Path to external Rapfi executable")
+    parser.add_argument("--rapfi-config", type=str, default=None, help="Path to external Rapfi config.toml")
+    parser.add_argument(
+        "--rsi-defense-policy",
+        nargs="?",
+        const="default",
+        default=None,
+        metavar="JSON_PATH",
+        help="Wrap engine with Member D RSI DefenseEngine (defaults to urgent-defense-evolution/version_lock.json)",
+    )
+    puzzle_modes = "puzzle, skill-compare, ablation, unified-eval, and rsi"
     parser.add_argument(
         "--max-puzzles", type=int, default=0, help=f"Limit selected puzzles in {puzzle_modes} (RSI holdout only, 0 = no limit)"
     )
     parser.add_argument(
         "--puzzle-split", choices=PUZZLE_SPLITS,
-        help=f"Puzzle split for {puzzle_modes} (RSI requires holdout, other modes default to all)",
+        help=f"Puzzle split for {puzzle_modes} (RSI requires holdout, other modes default to all/holdout)",
     )
     parser.add_argument(
         "--puzzle-id", action="append", default=[], help=f"Select a puzzle ID in {puzzle_modes} (repeatable)"
     )
     parser.add_argument(
-        "--benchmark", choices=(*BENCHMARKS, "gomocup"), default="v1",
-        help=f"Puzzle suite for {puzzle_modes} (gomocup is available in ablation)",
+        "--benchmark", choices=tuple(BENCHMARKS), default="v1",
+        help=f"Puzzle suite for {puzzle_modes}",
     )
     parser.add_argument(
         "--forcing-proof", action="store_true",
@@ -699,25 +1032,32 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_arg_parser()
     args = parser.parse_args(argv)
-    if args.benchmark == "gomocup" and (args.mode != "ablation" or args.compat_option2):
-        parser.error("--benchmark gomocup is available only in ablation mode.")
+    if args.compat_option2 and args.benchmark not in ("v1",):
+        parser.error("--benchmark cannot be combined with --compat-option2.")
     if args.puzzle_split is None:
-        args.puzzle_split = "holdout" if args.mode == "rsi" or args.benchmark == "gomocup" else "all"
+        args.puzzle_split = (
+            "holdout"
+            if args.mode == "rsi" or args.benchmark in ("gomocup", "b30")
+            else "all"
+        )
 
-    if args.compat_option2:
-        return _run_compat_option2(args)
-    handlers = {
-        "demo-offline": _run_demo_offline,
-        "live": _run_live_match,
-        "human": _run_human_match,
-        "puzzle": _run_puzzle_benchmark,
-        "skill-compare": _run_puzzle_benchmark,
-        "ablation": _run_ablation,
-        "rsi": _run_rsi,
-    }
     try:
+        if not args.mock:
+            load_dotenv_local(ROOT / ".env.local", override=False)
+        if args.compat_option2:
+            return _run_compat_option2(args)
+        handlers = {
+            "demo-offline": _run_demo_offline,
+            "live": _run_live_match,
+            "human": _run_human_match,
+            "puzzle": _run_puzzle_benchmark,
+            "skill-compare": _run_puzzle_benchmark,
+            "ablation": _run_ablation,
+            "rsi": _run_rsi,
+            "unified-eval": _run_unified_eval,
+        }
         return handlers[args.mode](args)
-    except ExperimentConfigError as exc:
+    except (ExperimentConfigError, ConfigError) as exc:
         print(f"Experiment configuration error: {exc}", file=sys.stderr)
         return 2
 
