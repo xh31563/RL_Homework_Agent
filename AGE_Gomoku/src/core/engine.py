@@ -139,6 +139,8 @@ class GomokuHarnessEngine:
         enable_context_replay: Optional[bool] = None,
         enable_evidence_bound: Optional[bool] = None,
         enable_adaptive_budget: Optional[bool] = None,
+        enhanced_perception: Optional[bool] = None,
+        enhanced_lookahead: Optional[bool] = None,
     ) -> None:
         self.llm_client: LLMClient = llm_client
         self.skill_router: Optional[Any] = skill_router
@@ -173,6 +175,12 @@ class GomokuHarnessEngine:
             os.getenv("GOMOKU_A_ADAPTIVE", "0").strip().lower()
             in {"1", "true", "yes", "on"}
             if enable_adaptive_budget is None else bool(enable_adaptive_budget)
+        )
+        self.enhanced_perception: Optional[bool] = (
+            None if enhanced_perception is None else bool(enhanced_perception)
+        )
+        self.enhanced_lookahead: Optional[bool] = (
+            None if enhanced_lookahead is None else bool(enhanced_lookahead)
         )
 
         self.last_trace: Optional[TurnTrace] = None
@@ -435,7 +443,12 @@ class GomokuHarnessEngine:
         """
         t0 = time.perf_counter()
         fb = board if isinstance(board, FastBoard) else FastBoard.from_chessboard(board)
-        ctx = build_board_context(fb, allowed_options=options, radius=self.candidate_radius)
+        ctx = build_board_context(
+            fb,
+            allowed_options=options,
+            radius=self.candidate_radius,
+            enhanced_perception=self.enhanced_perception,
+        )
 
         if not ctx.candidates:
             raise ValueError("No legal moves available on the board.")
@@ -616,6 +629,8 @@ class GomokuHarnessEngine:
                 sim_kwargs = {"include_branches": True} if self.preserve_memory_candidates else {}
                 if adaptive:
                     sim_kwargs["enhanced_lookahead"] = True
+                elif self.enhanced_lookahead is not None:
+                    sim_kwargs["enhanced_lookahead"] = self.enhanced_lookahead
                 sim_table = simulate_candidates(fb, proposed, depth=effective_depth, **sim_kwargs)
             if self.preserve_memory_candidates:
                 if self.continuation_node_budget:
@@ -748,7 +763,14 @@ class GomokuHarnessEngine:
                 if self.enable_tools:
                     defensive_probe = [m for m in ordered_legal[:4] if m != final_move][:3]
                     if defensive_probe:
-                        retry_sim = simulate_candidates(fb, defensive_probe, depth=self.sim_depth)
+                        retry_kwargs = (
+                            {"enhanced_lookahead": self.enhanced_lookahead}
+                            if self.enhanced_lookahead is not None
+                            else {}
+                        )
+                        retry_sim = simulate_candidates(
+                            fb, defensive_probe, depth=self.sim_depth, **retry_kwargs
+                        )
 
                 retry_prompt = self._build_safety_retry_prompt(
                     ctx=ctx,

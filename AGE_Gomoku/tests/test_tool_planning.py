@@ -170,9 +170,11 @@ class TestMCPTransport(unittest.TestCase):
         async def run():
             from mcp import ClientSession, StdioServerParameters
             from mcp.client.stdio import stdio_client
+            from src.config import build_subprocess_env
             params = StdioServerParameters(command=sys.executable,
                                            args=["-m", "src.tools.mcp_server", "--local-nodes", "0"],
-                                           cwd=str(ROOT))
+                                           cwd=str(ROOT),
+                                           env=build_subprocess_env({"PYTHONPATH": str(ROOT)}))
             async with stdio_client(params) as streams:
                 async with ClientSession(*streams) as session:
                     await session.initialize()

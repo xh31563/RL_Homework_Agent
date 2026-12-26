@@ -463,11 +463,32 @@ def verify_puzzle(puzzle: PuzzleCase) -> Dict[str, Any]:
 
 
 def load_puzzles(path: Optional[str] = None) -> List[PuzzleCase]:
-    """Load tactical puzzles from JSON into `List[PuzzleCase]`."""
+    """Load tactical puzzles from JSON into `List[PuzzleCase]` (also supports Member A `cases_v*.json`)."""
     target = Path(path).resolve() if path else DEFAULT_PUZZLES_PATH
     raw = json.loads(target.read_text(encoding="utf-8"))
     items = raw["puzzles"] if isinstance(raw, dict) and "puzzles" in raw else raw
-    return [PuzzleCase.from_dict(item) for item in items]
+    cases: List[PuzzleCase] = []
+    for item in items:
+        if "puzzle_id" not in item and "id" in item and "side" in item:
+            cases.append(
+                PuzzleCase(
+                    puzzle_id=str(item["id"]),
+                    category=str(item.get("category", "tactical")),
+                    description=f"Member A {item.get('category', 'tactical')} case ({item.get('objective', '')})",
+                    moves=list(item["moves"]),
+                    side_to_move=int(item["side"]),
+                    best_moves=list(item.get("best_moves", [])),
+                    acceptable_moves=list(item.get("acceptable_moves", [])),
+                    explanation=str(item.get("explanation", "")),
+                    difficulty=item.get("difficulty"),
+                    split=item.get("split"),
+                    regression_group=item.get("regression_group"),
+                    objective="",
+                )
+            )
+        else:
+            cases.append(PuzzleCase.from_dict(item))
+    return cases
 
 
 def verify_all_puzzles(puzzles: Optional[List[PuzzleCase]] = None) -> List[Dict[str, Any]]:
@@ -544,9 +565,18 @@ def _evaluate_single_puzzle(
     puzzle: PuzzleCase,
     choose_fn: Any,
     allow_last_trace: bool,
+    *,
+    use_objective: bool = True,
+    candidate_radius: int = 1,
 ) -> Dict[str, Any]:
     board = replay_board(puzzle.moves)
-    options = board_candidates(board)
+    radius = max(1, int(candidate_radius))
+    if radius == 1:
+        options = board_candidates(board)
+    else:
+        from src.common.board_utils import candidates as radius_candidates
+
+        options = radius_candidates(board, radius=radius)
     t0 = time.perf_counter()
     error: Optional[str] = None
     error_kind: Optional[str] = None
@@ -554,7 +584,7 @@ def _evaluate_single_puzzle(
     meta = _empty_decision_meta()
 
     try:
-        if puzzle.objective and hasattr(choose_fn, "choose_move_for_objective"):
+        if use_objective and puzzle.objective and hasattr(choose_fn, "choose_move_for_objective"):
             raw_res = choose_fn.choose_move_for_objective(board, options, puzzle.objective)
         elif callable(choose_fn):
             raw_res = choose_fn(board, options)
@@ -612,6 +642,9 @@ def evaluate_puzzles(
     choose_fn: Callable[..., Any],
     puzzles: Optional[List[PuzzleCase]] = None,
     max_workers: int = 1,
+    *,
+    use_objective: bool = True,
+    candidate_radius: int = 1,
 ) -> Dict[str, Any]:
     """Evaluate `choose_fn` across tactical puzzles with optional ThreadPoolExecutor concurrency.
 
@@ -620,16 +653,25 @@ def evaluate_puzzles(
     """
     suite = puzzles if puzzles is not None else load_puzzles()
     workers = max(1, int(max_workers))
+    radius = max(1, int(candidate_radius))
+    use_obj = bool(use_objective)
     allow_last_trace = workers == 1
+    extra_kwargs: Dict[str, Any] = (
+        {} if (use_obj and radius == 1) else {"use_objective": use_obj, "candidate_radius": radius}
+    )
 
     ordered_results: List[Optional[Dict[str, Any]]] = [None] * len(suite)
     if workers == 1 or len(suite) <= 1:
         for idx, puzzle in enumerate(suite):
-            ordered_results[idx] = _evaluate_single_puzzle(puzzle, choose_fn, allow_last_trace=True)
+            ordered_results[idx] = _evaluate_single_puzzle(
+                puzzle, choose_fn, True, **extra_kwargs
+            )
     else:
         with ThreadPoolExecutor(max_workers=workers) as executor:
             future_to_idx = {
-                executor.submit(_evaluate_single_puzzle, puzzle, choose_fn, allow_last_trace): idx
+                executor.submit(
+                    _evaluate_single_puzzle, puzzle, choose_fn, allow_last_trace, **extra_kwargs
+                ): idx
                 for idx, puzzle in enumerate(suite)
             }
             for future in as_completed(future_to_idx):
@@ -680,6 +722,8 @@ def evaluate_puzzles(
             "api_calls": api_calls,
         },
         "avg_latency_ms": round(total_latency_ms / total, 2) if total else 0.0,
+        "effective_candidate_radius": radius,
+        "use_puzzle_objective": use_obj,
         "failed_puzzles": failed_puzzles,
         "results": results,
     }

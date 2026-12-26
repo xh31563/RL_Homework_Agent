@@ -17,9 +17,11 @@ class MCPPlanner:
     async def _request(self, arguments, folder):
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from src.config import build_subprocess_env
         params = StdioServerParameters(command=sys.executable, cwd=str(self.cwd),
             args=["-m", "src.tools.mcp_server", *self.server_args,
-                  "--audit-dir", str(folder / "server_audit")], env={"PYTHONPATH": str(self.cwd)})
+                  "--audit-dir", str(folder / "server_audit")],
+            env=build_subprocess_env({"PYTHONPATH": str(self.cwd)}))
         with (folder / "stderr.log").open("w") as errlog:
             async with stdio_client(params, errlog=errlog) as streams:
                 async with ClientSession(*streams) as session:

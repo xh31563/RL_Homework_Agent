@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from benchmarks.puzzles.puzzle_runner import DEFAULT_PUZZLES_PATH, evaluate_puzzles, load_puzzles
+from src.config import ALLOWED_ENV_KEYS
 from src.memory.store import EpisodicMemoryStore
 from src.skills.loader import SkillLibrary
 
@@ -22,6 +23,10 @@ BENCHMARKS = {
     "v2": DEFAULT_PUZZLES_PATH.with_name("puzzles_v2.json"),
     "v3": DEFAULT_PUZZLES_PATH.with_name("puzzles_v3.json"),
     "v4": DEFAULT_PUZZLES_PATH.with_name("puzzles_v4.json"),
+    "gomocup": DEFAULT_PUZZLES_PATH.with_name("puzzles_gomocup_2026.json"),
+    "b30": DEFAULT_PUZZLES_PATH.parents[2] / "outputs" / "member_d" / "gated-proof-search" / "b30-holdout.json",
+    "member-a-v1": DEFAULT_PUZZLES_PATH.parents[1] / "member_a" / "cases_v1.json",
+    "member-a-v2": DEFAULT_PUZZLES_PATH.parents[1] / "member_a" / "cases_v2.json",
 }
 DIFFICULTIES = ("easy", "medium", "hard")
 API_SETTINGS = ("GOMOKU_BASE_URL", "GOMOKU_MODEL", "GOMOKU_API_KEY")
@@ -34,8 +39,17 @@ class ExperimentConfigError(ValueError):
 def select_puzzles(split, puzzle_ids=(), limit=0, benchmark="v1", *, benchmark_path=None):
     puzzles = load_puzzles(str(benchmark_path if benchmark_path is not None else BENCHMARKS[benchmark]))
     if split == "smoke":
-        smoke_id = {"v1": "fork_01", "v2": "gp_easy_b01", "v3": "gp3_def_easy_01",
-                    "v4": "gp4_urgent_defense_01"}[benchmark]
+        smoke_map = {
+            "v1": "fork_01",
+            "v2": "gp_easy_b01",
+            "v3": "gp3_def_easy_01",
+            "v4": "gp4_urgent_defense_01",
+            "gomocup": "gc26_diagonal_pressure_01",
+            "b30": "gc26_ext_diagonal_pressure_01",
+            "member-a-v1": "A-perception-01",
+            "member-a-v2": "A2-defense3-01",
+        }
+        smoke_id = smoke_map.get(benchmark, puzzles[0].puzzle_id if puzzles else "")
         puzzles = [puzzle for puzzle in puzzles if puzzle.puzzle_id == smoke_id]
     elif split == "regression" or split in ("dev", "holdout") and benchmark != "v1":
         puzzles = [puzzle for puzzle in puzzles if puzzle.split == split]
@@ -60,7 +74,7 @@ def select_puzzles(split, puzzle_ids=(), limit=0, benchmark="v1", *, benchmark_p
 
 def check_api_config(config_path):
     if config_path.is_file():
-        allowed = set(API_SETTINGS) | {"GOMOKU_JSON_SCHEMA"}
+        allowed = set(ALLOWED_ENV_KEYS) | set(API_SETTINGS) | {"GOMOKU_JSON_SCHEMA"}
         try:
             lines = config_path.read_text(encoding="utf-8-sig").splitlines()
         except (OSError, UnicodeError) as exc:
@@ -69,10 +83,15 @@ def check_api_config(config_path):
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
+            if line.startswith("export "):
+                line = line[len("export "):].strip()
             name, separator, value = line.partition("=")
             if not separator or name.strip() not in allowed:
                 raise ExperimentConfigError(f"Unrecognized setting on .env.local line {number}.")
-            os.environ.setdefault(name.strip(), value.strip())
+            clean_val = value.strip()
+            if len(clean_val) >= 2 and clean_val[0] == clean_val[-1] and clean_val[0] in {"'", '"'}:
+                clean_val = clean_val[1:-1]
+            os.environ.setdefault(name.strip(), clean_val)
     missing = [name for name in API_SETTINGS if not os.environ.get(name, "").strip()]
     if missing:
         raise ExperimentConfigError(
@@ -252,6 +271,11 @@ def run_skill_experiment(args, project_root, build_engine):
     parent.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=f"{args.puzzle_split}_{'mock' if args.mock else 'live'}_", dir=str(parent)))
     print(f"Experiment output: {output}", flush=True)
+    use_objective = not bool(getattr(args, "no_puzzle_objective", False))
+    puzzle_radius = int(getattr(args, "puzzle_radius", None) or 1)
+    if puzzle_radius < 1:
+        raise ExperimentConfigError("--puzzle-radius must be positive.")
+
     reports = {}
     for mode in modes:
         engine, client, _ = build_engine(
@@ -261,15 +285,26 @@ def run_skill_experiment(args, project_root, build_engine):
             memory_store=memory,
             candidate_radius=args.candidate_radius,
         )
-        engine.enable_forcing_proof = args.benchmark in ("v3", "v4") or args.forcing_proof
-        report = evaluate_puzzles(engine, puzzles=puzzles)
+        engine.enable_forcing_proof = args.benchmark in ("v3", "v4", "gomocup", "b30") or args.forcing_proof
+        if use_objective and puzzle_radius == 1:
+            report = evaluate_puzzles(engine, puzzles=puzzles)
+        else:
+            report = evaluate_puzzles(
+                engine,
+                puzzles=puzzles,
+                use_objective=use_objective,
+                candidate_radius=puzzle_radius,
+            )
         report["experiment"] = {
             "benchmark": args.benchmark,
             "skill_mode": mode,
             "split": args.puzzle_split,
             "mock": args.mock,
             "model": "mock-model" if args.mock else client.model,
-            "candidate_radius": args.candidate_radius,
+            "candidate_radius": puzzle_radius,
+            "puzzle_candidate_radius": puzzle_radius,
+            "engine_candidate_radius": args.candidate_radius,
+            "use_puzzle_objective": use_objective,
             "memory_enabled": engine.enable_memory,
             "fast_path_enabled": engine.enable_fast_path,
             "tools_enabled": engine.enable_tools,

@@ -209,6 +209,9 @@ class SkillRouter:
         library: Optional[SkillLibrary] = None,
         mode: str = "dynamic",
         max_skills: int = 2,
+        *,
+        allow_general_checks: bool = False,
+        enable_candidate_checks: bool = True,
     ) -> None:
         if mode not in VALID_ROUTER_MODES:
             raise ValueError(f"Invalid router mode {mode!r}; expected one of {VALID_ROUTER_MODES}")
@@ -217,8 +220,16 @@ class SkillRouter:
         self.library: SkillLibrary = library if library is not None else SkillLibrary()
         self.mode: str = mode
         self.max_skills: int = max_skills
+        self.allow_general_checks: bool = bool(allow_general_checks)
+        self.enable_candidate_checks: bool = bool(enable_candidate_checks)
 
-    def route(self, ctx: BoardContext, objective: str = "") -> SkillInjection:
+    def route(
+        self,
+        ctx: BoardContext,
+        objective: str = "",
+        *,
+        allow_general_checks: Optional[bool] = None,
+    ) -> SkillInjection:
         """Select skills for `ctx` and build a `SkillInjection` payload."""
         if self.mode == "none" or self.max_skills == 0:
             return SkillInjection(
@@ -242,11 +253,19 @@ class SkillRouter:
         elif "fork threat" in goal and "open three" in goal:
             target_check = "check_counterplay"
 
+        effective_general_checks = (
+            self.allow_general_checks
+            if allow_general_checks is None
+            else bool(allow_general_checks)
+        )
+
         def checks(skills):
+            if not self.enable_candidate_checks:
+                return []
             available = {tag for s in skills for tag in s.triggers}
             if target_check:
                 return [target_check] if target_check in available else []
-            if objective:
+            if objective and not effective_general_checks:
                 return []
             wanted = []
             if "check_diagonal_lines" in available and ctx.threats.my_open_threes:
@@ -268,7 +287,7 @@ class SkillRouter:
         active_signals = _extract_active_signals(ctx)
         if target_check:
             active_signals[target_check] = 250.0
-        elif not objective and ctx.threats.opp_fork_points and ctx.threats.my_open_threes:
+        elif (not objective or effective_general_checks) and ctx.threats.opp_fork_points and ctx.threats.my_open_threes:
             active_signals["check_counterplay"] = 125.0
         scored: List[Tuple[float, int, SkillDoc, List[str]]] = []
         for skill in all_skills:
@@ -293,8 +312,14 @@ class SkillRouter:
             candidate_checks=checks(selected),
         )
 
-    def route_for_objective(self, ctx: BoardContext, objective: str) -> SkillInjection:
-        return self.route(ctx, objective=objective)
+    def route_for_objective(
+        self,
+        ctx: BoardContext,
+        objective: str,
+        *,
+        allow_general_checks: Optional[bool] = None,
+    ) -> SkillInjection:
+        return self.route(ctx, objective=objective, allow_general_checks=allow_general_checks)
 
     @staticmethod
     def _score_skill(skill: SkillDoc, active_signals: Dict[str, float]) -> Tuple[float, List[str]]:
