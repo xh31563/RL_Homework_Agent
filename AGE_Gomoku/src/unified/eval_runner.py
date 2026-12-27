@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from statistics import median
 import subprocess
 import sys
 import threading
@@ -39,12 +40,13 @@ from src.unified.result_schema import (
 from src.viz.game_jsonl import write_game_jsonl
 from src.viz.html_replay import export_game_html
 
-# Deterministic D4-distinct 8-ply balanced opening prefixes (used when opening_mode="balanced_prefixes")
+# Audited Gomocup 2026 D4-distinct 8-ply balanced tournament opening prefixes (Rapfi depth-8 |eval| <= 37, ~47%-52% winrate)
 DEFAULT_BALANCED_PREFIXES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
-    ("bal_01", ("H8", "H9", "I8", "G8", "I9", "I7", "G7", "F6")),
-    ("bal_02", ("H8", "I9", "I8", "G8", "G9", "H7", "F9", "J9")),
-    ("bal_03", ("H8", "H9", "G7", "I7", "I9", "G9", "H7", "H10")),
-    ("bal_04", ("H8", "I8", "H9", "H7", "G7", "I9", "G9", "F10")),
+    ("gc26_bal_01", ("H8", "H7", "K5", "J6", "H6", "G7", "I7", "J8")),
+    ("gc26_bal_02", ("H8", "I7", "K10", "G7", "K7", "G8", "G6", "H7")),
+    ("gc26_bal_03", ("H8", "H7", "K5", "J6", "H6", "J7", "J5", "I5")),
+    ("gc26_bal_04", ("L14", "I13", "H11", "J11", "I10", "G12", "H10", "J10")),
+    ("gc26_bal_05", ("H8", "H7", "H5", "I5", "J7", "I6", "I7", "J6")),
 )
 
 
@@ -344,6 +346,20 @@ def _evaluate_arm_puzzles(
 
 def _render_markdown_summary(result_v2: Mapping[str, Any]) -> str:
     proto = result_v2["protocol"]
+    has_regret = any(
+        arm.get("puzzles", {}).get("near_optimal_100") is not None
+        for arm in result_v2["arms"].values()
+    )
+    header_cols = (
+        "| 组别 | 最优命中(<=25) | 近优(<=100) | 中位Regret | 对局完赛/计划 | 胜/和/负 | 积分 | 得分率(完赛) | 得分率(计划) | 逻辑调用 | 总 Token |"
+        if has_regret
+        else "| 组别 | 残局命中 (完成/计划) | 残局准确率 (完成) | 对局完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) | 逻辑调用 | 总 Token |"
+    )
+    sep_cols = (
+        "| --- | ---: | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |"
+        if has_regret
+        else "| --- | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |"
+    )
     lines = [
         f"# AGE-Gomoku 统一评测报告 (`{result_v2['experiment_id']}`)",
         "",
@@ -353,8 +369,8 @@ def _render_markdown_summary(result_v2: Mapping[str, Any]) -> str:
         "",
         "## 分组评测汇总",
         "",
-        "| 组别 | 残局命中 (完成/计划) | 残局准确率 (完成) | 对局完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) | 逻辑调用 | 总 Token |",
-        "| --- | ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |",
+        header_cols,
+        sep_cols,
     ]
     for arm_name, arm in result_v2["arms"].items():
         p = arm["puzzles"]
@@ -380,10 +396,18 @@ def _render_markdown_summary(result_v2: Mapping[str, Any]) -> str:
             a_comp_str = a_wdl_str = a_pts_str = a_sr_comp = a_sr_plan = "—"
         calls_str = f"{t['logical_api_calls']:,}" if t["logical_api_calls"] is not None else "—"
         tok_str = f"{t['total_tokens']:,}" if t["total_tokens"] is not None else "—"
-        lines.append(
-            f"| {arm_name} | {p_hit_str} | {p_acc_str} | {a_comp_str} | {a_wdl_str} | "
-            f"{a_pts_str} | {a_sr_comp} | {a_sr_plan} | {calls_str} | {tok_str} |"
-        )
+        if has_regret:
+            near_str = f"{p['near_optimal_100']}/{p['completed']}" if p.get("near_optimal_100") is not None else "—"
+            med_str = f"{p['median_regret']:.1f}" if p.get("median_regret") is not None else "—"
+            lines.append(
+                f"| {arm_name} | {p_hit_str} | {near_str} | {med_str} | {a_comp_str} | {a_wdl_str} | "
+                f"{a_pts_str} | {a_sr_comp} | {a_sr_plan} | {calls_str} | {tok_str} |"
+            )
+        else:
+            lines.append(
+                f"| {arm_name} | {p_hit_str} | {p_acc_str} | {a_comp_str} | {a_wdl_str} | "
+                f"{a_pts_str} | {a_sr_comp} | {a_sr_plan} | {calls_str} | {tok_str} |"
+            )
     lines.append("")
     return "\n".join(lines)
 
@@ -430,13 +454,21 @@ def run_unified_evaluation(
 
     puzzles: List[PuzzleCase] = []
     puzzle_sha256: Optional[str] = None
+    puzzle_eval_tables: Dict[str, Dict[str, float]] = {}
     if run_puzzles and benchmark:
         if benchmark not in BENCHMARKS:
             raise ValueError(f"Unknown puzzle benchmark {benchmark!r}; choose from {sorted(BENCHMARKS)}.")
         bench_path = BENCHMARKS[benchmark]
         puzzle_sha256 = _sha256_file(bench_path)
+        raw_bench = json.loads(bench_path.read_text(encoding="utf-8"))
+        raw_items = raw_bench.get("puzzles", []) if isinstance(raw_bench, dict) else []
+        for item in raw_items:
+            if isinstance(item, dict) and isinstance(item.get("candidate_evals"), dict):
+                puzzle_eval_tables[str(item["puzzle_id"])] = {
+                    str(k): float(v) for k, v in item["candidate_evals"].items()
+                }
         effective_split = puzzle_split
-        if benchmark in ("b30", "member-a-v1", "member-a-v2") and puzzle_split not in ("all", "smoke"):
+        if benchmark in ("b30", "gomocup-calibrated", "gomocup-hard24", "member-a-v1", "member-a-v2") and puzzle_split not in ("all", "smoke"):
             effective_split = "all" if benchmark.startswith("member-a") else "holdout"
         puzzles = select_puzzles(
             effective_split,
@@ -454,6 +486,8 @@ def run_unified_evaluation(
 
     task_types: List[str] = []
     if puzzles:
+        if puzzle_eval_tables:
+            task_types.append("natural_regret_puzzles")
         task_types.append("objective_puzzles" if use_puzzle_objective else "blind_tactical_puzzles")
     if canonical_opponents and num_games_per_opponent > 0:
         task_types.append("full_games")
@@ -546,6 +580,20 @@ def run_unified_evaluation(
             )
             _write_json(out_dir / f"{arm_name}_puzzles.json", p_report)
             p_rows = list(p_report["results"])
+            regrets: List[float] = []
+            if puzzle_eval_tables:
+                for r in p_rows:
+                    ev_map = puzzle_eval_tables.get(str(r.get("puzzle_id")), {})
+                    chosen = str(r.get("final_move") or r.get("predicted_move") or "")
+                    if ev_map and r.get("outcome") != "error":
+                        best_ev = max(ev_map.values())
+                        mv_ev = ev_map.get(chosen)
+                        reg = (best_ev - mv_ev) if mv_ev is not None else 60000.0
+                        r["rapfi_best_eval"] = best_ev
+                        r["rapfi_move_eval"] = mv_ev
+                        r["regret"] = reg
+                        regrets.append(reg)
+                _write_json(out_dir / f"{arm_name}_puzzles.json", p_report)
             completed_rows = [r for r in p_rows if r.get("outcome") != "error"]
             scored_rows = [r for r in completed_rows if r.get("scored", True)]
             puzzle_metrics = build_puzzle_metrics(
@@ -556,6 +604,11 @@ def run_unified_evaluation(
                 legal_count=sum(1 for r in completed_rows if r.get("legal")),
                 exact_hits=sum(1 for r in scored_rows if r.get("exact_hit")),
                 acceptable_hits=sum(1 for r in scored_rows if r.get("acceptable_hit")),
+                near_optimal_100=sum(1 for reg in regrets if reg <= 100.0) if regrets else None,
+                within_50=sum(1 for reg in regrets if reg <= 50.0) if regrets else None,
+                within_200=sum(1 for reg in regrets if reg <= 200.0) if regrets else None,
+                mean_regret=round(sum(regrets) / len(regrets), 2) if regrets else None,
+                median_regret=round(float(median(regrets)), 2) if regrets else None,
             )
             if verbose_progress:
                 print(
@@ -674,17 +727,35 @@ def run_unified_evaluation(
             for t in all_traces
             if t.tool_records or (t.simulation_budget and t.simulation_budget.get("backend"))
         )
-        rsi_inspections = sum(
-            1
-            for t in all_traces
-            if getattr(t, "policy_trace", None)
-            and getattr(t, "policy_trace", {}).get("status") not in (None, "not_applicable")
-        )
-        rsi_overrides = sum(
-            1
-            for t in all_traces
-            if getattr(t, "policy_trace", None) and getattr(t, "policy_trace", {}).get("changed_move")
-        )
+        def _has_rsi_inspection(tr: TurnTrace) -> bool:
+            pt = getattr(tr, "policy_trace", None)
+            if isinstance(pt, dict) and pt.get("status") not in (None, "not_applicable"):
+                return True
+            st = getattr(tr, "simulation_table", None) or {}
+            for row_val in st.values():
+                if isinstance(row_val, dict) and isinstance(row_val.get("d_defense_policy"), dict):
+                    if row_val["d_defense_policy"].get("status") in (
+                        "unrefuted_shortlist",
+                        "no_unrefuted_expansion",
+                        "selected_ranked_defense",
+                    ):
+                        return True
+            return False
+
+        def _has_rsi_override(tr: TurnTrace) -> bool:
+            pt = getattr(tr, "policy_trace", None)
+            if isinstance(pt, dict) and pt.get("changed_move"):
+                return True
+            st = getattr(tr, "simulation_table", None) or {}
+            for row_val in st.values():
+                if isinstance(row_val, dict) and isinstance(row_val.get("d_defense_policy"), dict):
+                    dd = row_val["d_defense_policy"]
+                    if dd.get("final_move") and dd.get("parent_move") and dd.get("final_move") != dd.get("parent_move"):
+                        return True
+            return False
+
+        rsi_inspections = sum(1 for t in all_traces if _has_rsi_inspection(t))
+        rsi_overrides = sum(1 for t in all_traces if _has_rsi_override(t))
 
         telemetry = build_telemetry_metrics(
             logical_api_calls=api_calls,
@@ -721,16 +792,31 @@ def run_unified_evaluation(
             )
 
     arm_names = list(arm_specs.keys())
+    pair_tuples: List[Tuple[str, str]] = []
+    if "O2" in arm_specs and any(k.startswith("O") and k not in ("O0", "O1", "O2") for k in arm_names):
+        # Star / Orthogonal ablation comparisons anchored on clean A-Base (O2)
+        if "O0" in arm_specs and "O1" in arm_specs:
+            pair_tuples.append(("O0", "O1"))
+        if "O1" in arm_specs:
+            pair_tuples.append(("O1", "O2"))
+        for k in arm_names:
+            if k not in ("O0", "O1", "O2"):
+                pair_tuples.append(("O2", k))
+        if "O6" in arm_specs and "O7" in arm_specs:
+            pair_tuples.append(("O6", "O7"))
+    else:
+        pair_tuples = [(arm_names[i], arm_names[i + 1]) for i in range(len(arm_names) - 1)]
+
     paired_comparisons = [
         build_paired_comparison(
-            arm_names[i],
-            arm_names[i + 1],
-            left_puzzle_rows=arm_puzzle_rows[arm_names[i]],
-            right_puzzle_rows=arm_puzzle_rows[arm_names[i + 1]],
-            left_game_rows=arm_game_rows[arm_names[i]],
-            right_game_rows=arm_game_rows[arm_names[i + 1]],
+            left_k,
+            right_k,
+            left_puzzle_rows=arm_puzzle_rows[left_k],
+            right_puzzle_rows=arm_puzzle_rows[right_k],
+            left_game_rows=arm_game_rows[left_k],
+            right_game_rows=arm_game_rows[right_k],
         )
-        for i in range(len(arm_names) - 1)
+        for left_k, right_k in pair_tuples
     ]
 
     protocol = {
@@ -795,11 +881,11 @@ def build_specs_from_names(
             continue
         spec = get_preset_spec(name)
         changes: Dict[str, Any] = {}
-        if external_tool_override and external_tool_override != "none" and name == "M6":
+        if external_tool_override and external_tool_override != "none" and spec.external_tool_mode != "none":
             changes["external_tool_mode"] = external_tool_override
         if skill_library_override and spec.skill_mode != "none":
             changes["skill_library_version"] = skill_library_override
-        if memory_mode_override and name in ("M4", "M5", "M6"):
+        if memory_mode_override and spec.memory_mode != "none":
             changes["memory_mode"] = memory_mode_override
         if rsi_policy_path_override and spec.rsi_policy_kind != "none":
             changes["rsi_policy_path"] = rsi_policy_path_override

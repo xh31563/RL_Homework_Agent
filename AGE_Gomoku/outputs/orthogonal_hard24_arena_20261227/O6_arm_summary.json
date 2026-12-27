@@ -1,0 +1,150 @@
+{
+  "agent_manifest": {
+    "preset": "O6",
+    "agent_kind": "harness",
+    "entry_class": "GomokuHarnessEngine",
+    "core_class": "GomokuHarnessEngine",
+    "a_enhancements": {
+      "context_replay": true,
+      "evidence_bound": true,
+      "perception": true,
+      "lookahead": true,
+      "adaptive": true
+    },
+    "candidate_radius": 2,
+    "sim_depth": 3,
+    "continuation_node_budget": 0,
+    "continuation_max_plies": 12,
+    "preserve_memory_candidates": true,
+    "fast_path": true,
+    "safety_gate": true,
+    "forcing_proof": false,
+    "skills": {
+      "enabled": false,
+      "mode": "none"
+    },
+    "memory": {
+      "mode": "none",
+      "enabled": false
+    },
+    "external_tool": {
+      "mode": "mcp-rapfi",
+      "enabled": true,
+      "implementation": "MCPCandidateAnalyzer(rapfi)",
+      "transport": "mcp_stdio",
+      "binary_sha256": "385e21d27026c03b000241de3c27eaaac80ba0ae253b4610c268fe00f57221f2",
+      "config_sha256": "43ff2fadbfbc299e0453ed143ead7821c6049111509071545691bea359dbd2be",
+      "nodes": 10000,
+      "depth": 4
+    },
+    "rsi_policy": {
+      "enabled": false,
+      "kind": "none"
+    },
+    "spec": {
+      "preset": "O6",
+      "agent_kind": "harness",
+      "enable_fast_path": true,
+      "enable_tools": true,
+      "enable_safety_gate": true,
+      "a_context_replay": true,
+      "a_evidence_bound": true,
+      "a_perception": true,
+      "a_lookahead": true,
+      "a_adaptive": true,
+      "candidate_radius": 2,
+      "sim_depth": 3,
+      "continuation_node_budget": 112,
+      "continuation_max_plies": 12,
+      "skill_mode": "none",
+      "skill_library_version": "v3",
+      "max_skills": 2,
+      "enable_skill_checks": false,
+      "allow_general_skill_checks": true,
+      "enable_forcing_proof": false,
+      "memory_mode": "none",
+      "local_plans_path": null,
+      "whole_games_path": null,
+      "legacy_cases_path": null,
+      "preserve_memory_candidates": true,
+      "external_tool_mode": "mcp-rapfi",
+      "evidence_policy": "default",
+      "rsi_policy_kind": "none",
+      "rsi_policy_path": null
+    }
+  },
+  "puzzles": {
+    "planned": 24,
+    "completed": 24,
+    "scored": 24,
+    "failed": 0,
+    "legal_count": 24,
+    "exact_hits": 11,
+    "acceptable_hits": 16,
+    "exact_accuracy_completed": 0.4583,
+    "exact_accuracy_planned": 0.4583,
+    "acceptable_accuracy_completed": 0.6667,
+    "near_optimal_100": 16,
+    "within_50": 13,
+    "within_200": 19,
+    "median_regret": 32.0,
+    "mean_regret": 2532.17
+  },
+  "arena": {
+    "planned_games": 8,
+    "completed_games": 8,
+    "incomplete_games": 0,
+    "incomplete_by_actor": {
+      "agent": 0,
+      "opponent": 0,
+      "transport": 0,
+      "unspecified": 0
+    },
+    "wins": 4,
+    "draws": 1,
+    "losses": 3,
+    "points": 4.5,
+    "win_rate_completed": 0.5,
+    "win_rate_planned": 0.5,
+    "score_rate_completed": 0.5625,
+    "score_rate_planned": 0.5625,
+    "as_black": {
+      "planned": 4,
+      "completed": 4,
+      "wins": 2,
+      "draws": 1,
+      "losses": 1,
+      "incomplete": 0,
+      "points": 2.5
+    },
+    "as_white": {
+      "planned": 4,
+      "completed": 4,
+      "wins": 2,
+      "draws": 0,
+      "losses": 2,
+      "incomplete": 0,
+      "points": 2.0
+    },
+    "avg_moves_completed": 64.88
+  },
+  "telemetry": {
+    "logical_api_calls": 430,
+    "wire_api_calls": 430,
+    "prompt_tokens": 3164888,
+    "completion_tokens": 96628,
+    "total_tokens": 3261516,
+    "token_usage_estimated": false,
+    "total_latency_ms": 1142462,
+    "avg_turn_latency_ms": 4533.58,
+    "fast_path_triggers": 37,
+    "forcing_guard_triggers": 0,
+    "safety_gate_retries": 0,
+    "skill_routed_decisions": 0,
+    "memory_hit_decisions": 0,
+    "memory_candidate_supplements": 0,
+    "external_tool_calls": 215,
+    "rsi_policy_inspections": 0,
+    "rsi_policy_overrides": 0
+  }
+}

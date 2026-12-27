@@ -4,8 +4,8 @@
 
 为防止不同评测协议跨口径混算，下表严格按**任务类型、是否提供题面战术目标、开局协议与对手档位**分表呈现；原始冻结文件未做任何字节修改。
 
-- **收录实验总批次**：**39** 项（全组整合：1 项，成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
-- **校验源证据引用数**：**53** 处（全部通过 SHA-256 完整性核对）
+- **收录实验总批次**：**41** 项（全组整合：3 项，成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
+- **校验源证据引用数**：**59** 处（全部通过 SHA-256 完整性核对）
 
 ---
 
@@ -22,6 +22,22 @@
 | `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M4` | 30/30 | 21/30 | 70.0% | 194 | 3,164,890 |
 | `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M5` | 30/30 | 20/30 | 66.7% | 189 | 3,064,817 |
 | `U01_unified_m0_m6_global_20261226` | TEAM | `b30` | `deepseek-v4.1-flash-mb` | `M6` | 30/30 | 20/30 | 66.7% | 254 | 2,507,283 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O0` | 26/32 | 4/20 | 20.0% | 63 | 94,117 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O1` | 32/32 | 24/24 | 100.0% | 64 | 889,893 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O2` | 32/32 | 24/24 | 100.0% | 64 | 889,565 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O3` | 32/32 | 24/24 | 100.0% | 40 | 649,283 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O4` | 32/32 | 24/24 | 100.0% | 64 | 988,304 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O5` | 32/32 | 24/24 | 100.0% | 64 | 889,415 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O6` | 32/32 | 24/24 | 100.0% | 64 | 434,113 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `member-a-v2` | `deepseek-v4.1-flash-mb` | `O7` | 32/32 | 24/24 | 100.0% | 40 | 399,525 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O0` | 24/24 | 5/24 | 20.8% | 65 | 88,745 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O1` | 24/24 | 11/24 | 45.8% | 538 | 6,736,081 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O2` | 24/24 | 11/24 | 45.8% | 578 | 6,966,904 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O3` | 24/24 | 11/24 | 45.8% | 425 | 6,081,148 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O4` | 24/24 | 10/24 | 41.7% | 264 | 3,868,930 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O5` | 24/24 | 12/24 | 50.0% | 381 | 4,931,945 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O6` | 24/24 | 11/24 | 45.8% | 430 | 3,261,516 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O7` | 24/24 | 11/24 | 45.8% | 360 | 3,805,208 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `none` | 32/32 | 17/32 | 53.1% | 64 | 99,041 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `all` | 32/32 | 22/32 | 68.8% | 64 | 174,984 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `dynamic` | 32/32 | 19/32 | 59.4% | 64 | 132,428 |
@@ -102,6 +118,14 @@
 
 | 实验 ID | 成员 | 模型 | 组别 | 完成/计划 | 近优 (`<=100`) | `<=50` | `<=200` | 中位 Regret |
 | --- | :---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O0` | 24/24 | 6/24 | 5 | 8 | 341.0 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O1` | 24/24 | 16/24 | 12 | 20 | 39.5 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O2` | 24/24 | 16/24 | 12 | 20 | 39.5 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O3` | 24/24 | 16/24 | 12 | 20 | 38.5 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O4` | 24/24 | 15/24 | 11 | 19 | 52.0 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O5` | 24/24 | 16/24 | 13 | 20 | 20.0 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O6` | 24/24 | 16/24 | 13 | 19 | 32.0 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O7` | 24/24 | 16/24 | 13 | 19 | 32.0 |
 | `C_M04` | C | `deepseek-v4.1-flash-mb` | `no_memory` | 30/30 | 22/30 | 21 | 23 | 6.0 |
 | `C_M04` | C | `deepseek-v4.1-flash-mb` | `memory` | 30/30 | 23/30 | 23 | 24 | 0.0 |
 | `C_M05` | C | `deepseek-v4.1-flash-mb` | `standard_no_memory` | 30/30 | 20/30 | — | — | — |
@@ -172,34 +196,42 @@
 
 ## 表五：均衡开局前缀换边整盘对弈评测（`full_games`，`opening_mode=balanced_prefixes`）
 
-从 Gomocup 均衡中盘前缀起手并交换黑白，对手为校准后的 `depth=1` Rapfi 搜索；同时列出完赛得分率与计划槽位得分率。
+从 Gomocup 均衡中盘前缀起手并交换黑白，对手包含校准后的 `depth=1` Rapfi 搜索与规则贪心基线；同时列出完赛得分率与计划槽位得分率。
 
-| 实验 ID | 成员 | 候选半径 | 组别 | 完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) |
-| --- | :---: | :---: | --- | ---: | :---: | ---: | ---: | ---: |
-| `C_M06` | C | `2` | `train` | 15/15 | 3/0/12 | 3.0 | 20.0% | 20.0% |
-| `C_M06` | C | `2` | `no_memory` | 15/15 | 1/0/14 | 1.0 | 6.7% | 6.7% |
-| `C_M06` | C | `2` | `memory` | 15/15 | 0/0/15 | 0.0 | 0.0% | 0.0% |
-| `C_M07` | C | `14` | `none` | 7/7 | 7/0/0 | 7.0 | 100.0% | 100.0% |
-| `C_M07` | C | `14` | `local` | 7/7 | 7/0/0 | 7.0 | 100.0% | 100.0% |
-| `C_M07` | C | `14` | `whole` | 7/7 | 6/0/1 | 6.0 | 85.7% | 85.7% |
-| `C_M07` | C | `14` | `both` | 7/7 | 6/0/1 | 6.0 | 85.7% | 85.7% |
-| `C_M08` | C | `14` | `none` | 7/7 | 2/0/5 | 2.0 | 28.6% | 28.6% |
-| `C_M08` | C | `14` | `local` | 7/7 | 3/0/4 | 3.0 | 42.9% | 42.9% |
-| `C_M08` | C | `14` | `whole` | 7/7 | 2/0/5 | 2.0 | 28.6% | 28.6% |
-| `C_M08` | C | `14` | `both` | 7/7 | 3/0/4 | 3.0 | 42.9% | 42.9% |
-| `C_G240` | C | `1` | `no_a` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
-| `C_G240` | C | `1` | `tool_only` | 28/30 | 8/0/20 | 8.0 | 28.6% | 26.7% |
-| `C_G240` | C | `1` | `skill_only` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
-| `C_G240` | C | `1` | `memory_only` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
-| `C_G240` | C | `1` | `a` | 23/30 | 6/0/17 | 6.0 | 26.1% | 20.0% |
-| `C_G240` | C | `1` | `a_tool` | 24/30 | 17/0/7 | 17.0 | 70.8% | 56.7% |
-| `C_G240` | C | `1` | `a_skill` | 23/30 | 8/0/15 | 8.0 | 34.8% | 26.7% |
-| `C_G240` | C | `1` | `a_memory` | 23/30 | 7/1/15 | 7.5 | 32.6% | 25.0% |
-| `C_G30` | C | `1` | `a_revised` | 27/30 | 9/0/18 | 9.0 | 33.3% | 30.0% |
-| `C_G90` | C | `1` | `a_tool` | 26/30 | 23/0/3 | 23.0 | 88.5% | 76.7% |
-| `C_G90` | C | `1` | `a_skill` | 21/30 | 7/0/14 | 7.0 | 33.3% | 23.3% |
-| `C_G90` | C | `1` | `a_memory` | 21/30 | 8/1/12 | 8.5 | 40.5% | 28.3% |
-| `C_G90` | C | `1` | `a` | 27/30 | 9/0/18 | 9.0 | 33.3% | 30.0% |
+| 实验 ID | 成员 | 对手组合 | 候选半径 | 组别 | 完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) |
+| --- | :---: | --- | :---: | --- | ---: | :---: | ---: | ---: | ---: |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O0` | 0/8 | 0/0/0 | 0.0 | — | 0.0% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O1` | 8/8 | 5/1/2 | 5.5 | 68.8% | 68.8% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O2` | 8/8 | 4/2/2 | 5.0 | 62.5% | 62.5% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O3` | 8/8 | 6/1/1 | 6.5 | 81.2% | 81.2% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O4` | 8/8 | 6/0/2 | 6.0 | 75.0% | 75.0% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O5` | 8/8 | 5/0/3 | 5.0 | 62.5% | 62.5% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O6` | 8/8 | 4/1/3 | 4.5 | 56.2% | 56.2% |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O7` | 8/8 | 5/1/2 | 5.5 | 68.8% | 68.8% |
+| `C_M06` | C | `rapfi` | `2` | `train` | 15/15 | 3/0/12 | 3.0 | 20.0% | 20.0% |
+| `C_M06` | C | `rapfi` | `2` | `no_memory` | 15/15 | 1/0/14 | 1.0 | 6.7% | 6.7% |
+| `C_M06` | C | `rapfi` | `2` | `memory` | 15/15 | 0/0/15 | 0.0 | 0.0% | 0.0% |
+| `C_M07` | C | `rapfi` | `14` | `none` | 7/7 | 7/0/0 | 7.0 | 100.0% | 100.0% |
+| `C_M07` | C | `rapfi` | `14` | `local` | 7/7 | 7/0/0 | 7.0 | 100.0% | 100.0% |
+| `C_M07` | C | `rapfi` | `14` | `whole` | 7/7 | 6/0/1 | 6.0 | 85.7% | 85.7% |
+| `C_M07` | C | `rapfi` | `14` | `both` | 7/7 | 6/0/1 | 6.0 | 85.7% | 85.7% |
+| `C_M08` | C | `rapfi` | `14` | `none` | 7/7 | 2/0/5 | 2.0 | 28.6% | 28.6% |
+| `C_M08` | C | `rapfi` | `14` | `local` | 7/7 | 3/0/4 | 3.0 | 42.9% | 42.9% |
+| `C_M08` | C | `rapfi` | `14` | `whole` | 7/7 | 2/0/5 | 2.0 | 28.6% | 28.6% |
+| `C_M08` | C | `rapfi` | `14` | `both` | 7/7 | 3/0/4 | 3.0 | 42.9% | 42.9% |
+| `C_G240` | C | `rapfi` | `1` | `no_a` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
+| `C_G240` | C | `rapfi` | `1` | `tool_only` | 28/30 | 8/0/20 | 8.0 | 28.6% | 26.7% |
+| `C_G240` | C | `rapfi` | `1` | `skill_only` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
+| `C_G240` | C | `rapfi` | `1` | `memory_only` | 30/30 | 0/0/30 | 0.0 | 0.0% | 0.0% |
+| `C_G240` | C | `rapfi` | `1` | `a` | 23/30 | 6/0/17 | 6.0 | 26.1% | 20.0% |
+| `C_G240` | C | `rapfi` | `1` | `a_tool` | 24/30 | 17/0/7 | 17.0 | 70.8% | 56.7% |
+| `C_G240` | C | `rapfi` | `1` | `a_skill` | 23/30 | 8/0/15 | 8.0 | 34.8% | 26.7% |
+| `C_G240` | C | `rapfi` | `1` | `a_memory` | 23/30 | 7/1/15 | 7.5 | 32.6% | 25.0% |
+| `C_G30` | C | `rapfi` | `1` | `a_revised` | 27/30 | 9/0/18 | 9.0 | 33.3% | 30.0% |
+| `C_G90` | C | `rapfi` | `1` | `a_tool` | 26/30 | 23/0/3 | 23.0 | 88.5% | 76.7% |
+| `C_G90` | C | `rapfi` | `1` | `a_skill` | 21/30 | 7/0/14 | 7.0 | 33.3% | 23.3% |
+| `C_G90` | C | `rapfi` | `1` | `a_memory` | 21/30 | 8/1/12 | 8.5 | 40.5% | 28.3% |
+| `C_G90` | C | `rapfi` | `1` | `a` | 27/30 | 9/0/18 | 9.0 | 33.3% | 30.0% |
 
 ---
 
@@ -207,7 +239,9 @@
 
 | 实验 ID | 成员 | 任务类型 | 核心实测结论摘要 | 原始证据文件数 |
 | --- | :---: | --- | --- | ---: |
-| `U01_unified_m0_m6_global_20261226` | TEAM | `blind_tactical_puzzles, full_games` | 同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；计划对局积分依次 0、0、6.5、7、8、7、8/10（M4 与 M6 对非课程原版四档对手均 8 胜 0 负 100% 完赛全胜，M6 比 M5 省 18.2% Token）。 | 3 |
+| `U01_unified_m0_m6_global_20261226` | TEAM | `blind_tactical_puzzles, full_games` | 同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；计划对局积分依次 0、0、6.5、7、8、7、8/10，验证全工作树端到端联调零受测方崩溃，单模块独立贡献由 U02/U03 正交消融给出。 | 3 |
+| `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `blind_tactical_puzzles` | 以 O2（A-Base）为公共锚点在 100% Rapfi 战术一致的 member-a-v2 套件上正交对比：O0 仅 4/20（计划 4/24），O1..O7 全部 24/24 满分；O3（+B）省 37.5% 模型调用，O6（+C_Tool）省 51.2% Token，O7（全模块）省 55.1% Token，O4（+C_Mem）与 O5（+D_RSI）零退步兼容。 | 3 |
+| `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `natural_regret_puzzles, blind_tactical_puzzles, full_games` | 消除 b30 去目标失真与弱 MCTS 天花板，在 gomocup-hard24 与 RuleGreedy+Rapfi(depth=1) 平衡前缀换边 8 局上以 O2 为锚点正交实测：O0 6/24 近优、对局 0.0/8；O2 近优 16/24（中位损失 39.5）、对局 5.0/8；O3（+B）对局最高 6.5/8；O4（+C_Mem）对局 6.0/8 且破除两盘 225 手满盘僵局；O5（+D_RSI）近优 16/24（最优 12/24，0 次改判验证在线温度零方差边界）；O6（+C_Tool）中位损失降至 32.0、对 RuleGreedy 3.5/4；O7（全模块）中位损失 32.0、对局恢复至 5.5/8 且省 45.4% Token。 | 3 |
 | `A06_taar_arena_and_benchmarks` | A | `full_games` | Baseline 与 TAAR 各 4 盘均 2 胜 2 负；TAAR 逻辑调用下降 39.3%（206→125），总 Token 下降 32.0%（1,939,768→1,319,206）。 | 4 |
 | `B00_v4_tactical_v3_paired` | B | `objective_puzzles` | 44 道主评测题（共同完成 42 题）：none 30/44、all 39/42（缺 2 题）、dynamic 38/44。 | 1 |
 | `B01_v4_live_validation` | B | `objective_puzzles` | 44 道主评测题零缺漏：none 32/44、all 35/44、dynamic 35/44（另 6 道回归题三组均 6/6）。 | 1 |

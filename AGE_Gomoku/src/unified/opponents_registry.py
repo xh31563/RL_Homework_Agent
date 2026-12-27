@@ -172,26 +172,46 @@ class RapfiArenaOpponent:
         self.last_metadata: Dict[str, Any] = {}
 
     def choose_move(self, board: Any, options: Optional[List[str]] = None) -> str:
+        from src.core.tools import scan_threats
+
         fb = board if isinstance(board, FastBoard) else FastBoard.from_chessboard(board)
+        allowed = set(options) if options else None
+        threats = scan_threats(fb)
+        my_wins = [m for m in threats.my_win_moves if allowed is None or m in allowed]
+        if my_wins:
+            self.last_metadata = {"selection_mode": "immediate_win_verified_locally", "depth": 0}
+            return sorted(my_wins)[0]
+        opp_wins = [m for m in threats.opp_win_moves if allowed is None or m in allowed]
+        if opp_wins:
+            self.last_metadata = {"selection_mode": "immediate_block_verified_locally", "depth": 0}
+            return sorted(opp_wins)[0]
+
         moves = [label(pt) for pt in fb.moves]
         rec = self.engine.analyze(
             moves,
             nodes=self.nodes,
-            depth=self.depth,
+            max_depth=self.depth,
+            start_depth=1,
             multipv=32,
             timeout=self.timeout,
+            require_evaluation=False,
         )
-        allowed = set(options) if options else None
+        eligible = [
+            line
+            for line in (rec.get("lines") or [])
+            if (line.get("bestline") or [])
+            and (allowed is None or line["bestline"][0] in allowed)
+            and isinstance(line.get("eval"), (int, float))
+        ]
+        if eligible:
+            best_line = max(eligible, key=lambda item: float(item["eval"]))
+            self.last_metadata = {"selection_mode": "multipv_max_eval", "depth": self.depth}
+            return str(best_line["bestline"][0])
+
         best_move = rec.get("best_move")
         if best_move and (allowed is None or best_move in allowed):
-            self.last_metadata = {"selection_mode": "best_move", "depth": self.depth}
+            self.last_metadata = {"selection_mode": "best_move_unscored", "depth": self.depth}
             return str(best_move)
-
-        for line in rec.get("lines") or []:
-            pv = line.get("bestline") or []
-            if pv and (allowed is None or pv[0] in allowed):
-                self.last_metadata = {"selection_mode": "multipv_filtered", "depth": self.depth}
-                return str(pv[0])
 
         # Fallback: evaluate each allowed option from opponent's turn rather than crashing the game
         if options:
@@ -201,9 +221,11 @@ class RapfiArenaOpponent:
                 sub = self.engine.analyze(
                     [*moves, cand],
                     nodes=self.nodes,
-                    depth=max(1, self.depth),
+                    max_depth=max(1, self.depth),
+                    start_depth=1,
                     multipv=1,
                     timeout=self.timeout,
+                    require_evaluation=False,
                 )
                 lines = sub.get("lines") or []
                 if lines and isinstance(lines[0].get("eval"), (int, float)):
@@ -277,14 +299,15 @@ def build_unified_opponent(
                 "Opponent 'rapfi' requires GOMOKU_RAPFI_BINARY and GOMOKU_RAPFI_CONFIG "
                 "(or --rapfi-binary and --rapfi-config)."
             )
+        opp_depth = 1
         opp = RapfiArenaOpponent(
             Path(cfg.rapfi_binary).resolve(),
             Path(cfg.rapfi_config).resolve(),
-            depth=max(1, cfg.tool_depth),
+            depth=opp_depth,
             nodes=0,
-            timeout=cfg.tool_timeout,
+            timeout=max(15, cfg.tool_timeout),
         )
-        effective_budget = max(1, cfg.tool_depth)
+        effective_budget = opp_depth
     else:
         raise ValueError(f"Unhandled opponent {canonical!r}.")
 

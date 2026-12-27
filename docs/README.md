@@ -1,6 +1,7 @@
 # 方案、实验与工具文档导航
 
-> **2026-12-26 全仓统一入口**：四位成员（A、B、C、D）代码整合说明、七组统一消融定义与评测口径边界见[全仓统一架构与评测协议说明](全仓统一架构与评测协议说明-20261226.md)；按任务类别分表汇总的全部 38 个历史批次标准化结果见[全仓历史实验标准化总表](unified_results/README.md)（机器可读索引：[unified_experiments_index.json](unified_results/unified_experiments_index.json)）。[实验目录](experiment-catalog.json)在原 25 项阶段证据基础上通过兼容扩展字段 `team_experiments` 收录了成员 A、B、D 的 12 项核心归档证据。
+> **2026-12-27 全仓统一与正交评测入口**：四位成员（A、B、C、D）代码整合说明、旧基准校准审计、正交单因子 `O0..O7` 与顺序联调 `M0..M6` 双矩阵定义见[全仓统一架构与评测协议说明](全仓统一架构与评测协议说明-20261226.md)；跨局记忆模块六代资产与十二批实验轨迹深度归因见[Memory 模块专项实验整理与深度分析](Memory模块专项实验整理与深度分析-20261227.md)；按任务类别分表汇总的全部 41 个实验批次标准化结果见[全仓历史实验标准化总表](unified_results/README.md)（机器可读索引：[unified_experiments_index.json](unified_results/unified_experiments_index.json)）。[实验目录](experiment-catalog.json)在原 25 项阶段证据基础上通过兼容扩展字段 `team_experiments` 收录了全组正交消融与各成员共 15 项核心归档证据。
+> - 全组正交单因子主证据：[U03 校准困难中盘 24 题与双层平衡开局 64 场对弈](../AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/README.md) · [U02 盲测战术与静默效率套件](../AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/README.md) · [U01 七组顺序联调归档](../AGE_Gomoku/outputs/unified_m0_m6_20261226/README.md)
 > - 成员 A 报告入口：[成员 A 实验报告](../AGE_Gomoku/docs/member_a/A_EXPERIMENT_REPORT.md) · [交接说明](../AGE_Gomoku/docs/member_a/A_HANDOFF.md)
 > - 成员 B 报告入口：[Gomocup 2026 带目标 48 题评测](../AGE_Gomoku/reports/gomocup_2026/README.md) · [扩展 32 题无目标提示盲测](../AGE_Gomoku/reports/gomocup_2026/no_objective_extension/README.md)
 > - 成员 D 报告入口：[成员 D 小组交接与实验报告](../AGE_Gomoku/outputs/final_report/member_d/README.md) · [整合六组全局消融](../AGE_Gomoku/outputs/member_d/exp2-global-20261223/README.md) · [实验复核](../AGE_Gomoku/outputs/member_d/实验复核.md)

@@ -8,8 +8,8 @@
 
 - 成员 A 独立基准与报告：[benchmarks/member_a/](benchmarks/member_a/README.md) · [docs/member_a/A_EXPERIMENT_REPORT.md](docs/member_a/A_EXPERIMENT_REPORT.md)
 - 成员 B 战术提示卡与评测：[src/skills/library_tactical_v3/](src/skills/library_tactical_v3/) · [Gomocup 48 题带目标评测](reports/gomocup_2026/README.md) · [扩展 32 题无目标提示盲测](reports/gomocup_2026/no_objective_extension/README.md)
-- 成员 C 双层记忆与工具链：[Memory 机制说明](../docs/Memory机制说明.md) · [精简证据包](../docs/results/README.md) · [工具 Python/CLI/MCP 接口](src/tools/README.md) · [工具实验入口](benchmarks/tool_planning/README.md)
-- 全组整合七组全局消融：[outputs/unified_m0_m6_20261226/README.md](outputs/unified_m0_m6_20261226/README.md)（同基准 `M0..M6` 含真实 `Rapfi-MCP`）
+- 成员 C 双层记忆与工具链：[Memory 专项深度分析](../docs/Memory模块专项实验整理与深度分析-20261227.md) · [Memory 机制说明](../docs/Memory机制说明.md) · [精简证据包](../docs/results/README.md) · [工具 Python/CLI/MCP 接口](src/tools/README.md) · [工具实验入口](benchmarks/tool_planning/README.md)
+- 全组正交单因子主证据与联调归档：[outputs/orthogonal_hard24_arena_20261227/README.md](outputs/orthogonal_hard24_arena_20261227/README.md)（`U03` 校准困难中盘 24 题与双层对弈 `O0..O7`） · [outputs/orthogonal_member_a_v2_20261227/README.md](outputs/orthogonal_member_a_v2_20261227/README.md)（`U02` 战术盲测与效率 `O0..O7`） · [outputs/unified_m0_m6_20261226/README.md](outputs/unified_m0_m6_20261226/README.md)（`U01` 顺序联调 `M0..M6`）
 - 成员 D 竞技场、自演化与棋谱：[成员 D 最终交接报告](outputs/final_report/member_d/README.md) · [整合六组全局消融](outputs/member_d/exp2-global-20261223/README.md) · [170 盘离线棋谱索引](outputs/member_d/replays/对局索引.md)
 
 ---
@@ -34,11 +34,12 @@ cp .env.example .env.local
 # 1. 全离线零成本完整功能演示（对弈 + 文本棋谱 + HTML 复盘 + 败局反思 + 1 代门控演化）
 PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode demo-offline --output-dir /tmp/age_demo
 
-# 2. 推荐统一评测入口：运行 M0..M6 七组统一消融并导出 Result Schema v2
+# 2. 推荐统一评测入口：运行 O0..O7 八组正交单因子消融（或 M0..M6 七组联调）并导出 Result Schema v2
 PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode unified-eval --mock \
-  --configs M0,M1,M2,M3,M4,M5,M6 --benchmark b30 --max-puzzles 3 \
-  --opponent greedy --num-games 2 --seed 26051 --external-tool local \
-  --output-dir /tmp/age_unified_m0_m6
+  --configs O0,O1,O2,O3,O4,O5,O6,O7 --benchmark gomocup-hard24 --max-puzzles 3 \
+  --no-puzzle-objective --puzzle-radius 1 \
+  --opponents greedy --num-games 2 --seed 26051 --opening-mode balanced_prefixes \
+  --external-tool local --output-dir /tmp/age_orthogonal_o0_o7
 
 # 3. 战术题库无题面目标盲测三组对照（复现成员 B 无提示评测协议）
 PYTHONDONTWRITEBYTECODE=1 python3 run.py --mode skill-compare --mock \
@@ -57,7 +58,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 run.py --compat-option2 --mock --seed 26
 ```
 
 ### 关键参数说明
-- `--benchmark`：支持 `v1`、`v2`、`v3`、`v4`、`gomocup`（48 题）、`b30`（30 题盲测子集）、`member-a-v1`（64 题）、`member-a-v2`（32 题），不再限制 `gomocup` 仅用于旧消融模式。
+- `--benchmark`：支持校准自然中盘 `gomocup-hard24`（24 题逐候选续局估值）与 `gomocup-calibrated`（30 题校准集）、`member-a-v1`（64 题）、`member-a-v2`（32 题）、`gomocup`（48 题）、`b30`（30 题旧子集）以及 `v1..v4`；搭配 `--no-puzzles` 可仅运行整盘对弈。
+- `--configs`：支持八组正交单因子预设 `O0..O7`（以 `O2` 完整 A 底座为公共星型锚点）、七组顺序联调预设 `M0..M6` 以及兼容旧预设 `legacy-M0..M5`。
 - `--no-puzzle-objective` 与 `--puzzle-radius`：控制残局评测是否向模型传递题面战术目标文本，以及残局候选邻域半径（默认 `1`，独立于整盘对弈的 `--candidate-radius` 默认 `2`）。
 - `--skill-library {v1,v2,v3}` 与 `--memory-mode {default,legacy,combined,local-plans,whole-games,none}`：支持一键切换第三版战术提示卡库与成员 C 双层只读记忆库 `CombinedMemoryStore`。
 - `--ablation-suite {legacy,course}`：`--mode ablation` 默认保留 `legacy` 以兼容早期竞技场回归测试，指定 `course` 时运行整合版 `M0..M6` 统一评测。

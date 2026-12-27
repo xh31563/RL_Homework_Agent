@@ -652,6 +652,48 @@
         "AGE_Gomoku/outputs/unified_m0_m6_20261226/games_index.json": "c478b3f737f753c9ee2157097bb588e8ce3154c5a842f77261b4003ea3d4ebf8"
       },
       "summary": "同模型deepseek-v4.1-flash-mb、同B30无提示盲测210题次命中依次2、1、17、21、21、20、20/30；五档对手70计划局积分依次0、0、6.5、7、8、7、8/10（M4与M6对非课程原版四档对手均8胜0负全胜，M6比M5省18.2%词元）。"
+    },
+    {
+      "id": "U02",
+      "title": "全组正交单因子消融U02：校准战术盲测与静默效率套件O0..O7",
+      "kind": "blind_tactical_puzzles",
+      "status": "completed",
+      "member": "TEAM",
+      "phase": "unified_orthogonal_ablation",
+      "model": "deepseek-v4.1-flash-mb",
+      "report": "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/unified_summary.json",
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/protocol.json",
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/games_index.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/unified_summary.json": "3df1ce0f6f3f504abb13451b90c77862a335aa0fc54be921a57bb010e3ac1155",
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/protocol.json": "840c178bb2bdb798b5d2d834855c1285f766e03b1b466634f2b776a599b6f217",
+        "AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/games_index.json": "acdec965bab92ecf5bfcf8743d229dd6d373595359105a4dee308ef18ef6f182"
+      },
+      "summary": "以O2为公共锚点在100% Rapfi一致的32题套件上正交评测：O0计分题4/20（计划4/24），O1..O7全24/24满分；O3省37.5%调用，O6省51.2%词元，O7省55.1%词元。"
+    },
+    {
+      "id": "U03",
+      "title": "全组正交单因子消融U03：校准困难中盘24题与双层平衡开局64场对弈O0..O7",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "TEAM",
+      "phase": "unified_orthogonal_ablation",
+      "model": "deepseek-v4.1-flash-mb",
+      "report": "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/unified_summary.json",
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/protocol.json",
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/games_index.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/unified_summary.json": "310bf3399d4cbb5979d4c761f1d9fd63f8a1056c59dd17d8d3b0651679b098a9",
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/protocol.json": "c57e00383dcdaf477a379fcf2a52e6698852125a2f6931de547d401d0618c8b0",
+        "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/games_index.json": "fbbffa2c02fba08bc950a64a729e864a585e162718fd7d0c0bd8a336869eb845"
+      },
+      "summary": "校准gomocup-hard24与RuleGreedy+Rapfi-d1平衡开局换边8局零传输失败：O0近优6/24、对局0/8；O2近优16/24（中位损失39.5）、对局5.0/8；O3对局6.5/8；O4对局6.0/8且省44.5%词元；O5最优12/24（0改判）；O6中位损失32.0；O7中位损失32.0、对局5.5/8且省45.4%词元。"
     }
   ]
 }

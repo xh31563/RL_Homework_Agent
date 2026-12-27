@@ -1019,29 +1019,48 @@ def _adapt_member_d() -> List[Dict[str, Any]]:
 
 
 def _adapt_unified_team() -> List[Dict[str, Any]]:
-    """Load native Result Schema v2 unified team runs (`U01_*`) with source SHA-256 tracking."""
+    """Load native Result Schema v2 unified team runs (`U01_*..U03_*`) with source SHA-256 tracking."""
     records: List[Dict[str, Any]] = []
-    u01_dir = PROJECT_ROOT / "outputs" / "unified_m0_m6_20261226"
-    u01_sum_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/unified_summary.json"
-    u01_pro_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/protocol.json"
-    u01_idx_rel = "AGE_Gomoku/outputs/unified_m0_m6_20261226/games_index.json"
-    if (u01_dir / "unified_summary.json").is_file():
-        raw = json.loads((u01_dir / "unified_summary.json").read_text(encoding="utf-8"))
-        artifact_paths = [u01_sum_rel, u01_pro_rel, u01_idx_rel]
-        rec = dict(raw)
-        rec["source_kind"] = "historical_archive_adapter"
-        rec["member"] = "TEAM"
-        rec["title"] = "全组整合工作树 M0..M6 七组同基准全局消融（210 题次 + 70 对局槽位，含真实 Rapfi-MCP）"
-        rec["summary_note"] = (
+    team_specs = [
+        (
+            "unified_m0_m6_20261226",
+            "全组整合工作树 M0..M6 七组顺序叠加联调验证（210 题次 + 70 对局槽位，含真实 Rapfi-MCP）",
             "同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；"
-            "计划对局积分依次 0、0、6.5、7、8、7、8/10（M4 与 M6 对非课程原版四档对手均 8 胜 0 负 100% 完赛全胜，M6 比 M5 省 18.2% Token）。"
-        )
-        rec["original_artifact_paths"] = artifact_paths
-        rec["original_artifact_sha256"] = {
-            rel: _sha256_file(REPO_ROOT / rel)
-            for rel in artifact_paths
-        }
-        records.append(rec)
+            "计划对局积分依次 0、0、6.5、7、8、7、8/10，验证全工作树端到端联调零受测方崩溃，单模块独立贡献由 U02/U03 正交消融给出。",
+        ),
+        (
+            "orthogonal_member_a_v2_20261227",
+            "全组正交单因子消融 U02：校准战术盲测与静默效率套件（O0..O7 八组 × 32 题）",
+            "以 O2（A-Base）为公共锚点在 100% Rapfi 战术一致的 member-a-v2 套件上正交对比：O0 仅 4/20（计划 4/24），O1..O7 全部 24/24 满分；"
+            "O3（+B）省 37.5% 模型调用，O6（+C_Tool）省 51.2% Token，O7（全模块）省 55.1% Token，O4（+C_Mem）与 O5（+D_RSI）零退步兼容。",
+        ),
+        (
+            "orthogonal_hard24_arena_20261227",
+            "全组正交单因子消融 U03：校准困难中盘 24 题与双层平衡开局 64 场完整对弈（O0..O7）",
+            "消除 b30 去目标失真与弱 MCTS 天花板，在 gomocup-hard24 与 RuleGreedy+Rapfi(depth=1) 平衡前缀换边 8 局上以 O2 为锚点正交实测："
+            "O0 6/24 近优、对局 0.0/8；O2 近优 16/24（中位损失 39.5）、对局 5.0/8；O3（+B）对局最高 6.5/8；O4（+C_Mem）对局 6.0/8 且破除两盘 225 手满盘僵局；"
+            "O5（+D_RSI）近优 16/24（最优 12/24，0 次改判验证在线温度零方差边界）；O6（+C_Tool）中位损失降至 32.0、对 RuleGreedy 3.5/4；O7（全模块）中位损失 32.0、对局恢复至 5.5/8 且省 45.4% Token。",
+        ),
+    ]
+    for folder, title, note in team_specs:
+        run_dir = PROJECT_ROOT / "outputs" / folder
+        sum_rel = f"AGE_Gomoku/outputs/{folder}/unified_summary.json"
+        pro_rel = f"AGE_Gomoku/outputs/{folder}/protocol.json"
+        idx_rel = f"AGE_Gomoku/outputs/{folder}/games_index.json"
+        if (run_dir / "unified_summary.json").is_file():
+            raw = json.loads((run_dir / "unified_summary.json").read_text(encoding="utf-8"))
+            artifact_paths = [sum_rel, pro_rel, idx_rel]
+            rec = dict(raw)
+            rec["source_kind"] = "historical_archive_adapter"
+            rec["member"] = "TEAM"
+            rec["title"] = title
+            rec["summary_note"] = note
+            rec["original_artifact_paths"] = artifact_paths
+            rec["original_artifact_sha256"] = {
+                rel: _sha256_file(REPO_ROOT / rel)
+                for rel in artifact_paths
+            }
+            records.append(rec)
     return records
 
 
@@ -1200,16 +1219,17 @@ def _render_unified_markdown(records: Sequence[Mapping[str, Any]]) -> str:
         "",
         "## 表五：均衡开局前缀换边整盘对弈评测（`full_games`，`opening_mode=balanced_prefixes`）",
         "",
-        "从 Gomocup 均衡中盘前缀起手并交换黑白，对手为校准后的 `depth=1` Rapfi 搜索；同时列出完赛得分率与计划槽位得分率。",
+        "从 Gomocup 均衡中盘前缀起手并交换黑白，对手包含校准后的 `depth=1` Rapfi 搜索与规则贪心基线；同时列出完赛得分率与计划槽位得分率。",
         "",
-        "| 实验 ID | 成员 | 候选半径 | 组别 | 完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) |",
-        "| --- | :---: | :---: | --- | ---: | :---: | ---: | ---: | ---: |",
+        "| 实验 ID | 成员 | 对手组合 | 候选半径 | 组别 | 完赛/计划 | 胜/和/负 | 积分 | 得分率 (完赛) | 得分率 (计划) |",
+        "| --- | :---: | --- | :---: | --- | ---: | :---: | ---: | ---: | ---: |",
     ])
 
     for rec in records:
         proto = rec["protocol"]
         if "full_games" not in proto["task_types"] or proto.get("opening_mode") != "balanced_prefixes":
             continue
+        opp_str = ",".join(proto.get("opponents") or [])
         rad = str(proto.get("arena_candidate_radius") or "—")
         for arm_name, arm in rec["arms"].items():
             ar = arm["arena"]
@@ -1218,7 +1238,7 @@ def _render_unified_markdown(records: Sequence[Mapping[str, Any]]) -> str:
             sr_c = f"{ar['score_rate_completed'] * 100:.1f}%" if ar["score_rate_completed"] is not None else "—"
             sr_p = f"{ar['score_rate_planned'] * 100:.1f}%" if ar["score_rate_planned"] is not None else "—"
             lines.append(
-                f"| `{rec['experiment_id']}` | {rec['member']} | `{rad}` | `{arm_name}` | "
+                f"| `{rec['experiment_id']}` | {rec['member']} | `{opp_str}` | `{rad}` | `{arm_name}` | "
                 f"{ar['completed_games']}/{ar['planned_games']} | {ar['wins']}/{ar['draws']}/{ar['losses']} | "
                 f"{ar['points']:.1f} | {sr_c} | {sr_p} |"
             )

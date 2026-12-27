@@ -577,7 +577,7 @@ def _run_unified_eval(args: argparse.Namespace) -> int:
             puzzle_split=args.puzzle_split,
             puzzle_ids=args.puzzle_id,
             max_puzzles=args.max_puzzles,
-            run_puzzles=True,
+            run_puzzles=not bool(getattr(args, "no_puzzles", False)),
             use_puzzle_objective=use_obj,
             puzzle_candidate_radius=args.puzzle_radius,
             opponents=opp_list,
@@ -975,6 +975,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Wrap engine with Member D RSI DefenseEngine (defaults to urgent-defense-evolution/version_lock.json)",
     )
     parser.add_argument("--experiment-id", type=str, default=None, help="Explicit experiment ID for unified-eval")
+    parser.add_argument("--no-puzzles", action="store_true", help="Skip static puzzle evaluation in unified-eval")
     parser.add_argument("--workers", type=int, default=1, help="Parallel puzzle/game worker threads in unified-eval (default: 1)")
     parser.add_argument(
         "--resume-completed-arms",
@@ -1048,7 +1049,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.puzzle_split is None:
         args.puzzle_split = (
             "holdout"
-            if args.mode == "rsi" or args.benchmark in ("gomocup", "b30")
+            if args.mode == "rsi" or args.benchmark in ("gomocup", "gomocup-calibrated", "gomocup-hard24", "b30")
             else "all"
         )
 

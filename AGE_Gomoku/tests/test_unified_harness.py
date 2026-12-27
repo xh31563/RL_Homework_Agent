@@ -35,6 +35,7 @@ from src.evolution.policy_runtime import policy_runtime
 from src.skills.loader import SkillLibrary
 from src.skills.router import SkillRouter
 from src.unified import (
+    ORTHOGONAL_ABLATION_PRESETS,
     RESULT_SCHEMA_VERSION,
     UNIFIED_ABLATION_PRESETS,
     AgentSpec,
@@ -210,6 +211,26 @@ class TestUnifiedFactoryOpponentsAndCLI(unittest.TestCase):
         self.assertEqual(manifests["M5"]["rsi_policy"]["wrapper_class"], "DefenseEngine")
         self.assertEqual(manifests["M6"]["external_tool"]["implementation"], "LocalCandidateAnalyzer")
 
+        # Verify orthogonal star presets O0..O7 isolate each module cleanly on top of O2 (A-Base)
+        o_manifests = {
+            tag: build_unified_agent(ORTHOGONAL_ABLATION_PRESETS[tag], cfg)[1]
+            for tag in ("O0", "O1", "O2", "O3", "O4", "O5", "O6", "O7")
+        }
+        self.assertFalse(o_manifests["O1"]["a_enhancements"]["adaptive"])
+        self.assertTrue(o_manifests["O2"]["a_enhancements"]["adaptive"])
+        self.assertTrue(o_manifests["O3"]["skills"]["enabled"])
+        self.assertFalse(o_manifests["O3"]["memory"]["enabled"])
+        self.assertTrue(o_manifests["O4"]["memory"]["enabled"])
+        self.assertFalse(o_manifests["O4"]["skills"]["enabled"])
+        self.assertTrue(o_manifests["O5"]["rsi_policy"]["enabled"])
+        self.assertFalse(o_manifests["O5"]["skills"]["enabled"])
+        self.assertTrue(o_manifests["O6"]["external_tool"]["enabled"])
+        self.assertFalse(o_manifests["O6"]["skills"]["enabled"])
+        self.assertTrue(o_manifests["O7"]["skills"]["enabled"])
+        self.assertTrue(o_manifests["O7"]["memory"]["enabled"])
+        self.assertTrue(o_manifests["O7"]["rsi_policy"]["enabled"])
+        self.assertTrue(o_manifests["O7"]["external_tool"]["enabled"])
+
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "optional MCP SDK not installed")
     def test_mcp_candidate_analyzer_runs_over_stdio_and_integrates_into_call2(self) -> None:
         analyzer = MCPCandidateAnalyzer(["--backend", "local", "--local-nodes", "8", "--local-plies", "4"])
@@ -319,6 +340,39 @@ class TestUnifiedFactoryOpponentsAndCLI(unittest.TestCase):
                 self.assertEqual(arm["arena"]["as_white"]["completed"], 1)
 
 
+    def test_calibrated_benchmarks_and_orthogonal_star_eval_end_to_end(self) -> None:
+        hard24_path = ROOT / "benchmarks" / "puzzles" / "puzzles_calibrated_hard24.json"
+        cal30_path = ROOT / "benchmarks" / "puzzles" / "puzzles_calibrated_gomocup30.json"
+        self.assertTrue(hard24_path.is_file())
+        self.assertTrue(cal30_path.is_file())
+        hard24_raw = json.loads(hard24_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(hard24_raw["puzzles"]), 24)
+        self.assertTrue(all(isinstance(p.get("candidate_evals"), dict) and p["candidate_evals"] for p in hard24_raw["puzzles"]))
+
+        with tempfile.TemporaryDirectory() as tmpdir, redirect_stdout(io.StringIO()):
+            o_out = Path(tmpdir) / "orthogonal_o0_o7"
+            with patch.dict(os.environ, {"GOMOKU_LOCAL_NODES": "8", "GOMOKU_LOCAL_PLIES": "4"}, clear=False):
+                rc_o = run.main([
+                    "--mode", "unified-eval", "--mock",
+                    "--configs", "O0,O2,O3,O4,O5,O6,O7",
+                    "--benchmark", "gomocup-hard24", "--max-puzzles", "2",
+                    "--no-puzzle-objective", "--puzzle-radius", "1",
+                    "--opponent", "greedy", "--num-games", "2", "--seed", "26051",
+                    "--opening-mode", "balanced_prefixes",
+                    "--external-tool", "local",
+                    "--output-dir", str(o_out),
+                ])
+            self.assertEqual(rc_o, 0)
+            summary_o = json.loads((o_out / "unified_summary.json").read_text(encoding="utf-8"))
+            validate_result_v2(summary_o)
+            self.assertIn("natural_regret_puzzles", summary_o["protocol"]["task_types"])
+            self.assertIsNotNone(summary_o["arms"]["O2"]["puzzles"]["near_optimal_100"])
+            pair_keys = [(p["left_arm"], p["right_arm"]) for p in summary_o["paired_comparisons"]]
+            self.assertIn(("O2", "O3"), pair_keys)
+            self.assertIn(("O2", "O4"), pair_keys)
+            self.assertIn(("O6", "O7"), pair_keys)
+
+
 class TestCatalogSchemaV2AndHistoryIndexer(unittest.TestCase):
     def test_experiment_catalog_preserves_25_core_and_verifies_team_extensions(self) -> None:
         cat_data = json.loads((ROOT.parent / "docs" / "experiment-catalog.json").read_text(encoding="utf-8"))
@@ -326,14 +380,14 @@ class TestCatalogSchemaV2AndHistoryIndexer(unittest.TestCase):
         self.assertEqual(summary["experiments"], 25)
         self.assertEqual(summary["evidence_references_checked"], 27)
         self.assertEqual(summary["original_a_files_checked"], 43)
-        self.assertEqual(summary["team_experiments"], 13)
-        self.assertEqual(summary["total_experiments"], 38)
+        self.assertEqual(summary["team_experiments"], 15)
+        self.assertEqual(summary["total_experiments"], 40)
 
     def test_historical_index_verifies_all_four_members_and_sha256(self) -> None:
         verified = verify_historical_index()
         self.assertEqual(verified["status"], "verified")
         self.assertTrue({"A", "B", "C", "D"}.issubset(set(verified["members_covered"])))
-        self.assertGreaterEqual(verified["experiments_verified"], 39)
+        self.assertGreaterEqual(verified["experiments_verified"], 41)
 
     def test_schema_v2_rejects_secrets_and_machine_paths_and_mcnemar_math(self) -> None:
         self.assertEqual(compute_mcnemar_exact_p(0, 0), 1.0)

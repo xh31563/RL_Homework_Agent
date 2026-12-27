@@ -6,6 +6,7 @@ from typing import Any
 from src.unified.agent_factory import (
     LEGACY_ABLATION_PRESETS,
     MCPCandidateAnalyzer,
+    ORTHOGONAL_ABLATION_PRESETS,
     SKILL_LIBRARY_DIRS,
     UNIFIED_ABLATION_PRESETS,
     AgentSpec,
@@ -41,6 +42,7 @@ __all__ = [
     "LEGACY_ABLATION_PRESETS",
     "MCPCandidateAnalyzer",
     "OPPONENT_SPECS",
+    "ORTHOGONAL_ABLATION_PRESETS",
     "RESULT_SCHEMA_VERSION",
     "SKILL_LIBRARY_DIRS",
     "SUPPORTED_OPPONENT_NAMES",
