@@ -237,6 +237,25 @@ class TestResidualMemoryStore(unittest.TestCase):
         self.assertIn(mv, ["H7", "H10", "G8", "I7", "J8"])
         self.assertIsNotNone(trace.final_move)
 
+    def test_mem0_to_mem6_sweep_presets_all_build_cleanly(self):
+        from src.config import RuntimeConfig
+        from src.unified.agent_factory import build_unified_agent, get_preset_spec
+
+        expected_modes = {
+            "Mem0": ("none", True),
+            "Mem1": ("legacy-cases", False),
+            "Mem2": ("legacy-cases", True),
+            "Mem3": ("local-plans", True),
+            "Mem4": ("whole-games", True),
+            "Mem5": ("combined", True),
+            "Mem6": ("residual", True),
+        }
+        for name, (mode, keep) in expected_modes.items():
+            spec = get_preset_spec(name)
+            self.assertEqual(spec.preserve_memory_candidates, keep)
+            _, manifest = build_unified_agent(spec, RuntimeConfig(mock_mode=True))
+            self.assertEqual(manifest["memory"]["mode"], mode)
+
 
 if __name__ == "__main__":
     unittest.main()

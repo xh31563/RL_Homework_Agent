@@ -794,6 +794,18 @@ ORTHOGONAL_ABLATION_PRESETS: Dict[str, AgentSpec] = {
     ),
 }
 
+# Orthogonal Memory-Settings Sweep (Mem0..Mem6): identical O2 base, varying ONLY memory mode & slot policy
+_MEM_BASE = ORTHOGONAL_ABLATION_PRESETS["O2"]
+MEMORY_ABLATION_PRESETS: Dict[str, AgentSpec] = {
+    "Mem0": _MEM_BASE.with_overrides(preset="Mem0", memory_mode="none", preserve_memory_candidates=True),
+    "Mem1": _MEM_BASE.with_overrides(preset="Mem1", memory_mode="legacy-cases", preserve_memory_candidates=False),
+    "Mem2": _MEM_BASE.with_overrides(preset="Mem2", memory_mode="legacy-cases", preserve_memory_candidates=True),
+    "Mem3": _MEM_BASE.with_overrides(preset="Mem3", memory_mode="local-plans", preserve_memory_candidates=True),
+    "Mem4": _MEM_BASE.with_overrides(preset="Mem4", memory_mode="whole-games", preserve_memory_candidates=True),
+    "Mem5": _MEM_BASE.with_overrides(preset="Mem5", memory_mode="combined", preserve_memory_candidates=True),
+    "Mem6": _MEM_BASE.with_overrides(preset="Mem6", memory_mode="residual", preserve_memory_candidates=True),
+}
+
 
 def get_preset_spec(name: str) -> AgentSpec:
     key = name.strip()
@@ -801,11 +813,13 @@ def get_preset_spec(name: str) -> AgentSpec:
         return UNIFIED_ABLATION_PRESETS[key]
     if key in ORTHOGONAL_ABLATION_PRESETS:
         return ORTHOGONAL_ABLATION_PRESETS[key]
+    if key in MEMORY_ABLATION_PRESETS:
+        return MEMORY_ABLATION_PRESETS[key]
     if key in LEGACY_ABLATION_PRESETS:
         return LEGACY_ABLATION_PRESETS[key]
     raise ValueError(
         f"Unknown agent preset {name!r}; expected one of "
-        f"{sorted([*UNIFIED_ABLATION_PRESETS, *ORTHOGONAL_ABLATION_PRESETS, *LEGACY_ABLATION_PRESETS])}."
+        f"{sorted([*UNIFIED_ABLATION_PRESETS, *ORTHOGONAL_ABLATION_PRESETS, *MEMORY_ABLATION_PRESETS, *LEGACY_ABLATION_PRESETS])}."
     )
 
 

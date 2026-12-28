@@ -380,14 +380,14 @@ class TestCatalogSchemaV2AndHistoryIndexer(unittest.TestCase):
         self.assertEqual(summary["experiments"], 25)
         self.assertEqual(summary["evidence_references_checked"], 27)
         self.assertEqual(summary["original_a_files_checked"], 43)
-        self.assertEqual(summary["team_experiments"], 16)
-        self.assertEqual(summary["total_experiments"], 41)
+        self.assertEqual(summary["team_experiments"], 17)
+        self.assertEqual(summary["total_experiments"], 42)
 
     def test_historical_index_verifies_all_four_members_and_sha256(self) -> None:
         verified = verify_historical_index()
         self.assertEqual(verified["status"], "verified")
         self.assertTrue({"A", "B", "C", "D"}.issubset(set(verified["members_covered"])))
-        self.assertGreaterEqual(verified["experiments_verified"], 42)
+        self.assertGreaterEqual(verified["experiments_verified"], 43)
 
     def test_schema_v2_rejects_secrets_and_machine_paths_and_mcnemar_math(self) -> None:
         self.assertEqual(compute_mcnemar_exact_p(0, 0), 1.0)

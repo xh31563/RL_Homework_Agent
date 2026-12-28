@@ -1048,6 +1048,13 @@ def _adapt_unified_team() -> List[Dict[str, Any]]:
             "第二拍同批次 72 题次 + 48 局零传输错误：修复重复注入后 O4 在 hard24 记忆额外输入词元省 48.2% 且 gc26_hard_21 恢复最优着法 M10；"
             "O4v2 在 hard24 零退步、16 局平衡开局实战 10.0/16（62.5%，高于同批次 O2/O4 的 9.5/16）且局内仅 5 次高精度触发。",
         ),
+        (
+            "memory_settings_sweep_20261228",
+            "Memory 七组统一口径横评 U05：同一 O2 底座同批次对比七种记忆设置（Mem0..Mem6，168 题 + 56 局）",
+            "同一模型 deepseek-v4.1-flash-mb、同一 O2 底座与 gomocup-hard24 + 8 盘平衡开局零失败横评：Mem0 无记忆 17/24、5.5/8；"
+            "Mem1 519条不保初选跌至 4.0/8（平均误差 3768）；Mem2 保原初选回升至 5.0/8；Mem3 仅局部计划 17/24、5.0/8；"
+            "Mem4 仅整局复盘 17/24、4.5/8；Mem5 双层结合 16/24、4.0/8（190回合触发、786万词元）；Mem6 门控残差记忆 5.5/8 追平上限、局内仅 3 次精准触发。",
+        ),
     ]
     for folder, title, note in team_specs:
         run_dir = PROJECT_ROOT / "outputs" / folder

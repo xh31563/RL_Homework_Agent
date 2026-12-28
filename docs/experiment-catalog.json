@@ -717,6 +717,27 @@
         "AGE_Gomoku/outputs/memory_v2_ablation_20261228/phase1_offline_gate_audit.json": "d6a3bfbac138e515bddf76de340610df39d1bcd7e271ef5ae6ad3125317fbb5f"
       },
       "summary": "第一拍严格四分法零泄露门控自动关闭中盘近似补入并保留320条精确D4开局与11条陷阱警示；第二拍同批次72题次+48局零失败：O4修补后记忆额外词元省48.2%且gc26_hard_21恢复M10最优，O4v2零退步、16局平衡开局实战10.0/16（62.5%，高于O2/O4的9.5/16）且局内仅5次高精度触发。"
+    },
+    {
+      "id": "U05",
+      "title": "Memory七组统一口径横评U05：同一O2底座同批次对比Mem0..Mem6（168题+56局）",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "TEAM",
+      "phase": "memory_unified_settings_sweep",
+      "model": "deepseek-v4.1-flash-mb",
+      "report": "AGE_Gomoku/outputs/memory_settings_sweep_20261228/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/unified_summary.json",
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/protocol.json",
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/games_index.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/unified_summary.json": "780c432052886b3e1c7304f1938cde5681ddfafa6ad66c84af157ba65e723caa",
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/protocol.json": "6202eab8adcde053acc6e4669d6ad9b51baf2250297a38ce0b65da5752c15cea",
+        "AGE_Gomoku/outputs/memory_settings_sweep_20261228/games_index.json": "918ec4a94f822be6b2c7e9688f739e9edd72fdcc6eafda77e485f964200181b2"
+      },
+      "summary": "同一O2底座与deepseek-v4.1-flash-mb完成七种Memory设置零失败横评：Mem0无记忆17/24与5.5/8；Mem1不保初选4.0/8；Mem2保初选5.0/8；Mem3仅局部5.0/8；Mem4仅整局4.5/8；Mem5双层结合4.0/8；Mem6精简残差记忆5.5/8追平无记忆上限且局内仅3次高精度触发。"
     }
   ]
 }
