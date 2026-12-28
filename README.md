@@ -9,9 +9,11 @@
 | [全仓统一架构与评测协议说明](docs/全仓统一架构与评测协议说明-20261226.md) | 四成员模块整合架构、正交单因子 `O0..O7` 与顺序联调 `M0..M6` 双矩阵定义、题库与对手校准审计及复现命令 |
 | [正交单因子消融 U03：困难中盘与双层对弈](AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/README.md) | **主评测证据**：校准 `gomocup-hard24` 中盘 24 题与 `RuleGreedy + Rapfi-d1` 平衡开局 64 场完整对弈单因子消融 |
 | [正交单因子消融 U02：盲测战术与静默效率](AGE_Gomoku/outputs/orthogonal_member_a_v2_20261227/README.md) | **主评测证据**：100% 引擎战术一致的 32 道盲测题上 `O0..O7` 准确率与推理调用开销消融 |
+| [Memory 专项改进 U04：缺陷修复与残差记忆两拍实测](AGE_Gomoku/outputs/memory_v2_ablation_20261228/README.md) | 三处确定缺陷修复、四分法零泄露离线门控与同批次 `O2`/`O4`/`O4v2`（72 题 + 48 局）受控对照 |
+| [Memory 模块完整演进与机制解析报告](docs/Memory模块完整演进与机制解析报告.md) | 六代记忆演进、候选池影响、由对变错五类机制及 `U04` 两拍修复与残差记忆实测完整闭环 |
 | [Memory 模块专项实验整理与深度分析](docs/Memory模块专项实验整理与深度分析-20261227.md) | 六代记忆库谱系、十二批专项与正交实验总账、候选挤占与在线波动因果审计及破僵效应剖析 |
-| [全仓历史实验标准化总表](docs/unified_results/README.md) | 按任务口径分表汇总全组整合及四位成员全部 41 个真实实验批次与源证据哈希校验 |
-| [实验目录与证据清单](docs/experiment-catalog.json) | 25 项迭代阶段加 15 项团队核心实验共 40 项报告路径与文件哈希 |
+| [全仓历史实验标准化总表](docs/unified_results/README.md) | 按任务口径分表汇总全组整合及四位成员全部 42 个真实实验批次与源证据哈希校验 |
+| [实验目录与证据清单](docs/experiment-catalog.json) | 25 项迭代阶段加 16 项团队核心实验共 41 项报告路径与文件哈希 |
 | [成员 A 实验与交接报告](AGE_Gomoku/docs/member_a/A_EXPERIMENT_REPORT.md) | 威胁感知、三步推演、证据约束、自适应调用预算及独立开发基准审计 |
 | [成员 B 战术卡与盲测交接](AGE_Gomoku/reports/gomocup_2026/README.md) | 冻结 48 题带目标评测与[扩展 32 题无目标提示盲测](AGE_Gomoku/reports/gomocup_2026/no_objective_extension/README.md) |
 | [成员 C 记忆与工具实验总结](docs/全部实验总结与结果分析-20261214.md) | 双层记忆演化、外部引擎与模型上下文协议工具集成、分层软核验及正负结果归因 |
@@ -105,13 +107,13 @@ RL26Fall_final_project/             课程原始基准代码（Option1 树搜索
 ```bash
 cd AGE_Gomoku
 
-# 1. 核验实验目录（25 项阶段 + 15 项团队实验 = 40 项）与 43 个参考源码 SHA-256
+# 1. 核验实验目录（25 项阶段 + 16 项团队实验 = 41 项）与 43 个参考源码 SHA-256
 PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.tool_planning.catalog verify
 
 # 2. 核验精简证据包 42 个文件哈希与 104 盘棋谱逐手回放
 PYTHONDONTWRITEBYTECODE=1 python3 -m benchmarks.memory.export_review --verify
 
-# 3. 核验全组整合及四位成员全部 41 个实验批次的 Result Schema v2 标准化索引
+# 3. 核验全组整合及四位成员全部 42 个实验批次的 Result Schema v2 标准化索引
 PYTHONDONTWRITEBYTECODE=1 python3 -m src.unified.history_indexer --verify
 
 # 4. 运行全量单元测试套件

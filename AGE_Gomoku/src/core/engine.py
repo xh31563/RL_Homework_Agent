@@ -650,6 +650,23 @@ class GomokuHarnessEngine:
                     trace.memory_plan_evidence = memory_hint.plans
                     trace.memory_warnings = list(memory_hint.mapped_warnings)
                     trace.memory_hits = list(memory_hint.matched_case_ids)
+                    accepted_mem_moves = set(memory_hint.suggested_moves or [])
+                    baseline_set = set(trace.baseline_candidates)
+                    rejected_added = [
+                        m for m in trace.memory_added_candidates
+                        if m not in accepted_mem_moves and m not in baseline_set
+                    ]
+                    if rejected_added:
+                        rejected_set = set(rejected_added)
+                        proposed = [m for m in proposed if m not in rejected_set]
+                        for m in rejected_added:
+                            sim_table.pop(m, None)
+                        trace.memory_added_candidates = [
+                            m for m in trace.memory_added_candidates if m not in rejected_set
+                        ]
+                        trace.proposed_moves = list(proposed)
+                        trace.simulation_budget["rejected_memory_candidates"] = list(rejected_added)
+                        trace.simulation_budget["actual_candidates"] = len(proposed)
             for move in proposed:
                 if move in skill_facts:
                     sim_table[move]["skill_checks"] = skill_facts[move]
@@ -688,9 +705,11 @@ class GomokuHarnessEngine:
             )
             if self.enable_context_replay and (not adaptive or not quiet or skill_inj is not None or memory_hint is not None):
                 # Replay state and plugin knowledge, not the old proposal task.
+                # Avoid duplicating memory_hint.prompt_text here because _build_call2_prompt
+                # already injects the validated final-decision memory block once.
                 shared_context = self._build_call1_prompt(
                     ctx=ctx, turn_num=turn_num,
-                    skill_inj=skill_inj, memory_hint=memory_hint if self.enable_memory_final_context else None,
+                    skill_inj=skill_inj, memory_hint=None,
                     propose_multiple=True, objective=objective,
                     skill_hint="", context_only=True,
                 )

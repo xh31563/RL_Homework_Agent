@@ -58,11 +58,16 @@ class PlanMemoryStore:
         ranked.sort(key=lambda r:(-r[0],r[1],r[2]))
         selected=[]; seen=set();counterexamples=[]
         for score,pid,move,plan,branches in ranked:
-            if plan['source_outcome']=='eventual_source_loss':
+            is_negative_role = (
+                plan.get('source_outcome')=='eventual_source_loss'
+                or plan.get('evidence_role') in ('observed_failure','counterfactual_hypothesis')
+            )
+            if is_negative_role:
                 if len(counterexamples)<2:
                     counterexamples.append({'plan_id':pid,'first_move':move,'similarity':round(score,4),
                                             'source_game':plan['game_id'],'source_evidence':plan['evidence_type'],
-                                            'branches':branches,'note':'observed_loss_not_proof_this_move_caused_it'})
+                                            'evidence_role':plan.get('evidence_role'),
+                                            'branches':branches,'note':'observed_loss_or_unverified_hypothesis_not_a_candidate'})
                 continue
             if len(selected)>=2:
                 continue

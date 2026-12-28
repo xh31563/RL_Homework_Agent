@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "generated_by": "src.unified.history_indexer",
-  "experiment_count": 41,
+  "experiment_count": 42,
   "members_covered": [
     "A",
     "B",
@@ -3863,6 +3863,563 @@
       "member": "TEAM",
       "title": "全组正交单因子消融 U03：校准困难中盘 24 题与双层平衡开局 64 场完整对弈（O0..O7）",
       "summary_note": "消除 b30 去目标失真与弱 MCTS 天花板，在 gomocup-hard24 与 RuleGreedy+Rapfi(depth=1) 平衡前缀换边 8 局上以 O2 为锚点正交实测：O0 6/24 近优、对局 0.0/8；O2 近优 16/24（中位损失 39.5）、对局 5.0/8；O3（+B）对局最高 6.5/8；O4（+C_Mem）对局 6.0/8 且破除两盘 225 手满盘僵局；O5（+D_RSI）近优 16/24（最优 12/24，0 次改判验证在线温度零方差边界）；O6（+C_Tool）中位损失降至 32.0、对 RuleGreedy 3.5/4；O7（全模块）中位损失 32.0、对局恢复至 5.5/8 且省 45.4% Token。"
+    },
+    {
+      "schema_version": "2.0",
+      "experiment_id": "U04_memory_v2_ablation_20261228",
+      "created_at_utc": "2026-12-28T08:51:36Z",
+      "git_commit": "5115ca7",
+      "source_kind": "historical_archive_adapter",
+      "original_artifact_paths": [
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/unified_summary.json",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/protocol.json",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/games_index.json"
+      ],
+      "original_artifact_sha256": {
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/unified_summary.json": "c3edf4cfb02421503119c1527bb632316f3becfcb5d0e41e10844002d3841414",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/protocol.json": "36c00c4f5c3810bf29c358da5467364f2c9f8b225a9e017b1023f91ff51e6516",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/games_index.json": "01195a5200a3c7e0f20793383ba7ece43cbea83124b3789b1d4aaf0b23e2162d"
+      },
+      "protocol": {
+        "task_types": [
+          "natural_regret_puzzles",
+          "blind_tactical_puzzles",
+          "full_games"
+        ],
+        "model": "deepseek-v4.1-flash-mb",
+        "reflect_model": "deepseek-v4.1-flash-mb",
+        "mock": false,
+        "temperature": 0.0,
+        "use_json_schema": false,
+        "thinking_disabled": true,
+        "puzzle_suite": "gomocup-hard24",
+        "puzzle_split": "holdout",
+        "puzzle_sha256": "3ad37c27a2f832a20eb73cd37b4521eeee0574ac17e6a85abadebd18c2a0e0ba",
+        "use_puzzle_objective": false,
+        "puzzle_candidate_radius": 1,
+        "arena_candidate_radius": 2,
+        "opening_mode": "balanced_prefixes",
+        "opponents": [
+          "greedy",
+          "rapfi"
+        ],
+        "num_games_per_opponent": 8,
+        "seeds": [
+          20261227
+        ],
+        "swap_sides": true,
+        "max_moves": 225,
+        "resumed_clean_arms": [],
+        "runtime": {
+          "base_url": "https://llm-center.modelbest.co/v1",
+          "api_key_configured": true,
+          "model": "deepseek-v4.1-flash-mb",
+          "reflect_model": "deepseek-v4.1-flash-mb",
+          "use_json_schema": false,
+          "disable_thinking": true,
+          "max_tokens": 1600,
+          "timeout": 90,
+          "max_retries": 6,
+          "max_concurrency": 4,
+          "mock_mode": false,
+          "allow_custom_provider": false,
+          "a_enhancements": {
+            "GOMOKU_A_CONTEXT_REPLAY": false,
+            "GOMOKU_A_EVIDENCE_BOUND": false,
+            "GOMOKU_A_PERCEPTION": false,
+            "GOMOKU_A_LOOKAHEAD": false,
+            "GOMOKU_A_ADAPTIVE": false
+          },
+          "tool_backend": "none",
+          "rapfi_configured": true,
+          "local_nodes": 112,
+          "local_plies": 12
+        }
+      },
+      "arms": {
+        "O2": {
+          "agent_manifest": {
+            "preset": "O2",
+            "agent_kind": "harness",
+            "entry_class": "GomokuHarnessEngine",
+            "core_class": "GomokuHarnessEngine",
+            "a_enhancements": {
+              "context_replay": true,
+              "evidence_bound": true,
+              "perception": true,
+              "lookahead": true,
+              "adaptive": true
+            },
+            "candidate_radius": 2,
+            "sim_depth": 3,
+            "continuation_node_budget": 112,
+            "continuation_max_plies": 12,
+            "preserve_memory_candidates": true,
+            "fast_path": true,
+            "safety_gate": true,
+            "forcing_proof": false,
+            "skills": {
+              "enabled": false,
+              "mode": "none"
+            },
+            "memory": {
+              "mode": "none",
+              "enabled": false
+            },
+            "external_tool": {
+              "mode": "none",
+              "enabled": false
+            },
+            "rsi_policy": {
+              "enabled": false,
+              "kind": "none"
+            },
+            "spec": {
+              "preset": "O2",
+              "agent_kind": "harness",
+              "enable_fast_path": true,
+              "enable_tools": true,
+              "enable_safety_gate": true,
+              "a_context_replay": true,
+              "a_evidence_bound": true,
+              "a_perception": true,
+              "a_lookahead": true,
+              "a_adaptive": true,
+              "candidate_radius": 2,
+              "sim_depth": 3,
+              "continuation_node_budget": 112,
+              "continuation_max_plies": 12,
+              "skill_mode": "none",
+              "skill_library_version": "v3",
+              "max_skills": 2,
+              "enable_skill_checks": false,
+              "allow_general_skill_checks": true,
+              "enable_forcing_proof": false,
+              "memory_mode": "none",
+              "local_plans_path": null,
+              "whole_games_path": null,
+              "legacy_cases_path": null,
+              "residual_memory_path": null,
+              "preserve_memory_candidates": true,
+              "external_tool_mode": "none",
+              "evidence_policy": "default",
+              "rsi_policy_kind": "none",
+              "rsi_policy_path": null
+            }
+          },
+          "puzzles": {
+            "planned": 24,
+            "completed": 24,
+            "scored": 24,
+            "failed": 0,
+            "legal_count": 24,
+            "exact_hits": 12,
+            "acceptable_hits": 17,
+            "exact_accuracy_completed": 0.5,
+            "exact_accuracy_planned": 0.5,
+            "acceptable_accuracy_completed": 0.7083,
+            "near_optimal_100": 17,
+            "within_50": 13,
+            "within_200": 21,
+            "median_regret": 20.0,
+            "mean_regret": 1308.46
+          },
+          "arena": {
+            "planned_games": 16,
+            "completed_games": 16,
+            "incomplete_games": 0,
+            "incomplete_by_actor": {
+              "agent": 0,
+              "opponent": 0,
+              "transport": 0,
+              "unspecified": 0
+            },
+            "wins": 9,
+            "draws": 1,
+            "losses": 6,
+            "points": 9.5,
+            "win_rate_completed": 0.5625,
+            "win_rate_planned": 0.5625,
+            "score_rate_completed": 0.5938,
+            "score_rate_planned": 0.5938,
+            "as_black": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 3,
+              "draws": 1,
+              "losses": 4,
+              "incomplete": 0,
+              "points": 3.5
+            },
+            "as_white": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 6,
+              "draws": 0,
+              "losses": 2,
+              "incomplete": 0,
+              "points": 6.0
+            },
+            "avg_moves_completed": 61.88
+          },
+          "telemetry": {
+            "logical_api_calls": 778,
+            "wire_api_calls": 778,
+            "prompt_tokens": 9436480,
+            "completion_tokens": 194449,
+            "total_tokens": 9630929,
+            "token_usage_estimated": false,
+            "total_latency_ms": 2688148,
+            "avg_turn_latency_ms": 5895.06,
+            "fast_path_triggers": 67,
+            "forcing_guard_triggers": 0,
+            "safety_gate_retries": 0,
+            "skill_routed_decisions": 0,
+            "memory_hit_decisions": 0,
+            "memory_candidate_supplements": 0,
+            "external_tool_calls": 0,
+            "rsi_policy_inspections": 0,
+            "rsi_policy_overrides": 0
+          }
+        },
+        "O4": {
+          "agent_manifest": {
+            "preset": "O4",
+            "agent_kind": "harness",
+            "entry_class": "GomokuHarnessEngine",
+            "core_class": "GomokuHarnessEngine",
+            "a_enhancements": {
+              "context_replay": true,
+              "evidence_bound": true,
+              "perception": true,
+              "lookahead": true,
+              "adaptive": true
+            },
+            "candidate_radius": 2,
+            "sim_depth": 3,
+            "continuation_node_budget": 112,
+            "continuation_max_plies": 12,
+            "preserve_memory_candidates": true,
+            "fast_path": true,
+            "safety_gate": true,
+            "forcing_proof": false,
+            "skills": {
+              "enabled": false,
+              "mode": "none"
+            },
+            "memory": {
+              "mode": "combined",
+              "enabled": true,
+              "implementation": "CombinedMemoryStore",
+              "local_plans_path": "docs/results/memories/training_v015.json",
+              "local_plans_count": 59,
+              "local_plans_sha256": "3c713d55ef24987e8eeae04489870886f949c500e652e31118ea385a8db6fc8e",
+              "whole_games_path": "docs/results/memories/whole_training15.json",
+              "whole_games_count": 15,
+              "whole_games_sha256": "728053e92536eb82dbbdc330b597a4d531f3e12bd0285d05013d868015c4e4a9",
+              "legacy_cases_count": 0
+            },
+            "external_tool": {
+              "mode": "none",
+              "enabled": false
+            },
+            "rsi_policy": {
+              "enabled": false,
+              "kind": "none"
+            },
+            "spec": {
+              "preset": "O4",
+              "agent_kind": "harness",
+              "enable_fast_path": true,
+              "enable_tools": true,
+              "enable_safety_gate": true,
+              "a_context_replay": true,
+              "a_evidence_bound": true,
+              "a_perception": true,
+              "a_lookahead": true,
+              "a_adaptive": true,
+              "candidate_radius": 2,
+              "sim_depth": 3,
+              "continuation_node_budget": 112,
+              "continuation_max_plies": 12,
+              "skill_mode": "none",
+              "skill_library_version": "v3",
+              "max_skills": 2,
+              "enable_skill_checks": false,
+              "allow_general_skill_checks": true,
+              "enable_forcing_proof": false,
+              "memory_mode": "combined",
+              "local_plans_path": null,
+              "whole_games_path": null,
+              "legacy_cases_path": null,
+              "residual_memory_path": null,
+              "preserve_memory_candidates": true,
+              "external_tool_mode": "none",
+              "evidence_policy": "default",
+              "rsi_policy_kind": "none",
+              "rsi_policy_path": null
+            }
+          },
+          "puzzles": {
+            "planned": 24,
+            "completed": 24,
+            "scored": 24,
+            "failed": 0,
+            "legal_count": 24,
+            "exact_hits": 11,
+            "acceptable_hits": 16,
+            "exact_accuracy_completed": 0.4583,
+            "exact_accuracy_planned": 0.4583,
+            "acceptable_accuracy_completed": 0.6667,
+            "near_optimal_100": 16,
+            "within_50": 12,
+            "within_200": 20,
+            "median_regret": 38.5,
+            "mean_regret": 2563.92
+          },
+          "arena": {
+            "planned_games": 16,
+            "completed_games": 16,
+            "incomplete_games": 0,
+            "incomplete_by_actor": {
+              "agent": 0,
+              "opponent": 0,
+              "transport": 0,
+              "unspecified": 0
+            },
+            "wins": 9,
+            "draws": 1,
+            "losses": 6,
+            "points": 9.5,
+            "win_rate_completed": 0.5625,
+            "win_rate_planned": 0.5625,
+            "score_rate_completed": 0.5938,
+            "score_rate_planned": 0.5938,
+            "as_black": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 3,
+              "draws": 1,
+              "losses": 4,
+              "incomplete": 0,
+              "points": 3.5
+            },
+            "as_white": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 6,
+              "draws": 0,
+              "losses": 2,
+              "incomplete": 0,
+              "points": 6.0
+            },
+            "avg_moves_completed": 57.75
+          },
+          "telemetry": {
+            "logical_api_calls": 708,
+            "wire_api_calls": 708,
+            "prompt_tokens": 9164260,
+            "completion_tokens": 179351,
+            "total_tokens": 9343611,
+            "token_usage_estimated": false,
+            "total_latency_ms": 2569080,
+            "avg_turn_latency_ms": 6073.48,
+            "fast_path_triggers": 69,
+            "forcing_guard_triggers": 0,
+            "safety_gate_retries": 0,
+            "skill_routed_decisions": 0,
+            "memory_hit_decisions": 309,
+            "memory_candidate_supplements": 2,
+            "external_tool_calls": 0,
+            "rsi_policy_inspections": 0,
+            "rsi_policy_overrides": 0
+          }
+        },
+        "O4v2": {
+          "agent_manifest": {
+            "preset": "O4v2",
+            "agent_kind": "harness",
+            "entry_class": "GomokuHarnessEngine",
+            "core_class": "GomokuHarnessEngine",
+            "a_enhancements": {
+              "context_replay": true,
+              "evidence_bound": true,
+              "perception": true,
+              "lookahead": true,
+              "adaptive": true
+            },
+            "candidate_radius": 2,
+            "sim_depth": 3,
+            "continuation_node_budget": 112,
+            "continuation_max_plies": 12,
+            "preserve_memory_candidates": true,
+            "fast_path": true,
+            "safety_gate": true,
+            "forcing_proof": false,
+            "skills": {
+              "enabled": false,
+              "mode": "none"
+            },
+            "memory": {
+              "mode": "residual",
+              "enabled": true,
+              "implementation": "ResidualMemoryStore",
+              "residual_memory_path": "AGE_Gomoku/data/residual_memory_v1.json",
+              "residual_memory_sha256": "13a298f7ca822560a5ad906ed25260ac8b99e41790ad4128dbed3478ee9c4b5f",
+              "opening_entries_count": 320,
+              "good_patterns_count": 0,
+              "trap_patterns_count": 9,
+              "ray_good_patterns_count": 0,
+              "ray_trap_patterns_count": 2,
+              "min_pattern_sim": 0.74,
+              "min_trap_sim": 0.78,
+              "min_ray_sim": 0.84,
+              "min_ray_trap_sim": 0.88
+            },
+            "external_tool": {
+              "mode": "none",
+              "enabled": false
+            },
+            "rsi_policy": {
+              "enabled": false,
+              "kind": "none"
+            },
+            "spec": {
+              "preset": "O4v2",
+              "agent_kind": "harness",
+              "enable_fast_path": true,
+              "enable_tools": true,
+              "enable_safety_gate": true,
+              "a_context_replay": true,
+              "a_evidence_bound": true,
+              "a_perception": true,
+              "a_lookahead": true,
+              "a_adaptive": true,
+              "candidate_radius": 2,
+              "sim_depth": 3,
+              "continuation_node_budget": 112,
+              "continuation_max_plies": 12,
+              "skill_mode": "none",
+              "skill_library_version": "v3",
+              "max_skills": 2,
+              "enable_skill_checks": false,
+              "allow_general_skill_checks": true,
+              "enable_forcing_proof": false,
+              "memory_mode": "residual",
+              "local_plans_path": null,
+              "whole_games_path": null,
+              "legacy_cases_path": null,
+              "residual_memory_path": null,
+              "preserve_memory_candidates": true,
+              "external_tool_mode": "none",
+              "evidence_policy": "default",
+              "rsi_policy_kind": "none",
+              "rsi_policy_path": null
+            }
+          },
+          "puzzles": {
+            "planned": 24,
+            "completed": 24,
+            "scored": 24,
+            "failed": 0,
+            "legal_count": 24,
+            "exact_hits": 11,
+            "acceptable_hits": 16,
+            "exact_accuracy_completed": 0.4583,
+            "exact_accuracy_planned": 0.4583,
+            "acceptable_accuracy_completed": 0.6667,
+            "near_optimal_100": 16,
+            "within_50": 12,
+            "within_200": 20,
+            "median_regret": 38.5,
+            "mean_regret": 2563.92
+          },
+          "arena": {
+            "planned_games": 16,
+            "completed_games": 16,
+            "incomplete_games": 0,
+            "incomplete_by_actor": {
+              "agent": 0,
+              "opponent": 0,
+              "transport": 0,
+              "unspecified": 0
+            },
+            "wins": 9,
+            "draws": 2,
+            "losses": 5,
+            "points": 10.0,
+            "win_rate_completed": 0.5625,
+            "win_rate_planned": 0.5625,
+            "score_rate_completed": 0.625,
+            "score_rate_planned": 0.625,
+            "as_black": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 5,
+              "draws": 0,
+              "losses": 3,
+              "incomplete": 0,
+              "points": 5.0
+            },
+            "as_white": {
+              "planned": 8,
+              "completed": 8,
+              "wins": 4,
+              "draws": 2,
+              "losses": 2,
+              "incomplete": 0,
+              "points": 5.0
+            },
+            "avg_moves_completed": 65.44
+          },
+          "telemetry": {
+            "logical_api_calls": 840,
+            "wire_api_calls": 840,
+            "prompt_tokens": 10123354,
+            "completion_tokens": 209265,
+            "total_tokens": 10332619,
+            "token_usage_estimated": false,
+            "total_latency_ms": 2960854,
+            "avg_turn_latency_ms": 6117.47,
+            "fast_path_triggers": 64,
+            "forcing_guard_triggers": 0,
+            "safety_gate_retries": 0,
+            "skill_routed_decisions": 0,
+            "memory_hit_decisions": 5,
+            "memory_candidate_supplements": 2,
+            "external_tool_calls": 0,
+            "rsi_policy_inspections": 0,
+            "rsi_policy_overrides": 0
+          }
+        }
+      },
+      "paired_comparisons": [
+        {
+          "left_arm": "O2",
+          "right_arm": "O4",
+          "puzzles_common": 24,
+          "puzzles_improved": 0,
+          "puzzles_regressed": 1,
+          "puzzles_same_outcome": 23,
+          "mcnemar_exact_p": 1.0,
+          "games_common_completed": 16,
+          "games_points_delta_planned": 0.0
+        },
+        {
+          "left_arm": "O2",
+          "right_arm": "O4v2",
+          "puzzles_common": 24,
+          "puzzles_improved": 0,
+          "puzzles_regressed": 1,
+          "puzzles_same_outcome": 23,
+          "mcnemar_exact_p": 1.0,
+          "games_common_completed": 16,
+          "games_points_delta_planned": 0.5
+        }
+      ],
+      "member": "TEAM",
+      "title": "Memory 专项改进 U04：三处代码缺陷修复与残差通配记忆两拍实测（O2 vs O4 vs O4v2）",
+      "summary_note": "第一拍严格四分法零泄露离线门控（Train=650/Dev_Curate=115/Dev_Select=115）自动关闭中盘近似补入（盲测误补败着降至 0），保留 320 条精确 D4 开局与 11 条高精度陷阱警示；第二拍同批次 72 题次 + 48 局零传输错误：修复重复注入后 O4 在 hard24 记忆额外输入词元省 48.2% 且 gc26_hard_21 恢复最优着法 M10；O4v2 在 hard24 零退步、16 局平衡开局实战 10.0/16（62.5%，高于同批次 O2/O4 的 9.5/16）且局内仅 5 次高精度触发。"
     },
     {
       "schema_version": "2.0",

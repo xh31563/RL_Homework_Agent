@@ -28,6 +28,7 @@ from src.core.engine import GomokuHarnessEngine
 from src.evolution.defense_policy import DefenseEngine, DefensePolicy
 from src.evolution.proof_policy import ProofPolicy, ProofPolicyEngine
 from src.memory.episodes import CombinedMemoryStore, LocalSummaryStore, WholeGameMemoryStore
+from src.memory.residual_store import ResidualMemoryStore
 from src.memory.store import EpisodicMemoryStore
 from src.skills.loader import SkillLibrary
 from src.skills.router import SkillRouter
@@ -47,6 +48,7 @@ SKILL_LIBRARY_DIRS: Dict[str, Path] = {
 DEFAULT_LOCAL_PLANS = REPO_ROOT / "docs" / "results" / "memories" / "training_v015.json"
 DEFAULT_WHOLE_GAMES = REPO_ROOT / "docs" / "results" / "memories" / "whole_training15.json"
 DEFAULT_LEGACY_CASES = PROJECT_ROOT / "data" / "memory_cases.json"
+DEFAULT_RESIDUAL_MEMORY = PROJECT_ROOT / "data" / "residual_memory_v1.json"
 DEFAULT_DEFENSE_POLICY = (
     PROJECT_ROOT / "outputs" / "member_d" / "urgent-defense-evolution" / "version_lock.json"
 )
@@ -343,10 +345,11 @@ class AgentSpec:
     enable_forcing_proof: bool = True
 
     # Member C: Layered Memory & External Candidate Analysis Tool
-    memory_mode: str = "none"  # "none" | "combined" | "local-plans" | "whole-games" | "legacy-cases"
+    memory_mode: str = "none"  # "none" | "combined" | "local-plans" | "whole-games" | "legacy-cases" | "residual"
     local_plans_path: Optional[str] = None
     whole_games_path: Optional[str] = None
     legacy_cases_path: Optional[str] = None
+    residual_memory_path: Optional[str] = None
     preserve_memory_candidates: bool = True
     external_tool_mode: str = "none"  # "none" | "local-analyzer" | "rapfi-direct" | "mcp-local" | "mcp-rapfi"
     evidence_policy: str = "default"
@@ -710,6 +713,25 @@ ORTHOGONAL_ABLATION_PRESETS: Dict[str, AgentSpec] = {
         external_tool_mode="none",
         rsi_policy_kind="none",
     ),
+    "O4v2": AgentSpec(
+        preset="O4v2",
+        agent_kind="harness",
+        a_context_replay=True,
+        a_evidence_bound=True,
+        a_perception=True,
+        a_lookahead=True,
+        a_adaptive=True,
+        sim_depth=3,
+        continuation_node_budget=112,
+        continuation_max_plies=12,
+        skill_mode="none",
+        enable_skill_checks=False,
+        enable_forcing_proof=False,
+        memory_mode="residual",
+        preserve_memory_candidates=True,
+        external_tool_mode="none",
+        rsi_policy_kind="none",
+    ),
     "O5": AgentSpec(
         preset="O5",
         agent_kind="harness",
@@ -859,6 +881,28 @@ def _build_memory_store(spec: AgentSpec) -> Tuple[Optional[Any], Dict[str, Any]]
             "implementation": "WholeGameMemoryStore",
             "whole_games_count": len(store.episodes),
             "whole_games_sha256": _sha256_file(whole_path),
+        }
+
+    if mode == "residual":
+        res_path = Path(spec.residual_memory_path) if spec.residual_memory_path else DEFAULT_RESIDUAL_MEMORY
+        store = ResidualMemoryStore(res_path)
+        return store, {
+            "mode": "residual",
+            "enabled": True,
+            "implementation": "ResidualMemoryStore",
+            "residual_memory_path": res_path.relative_to(REPO_ROOT).as_posix()
+            if res_path.is_relative_to(REPO_ROOT)
+            else res_path.name,
+            "residual_memory_sha256": _sha256_file(res_path) if res_path.is_file() else None,
+            "opening_entries_count": len(store.opening_index),
+            "good_patterns_count": len(store.good_patterns),
+            "trap_patterns_count": len(store.trap_patterns),
+            "ray_good_patterns_count": len(store.ray_good_patterns),
+            "ray_trap_patterns_count": len(store.ray_trap_patterns),
+            "min_pattern_sim": store.min_pattern_sim,
+            "min_trap_sim": store.min_trap_sim,
+            "min_ray_sim": store.min_ray_sim,
+            "min_ray_trap_sim": store.min_ray_trap_sim,
         }
 
     if mode in ("legacy", "legacy-cases"):

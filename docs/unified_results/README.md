@@ -4,8 +4,8 @@
 
 为防止不同评测协议跨口径混算，下表严格按**任务类型、是否提供题面战术目标、开局协议与对手档位**分表呈现；原始冻结文件未做任何字节修改。
 
-- **收录实验总批次**：**41** 项（全组整合：3 项，成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
-- **校验源证据引用数**：**59** 处（全部通过 SHA-256 完整性核对）
+- **收录实验总批次**：**42** 项（全组整合：4 项，成员 A：1 项，成员 B：4 项，成员 C：25 项，成员 D：8 项）
+- **校验源证据引用数**：**62** 处（全部通过 SHA-256 完整性核对）
 
 ---
 
@@ -38,6 +38,9 @@
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O5` | 24/24 | 12/24 | 50.0% | 381 | 4,931,945 |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O6` | 24/24 | 11/24 | 45.8% | 430 | 3,261,516 |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O7` | 24/24 | 11/24 | 45.8% | 360 | 3,805,208 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O2` | 24/24 | 12/24 | 50.0% | 778 | 9,630,929 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O4` | 24/24 | 11/24 | 45.8% | 708 | 9,343,611 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `gomocup-hard24` | `deepseek-v4.1-flash-mb` | `O4v2` | 24/24 | 11/24 | 45.8% | 840 | 10,332,619 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `none` | 32/32 | 17/32 | 53.1% | 64 | 99,041 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `all` | 32/32 | 22/32 | 68.8% | 64 | 174,984 |
 | `B03_gomocup_2026_no_objective_32` | B | `gomocup` | `deepseek-v4-flash` | `dynamic` | 32/32 | 19/32 | 59.4% | 64 | 132,428 |
@@ -126,6 +129,9 @@
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O5` | 24/24 | 16/24 | 13 | 20 | 20.0 |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O6` | 24/24 | 16/24 | 13 | 19 | 32.0 |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `deepseek-v4.1-flash-mb` | `O7` | 24/24 | 16/24 | 13 | 19 | 32.0 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `deepseek-v4.1-flash-mb` | `O2` | 24/24 | 17/24 | 13 | 21 | 20.0 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `deepseek-v4.1-flash-mb` | `O4` | 24/24 | 16/24 | 12 | 20 | 38.5 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `deepseek-v4.1-flash-mb` | `O4v2` | 24/24 | 16/24 | 12 | 20 | 38.5 |
 | `C_M04` | C | `deepseek-v4.1-flash-mb` | `no_memory` | 30/30 | 22/30 | 21 | 23 | 6.0 |
 | `C_M04` | C | `deepseek-v4.1-flash-mb` | `memory` | 30/30 | 23/30 | 23 | 24 | 0.0 |
 | `C_M05` | C | `deepseek-v4.1-flash-mb` | `standard_no_memory` | 30/30 | 20/30 | — | — | — |
@@ -208,6 +214,9 @@
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O5` | 8/8 | 5/0/3 | 5.0 | 62.5% | 62.5% |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O6` | 8/8 | 4/1/3 | 4.5 | 56.2% | 56.2% |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `greedy,rapfi` | `2` | `O7` | 8/8 | 5/1/2 | 5.5 | 68.8% | 68.8% |
+| `U04_memory_v2_ablation_20261228` | TEAM | `greedy,rapfi` | `2` | `O2` | 16/16 | 9/1/6 | 9.5 | 59.4% | 59.4% |
+| `U04_memory_v2_ablation_20261228` | TEAM | `greedy,rapfi` | `2` | `O4` | 16/16 | 9/1/6 | 9.5 | 59.4% | 59.4% |
+| `U04_memory_v2_ablation_20261228` | TEAM | `greedy,rapfi` | `2` | `O4v2` | 16/16 | 9/2/5 | 10.0 | 62.5% | 62.5% |
 | `C_M06` | C | `rapfi` | `2` | `train` | 15/15 | 3/0/12 | 3.0 | 20.0% | 20.0% |
 | `C_M06` | C | `rapfi` | `2` | `no_memory` | 15/15 | 1/0/14 | 1.0 | 6.7% | 6.7% |
 | `C_M06` | C | `rapfi` | `2` | `memory` | 15/15 | 0/0/15 | 0.0 | 0.0% | 0.0% |
@@ -242,6 +251,7 @@
 | `U01_unified_m0_m6_global_20261226` | TEAM | `blind_tactical_puzzles, full_games` | 同模型 deepseek-v4.1-flash-mb、同 B30 无提示盲测与五档对手换边 10 局：M0..M6 盲测命中依次 2、1、17、21、21、20、20/30；计划对局积分依次 0、0、6.5、7、8、7、8/10，验证全工作树端到端联调零受测方崩溃，单模块独立贡献由 U02/U03 正交消融给出。 | 3 |
 | `U02_orthogonal_tactical_taar_v2_20261227` | TEAM | `blind_tactical_puzzles` | 以 O2（A-Base）为公共锚点在 100% Rapfi 战术一致的 member-a-v2 套件上正交对比：O0 仅 4/20（计划 4/24），O1..O7 全部 24/24 满分；O3（+B）省 37.5% 模型调用，O6（+C_Tool）省 51.2% Token，O7（全模块）省 55.1% Token，O4（+C_Mem）与 O5（+D_RSI）零退步兼容。 | 3 |
 | `U03_orthogonal_hard24_calibrated_arena_20261227` | TEAM | `natural_regret_puzzles, blind_tactical_puzzles, full_games` | 消除 b30 去目标失真与弱 MCTS 天花板，在 gomocup-hard24 与 RuleGreedy+Rapfi(depth=1) 平衡前缀换边 8 局上以 O2 为锚点正交实测：O0 6/24 近优、对局 0.0/8；O2 近优 16/24（中位损失 39.5）、对局 5.0/8；O3（+B）对局最高 6.5/8；O4（+C_Mem）对局 6.0/8 且破除两盘 225 手满盘僵局；O5（+D_RSI）近优 16/24（最优 12/24，0 次改判验证在线温度零方差边界）；O6（+C_Tool）中位损失降至 32.0、对 RuleGreedy 3.5/4；O7（全模块）中位损失 32.0、对局恢复至 5.5/8 且省 45.4% Token。 | 3 |
+| `U04_memory_v2_ablation_20261228` | TEAM | `natural_regret_puzzles, blind_tactical_puzzles, full_games` | 第一拍严格四分法零泄露离线门控（Train=650/Dev_Curate=115/Dev_Select=115）自动关闭中盘近似补入（盲测误补败着降至 0），保留 320 条精确 D4 开局与 11 条高精度陷阱警示；第二拍同批次 72 题次 + 48 局零传输错误：修复重复注入后 O4 在 hard24 记忆额外输入词元省 48.2% 且 gc26_hard_21 恢复最优着法 M10；O4v2 在 hard24 零退步、16 局平衡开局实战 10.0/16（62.5%，高于同批次 O2/O4 的 9.5/16）且局内仅 5 次高精度触发。 | 3 |
 | `A06_taar_arena_and_benchmarks` | A | `full_games` | Baseline 与 TAAR 各 4 盘均 2 胜 2 负；TAAR 逻辑调用下降 39.3%（206→125），总 Token 下降 32.0%（1,939,768→1,319,206）。 | 4 |
 | `B00_v4_tactical_v3_paired` | B | `objective_puzzles` | 44 道主评测题（共同完成 42 题）：none 30/44、all 39/42（缺 2 题）、dynamic 38/44。 | 1 |
 | `B01_v4_live_validation` | B | `objective_puzzles` | 44 道主评测题零缺漏：none 32/44、all 35/44、dynamic 35/44（另 6 道回归题三组均 6/6）。 | 1 |

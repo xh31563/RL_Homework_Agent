@@ -1,0 +1,145 @@
+{
+  "agent_manifest": {
+    "preset": "O2",
+    "agent_kind": "harness",
+    "entry_class": "GomokuHarnessEngine",
+    "core_class": "GomokuHarnessEngine",
+    "a_enhancements": {
+      "context_replay": true,
+      "evidence_bound": true,
+      "perception": true,
+      "lookahead": true,
+      "adaptive": true
+    },
+    "candidate_radius": 2,
+    "sim_depth": 3,
+    "continuation_node_budget": 112,
+    "continuation_max_plies": 12,
+    "preserve_memory_candidates": true,
+    "fast_path": true,
+    "safety_gate": true,
+    "forcing_proof": false,
+    "skills": {
+      "enabled": false,
+      "mode": "none"
+    },
+    "memory": {
+      "mode": "none",
+      "enabled": false
+    },
+    "external_tool": {
+      "mode": "none",
+      "enabled": false
+    },
+    "rsi_policy": {
+      "enabled": false,
+      "kind": "none"
+    },
+    "spec": {
+      "preset": "O2",
+      "agent_kind": "harness",
+      "enable_fast_path": true,
+      "enable_tools": true,
+      "enable_safety_gate": true,
+      "a_context_replay": true,
+      "a_evidence_bound": true,
+      "a_perception": true,
+      "a_lookahead": true,
+      "a_adaptive": true,
+      "candidate_radius": 2,
+      "sim_depth": 3,
+      "continuation_node_budget": 112,
+      "continuation_max_plies": 12,
+      "skill_mode": "none",
+      "skill_library_version": "v3",
+      "max_skills": 2,
+      "enable_skill_checks": false,
+      "allow_general_skill_checks": true,
+      "enable_forcing_proof": false,
+      "memory_mode": "none",
+      "local_plans_path": null,
+      "whole_games_path": null,
+      "legacy_cases_path": null,
+      "residual_memory_path": null,
+      "preserve_memory_candidates": true,
+      "external_tool_mode": "none",
+      "evidence_policy": "default",
+      "rsi_policy_kind": "none",
+      "rsi_policy_path": null
+    }
+  },
+  "puzzles": {
+    "planned": 24,
+    "completed": 24,
+    "scored": 24,
+    "failed": 0,
+    "legal_count": 24,
+    "exact_hits": 12,
+    "acceptable_hits": 17,
+    "exact_accuracy_completed": 0.5,
+    "exact_accuracy_planned": 0.5,
+    "acceptable_accuracy_completed": 0.7083,
+    "near_optimal_100": 17,
+    "within_50": 13,
+    "within_200": 21,
+    "median_regret": 20.0,
+    "mean_regret": 1308.46
+  },
+  "arena": {
+    "planned_games": 16,
+    "completed_games": 16,
+    "incomplete_games": 0,
+    "incomplete_by_actor": {
+      "agent": 0,
+      "opponent": 0,
+      "transport": 0,
+      "unspecified": 0
+    },
+    "wins": 9,
+    "draws": 1,
+    "losses": 6,
+    "points": 9.5,
+    "win_rate_completed": 0.5625,
+    "win_rate_planned": 0.5625,
+    "score_rate_completed": 0.5938,
+    "score_rate_planned": 0.5938,
+    "as_black": {
+      "planned": 8,
+      "completed": 8,
+      "wins": 3,
+      "draws": 1,
+      "losses": 4,
+      "incomplete": 0,
+      "points": 3.5
+    },
+    "as_white": {
+      "planned": 8,
+      "completed": 8,
+      "wins": 6,
+      "draws": 0,
+      "losses": 2,
+      "incomplete": 0,
+      "points": 6.0
+    },
+    "avg_moves_completed": 61.88
+  },
+  "telemetry": {
+    "logical_api_calls": 778,
+    "wire_api_calls": 778,
+    "prompt_tokens": 9436480,
+    "completion_tokens": 194449,
+    "total_tokens": 9630929,
+    "token_usage_estimated": false,
+    "total_latency_ms": 2688148,
+    "avg_turn_latency_ms": 5895.06,
+    "fast_path_triggers": 67,
+    "forcing_guard_triggers": 0,
+    "safety_gate_retries": 0,
+    "skill_routed_decisions": 0,
+    "memory_hit_decisions": 0,
+    "memory_candidate_supplements": 0,
+    "external_tool_calls": 0,
+    "rsi_policy_inspections": 0,
+    "rsi_policy_overrides": 0
+  }
+}

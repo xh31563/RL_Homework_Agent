@@ -694,6 +694,29 @@
         "AGE_Gomoku/outputs/orthogonal_hard24_arena_20261227/games_index.json": "fbbffa2c02fba08bc950a64a729e864a585e162718fd7d0c0bd8a336869eb845"
       },
       "summary": "校准gomocup-hard24与RuleGreedy+Rapfi-d1平衡开局换边8局零传输失败：O0近优6/24、对局0/8；O2近优16/24（中位损失39.5）、对局5.0/8；O3对局6.5/8；O4对局6.0/8且省44.5%词元；O5最优12/24（0改判）；O6中位损失32.0；O7中位损失32.0、对局5.5/8且省45.4%词元。"
+    },
+    {
+      "id": "U04",
+      "title": "Memory专项改进U04：三处代码缺陷修复与残差通配记忆两拍实测O2/O4/O4v2",
+      "kind": "full_games",
+      "status": "completed",
+      "member": "TEAM",
+      "phase": "memory_residual_improvement",
+      "model": "deepseek-v4.1-flash-mb",
+      "report": "AGE_Gomoku/outputs/memory_v2_ablation_20261228/README.md",
+      "evidence": [
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/unified_summary.json",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/protocol.json",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/games_index.json",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/phase1_offline_gate_audit.json"
+      ],
+      "evidence_sha256": {
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/unified_summary.json": "c3edf4cfb02421503119c1527bb632316f3becfcb5d0e41e10844002d3841414",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/protocol.json": "36c00c4f5c3810bf29c358da5467364f2c9f8b225a9e017b1023f91ff51e6516",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/games_index.json": "01195a5200a3c7e0f20793383ba7ece43cbea83124b3789b1d4aaf0b23e2162d",
+        "AGE_Gomoku/outputs/memory_v2_ablation_20261228/phase1_offline_gate_audit.json": "d6a3bfbac138e515bddf76de340610df39d1bcd7e271ef5ae6ad3125317fbb5f"
+      },
+      "summary": "第一拍严格四分法零泄露门控自动关闭中盘近似补入并保留320条精确D4开局与11条陷阱警示；第二拍同批次72题次+48局零失败：O4修补后记忆额外词元省48.2%且gc26_hard_21恢复M10最优，O4v2零退步、16局平衡开局实战10.0/16（62.5%，高于O2/O4的9.5/16）且局内仅5次高精度触发。"
     }
   ]
 }

@@ -121,10 +121,12 @@ def _resolve_effective_skill_dir(args: argparse.Namespace) -> Optional[str]:
 
 def _resolve_memory_store(args: argparse.Namespace, *, default_legacy: bool = True) -> Any:
     from src.memory.episodes import CombinedMemoryStore, LocalSummaryStore, WholeGameMemoryStore
+    from src.memory.residual_store import ResidualMemoryStore
     from src.memory.store import EpisodicMemoryStore
     from src.unified.agent_factory import (
         DEFAULT_LEGACY_CASES,
         DEFAULT_LOCAL_PLANS,
+        DEFAULT_RESIDUAL_MEMORY,
         DEFAULT_WHOLE_GAMES,
         _empty_legacy_cases_file,
     )
@@ -134,6 +136,9 @@ def _resolve_memory_store(args: argparse.Namespace, *, default_legacy: bool = Tr
     mode = getattr(args, "memory_mode", "default")
     if mode == "none":
         return None
+    if mode == "residual":
+        res_path = Path(args.memory_path) if args.memory_path else DEFAULT_RESIDUAL_MEMORY
+        return ResidualMemoryStore(res_path) if res_path.exists() else None
     if mode == "combined":
         return CombinedMemoryStore(
             LocalSummaryStore(_empty_legacy_cases_file(), DEFAULT_LOCAL_PLANS),
@@ -174,6 +179,7 @@ def _build_engine(
         "CombinedMemoryStore",
         "LocalSummaryStore",
         "WholeGameMemoryStore",
+        "ResidualMemoryStore",
     }
     engine = GomokuHarnessEngine(
         llm_client=client,
@@ -954,9 +960,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--a-adaptive", action="store_true", help="Enable Member A TAAR adaptive call budget")
     parser.add_argument(
         "--memory-mode",
-        choices=["default", "legacy", "combined", "local-plans", "whole-games", "none"],
+        choices=["default", "legacy", "combined", "local-plans", "whole-games", "residual", "none"],
         default="default",
-        help="Memory store mode (combined loads Member C training_v015 + whole_training15)",
+        help="Memory store mode (combined loads Member C training_v015 + whole_training15; residual loads ResidualMemoryStore)",
     )
     parser.add_argument(
         "--external-tool",
